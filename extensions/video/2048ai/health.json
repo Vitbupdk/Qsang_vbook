@@ -1,0 +1,1 @@
+{"cases": [{"name": "API list cat 9", "url": "https://madouai.xyz/api/v1/videos?categoryId=9&page=1&size=1", "pattern": "videoUrl"}, {"name": "API search", "url": "https://madouai.xyz/api/v1/videos/search?q=%E9%BA%BB%E8%B1%86&page=1&size=1", "pattern": "videoUrl"}, {"name": "API categories", "url": "https://madouai.xyz/api/v1/categories?type=video", "pattern": "麻豆传媒"}]}
