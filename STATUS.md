@@ -1,6 +1,6 @@
 # STATUS — Trạng thái các nguồn (sinh tự động)
 
-> Cập nhật lần cuối: 2026-11-21 00:54 UTC (CI health-check hàng ngày + chạy tay).
+> Cập nhật lần cuối: 2026-11-22 00:45 UTC (CI health-check hàng ngày + chạy tay).
 > File này **không sửa tay**. GitHub Actions sinh lại file này;
 > muốn sửa trạng thái một nguồn thì sửa nguồn đó rồi chạy lại CI.
 
@@ -74,6 +74,7 @@
 | FanMTL | novel | CHƯA TEST | chưa chạy testall (cần thiết bị thật / VBOOK_SERVER) |
 | iSach | novel | CHƯA TEST | chưa chạy testall (cần thiết bị thật / VBOOK_SERVER) |
 | Kakuyomu | novel | CHƯA TEST | chưa chạy testall (cần thiết bị thật / VBOOK_SERVER) |
+| Kho Truyện Chữ | novel | CHƯA TEST | chưa chạy testall (cần thiết bị thật / VBOOK_SERVER) |
 | Kỳ Huyễn | novel | CHƯA TEST | chưa chạy testall (cần thiết bị thật / VBOOK_SERVER) |
 | La Cà Truyện | novel | CHƯA TEST | chưa chạy testall (cần thiết bị thật / VBOOK_SERVER) |
 | LilyHub | novel | CHƯA TEST | chưa chạy testall (cần thiết bị thật / VBOOK_SERVER) |
@@ -139,10 +140,18 @@
 | 笔趣阁 | novel | CHƯA TEST | chưa chạy testall (cần thiết bị thật / VBOOK_SERVER) |
 | 繁體小說 | novel | CHƯA TEST | chưa chạy testall (cần thiết bị thật / VBOOK_SERVER) |
 | FQ Video | video | CHƯA TEST | chưa chạy testall (cần thiết bị thật / VBOOK_SERVER) |
+| HH3D | video | CHƯA TEST | chưa chạy testall (cần thiết bị thật / VBOOK_SERVER) |
 | HHHTQ | video | CHƯA TEST | chưa chạy testall (cần thiết bị thật / VBOOK_SERVER) |
+| HHKUNGFU | video | CHƯA TEST | chưa chạy testall (cần thiết bị thật / VBOOK_SERVER) |
+| HHPanda | video | CHƯA TEST | chưa chạy testall (cần thiết bị thật / VBOOK_SERVER) |
+| HHTQ 4K | video | CHƯA TEST | chưa chạy testall (cần thiết bị thật / VBOOK_SERVER) |
+| HHTQ IO | video | CHƯA TEST | chưa chạy testall (cần thiết bị thật / VBOOK_SERVER) |
 | HHTQ Vietsub | video | CHƯA TEST | chưa chạy testall (cần thiết bị thật / VBOOK_SERVER) |
 | Hoạt Hình 3D Trung Quốc | video | CHƯA TEST | chưa chạy testall (cần thiết bị thật / VBOOK_SERVER) |
 | Hoạt Hình AI Trung Quốc | video | CHƯA TEST | chưa chạy testall (cần thiết bị thật / VBOOK_SERVER) |
+| Hoạt Hình AI YouTube | video | CHƯA TEST | chưa chạy testall (cần thiết bị thật / VBOOK_SERVER) |
+| KKPhim | video | CHƯA TEST | chưa chạy testall (cần thiết bị thật / VBOOK_SERVER) |
+| YanHH3D | video | CHƯA TEST | chưa chạy testall (cần thiết bị thật / VBOOK_SERVER) |
 
 Trạng thái testall: WORK (chạy tốt), MOVED (site đổi domain),
 AUTH/MSG (site chặn/yêu cầu đăng nhập), EMPTY (trả về rỗng),
