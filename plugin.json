@@ -1121,6 +1121,17 @@
       "nsfw": true
     },
     {
+      "name": "uTruyen",
+      "author": "MuseAi",
+      "path": "https://raw.githubusercontent.com/qsang2025/Qsang_vbook/main/extensions/novel/utruyen/plugin.zip",
+      "version": 1,
+      "source": "https://utruyen.com",
+      "icon": "https://raw.githubusercontent.com/qsang2025/Qsang_vbook/main/extensions/novel/utruyen/icon.png",
+      "description": "Đọc truyện chữ online miễn phí trên utruyen.com (uTruyen) — kho ngôn tình/convert, đọc đủ chương, không cần đăng nhập. Build mới theo báo cáo research task 222 (muse-teamwork): site Next.js SSR sạch, truyện /truyen/<slug>, chương /truyen/<slug>/chuong/chuong-<n>, nội dung trong div.content-display (kiểm chứng 22/11/2026: chương 1 truyện mẫu ~10.212 ký tự). Mục lục phân trang ?page=N, 50 chương/trang (page.js + toc.js cắt từ khối \"Danh sách chương\" để không dính khối \"Chương mới nhất\"). Danh sách 42 thẻ/trang, phân trang ?page=N; thể loại đọc live từ /the-loai (~121 mục); tìm kiếm /tim-kiem?q=. Chỉ nội dung FREE công khai; chương VIP (nếu có) báo lỗi tiếng Việt, không mở khóa.",
+      "type": "novel",
+      "locale": "vi_VN"
+    },
+    {
       "name": "ValvrareTeam",
       "author": "MuseAi",
       "path": "https://raw.githubusercontent.com/qsang2025/Qsang_vbook/main/extensions/novel/valvrareteam/plugin.zip",
