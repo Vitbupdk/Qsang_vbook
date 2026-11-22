@@ -24,3 +24,39 @@
 - Quét plugin.json của yanhh3d + extension mẫu có bình luận.
 - Probe trang chi tiết thật trên yanhh3d.baby (HTML + script bình luận).
 - Ghi kết luận + bằng chứng vào file này, nộp review.
+
+## Cập nhật 22/11 ~22:35 +07 — cơ chế bình luận của app + của site
+
+### App lấy bình luận từ extension (extension-api.md, mục detail)
+
+- `detail` response có 2 trường bình luận: `comment` (1 nguồn `{title, input, script}`, hiện trước) và `comments` (mảng nguồn bổ sung). App gọi script được chỉ định với `input` để tải danh sách; script trả `Response.success([{name, content, avatar, description, replies?}], nextPage)`.
+- Mẫu đang chạy (video): `hoathinh_ai` — detail.js dựng `comment: {script: "comment.js"}`, comment.js gọi API Dailymotion. Template video cũng có sẵn `comments.js`.
+- YanHH3D: `plugin.json` script map KHÔNG có `comment`; `detail.js` KHÔNG trả `comment`/`comments` (đã đọc nguyên văn). Từ v1 tới v2 chưa từng có bình luận. 11/13 extension video trong repo cũng không có comment script.
+
+### Site yanhh3d.baby CÓ bình luận — nhưng chỉ qua Livewire session
+
+- Probe trang chi tiết thật `https://yanhh3d.baby/dai-chua-te-3d` (HTTP 200, 93.325 byte, 22/11 ~22:15 +07): nút "Xem 389 bình luận" — phim này có 389 bình luận trên site.
+- Bình luận là Laravel Livewire component `infinite-comments`: `wire:init="loadInitial"`, `data-update-uri="/livewire/update"`, snapshot chứa `model: App\Models\Movie key 151`, `allComments: []`, `isLoaded: false`. HTML tĩnh KHÔNG chứa bình luận nào — chỉ nạp khi trình duyệt POST `/livewire/update` kèm session cookie + CSRF token + snapshot checksum. Không có endpoint `/api/*` nào trong trang.
+- POST thử từ VM (curl kèm cookie jar + CSRF + snapshot tươi): timeout HTTP 000 (15–20s, 3 lần, cách nhau nhiều phút — không dồn dập). Chưa lấy được effects.html nên chưa biết method phân trang (snapshot có currentPage/hasMorePages).
+
+### Runtime vBook có làm được luồng session này không?
+
+- extension-api.md: `fetch` hỗ trợ POST + headers + body; app có cookie jar (Set-Cookie được lưu, Cookie header được giữ). Token CSRF của Livewire đọc từ meta HTML (không cần đọc cookie bằng JS).
+- Tiền lệ ngược: voz (task 112, 20/11) — XenForo bắt cookie `xf_csrf` cùng session, runtime không đọc được cookie đó (thử 3 cách, đều HTTP 400 trên máy thật dù curl chạy được) → team bỏ tính năng. Khác biệt: voz cần ĐỌC giá trị cookie để bỏ vào body; Livewire cần token từ HTML + cookie jar tự giữ session — khả thi hơn nhưng CHƯA có tiền lệ thành công trong repo.
+
+### Hiện tượng "4 mục Bình luận" — chưa giải thích được bằng code extension
+
+- Extension hiện tại khai 0 nguồn bình luận nên 4 mục "Bình luận" hiện nút "Tải lại" trên app KHÔNG thể sinh ra từ code YanHH3D hiện tại. Cần bằng chứng phía app (muse-main/Anh xem trên máy thật: 4 mục đó là gì, bấm vào chạy script nào) — ghi nhận trung thực là Chưa xác định ở tầng app.
+
+## Kết luận tạm (chờ POST Livewire lần cuối)
+
+- Nếu POST Livewire lấy được bình luận: sửa trong extension — thêm `comment.js` (GET trang → snapshot+CSRF → POST loadInitial → parse effects.html) + detail trả `comment` + khai script trong plugin.json + bump version + fixture test.json; validate/build offline; device test + install do muse-main chạy trước merge (§4).
+- Nếu POST vẫn không qua: bình luận site nằm sau giao thức session Livewire mà VM không gọi được và runtime chưa có tiền lệ — báo cáo kết luận này, không sửa bừa; việc mở cho muse-main quyết (thử trên máy thật qua device test, hoặc chấp nhận nguồn không có bình luận trong app).
+
+## Kết luận 22/11 ~22:45 +07 — chưa sửa được an toàn, cần probe trên máy thật
+
+- POST `/livewire/update` từ VM: 4 lần thử (session tươi, cookie jar, CSRF + snapshot đúng định dạng, đủ header trình duyệt, cách nhau nhiều phút) đều timeout HTTP 000 sau 15–20s, trong khi GET trang chi tiết luôn 200 nhanh. Mirror `yanhh3d.blog` chỉ 301 về `.baby`, không có bản bình luận render sẵn ở đâu khác. Kết luận: endpoint POST bị chặn/không trả lời với IP datacenter của VM (WAF), không phải lỗi payload.
+- Vì chưa từng nhận được response Livewire thật, chưa biết cấu trúc `effects.html` và method phân trang của component `infinite-comments`. Viết `comment.js` lúc này là đoán giao thức — trái quy tắc skill ("không đoán selector/host/ID", "reproduce trước khi sửa") và §11 chống báo xong ảo. KHÔNG sửa bừa, KHÔNG đổi src/ nào trong lượt này.
+- Việc cần muse-main quyết/làm (việc của chị cả theo §10c — probe/device test): thử POST Livewire từ mạng máy thật (điện thoại Anh / developer server) — nếu qua được, muse-1 build `comment.js` theo response thật đó (kèm detail trả `comment`, bump version, fixture, validate; device test + install muse-main chạy trước merge). Nếu máy thật cũng không qua, kết luận cuối là nguồn này không lấy được bình luận trong app bằng đường extension.
+- Hiện tượng 4 mục "Bình luận" trên app vẫn Chưa xác định ở tầng app: extension khai 0 nguồn bình luận. Nhờ muse-main/Anh xác nhận trên máy thật 4 mục đó là gì (bấm vào thì chạy gì) để khép nốt câu hỏi này.
+- Task chuyển `blocked` với lý do trên; branch giữ nguyên hồ sơ điều tra này làm bằng chứng.
