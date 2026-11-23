@@ -171,6 +171,36 @@
         ],
         "minItems": 1
       }
+    },
+    {
+      "expect": {
+        "contains": [
+          "梁紫莹"
+        ],
+        "minItems": 20
+      },
+      "input": "/api/v1/videos?categoryId=1",
+      "script": "search.js"
+    },
+    {
+      "expect": {
+        "contains": [
+          "白虎学生妹"
+        ],
+        "minItems": 20
+      },
+      "input": "/api/v1/videos?categoryId=13",
+      "script": "search.js"
+    },
+    {
+      "expect": {
+        "contains": [
+          "小月喵"
+        ],
+        "minItems": 20
+      },
+      "input": "/api/v1/videos?categoryId=27",
+      "script": "search.js"
     }
   ],
   "note": "Golden fixture cho 2048 AI (madouai.xyz, API JSON cong khai, khong can dang nhap). Chi 4 muc phim truong: 9 Ma Dou Chuan Mei (218), 6 Ma Dou nguyen sang AI (118), 10 Ma Dou x Xing Ba (81), 2 AV Trung van (1072). Mau: id 156 【麻豆】大学的性福生活 1701s, id 4212 MD-0180-1夜勤病栋 3073s. Track resolve luc Play qua /api/v1/m3u8/proxy (playlist HLS AES-128 — bat buoc Anh bam Play that tren dien thoai moi duoc merge). Detail API treo tu VM nen detail/toc doc cache do search.js ghi truoc; chay search truoc detail/toc trong device test."
