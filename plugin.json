@@ -486,6 +486,17 @@
       "locale": "zh_CN"
     },
     {
+      "name": "MangaDex",
+      "author": "MuseAi",
+      "path": "https://raw.githubusercontent.com/qsang2025/Qsang_vbook/main/extensions/comic/mangadex/plugin.zip",
+      "version": 1,
+      "source": "https://mangadex.org",
+      "icon": "https://raw.githubusercontent.com/qsang2025/Qsang_vbook/main/extensions/comic/mangadex/icon.png",
+      "description": "MangaDex (mangadex.org) — truyện tranh manga/manhwa/manhua bản dịch fan (scanlation), đọc qua API JSON công khai api.mangadex.org. Ưu tiên bản dịch tiếng Việt, dự phòng tiếng Anh khi truyện chưa có bản Việt. Chương trỏ ra ngoài (externalUrl, vd MangaPlus) được bỏ qua vì không đọc trực tiếp được trong app.",
+      "type": "comic",
+      "locale": "vi_VN"
+    },
+    {
       "name": "NiACG",
       "author": "MuseAi",
       "path": "https://raw.githubusercontent.com/qsang2025/Qsang_vbook/main/extensions/comic/niacg/plugin.zip",
