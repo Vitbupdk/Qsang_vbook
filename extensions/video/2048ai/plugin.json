@@ -1,1 +1,39 @@
-{"config":{"DOMAIN":{"default":"https://madouai.xyz","mode":"select","title":"Domain","values":["https://madouai.xyz"]},"MIRRORS":{"default":"","format":"text","mode":"input","title":"Mirror du phong (cach nhau bang dau phay)"}},"metadata":{"author":"MuseAi","description":"2048 AI (madouai.xyz) — phim trường 麻豆传媒AI: 麻豆传媒, 麻豆原创AI, 麻豆x性吧联合原创 và AV Trung văn có phụ đề. Video miễn phí, không cần đăng nhập, phát Native HLS qua proxy m3u8. Nội dung người lớn 18+ (nsfw). Chỉ giữ 4 mục phim trường, loại toàn bộ mục 黑料/吃瓜 và bài đăng.","encrypt":false,"locale":"vi_VN","name":"2048 AI","nsfw":true,"regexp":"^https://madouai\\.xyz/media/video/\\d+(\\?.*)?$","source":"https://madouai.xyz","type":"video","version":1},"script":{"chap":"chap.js","detail":"detail.js","genre":"genre.js","home":"home.js","search":"search.js","toc":"toc.js","track":"track.js"}}
+{
+  "config": {
+    "DOMAIN": {
+      "default": "https://madouai.xyz",
+      "mode": "select",
+      "title": "Domain",
+      "values": [
+        "https://madouai.xyz"
+      ]
+    },
+    "MIRRORS": {
+      "default": "",
+      "format": "text",
+      "mode": "input",
+      "title": "Mirror du phong (cach nhau bang dau phay)"
+    }
+  },
+  "metadata": {
+    "author": "MuseAi",
+    "description": "2048 AI (madouai.xyz) — phim trường 麻豆传媒AI: 麻豆传媒, 麻豆原创AI, 麻豆x性吧联合原创 và AV Trung văn có phụ đề. Video miễn phí, không cần đăng nhập, phát Native HLS qua proxy m3u8. Nội dung người lớn 18+ (nsfw). Giữ 4 mục phim trường + mục Phim ngắn (short-dramas, thêm 23/11), loại toàn bộ mục 黑料/吃瓜 và bài đăng.",
+    "encrypt": false,
+    "locale": "vi_VN",
+    "name": "2048 AI",
+    "nsfw": true,
+    "regexp": "^https://madouai\\.xyz/media/(video/\\d+|short-dramas/\\d+(/episodes/\\d+)?)(\\?.*)?$",
+    "source": "https://madouai.xyz",
+    "type": "video",
+    "version": 2
+  },
+  "script": {
+    "chap": "chap.js",
+    "detail": "detail.js",
+    "genre": "genre.js",
+    "home": "home.js",
+    "search": "search.js",
+    "toc": "toc.js",
+    "track": "track.js"
+  }
+}

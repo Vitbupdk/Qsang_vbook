@@ -238,3 +238,130 @@ function videoUrlFromChapterUrl(url) {
         return m[1];
     }
 }
+
+// ===== Phim ngan (short-dramas) — them 23/11 theo yeu cau cua Anh =====
+// API (do tu chunk lazy shortDrama-*.js cua site, kiem chung live 23/11):
+//   danh sach:  /api/v1/short-dramas?productId=1&sortBy=heat&page=N&size=20
+//               -> {code, message, data: {items, total, page, size, totalPages}}
+//   chi tiet:   /api/v1/short-dramas/<id>?productId=1
+//               -> data {id, title, description, coverUrl, rating,
+//                  episodeCount, heatCount, publishedAt, episodes[]}
+//   episodes[]: {videoId, episodeNo, title, videoUrl (.m3u8 tuong doi),
+//                durationSec} — phat qua proxy m3u8 nhu video thuong.
+// Thieu productId thi API tra 400 "thieu tham so" — luon kem productId=1.
+
+// Id phim ngan tu URL chi tiet /media/short-dramas/<id> (co the kem
+// /episodes/<no> va ?v=...). Tra ve "" neu khong phai URL phim ngan.
+function dramaIdFromUrl(url) {
+    var m = String(url || "").match(/\/media\/short-dramas\/(\d+)/);
+    return m ? m[1] : "";
+}
+
+// So tap tu URL /media/short-dramas/<id>/episodes/<no>. Tra ve 0 neu khong co.
+function episodeNoFromUrl(url) {
+    var m = String(url || "").match(/\/episodes\/(\d+)/);
+    return m ? parseInt(m[1], 10) : 0;
+}
+
+// Goi API chi tiet 1 phim ngan (co timeout 8 giay nhu video). Tra ve
+// doi tuong phim (data, kem episodes) hoac null.
+function fetchDramaApi(id) {
+    var res = null;
+    try {
+        rateLimitDelay(BASE_URL, 400, 1000);
+    } catch (e0) {
+    }
+    try {
+        res = fetch(BASE_URL + "/api/v1/short-dramas/" + id + "?productId=1", {
+            headers: { "Accept": "application/json", "X-Visitor-Id": visitorId() },
+            timeout: 8000
+        });
+    } catch (e) {
+        console.log("fetchDramaApi loi: " + e);
+        return null;
+    }
+    if (!res || !res.ok) {
+        console.log("fetchDramaApi HTTP " + (res ? res.status : 0) + " id=" + id);
+        return null;
+    }
+    try {
+        var json = res.json();
+        if (json && json.data && json.data.id) return json.data;
+        return null;
+    } catch (e2) {
+        console.log("fetchDramaApi .json() loi: " + e2);
+        return null;
+    }
+}
+
+// Cache 1 phim ngan vao localStorage cua extension (khoa rieng theo id,
+// tach khoi cache video de khong trung id).
+function cacheDrama(item) {
+    if (!item || !item.id) return;
+    try {
+        if (typeof localStorage !== "undefined" && localStorage) {
+            localStorage.setItem("v2048ai_drama_" + item.id, JSON.stringify(item));
+        }
+    } catch (e) { }
+}
+
+// Doc 1 phim ngan tu cache; tra ve doi tuong phim hoac null.
+function cachedDrama(id) {
+    try {
+        if (typeof localStorage === "undefined" || !localStorage) return null;
+        var raw = localStorage.getItem("v2048ai_drama_" + id);
+        if (!raw) return null;
+        var item = JSON.parse(raw);
+        if (item && item.id) return item;
+        return null;
+    } catch (e) {
+        return null;
+    }
+}
+
+// Lay phim ngan theo id: uu tien ban cache CO episodes (detail day du);
+// cache tu danh sach (chua co episodes) thi goi API chi tiet de bo sung.
+function getDrama(id) {
+    var item = cachedDrama(id);
+    if (item && item.episodes && item.episodes.length > 0) return item;
+    var full = fetchDramaApi(id);
+    if (full) {
+        cacheDrama(full);
+        return full;
+    }
+    return item;
+}
+
+// Parse trang danh sach phim ngan thanh {items, next} (khong loc category
+// nhu video — phim ngan la muc rieng Anh duyet them 23/11). Link muc tro
+// ve trang chi tiet /media/short-dramas/<id>.
+function dramaListItems(json) {
+    var out = { items: [], next: "" };
+    if (!json || !json.data || !json.data.items) return out;
+    var arr = json.data.items;
+    var seen = {};
+    var i = 0;
+    for (i = 0; i < arr.length; i++) {
+        var it = arr[i];
+        if (!it || !it.id) continue;
+        var link = BASE_URL + "/media/short-dramas/" + it.id;
+        if (seen[link]) continue;
+        seen[link] = true;
+        cacheDrama(it);
+        var desc = "";
+        if (it.episodeCount) desc = it.episodeCount + " tập";
+        if (it.rating) desc = desc ? desc + " · ★ " + it.rating : "★ " + it.rating;
+        out.items.push({
+            name: it.title || ("Phim ngắn " + it.id),
+            cover: coverUrl(it.coverUrl),
+            link: link,
+            description: desc,
+            tag: it.episodeCount ? (it.episodeCount + " tập") : "",
+            host: BASE_URL
+        });
+    }
+    var cur = parseInt(json.data.page, 10);
+    var total = parseInt(json.data.totalPages, 10);
+    if (!isNaN(cur) && !isNaN(total) && cur < total) out.next = String(cur + 1);
+    return out;
+}

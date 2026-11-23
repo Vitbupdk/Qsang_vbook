@@ -31,7 +31,8 @@ function execute(query, page) {
     var json = fetchJson(url, 0);
     if (!json) return Response.error("Không tải được kết quả tìm kiếm: " + url);
 
-    var parsed = listItems(json);
+    // Danh sach phim ngan (tab Phim ngan): parse rieng, khong loc category.
+    var parsed = url.indexOf("/short-dramas") !== -1 ? dramaListItems(json) : listItems(json);
     if (parsed.items.length === 0) return Response.success([], "");
     return Response.success(parsed.items, parsed.next);
 }

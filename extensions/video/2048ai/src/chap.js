@@ -13,6 +13,23 @@ load('helper.js');
 function execute(url) {
     var videoUrl = videoUrlFromChapterUrl(url);
     if (!videoUrl) {
+        // Phim ngan: doc lai videoUrl cua tap tu chi tiet phim (cache/API).
+        var dramaId = dramaIdFromUrl(url);
+        if (dramaId) {
+            var drama = getDrama(dramaId);
+            var no = episodeNoFromUrl(url);
+            if (drama && drama.episodes) {
+                var i = 0;
+                for (i = 0; i < drama.episodes.length; i++) {
+                    if ((drama.episodes[i].episodeNo || 0) === no) {
+                        videoUrl = drama.episodes[i].videoUrl || "";
+                        break;
+                    }
+                }
+            }
+        }
+    }
+    if (!videoUrl) {
         var id = videoIdFromUrl(url);
         if (id) {
             var item = getVideo(id);

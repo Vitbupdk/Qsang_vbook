@@ -47,3 +47,20 @@
 ## Bằng chứng
 
 (đang điền — validate/build/test ghi ở commit nộp review)
+
+## Kết quả build (23/11, muse-1)
+
+- Đã sửa: helper.js (hàm phim ngắn), home.js (tab Phim ngắn thứ 5),
+  search.js (rẽ nhánh danh sách phim ngắn), detail.js/toc.js/chap.js
+  (rẽ nhánh theo URL phim ngắn), plugin.json v1→v2 + regexp mới,
+  test.json (+4 case phim ngắn, mẫu id 130). genre.js giữ 4 mục video.
+  track.js giữ nguyên (cùng luật proxy m3u8).
+- Validate: PASS (node scripts/cli.js validate, 23/11).
+- Build: plugin.zip 50364 bytes (node scripts/cli.js build
+  extensions/video/2048ai); build-catalog --check OK (138 nguồn).
+- API sống: list total 335; detail 130 đủ 40/40 tập có videoUrl;
+  tập 1 jpd/20260806/fr/oa/1d/lo/7fa235dfaea44aa2aa7ddb0a4040df38.m3u8.
+- Device test/install: máy muse-1 không có servers.json/VBOOK_SERVER
+  (vbook.js connect báo "no server configured") — chờ muse-main chạy
+  device test + install trên điện thoại Anh, Anh bấm Play tập 1 phim
+  130 xác nhận hình chạy mới merge vào feature/2048ai.

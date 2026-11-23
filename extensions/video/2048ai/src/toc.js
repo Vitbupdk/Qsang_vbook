@@ -11,6 +11,34 @@ load('rate-limit.js');
 load('helper.js');
 
 function execute(url) {
+    // Phim ngan: muc luc = danh sach tap (episodes trong chi tiet phim).
+    // URL moi tap kem ?v=<videoUrl da encode> de chap.js lay link phat.
+    var dramaId = dramaIdFromUrl(url);
+    if (dramaId) {
+        var drama = getDrama(dramaId);
+        if (!drama || !drama.episodes || drama.episodes.length === 0) {
+            return Response.error("Không tải được mục lục phim ngắn (máy chủ chi tiết không trả lời, thử lại sau): " + url);
+        }
+        var eps = drama.episodes.slice();
+        eps.sort(function (a, b) { return (a.episodeNo || 0) - (b.episodeNo || 0); });
+        var out = [];
+        var i = 0;
+        for (i = 0; i < eps.length; i++) {
+            var ep = eps[i];
+            if (!ep || !ep.videoUrl) continue;
+            var no = ep.episodeNo || (i + 1);
+            out.push({
+                name: "Tập " + no,
+                url: BASE_URL + "/media/short-dramas/" + dramaId + "/episodes/" + no + "?v=" + encodeURIComponent(ep.videoUrl),
+                description: ep.title || formatDuration(ep.durationSec),
+                lock: false,
+                pay: false
+            });
+        }
+        if (out.length === 0) return Response.error("Phim ngắn chưa có tập nào phát được: " + url);
+        return Response.success(out);
+    }
+
     var id = videoIdFromUrl(url);
     if (!id) return Response.error("Không đọc được id video từ URL: " + url);
 

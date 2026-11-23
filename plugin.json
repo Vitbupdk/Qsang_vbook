@@ -1392,10 +1392,10 @@
       "name": "2048 AI",
       "author": "MuseAi",
       "path": "https://raw.githubusercontent.com/qsang2025/Qsang_vbook/main/extensions/video/2048ai/plugin.zip",
-      "version": 1,
+      "version": 2,
       "source": "https://madouai.xyz",
       "icon": "https://raw.githubusercontent.com/qsang2025/Qsang_vbook/main/extensions/video/2048ai/icon.png",
-      "description": "2048 AI (madouai.xyz) — phim trường 麻豆传媒AI: 麻豆传媒, 麻豆原创AI, 麻豆x性吧联合原创 và AV Trung văn có phụ đề. Video miễn phí, không cần đăng nhập, phát Native HLS qua proxy m3u8. Nội dung người lớn 18+ (nsfw). Chỉ giữ 4 mục phim trường, loại toàn bộ mục 黑料/吃瓜 và bài đăng.",
+      "description": "2048 AI (madouai.xyz) — phim trường 麻豆传媒AI: 麻豆传媒, 麻豆原创AI, 麻豆x性吧联合原创 và AV Trung văn có phụ đề. Video miễn phí, không cần đăng nhập, phát Native HLS qua proxy m3u8. Nội dung người lớn 18+ (nsfw). Giữ 4 mục phim trường + mục Phim ngắn (short-dramas, thêm 23/11), loại toàn bộ mục 黑料/吃瓜 và bài đăng.",
       "type": "video",
       "locale": "vi_VN",
       "nsfw": true

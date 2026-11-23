@@ -1,1 +1,177 @@
-{"cases": [{"expect": {"contains": ["【麻豆】大学的性福生活"], "minItems": 1}, "input": "麻豆", "script": "search.js"}, {"expect": {"contains": ["MD-0180-1夜勤病栋"], "minItems": 20}, "input": "/api/v1/videos?categoryId=9", "script": "search.js"}, {"expect": {"contains": ["MIDV-654"], "minItems": 20}, "input": "/api/v1/videos?categoryId=2", "script": "search.js"}, {"expect": {"contains": ["长安诡事西行"], "minItems": 20}, "input": "/api/v1/videos?categoryId=6", "script": "search.js"}, {"expect": {"contains": ["杏吧鬼脚七"], "minItems": 20}, "input": "/api/v1/videos?categoryId=10", "script": "search.js"}, {"expect": {"contains": ["大学的性福生活"], "minItems": 1}, "input": "https://madouai.xyz/media/video/156", "script": "detail.js"}, {"expect": {"contains": ["夜勤病栋"], "minItems": 1}, "input": "https://madouai.xyz/media/video/4212", "script": "detail.js"}, {"expect": {"contains": ["大学的性福生活"], "minItems": 1}, "input": "https://madouai.xyz/media/video/156", "script": "toc.js"}, {"expect": {"contains": [".m3u8"], "minItems": 1}, "input": "https://madouai.xyz/media/video/156?v=spb%2Fvl%2Fs5%2F5g%2Fh3%2F8d16b17cc73b4a0889b7b54ba2458d67.m3u8", "script": "chap.js"}, {"expect": {"contains": ["native", "m3u8/proxy"], "minItems": 1}, "input": "spb/vl/s5/5g/h3/8d16b17cc73b4a0889b7b54ba2458d67.m3u8", "script": "track.js"}, {"expect": {"contains": ["native", "m3u8/proxy"], "minItems": 1}, "input": "spg/20240402/d8/82/ii/lt/8cd2fb35e67540d88a12b0e711c77960.m3u8", "script": "track.js"}, {"expect": {"contains": ["麻豆传媒"], "minItems": 4}, "input": "", "script": "genre.js"}, {"expect": {"contains": ["麻豆传媒"], "minItems": 4}, "input": "", "script": "home.js"}], "note": "Golden fixture cho 2048 AI (madouai.xyz, API JSON cong khai, khong can dang nhap). Chi 4 muc phim truong: 9 Ma Dou Chuan Mei (218), 6 Ma Dou nguyen sang AI (118), 10 Ma Dou x Xing Ba (81), 2 AV Trung van (1072). Mau: id 156 【麻豆】大学的性福生活 1701s, id 4212 MD-0180-1夜勤病栋 3073s. Track resolve luc Play qua /api/v1/m3u8/proxy (playlist HLS AES-128 — bat buoc Anh bam Play that tren dien thoai moi duoc merge). Detail API treo tu VM nen detail/toc doc cache do search.js ghi truoc; chay search truoc detail/toc trong device test."}
+{
+  "cases": [
+    {
+      "expect": {
+        "contains": [
+          "【麻豆】大学的性福生活"
+        ],
+        "minItems": 1
+      },
+      "input": "麻豆",
+      "script": "search.js"
+    },
+    {
+      "expect": {
+        "contains": [
+          "MD-0180-1夜勤病栋"
+        ],
+        "minItems": 20
+      },
+      "input": "/api/v1/videos?categoryId=9",
+      "script": "search.js"
+    },
+    {
+      "expect": {
+        "contains": [
+          "MIDV-654"
+        ],
+        "minItems": 20
+      },
+      "input": "/api/v1/videos?categoryId=2",
+      "script": "search.js"
+    },
+    {
+      "expect": {
+        "contains": [
+          "长安诡事西行"
+        ],
+        "minItems": 20
+      },
+      "input": "/api/v1/videos?categoryId=6",
+      "script": "search.js"
+    },
+    {
+      "expect": {
+        "contains": [
+          "杏吧鬼脚七"
+        ],
+        "minItems": 20
+      },
+      "input": "/api/v1/videos?categoryId=10",
+      "script": "search.js"
+    },
+    {
+      "expect": {
+        "contains": [
+          "大学的性福生活"
+        ],
+        "minItems": 1
+      },
+      "input": "https://madouai.xyz/media/video/156",
+      "script": "detail.js"
+    },
+    {
+      "expect": {
+        "contains": [
+          "夜勤病栋"
+        ],
+        "minItems": 1
+      },
+      "input": "https://madouai.xyz/media/video/4212",
+      "script": "detail.js"
+    },
+    {
+      "expect": {
+        "contains": [
+          "大学的性福生活"
+        ],
+        "minItems": 1
+      },
+      "input": "https://madouai.xyz/media/video/156",
+      "script": "toc.js"
+    },
+    {
+      "expect": {
+        "contains": [
+          ".m3u8"
+        ],
+        "minItems": 1
+      },
+      "input": "https://madouai.xyz/media/video/156?v=spb%2Fvl%2Fs5%2F5g%2Fh3%2F8d16b17cc73b4a0889b7b54ba2458d67.m3u8",
+      "script": "chap.js"
+    },
+    {
+      "expect": {
+        "contains": [
+          "native",
+          "m3u8/proxy"
+        ],
+        "minItems": 1
+      },
+      "input": "spb/vl/s5/5g/h3/8d16b17cc73b4a0889b7b54ba2458d67.m3u8",
+      "script": "track.js"
+    },
+    {
+      "expect": {
+        "contains": [
+          "native",
+          "m3u8/proxy"
+        ],
+        "minItems": 1
+      },
+      "input": "spg/20240402/d8/82/ii/lt/8cd2fb35e67540d88a12b0e711c77960.m3u8",
+      "script": "track.js"
+    },
+    {
+      "expect": {
+        "contains": [
+          "麻豆传媒"
+        ],
+        "minItems": 4
+      },
+      "input": "",
+      "script": "genre.js"
+    },
+    {
+      "expect": {
+        "contains": [
+          "麻豆传媒"
+        ],
+        "minItems": 4
+      },
+      "input": "",
+      "script": "home.js"
+    },
+    {
+      "script": "search.js",
+      "input": "/api/v1/short-dramas?productId=1&sortBy=heat",
+      "expect": {
+        "contains": [
+          "高三爱情故事"
+        ],
+        "minItems": 1
+      }
+    },
+    {
+      "script": "detail.js",
+      "input": "https://madouai.xyz/media/short-dramas/130",
+      "expect": {
+        "contains": [
+          "高三爱情故事"
+        ],
+        "minItems": 1
+      }
+    },
+    {
+      "script": "toc.js",
+      "input": "https://madouai.xyz/media/short-dramas/130",
+      "expect": {
+        "contains": [
+          "Tập 1"
+        ],
+        "minItems": 40
+      }
+    },
+    {
+      "script": "chap.js",
+      "input": "https://madouai.xyz/media/short-dramas/130/episodes/1?v=jpd%2F20260806%2Ffr%2Foa%2F1d%2Flo%2F7fa235dfaea44aa2aa7ddb0a4040df38.m3u8",
+      "expect": {
+        "contains": [
+          ".m3u8"
+        ],
+        "minItems": 1
+      }
+    }
+  ],
+  "note": "Golden fixture cho 2048 AI (madouai.xyz, API JSON cong khai, khong can dang nhap). Chi 4 muc phim truong: 9 Ma Dou Chuan Mei (218), 6 Ma Dou nguyen sang AI (118), 10 Ma Dou x Xing Ba (81), 2 AV Trung van (1072). Mau: id 156 【麻豆】大学的性福生活 1701s, id 4212 MD-0180-1夜勤病栋 3073s. Track resolve luc Play qua /api/v1/m3u8/proxy (playlist HLS AES-128 — bat buoc Anh bam Play that tren dien thoai moi duoc merge). Detail API treo tu VM nen detail/toc doc cache do search.js ghi truoc; chay search truoc detail/toc trong device test."
+}

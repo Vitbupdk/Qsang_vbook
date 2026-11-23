@@ -12,6 +12,31 @@ load('rate-limit.js');
 load('helper.js');
 
 function execute(url) {
+    // Phim ngan: URL /media/short-dramas/<id> — chi tiet rieng (kem episodes
+    // trong cache de toc.js dung lai, khong goi API lan hai).
+    var dramaId = dramaIdFromUrl(url);
+    if (dramaId) {
+        var drama = getDrama(dramaId);
+        if (!drama) return Response.error("Không tải được thông tin phim ngắn (máy chủ chi tiết không trả lời, thử lại sau): " + url);
+        var dinfo = "";
+        if (drama.episodeCount) dinfo += drama.episodeCount + " tập";
+        if (drama.rating) dinfo += (dinfo ? " · " : "") + "★ " + drama.rating;
+        if (drama.heatCount) dinfo += (dinfo ? " · " : "") + "Độ hot: " + drama.heatCount;
+        if (drama.publishedAt) dinfo += (dinfo ? " · " : "") + "Đăng: " + String(drama.publishedAt).substring(0, 10);
+        return Response.success({
+            name: drama.title || ("Phim ngắn " + dramaId),
+            author: "",
+            cover: coverUrl(drama.coverUrl),
+            description: drama.description || "",
+            detail: dinfo,
+            url: BASE_URL + "/media/short-dramas/" + dramaId,
+            type: "video",
+            format: "series",
+            ongoing: false,
+            genres: [{ title: "Phim ngắn", input: "/api/v1/short-dramas?productId=1&sortBy=heat", script: "search.js" }]
+        });
+    }
+
     var id = videoIdFromUrl(url);
     if (!id) return Response.error("Không đọc được id video từ URL: " + url);
 
