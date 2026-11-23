@@ -58,3 +58,51 @@ chạy — không đoán bừa các điểm này.
 - Chờ: probe POST `/livewire/update` được duyệt → viết `comment.js` → kiểm
   chứng đủ 3 điều kiện (validate PASS + device test + install do muse-main
   chạy trên điện thoại Anh) → nộp review. Không tạo task mới.
+
+## Kết luận cuối (23/11/2026, muse-1) — nguồn không lấy được bình luận qua extension
+
+Phần "Hướng sửa" ở trên KHÔNG thực hiện được. Bằng chứng probe POST thật
+(chi tiết đầy đủ trong `work/237-yanhh3d-comment-investigation.md` trên cùng
+branch):
+
+- **Từ VM (22/11 tối):** POST `/livewire/update` timeout HTTP 000 cả 4 lần
+  thử (session tươi, cookie jar, CSRF + snapshot đúng định dạng, cách nhau
+  nhiều phút), trong khi GET trang chi tiết luôn 200 nhanh. Endpoint không
+  trả lời với IP datacenter của VM.
+- **Probe trên máy thật lần 1 (00:14 23/11, muse-main chạy qua forwarder):**
+  GET trang chi tiết 200, snapshot Livewire v3 parse được (component
+  `infinite-comments`), CSRF token tìm thấy. POST `/livewire/update` trả
+  HTTP 419 `{"message": "CSRF token mismatch."}` — endpoint có trả lời từ
+  mạng máy thật, chỉ vướng session/token.
+- **Probe trên máy thật lần 2 (06:54 23/11, probe commit ec631f1 — GET+POST
+  đều fetch thô cùng session):** GET 200 (92.215 byte), snapshot +
+  csrf-token + XSRF-TOKEN đều có; POST `loadInitial` vẫn 419 cả 2 lần (kể
+  cả kèm `_token` trong body). Chẩn đoán: GET chỉ trả đúng 1 cookie là
+  XSRF-TOKEN, KHÔNG có cookie session nào — Laravel không có session để đối
+  chiếu token nên 419 là tất yếu, không phải do lệch cookie giữa GET/POST.
+- **Probe trên máy thật lần 3 — v3 (07:48 23/11, probe commit 62754f8, kết
+  quả commit 79d094c):** vòng A (GET trang chủ trước lấy session rồi GET
+  chi tiết + POST): GET trang chủ 200 (120.109 byte) chỉ 1 cookie
+  XSRF-TOKEN, không session; GET chi tiết 200 (92.215 byte) vẫn tổng 1
+  cookie, không session; POST lần 1 → 419, lần 2 kèm `_token` → 419. Vòng B
+  (GET phá cache `?cb=...` + no-cache): GET 200, vẫn chỉ 1 cookie
+  XSRF-TOKEN, không session; POST lần 1 + lần 2 → 419 như vòng A.
+
+**Kết luận cuối:**
+
+1. Trang chi tiết yanhh3d.baby (kể cả GET trang chủ trước, kể cả phá cache)
+   chỉ trả đúng 1 cookie XSRF-TOKEN, không có cookie phiên làm việc. Không
+   có session thì Laravel VerifyCsrfToken luôn trả 419 — cả 3 probe trên
+   máy thật (00:14, 06:54, 07:48 v3 A+B) đều cùng kết quả.
+2. Nguồn YanHH3D **không lấy được bình luận qua extension** bằng đường
+   Livewire này. Task này KHÔNG build `comment.js` và KHÔNG sửa file nào
+   trong `src/` — chưa từng nhận được response Livewire thật
+   (`effects.html` + method phân trang chưa biết), build lúc này là đoán
+   giao thức, trái PROTOCOL §11.
+3. Hiện tượng 4 mục "Bình luận" trên app: vẫn **Chưa xác định** ở tầng app
+   (extension khai 0 nguồn bình luận nên 4 mục đó không thể sinh ra từ code
+   YanHH3D hiện tại; cần xác nhận trên máy thật 4 mục đó là gì nếu muốn
+   khép nốt câu hỏi này — ngoài phạm vi repo extension).
+4. Không tạo task mới (đúng yêu cầu task). Branch này chỉ chứa hồ sơ điều
+   tra (`research/237-...md`, `work/237-...md`, 2 file probe) làm bằng
+   chứng; nộp review để muse-main đóng task.
