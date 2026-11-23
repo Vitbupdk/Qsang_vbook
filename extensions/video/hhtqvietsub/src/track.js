@@ -53,15 +53,59 @@ function webviewResult(pageUrl) {
 
 // Boc link .m3u8/.mp4 truc tiep tu mot khoi text (HTML trang embed).
 // Regex la can thiet vi link stream nam trong script cua player, khong
-// nam trong DOM. Tra ve "" neu khong boc duoc.
+// nam trong DOM. Phai go escape "\/" tren TOAN BO text truoc khi regex
+// (v4, task 246): HTML embed cua mot so host (tenmienphu68) chua link
+// dang https:\/\/... nen regex https?:\/\/ khong khop neu chi go
+// escape tren URL da boc duoc — cung cach boc cua hhkungfu
+// (extractMediaFromEmbedHtml) da kiem chung chay duoc tap 94.
+// Tra ve "" neu khong boc duoc.
 function streamFromText(text) {
-    var t = String(text || "");
+    var t = String(text || "").replace(/\\\//g, "/");
     if (!t) return "";
     var m = t.match(/https?:\/\/[^"'\s<>]+\.m3u8[^"'\s<>]*/i);
-    if (m) return m[0].replace(/\\\//g, "/");
+    if (m) return m[0];
     m = t.match(/https?:\/\/[^"'\s<>]+\.mp4[^"'\s<>]*/i);
-    if (m) return m[0].replace(/\\\//g, "/");
+    if (m) return m[0];
     return "";
+}
+
+// Trang webview chua iframe dong tro ve trang embed (v4, task 246).
+// Theo hop dong extension-api.md muc Resolvers -> webview: raw HTML
+// phai bat dau bang <html> hoac <iframe (KHONG bat dau bang DOCTYPE).
+// Tao iframe bang JS de giu window.self !== window.top va Referer hop
+// le cho player ben thu ba — mo thang URL embed o cap top-level bi mot
+// so host tu choi phat (duong webview cu cua v3). Cung mau
+// createPlayerHtml cua hhkungfu da kiem chung tren may that.
+function createPlayerHtml(embedUrl) {
+    return "<html><head>" +
+        "<meta charset=\"utf-8\">" +
+        "<meta name=\"viewport\" content=\"width=device-width,initial-scale=1.0,maximum-scale=1.0,user-scalable=no\">" +
+        "<style>*{margin:0;padding:0;box-sizing:border-box;}html,body{width:100%;height:100%;background:#000;overflow:hidden;}#p-wrap{width:100%;height:100%;}</style>" +
+        "</head><body>" +
+        "<div id=\"p-wrap\"></div>" +
+        "<script>" +
+        "var ifr=document.createElement(\"iframe\");" +
+        "ifr.src=" + JSON.stringify(embedUrl) + ";" +
+        "ifr.setAttribute(\"allowfullscreen\",\"true\");" +
+        "ifr.setAttribute(\"webkitallowfullscreen\",\"true\");" +
+        "ifr.setAttribute(\"mozallowfullscreen\",\"true\");" +
+        "ifr.setAttribute(\"allow\",\"autoplay; fullscreen; encrypted-media\");" +
+        "ifr.style.width=\"100%\";" +
+        "ifr.style.height=\"100%\";" +
+        "ifr.style.border=\"none\";" +
+        "document.getElementById(\"p-wrap\").appendChild(ifr);" +
+        "</script>" +
+        "</body></html>";
+}
+
+function embedWebviewResult(embedUrl) {
+    return Response.success({
+        type: "webview",
+        data: createPlayerHtml(embedUrl),
+        host: BASE_URL + "/",
+        headers: { "Referer": BASE_URL + "/" },
+        timeSkip: []
+    });
 }
 
 // Tai HTML trang embed mot lan (paced, 1 request/host) de dung chung cho
@@ -334,5 +378,5 @@ function execute(data) {
     }
     var browserStream = resolveViaBrowser(data);
     if (browserStream) return nativeResult(browserStream, data);
-    return webviewResult(data);
+    return embedWebviewResult(data);
 }

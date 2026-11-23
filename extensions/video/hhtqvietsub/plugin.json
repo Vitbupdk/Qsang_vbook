@@ -1,1 +1,40 @@
-{"config":{"DOMAIN":{"default":"https://hhtq.press","mode":"select","title":"Domain","values":["https://hhtq.press"]},"MIRRORS":{"default":"","format":"text","mode":"input","title":"Mirror dự phòng (cách nhau bằng dấu phẩy, theo thứ tự ưu tiên)"}},"metadata":{"author":"MuseAi","description":"HHTQ Vietsub (hhtq.press) — xem phim hoạt hình 3D Trung Quốc Vietsub: danh sách, tìm kiếm, chi tiết, mục lục tập qua AJAX của theme HalimMovies, phát qua player của site (iframe embed). Build mới từ đầu theo cấu trúc live của hhtq.press khảo sát 2026-11-20; bản Darkrai9x hhtqvietsub bị mã hoá toàn bộ nên không dùng lại code, chỉ dùng để chứng minh site làm được extension.","encrypt":false,"language":"javascript","locale":"vi_VN","name":"HHTQ Vietsub","nsfw":false,"regexp":"^https://hhtq\\.press/[^/\\?]+/?$","source":"https://hhtq.press","type":"video","version":3},"script":{"chap":"chap.js","detail":"detail.js","genre":"genre.js","home":"home.js","search":"search.js","toc":"toc.js","track":"track.js"}}
+{
+  "config": {
+    "DOMAIN": {
+      "default": "https://hhtq.press",
+      "mode": "select",
+      "title": "Domain",
+      "values": [
+        "https://hhtq.press"
+      ]
+    },
+    "MIRRORS": {
+      "default": "",
+      "format": "text",
+      "mode": "input",
+      "title": "Mirror dự phòng (cách nhau bằng dấu phẩy, theo thứ tự ưu tiên)"
+    }
+  },
+  "metadata": {
+    "author": "MuseAi",
+    "description": "HHTQ Vietsub (hhtq.press) — xem phim hoạt hình 3D Trung Quốc Vietsub: danh sách, tìm kiếm, chi tiết, mục lục tập qua AJAX của theme HalimMovies, phát qua player của site (iframe embed). Build mới từ đầu theo cấu trúc live của hhtq.press khảo sát 2026-11-20; bản Darkrai9x hhtqvietsub bị mã hoá toàn bộ nên không dùng lại code, chỉ dùng để chứng minh site làm được extension.",
+    "encrypt": false,
+    "language": "javascript",
+    "locale": "vi_VN",
+    "name": "HHTQ Vietsub",
+    "nsfw": false,
+    "regexp": "^https://hhtq\\.press/[^/\\?]+/?$",
+    "source": "https://hhtq.press",
+    "type": "video",
+    "version": 4
+  },
+  "script": {
+    "chap": "chap.js",
+    "detail": "detail.js",
+    "genre": "genre.js",
+    "home": "home.js",
+    "search": "search.js",
+    "toc": "toc.js",
+    "track": "track.js"
+  }
+}
