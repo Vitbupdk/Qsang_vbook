@@ -15,26 +15,62 @@
 //         (xem track.js); .mp4 giu nguyen. Playlist HLS AES-128, segment co
 //         auth_key het han theo thoi gian -> resolve luc bam Play.
 //
-// PHAM VI NOI DUNG (Anh chot 22/11, chi 4 muc phim truong — KHONG mo rong):
-//   9  麻豆传媒 (218), 6  麻豆原创AI (118), 10 麻豆x性吧联合原创 (81),
-//   2  AV - 中文字幕 (1072). Mọi list/search deu LOC ket qua ve 4 muc nay.
-//   Loai hoan toan: video cat 19, 20, 23, 8, 27, moi muc khac, va TOAN BO
-//   mat bai dang (khong goi /api/v1/posts, khong goi /api/v1/menus muc
-//   community). Home/genre chi co 4 muc tren.
+// PHAM VI NOI DUNG (Anh chot 23/11 16:46, task 254 — mo lai het tru 1 muc):
+//   v1/v2 chi giu 4 muc phim truong (9, 6, 10, 2). v3 mo lai 19 muc video
+//   (1, 4, 7, 8, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 27,
+//   28) — tong 23 muc video. Kiem chung live 23/11: tung muc tra dung
+//   video cua muc do (categoryId khop, tong so xem bao cao task 254).
+//   KHONG mo: 11 清纯少女 (da tat tren he thong, enabled=false — mo id 13
+//   cung ten con hoat dong), 29 成人短剧 video (enabled=false), va TOAN BO
+//   mat bai dang (khong goi /api/v1/posts): 12 换妻达人 Anh chot loai bo
+//   16:46 23/11; 3 交友闲谈 + 26 每日吃瓜 la bai dang anh/chu (postType
+//   image_text), khong co luong HLS de phat trong extension video — ket
+//   luan + phuong an xem bao cao task 254, khong build mu. Mọi list/search
+//   deu LOC ket qua ve 23 muc video duoc phep.
 //
 // File nay duoc nap boi cac script khac, KHONG nap them file nao o day.
 // Script phai nap file config.js, file rate-limit.js truoc file helper.js.
 // Tuong thich Rhino ES6: chi dung var/function, noi chuoi bang +.
 
-// 4 categoryId duoc phep (Anh chot 22/11).
-var ALLOWED_CATS = { 2: true, 6: true, 9: true, 10: true };
+// 23 categoryId video duoc phep (Anh chot 23/11 16:46, task 254).
+// KHONG co trong danh sach nay (co y, khong phai sot):
+//   11 清纯少女 — enabled=false tren he thong (mo id 13 thay the),
+//   29 成人短剧 — enabled=false tren he thong,
+//   3 交友闲谈, 12 换妻达人, 26 每日吃瓜 — muc bai dang (type post),
+//   khong phai video; 12 la muc Anh chot loai bo 23/11, dung mo lai.
+var ALLOWED_CATS = {
+    1: true, 2: true, 4: true, 6: true, 7: true, 8: true, 9: true,
+    10: true, 13: true, 14: true, 15: true, 16: true, 17: true,
+    18: true, 19: true, 20: true, 21: true, 22: true, 23: true,
+    24: true, 25: true, 27: true, 28: true
+};
 
-// Ten hien thi cua 4 muc (dung cho home/genre, khop ten that tren site).
+// Ten hien thi cua 23 muc (dung cho home/genre, khop ten that tren site,
+// kiem chung qua /api/v1/categories 23/11/2026).
 var CAT_NAMES = {
+    1: "国产自拍（最新更新）",
     2: "AV - 中文字幕",
+    4: "探花大神",
     6: "麻豆原创AI",
+    7: "91大神",
+    8: "AV - 无码流出",
     9: "麻豆传媒",
-    10: "麻豆x性吧联合原创"
+    10: "麻豆x性吧联合原创",
+    13: "清纯少女",
+    14: "重口调教",
+    15: "直播大秀",
+    16: "网红主播",
+    17: "媚黑母狗",
+    18: "白虎少女",
+    19: "黑料吃瓜",
+    20: "破解偷拍",
+    21: "反差母狗",
+    22: "白虎嫩妹",
+    23: "家庭乱伦",
+    24: "熟女偷情",
+    25: "网黄原创",
+    27: "每日更新",
+    28: "世界杯专栏"
 };
 
 var PAGE_SIZE = 20;
@@ -186,7 +222,7 @@ function formatDuration(sec) {
 }
 
 // Parse trang danh sach/tim kiem cua API thanh {items, next}.
-// Loc cung: chi giu video thuoc 4 categoryId duoc phep (xem dau file).
+// Loc cung: chi giu video thuoc 23 categoryId duoc phep (xem dau file).
 // items: {name, cover, link, description, tag, host}; next: so trang ke
 // ("") = het. Link muc tro ve trang chi tiet /media/video/<id>.
 function listItems(json) {

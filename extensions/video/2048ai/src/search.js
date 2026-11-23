@@ -1,7 +1,7 @@
 // search.js — tim kiem theo tu khoa + renderer danh sach cho tab
 // home/genre. Query bat dau bang "/" hoac "http" thi coi la duong dan
 // danh sach cua API, khong phai tu khoa. Phan trang theo totalPages cua
-// API (next = "" khi het). Ket qua LUON loc ve 4 categoryId duoc phep
+// API (next = "" khi het). Ket qua LUON loc ve 23 categoryId duoc phep
 // (xem file helper.js) — ke ca khi tim kiem tra ve muc bi cam.
 //
 // Tai len: file config.js, file rate-limit.js, file helper.js.
