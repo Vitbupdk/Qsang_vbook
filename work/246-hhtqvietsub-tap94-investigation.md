@@ -29,17 +29,41 @@
    lên đầu chap.js (như hhkungfu) + track.js thử PhimAPI khi đường embed thất bại.
    Không bypass VIP: chỉ dùng API công khai khớp đúng tập + xếp tầng dự phòng.
 
-## Kết quả probe live
+## Kết quả probe live (23/11/2026, từ VM, paced 1 request/lần)
 
-(Chờ điền sau khi probe — xem các mục dưới.)
+- GET https://hhtq.press/tru-tien -> 200 (92.911B), post_id=103, h1 "Tru Tiên".
+- GET /-tru-tien/tap-1-sv1.html -> 200, episode_slug=tap-1; tap-94 -> 200, episode_slug=tap-94.
+- player.php tập 1 -> 200, sources iframe embed1.streamc.xyz/embed.php?hash=d6774c3b... (trùng fixture 20/11).
+- player.php tập 94 -> 200, sources iframe tenmienphu68.lol/mediav2/tap-94-sv1?skip_intro=2-21.
+  => Hai tập dùng hai host embed khác nhau, xác nhận live.
+- GET embed tập 1 (streamc) từ VM -> 200 (7.123B), có khối stream-bootstrap, không có .m3u8 dạng chữ
+  (đúng đường bootstrap mà track v3 đã xử lý, Anh xác nhận tập 1 OK).
+- GET embed tập 94 (tenmienphu68) từ VM -> 403 (25B): host chặn IP datacenter như đã biết,
+  không đọc được HTML thật từ VM nên không kết luận được bên trong có .m3u8 dạng chữ hay
+  stream-bootstrap — chỉ kiểm chứng được trên điện thoại (IP di động).
+- PhimAPI GET /phim/tru-tien -> 200 nhưng là bản lẻ (type single, 1 tập) — bị
+  isValidPhimApiMovie loại đúng cho series.
+- PhimAPI search "Tru Tiên" -> 4 kết quả; bản hoạt hình là slug tru-tien-hoat-hinh
+  (type hoathinh, 78 tập tap-01..tap-78, có link_m3u8). Tập 94 KHÔNG có trên PhimAPI.
+  => PhimAPI-first giúp tập 1-78 nhưng không tự sửa được tập 94.
+- Đối chứng hhkungfu v8 (fixture 21/11): "Tập mới ngoài PhimAPI (vd. Tập 94) tự động lấy
+  Native stream từ hhtq.press -> tenmienphu68.lol" — hhkungfu lấy được native từ chính
+  embed tenmienphu68. Hai khác biệt code so với hhtqvietsub v3:
+  (a) extractMediaFromEmbedHtml gỡ escape "\/" trên toàn text trước khi regex .m3u8/.mp4,
+      còn streamFromText của hhtqvietsub chỉ gỡ escape trên URL đã bóc được (regex
+      https?:\/\/ không khớp dạng https:\/\/...);
+  (b) fallback webview của hhkungfu là HTML iframe động (createPlayerHtml, giữ
+      window.self !== window.top + Referer hợp lệ), còn v3 mở thẳng URL embed ở cấp top-level.
 
-## Kế hoạch sửa (v3 -> v4)
+## Đã sửa (v3 -> v4, branch feature/246-...)
 
-- chap.js: thêm server Native HLS từ PhimAPI (primary trước, secondary sau) lên đầu,
-  giữ server player.php hiện tại, thêm Webview Trang Nguồn cuối cùng.
-- track.js: giữ nguyên đường embed; khi data là URL trang xem và player rỗng thì đã có
-  PhimAPI (giữ nguyên). Cân nhắc thêm PhimAPI fallback khi embed không ra stream — chỉ
-  làm nếu probe cho thấy cần và không phá hành vi tập 1 đang OK.
-- Bump plugin.json version 3 -> 4, build lại plugin.zip bằng scripts/cli.js,
-  build-catalog, validate PASS. Device test + install + Anh Play tập 94 do muse-main/Anh
-  xác nhận trước merge (muse-1 không có forwarder điện thoại).
+- chap.js: thêm server Native HLS từ PhimAPI (primary trước, secondary sau) lên đầu
+  (helper resolvePhimApiTracks đã có sẵn), giữ Server player.php, thêm Webview Trang Nguồn.
+- track.js: streamFromText gỡ escape "\/" toàn text trước khi regex (khớp hhkungfu);
+  fallback cuối đường embed đổi sang webview iframe động createPlayerHtml/embedWebviewResult
+  thay vì mở thẳng URL embed. Đường bootstrap/browser/watch-URL giữ nguyên.
+- plugin.json version 3 -> 4; test.json thêm case chap tập 1 (Native HLS + Server 1) và ghi chú v4.
+- Không bypass VIP: chỉ dùng PhimAPI công khai khớp đúng tập + player.php của site + webview iframe.
+- Còn thiếu để merge: validate PASS (đang chạy), build plugin.zip + build-catalog,
+  device test + install code 200 + Anh bấm Play thật tập 94 (muse-main chạy forwarder,
+  muse-1 không có đường tới điện thoại Anh).

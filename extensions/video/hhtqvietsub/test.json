@@ -1,1 +1,119 @@
-{"cases":[{"expect":{"contains":["Tru Tiên"],"minItems":1},"input":"tru tien","script":"search.js"},{"expect":{"contains":["Tru Tiên"],"minItems":10},"input":"/last-update","script":"search.js"},{"expect":{"contains":["Tru Tiên","Jade Dynasty"],"minItems":1},"input":"https://hhtq.press/tru-tien","script":"detail.js"},{"expect":{"contains":["Tập 1","Tập 94"],"minItems":90},"input":"https://hhtq.press/tru-tien","script":"toc.js"},{"expect":{"contains":["Server 1"],"minItems":1},"input":"https://hhtq.press/-tru-tien/tap-94-sv1.html","script":"chap.js"},{"expect":{"contains":["native",".m3u8"],"minItems":1},"input":"https://example.com/video/index.m3u8","script":"track.js"},{"expect":{"contains":["native"],"minItems":1},"input":"https://embed1.streamc.xyz/embed.php?hash=d6774c3be4dae863699686e9a126e0bc","script":"track.js"},{"expect":{"contains":["native"],"minItems":1},"input":"https://tenmienphu68.lol/mediav2/tap-94-sv1?skip_intro=2-21","script":"track.js"},{"expect":{"contains":["Mới Cập Nhật"],"minItems":10},"input":"","script":"genre.js"},{"expect":{"contains":["Mới Cập Nhật"],"minItems":4},"input":"","script":"home.js"}],"note":"Golden fixture cho HHTQ Vietsub (hhtq.press, theme HalimMovies, khao sat live 2026-11-20). Phim mau Tru Tien (post 103): 94 tap, 1 server, trang xem /-tru-tien/tap-94-sv1.html; player.php tra iframe embed ben thu ba (Tap 1: embed1.streamc.xyz/embed.php?hash=d6774c3be4dae863699686e9a126e0bc; Tap 94: tenmienphu68.lol/mediav2/tap-94-sv1?skip_intro=2-21). Task 116: trang embed JWPlayer khong chua link stream dang chu nen track phai xin playlist qua API stream-bootstrap (POST bootstrap/issue, playlist_format hls, bootstrap_format json) moi tra native duoc; URL playlist la path ky mo khong chua '.m3u8' nen 2 case track that chi expect 'native'. Case track mau .m3u8 giu de kiem nhanh nhanh native truc tiep. Tu IP datacenter cua VM, tenmienphu68 tra 403 va POST bootstrap bi egress policy chan nen 2 case that chi kiem chung duoc tren dien thoai Anh (device test), phat that can bam Play trong app xac nhan."}
+{
+  "cases": [
+    {
+      "expect": {
+        "contains": [
+          "Tru Tiên"
+        ],
+        "minItems": 1
+      },
+      "input": "tru tien",
+      "script": "search.js"
+    },
+    {
+      "expect": {
+        "contains": [
+          "Tru Tiên"
+        ],
+        "minItems": 10
+      },
+      "input": "/last-update",
+      "script": "search.js"
+    },
+    {
+      "expect": {
+        "contains": [
+          "Tru Tiên",
+          "Jade Dynasty"
+        ],
+        "minItems": 1
+      },
+      "input": "https://hhtq.press/tru-tien",
+      "script": "detail.js"
+    },
+    {
+      "expect": {
+        "contains": [
+          "Tập 1",
+          "Tập 94"
+        ],
+        "minItems": 90
+      },
+      "input": "https://hhtq.press/tru-tien",
+      "script": "toc.js"
+    },
+    {
+      "expect": {
+        "contains": [
+          "Server 1"
+        ],
+        "minItems": 1
+      },
+      "input": "https://hhtq.press/-tru-tien/tap-94-sv1.html",
+      "script": "chap.js"
+    },
+    {
+      "expect": {
+        "contains": [
+          "Native HLS",
+          "Server 1"
+        ],
+        "minItems": 2
+      },
+      "input": "https://hhtq.press/-tru-tien/tap-1-sv1.html",
+      "script": "chap.js"
+    },
+    {
+      "expect": {
+        "contains": [
+          "native",
+          ".m3u8"
+        ],
+        "minItems": 1
+      },
+      "input": "https://example.com/video/index.m3u8",
+      "script": "track.js"
+    },
+    {
+      "expect": {
+        "contains": [
+          "native"
+        ],
+        "minItems": 1
+      },
+      "input": "https://embed1.streamc.xyz/embed.php?hash=d6774c3be4dae863699686e9a126e0bc",
+      "script": "track.js"
+    },
+    {
+      "expect": {
+        "contains": [
+          "native"
+        ],
+        "minItems": 1
+      },
+      "input": "https://tenmienphu68.lol/mediav2/tap-94-sv1?skip_intro=2-21",
+      "script": "track.js"
+    },
+    {
+      "expect": {
+        "contains": [
+          "Mới Cập Nhật"
+        ],
+        "minItems": 10
+      },
+      "input": "",
+      "script": "genre.js"
+    },
+    {
+      "expect": {
+        "contains": [
+          "Mới Cập Nhật"
+        ],
+        "minItems": 4
+      },
+      "input": "",
+      "script": "home.js"
+    }
+  ],
+  "note": "Golden fixture cho HHTQ Vietsub (hhtq.press, theme HalimMovies, khao sat live 2026-11-20). Phim mau Tru Tien (post 103): 94 tap, 1 server, trang xem /-tru-tien/tap-94-sv1.html; player.php tra iframe embed ben thu ba (Tap 1: embed1.streamc.xyz/embed.php?hash=d6774c3be4dae863699686e9a126e0bc; Tap 94: tenmienphu68.lol/mediav2/tap-94-sv1?skip_intro=2-21). Task 116: trang embed JWPlayer khong chua link stream dang chu nen track phai xin playlist qua API stream-bootstrap (POST bootstrap/issue, playlist_format hls, bootstrap_format json) moi tra native duoc; URL playlist la path ky mo khong chua '.m3u8' nen 2 case track that chi expect 'native'. Case track mau .m3u8 giu de kiem nhanh nhanh native truc tiep. Tu IP datacenter cua VM, tenmienphu68 tra 403 va POST bootstrap bi egress policy chan nen 2 case that chi kiem chung duoc tren dien thoai Anh (device test), phat that can bam Play trong app xac nhan. v4 (task 246, probe live 23/11/2026): player.php tap 1 tra embed1.streamc.xyz (HTTP 200, co stream-bootstrap), tap 94 tra tenmienphu68.lol/mediav2/tap-94-sv1 (403 tu VM) — hai tap khac host embed. PhimAPI tru-tien-hoat-hinh co 78 tap (tap-01..tap-78), KHONG co tap 94, slug tru-tien la ban le (single). v4: chap dua Native HLS PhimAPI len dau khi co dung tap + giu Server player.php + Webview Trang Nguon; track go escape \\/ toan text truoc khi boc .m3u8/.mp4 va fallback webview iframe dong (createPlayerHtml nhu hhkungfu) thay vi mo thang URL embed. Tap 94 van can Anh bam Play tren may that xac nhan."
+}
