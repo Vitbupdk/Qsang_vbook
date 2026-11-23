@@ -1,0 +1,240 @@
+// helper.js — ham dung chung cua extension 2048 AI.
+//
+// Nguon: API JSON cong khai https://madouai.xyz/api/v1 (khao sat 2026-11-22,
+// bao cao PROBE-2048AI-2026-11-22.md):
+//   danh sach:  /api/v1/videos?categoryId=<id>&page=N&size=20
+//               -> {code, message, data: {items, total, page, size, totalPages}}
+//   tim kiem:   /api/v1/videos/search?q=<tu>&page=N&size=20 (cung shape)
+//   chi tiet:   /api/v1/videos/<id> (kem header X-Visitor-Id) — TREO tu VM
+//               (noi duoc, khong tra byte nao, thu 4 lan); co the chay tu
+//               dien thoai (IP khac). Vi vay detail/toc/chap uu tien doc
+//               cache localStorage do search.js ghi truoc, chi goi API
+//               chi tiet khi cache trong (co timeout 8 giay).
+//   anh: coverUrl tuong doi "/api/v1/image/proxy?path=..." -> ghep BASE_URL.
+//   phat: videoUrl tuong doi .m3u8 -> proxy /api/v1/m3u8/proxy?path=<encoded>
+//         (xem track.js); .mp4 giu nguyen. Playlist HLS AES-128, segment co
+//         auth_key het han theo thoi gian -> resolve luc bam Play.
+//
+// PHAM VI NOI DUNG (Anh chot 22/11, chi 4 muc phim truong — KHONG mo rong):
+//   9  麻豆传媒 (218), 6  麻豆原创AI (118), 10 麻豆x性吧联合原创 (81),
+//   2  AV - 中文字幕 (1072). Mọi list/search deu LOC ket qua ve 4 muc nay.
+//   Loai hoan toan: video cat 19, 20, 23, 8, 27, moi muc khac, va TOAN BO
+//   mat bai dang (khong goi /api/v1/posts, khong goi /api/v1/menus muc
+//   community). Home/genre chi co 4 muc tren.
+//
+// File nay duoc nap boi cac script khac, KHONG nap them file nao o day.
+// Script phai nap file config.js, file rate-limit.js truoc file helper.js.
+// Tuong thich Rhino ES6: chi dung var/function, noi chuoi bang +.
+
+// 4 categoryId duoc phep (Anh chot 22/11).
+var ALLOWED_CATS = { 2: true, 6: true, 9: true, 10: true };
+
+// Ten hien thi cua 4 muc (dung cho home/genre, khop ten that tren site).
+var CAT_NAMES = {
+    2: "AV - 中文字幕",
+    6: "麻豆原创AI",
+    9: "麻豆传媒",
+    10: "麻豆x性吧联合原创"
+};
+
+var PAGE_SIZE = 20;
+
+// GET JSON tu API. Tra ve doi tuong JSON hoac null neu loi.
+// Pacing: nghi jitter truoc moi request (quy tac 11 AGENTS.md).
+// timeoutMs: gioi han cho (ms); 0 = khong gioi han.
+function fetchJson(url, timeoutMs) {
+    var res = null;
+    try {
+        rateLimitDelay(BASE_URL, 400, 1000);
+    } catch (e0) {
+    }
+    try {
+        var opts = { headers: { "Accept": "application/json" } };
+        if (typeof timeoutMs === "number" && !isNaN(timeoutMs) && timeoutMs > 0) {
+            opts.timeout = Math.floor(timeoutMs);
+        }
+        res = fetch(url, opts);
+    } catch (e) {
+        console.log("fetchJson loi: " + e);
+        return null;
+    }
+    if (!res || !res.ok) {
+        console.log("fetchJson HTTP " + (res ? res.status : 0) + ": " + url);
+        return null;
+    }
+    try {
+        return res.json();
+    } catch (e2) {
+        console.log("fetchJson .json() loi: " + e2);
+        return null;
+    }
+}
+
+// X-Visitor-Id on dinh cho thiet bi (API chi tiet cua site gui kem header
+// nay); luu 1 lan trong localStorage cua extension, dung lai cac lan sau.
+function visitorId() {
+    var key = "v2048ai_visitor";
+    try {
+        if (typeof localStorage !== "undefined" && localStorage) {
+            var saved = localStorage.getItem(key);
+            if (saved) return saved;
+            var hex = "0123456789abcdef";
+            var id = "v";
+            var i = 0;
+            for (i = 0; i < 32; i++) {
+                id += hex.charAt(Math.floor(Math.random() * 16));
+            }
+            try { localStorage.setItem(key, id); } catch (e2) { }
+            return id;
+        }
+    } catch (e) { }
+    return "v2048ai-guest";
+}
+
+// Gọi API chi tiet 1 video (co timeout 8 giay vi endpoint nay treo tu VM).
+// Tra ve doi tuong video (data) hoac null.
+function fetchDetailApi(id) {
+    var res = null;
+    try {
+        rateLimitDelay(BASE_URL, 400, 1000);
+    } catch (e0) {
+    }
+    try {
+        res = fetch(BASE_URL + "/api/v1/videos/" + id, {
+            headers: { "Accept": "application/json", "X-Visitor-Id": visitorId() },
+            timeout: 8000
+        });
+    } catch (e) {
+        console.log("fetchDetailApi loi: " + e);
+        return null;
+    }
+    if (!res || !res.ok) {
+        console.log("fetchDetailApi HTTP " + (res ? res.status : 0) + " id=" + id);
+        return null;
+    }
+    try {
+        var json = res.json();
+        if (json && json.data && json.data.id) return json.data;
+        return null;
+    } catch (e2) {
+        console.log("fetchDetailApi .json() loi: " + e2);
+        return null;
+    }
+}
+
+// Cache 1 video vao localStorage cua extension (khoa theo id).
+function cacheVideo(item) {
+    if (!item || !item.id) return;
+    try {
+        if (typeof localStorage !== "undefined" && localStorage) {
+            localStorage.setItem("v2048ai_" + item.id, JSON.stringify(item));
+        }
+    } catch (e) { }
+}
+
+// Doc 1 video tu cache; tra ve doi tuong video hoac null.
+function cachedVideo(id) {
+    try {
+        if (typeof localStorage === "undefined" || !localStorage) return null;
+        var raw = localStorage.getItem("v2048ai_" + id);
+        if (!raw) return null;
+        var item = JSON.parse(raw);
+        if (item && item.id) return item;
+        return null;
+    } catch (e) {
+        return null;
+    }
+}
+
+// Lay video theo id: cache truoc, roi moi goi API chi tiet (co timeout).
+function getVideo(id) {
+    var item = cachedVideo(id);
+    if (item) return item;
+    item = fetchDetailApi(id);
+    if (item) cacheVideo(item);
+    return item;
+}
+
+// Anh cover cua API: tuong doi ("/api/v1/image/proxy?...") -> ghep BASE_URL;
+// tuyet doi giu nguyen.
+function coverUrl(u) {
+    var s = String(u === undefined || u === null ? "" : u);
+    if (!s) return "";
+    if (s.indexOf("http") === 0) return s;
+    if (s.indexOf("//") === 0) return "https:" + s;
+    if (s.charAt(0) === "/") return BASE_URL + s;
+    return BASE_URL + "/" + s;
+}
+
+// Ghe / thay so trang ?page=N vao URL danh sach cua API.
+function apiPagedUrl(url, page) {
+    var n = parseInt(page, 10);
+    if (isNaN(n) || n < 1) n = 1;
+    if (url.indexOf("page=") !== -1) return url.replace(/([?&])page=\d+/, "$1page=" + n);
+    return url + (url.indexOf("?") === -1 ? "?" : "&") + "page=" + n;
+}
+
+// Dinh dang thoi luong: 1701 giay -> "28 phut", 7243 giay -> "2 gio 1 phut".
+function formatDuration(sec) {
+    var s = parseInt(sec, 10);
+    if (isNaN(s) || s <= 0) return "";
+    var m = Math.floor(s / 60);
+    if (m < 60) return m + " phút";
+    var h = Math.floor(m / 60);
+    var rm = m % 60;
+    return h + " giờ" + (rm > 0 ? " " + rm + " phút" : "");
+}
+
+// Parse trang danh sach/tim kiem cua API thanh {items, next}.
+// Loc cung: chi giu video thuoc 4 categoryId duoc phep (xem dau file).
+// items: {name, cover, link, description, tag, host}; next: so trang ke
+// ("") = het. Link muc tro ve trang chi tiet /media/video/<id>.
+function listItems(json) {
+    var out = { items: [], next: "" };
+    if (!json || !json.data || !json.data.items) return out;
+    var arr = json.data.items;
+    var seen = {};
+    var i = 0;
+    for (i = 0; i < arr.length; i++) {
+        var it = arr[i];
+        if (!it || !it.id) continue;
+        if (!ALLOWED_CATS[it.categoryId]) continue;
+        var link = BASE_URL + "/media/video/" + it.id;
+        if (seen[link]) continue;
+        seen[link] = true;
+        cacheVideo(it);
+        var tag = formatDuration(it.durationSec);
+        var desc = it.categoryName || "";
+        if (it.viewCount) desc = desc ? desc + " · " + it.viewCount + " lượt xem" : it.viewCount + " lượt xem";
+        out.items.push({
+            name: it.title || ("Video " + it.id),
+            cover: coverUrl(it.coverUrl),
+            link: link,
+            description: desc,
+            tag: tag,
+            host: BASE_URL
+        });
+    }
+    var cur = parseInt(json.data.page, 10);
+    var total = parseInt(json.data.totalPages, 10);
+    if (!isNaN(cur) && !isNaN(total) && cur < total) out.next = String(cur + 1);
+    return out;
+}
+
+// Id video tu URL chi tiet /media/video/<id> (co the kem ?v=...).
+function videoIdFromUrl(url) {
+    var m = String(url || "").match(/\/media\/video\/(\d+)/);
+    return m ? m[1] : "";
+}
+
+// videoUrl (duong dan .m3u8 tuong doi) tu query ?v=<encoded> trong URL
+// muc luc (toc.js dat). Tra ve "" neu khong co.
+function videoUrlFromChapterUrl(url) {
+    var m = String(url || "").match(/[?&]v=([^&#]+)/);
+    if (!m) return "";
+    try {
+        return decodeURIComponent(m[1]);
+    } catch (e) {
+        return m[1];
+    }
+}
