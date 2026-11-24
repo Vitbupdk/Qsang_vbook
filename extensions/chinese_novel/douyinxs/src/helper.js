@@ -166,6 +166,10 @@ function parseBookBoxRow(el) {
     var cover = "";
     var imgEl = safeFirst(el.select(".bookimg a img"));
     if (imgEl !== null) cover = absUrl(imgEl.attr("src") || "");
+    // Task 296: img bia co the la placeholder nocover.jpg (kiem chung
+    // live 24/11: search "万族之劫" co 1/16 ket qua dung nocover.jpg)
+    // — loc ve "" nhu detail.js, de app khong hien anh giu cho.
+    if (cover.indexOf("nocover") !== -1) cover = "";
     var desc = "";
     var updateEl = safeFirst(el.select(".update"));
     if (updateEl !== null) desc = cleanText(updateEl.text());
