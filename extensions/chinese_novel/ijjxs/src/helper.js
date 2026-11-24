@@ -148,7 +148,10 @@ function fetchIjDoc(url) {
 
 // Parse 1 muc truyen trang the loai (.catalog .listbg) thanh
 // {name, cover, link, description, tag, host}. Tra null neu thieu ten/link.
-// Anh bia co the la /e/data/images/notimg.gif (anh cho) — bo qua.
+// Anh bia co the la /e/data/images/notimg.gif (anh cho) hoac
+// /e/extend/cover/svg.php?id=... (SVG dong site tu sinh, app khong
+// render duoc — task 287, kiem chung live 24/11: SVG 1.520 byte PIL FAIL,
+// jpg that /d/file/avator/...jpg 470x640 PIL OK) — bo qua ca hai.
 function parseListCard(el) {
     var linkEl = safeFirst(el.select(".title a"));
     if (linkEl === null) linkEl = safeFirst(el.select("a[href*='/txt/']"));
@@ -167,7 +170,7 @@ function parseListCard(el) {
     var imgEl = safeFirst(el.select("a.img img"));
     if (imgEl !== null) {
         var src = imgEl.attr("src") || "";
-        if (src && src.indexOf("notimg.gif") === -1) {
+        if (src && src.indexOf("notimg.gif") === -1 && src.indexOf("svg.php") === -1) {
             cover = absUrl(src) || "";
         }
     }

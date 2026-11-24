@@ -48,12 +48,13 @@ function execute(url) {
     }
     if (!name) return Response.error("Không đọc được tên truyện: " + storyUrl);
 
-    // Anh bia: .body.detail .pic img.
+    // Anh bia: .body.detail .pic img. Loc notimg.gif (anh cho) va
+    // svg.php (SVG dong site tu sinh, app khong render duoc — task 287).
     var cover = "";
     var picImg = safeFirst(doc.select(".body.detail .pic img"));
     if (picImg !== null) {
         var src = picImg.attr("src") || "";
-        if (src && src.indexOf("notimg.gif") === -1) cover = absUrl(src) || "";
+        if (src && src.indexOf("notimg.gif") === -1 && src.indexOf("svg.php") === -1) cover = absUrl(src) || "";
     }
 
     // .kv p: tac gia / the loai / kich co / tien do / ngay dang.

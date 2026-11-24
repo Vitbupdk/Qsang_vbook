@@ -88,7 +88,12 @@ function execute(query, page) {
         if (s.image) cover = String(s.image);
         else if (s.cover) cover = String(s.cover);
         else if (s.coverimg) cover = String(s.coverimg);
-        else cover = BASE_URL + "/images/stories/" + slug.split("-").join("_") + ".jpg";
+        // Task 287: KHONG doan URL /images/stories/<slug>.jpg nua —
+        // kiem chung live 24/11: 9/10 URL mau theo dung mau nay 404
+        // (ct=text/html 6.603 byte). Khong co anh thi tra "" de app
+        // hien mac dinh, thay vi URL chet. Chu y: 1/10 mau van song
+        // (cua_nham_ban_trai_duoc_chong_nhu_y.jpg 215x322 PIL OK) nen
+        // list/detail GIU NGUYEN URL bia site tra ve, khong blank all.
         // author la object {id, name} (kiem chung live 2026-11-14) — lay
         // .name, khong String() truc tiep keo ra "[object Object]".
         var authorName = "";

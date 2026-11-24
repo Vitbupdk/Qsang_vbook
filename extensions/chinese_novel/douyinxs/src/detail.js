@@ -55,6 +55,9 @@ function execute(url) {
     var updateTime = cleanText(doc.select('meta[property="og:novel:update_time"]').attr("content"));
 
     var cover = absUrl(doc.select('meta[property="og:image"]').attr("content"));
+    // Task 287: og:image thuong la placeholder nocover.jpg (JPEG
+    // 100x125, kiem chung live 24/11) — loc ve "" nhu iqushuwang.
+    if (cover.indexOf("nocover") !== -1) cover = "";
 
     var description = "";
     var review = safeFirst(doc.select(".review"));
