@@ -24,9 +24,15 @@
 //   qua khong render phia server); tim kiem that chay qua POST
 //   /ajax/search-story (JSON {key_word}, header X-CSRF-TOKEN lay tu
 //   window.SuuTruyen.csrfToken tren trang vua GET) — tra JSON
-//   {success, stories: [{name, slug, ...}]}. POST nay TREO tu VM
-//   (timeout 20s, 2 lan, ca khi co cookie) — co the la tarpit IP
-//   datacenter, chi kiem chung duoc tren may that.
+//   {success, stories: [{name, slug, ...}]}. Token gan voi session nen
+//   POST phai kem cookie CUNG phien: tu task 297 vong 2 (24/11) search.js
+//   lay cookie phien day du tu localCookie (response.headers chi giu
+//   gia tri Set-Cookie DAU TIEN — XSRF-TOKEN — nen doc header khong bao
+//   gio thay session cookie, vong 1 vi the 419 tren may that) va GET kem
+//   cache-buster (?_=timestamp) de tranh token cua phien cu tu cache;
+//   gap 419 thi GET moi + doc lai localCookie roi thu 1 lan. POST chay
+//   duoc tu VM tu 24/11 (truoc day treo — tarpit IP datacenter co ve da
+//   het), nhung kiem chung cuoi van phai tren may that.
 // - www.medoctruyenchu.net 301 ve medoctruyenchu.net nen giu trong
 //   DOMAIN select. Khong co mirror song nao khac duoc kiem chung.
 // - KHAC medoctruyen.vn (#23): site rieng (Laravel, khac backend va
@@ -183,7 +189,8 @@ function mdcFetchDoc(url, referer) {
 }
 
 // Fetch tra ve text tho (dung de lay CSRF token / JSON). Tra {text}
-// hoac {error}. options: {method, headers, body, referer}.
+// hoac {error, status} — status kem theo de caller phan biet 419 (CSRF)
+// voi cac loi HTTP khac (task 297). options: {method, headers, body, referer}.
 function mdcFetchText(url, options) {
     options = options || {};
     var opts = { referer: options.referer || (BASE_URL + "/") };
@@ -194,25 +201,25 @@ function mdcFetchText(url, options) {
     try {
         r = pacedFetch(url, opts);
     } catch (e) {
-        return { error: "Không tải được dữ liệu (lỗi mạng): " + url };
+        return { error: "Không tải được dữ liệu (lỗi mạng): " + url, status: 0 };
     }
-    if (!r) return { error: "Không tải được dữ liệu: " + url };
+    if (!r) return { error: "Không tải được dữ liệu: " + url, status: 0 };
     if (r.error === "cooldown") {
-        return { error: rateLimitErrorMessage("Mê Đọc Truyện Chữ", pacedHostOf(url), r.cooldownRemainingMs) };
+        return { error: rateLimitErrorMessage("Mê Đọc Truyện Chữ", pacedHostOf(url), r.cooldownRemainingMs), status: 0 };
     }
     if (!r.ok) {
         var st = r.status || 0;
         if (st === 429 || st === 405) {
-            return { error: rateLimitErrorMessage("Mê Đọc Truyện Chữ", pacedHostOf(url), r.cooldownRemainingMs) };
+            return { error: rateLimitErrorMessage("Mê Đọc Truyện Chữ", pacedHostOf(url), r.cooldownRemainingMs), status: st };
         }
-        if (st) return { error: "Không tải được dữ liệu (HTTP " + st + "): " + url };
-        return { error: "Không tải được dữ liệu (lỗi mạng): " + url };
+        if (st) return { error: "Không tải được dữ liệu (HTTP " + st + "): " + url, status: st };
+        return { error: "Không tải được dữ liệu (lỗi mạng): " + url, status: 0 };
     }
     var txt = "";
     try {
         txt = r.res.text() + "";
     } catch (e2) {
-        return { error: "Không đọc được dữ liệu: " + url };
+        return { error: "Không đọc được dữ liệu: " + url, status: 0 };
     }
-    return { text: txt };
+    return { text: txt, status: r.status || 200 };
 }
