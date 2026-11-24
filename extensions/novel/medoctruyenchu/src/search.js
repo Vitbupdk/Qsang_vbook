@@ -3,10 +3,10 @@
 // Trang GET /tim-kiem?key_word=... chi tra khung rong (ket qua khong
 // render phia server — kiem chung live 2026-11-14: "dao quan", "ta co"
 // deu 0 ket qua) nen tim kiem chay qua API goi y cua site:
-//   1. GET trang chu, lay CSRF token trong window.SuuTruyen.csrfToken
-//      VA cookie phien (laravel_session + XSRF-TOKEN) — token Laravel gan
-//      voi session nen POST phai gui kem cookie CUNG phien thi token moi
-//      hop le.
+//   1. GET trang chu (kem cache-buster), lay CSRF token trong
+//      window.SuuTruyen.csrfToken VA cookie phien day du tu
+//      localCookie — token Laravel gan voi session nen POST phai gui kem
+//      cookie CUNG phien thi token moi hop le.
 //   2. POST /ajax/search-story, JSON {key_word}, header X-CSRF-TOKEN +
 //      Cookie. Tra JSON {success, stories: [{name, slug, ...}]}.
 //
@@ -14,60 +14,33 @@
 //   - token + cookie CUNG phien -> 200, tra dung "Ta Co Mot Toa Dao Quan".
 //   - token phien A + cookie phien B (lech phien) -> 419 "CSRF token mismatch".
 //   - token + KHONG cookie -> 419.
-// Ban cu chi doc cookie qua localCookie.getCookie() — tren may that no
-// co the tra cookie phien CU (da het han tren server) trong khi token
-// lay moi tu GET vua roi, thanh cap lech phien -> 419 (device test 287,
-// 24/11 12:32). Ban nay uu tien Set-Cookie tu CHINH response GET vua
-// lay token (dam bao cung phien), localCookie chi la du phong; gap 419
-// thi lay lai cap token + cookie moi roi thu dung 1 lan.
+// Fix vong 1 (24/11 sang) doc Set-Cookie tu response.headers: SAI — hop
+// dong extension-api.md ghi response.headers chi giu "first value" cho
+// moi key, nen 2 header Set-Cookie (XSRF-TOKEN truoc, session sau) chi
+// lo duoc XSRF-TOKEN; POST chi gui XSRF, khong co session -> 419 tren
+// may that (device test 15:25 FAIL 2 lan; probe cua Bep: Set-Cookie tu
+// GET chi co 1 cookie XSRF-TOKEN 353 ky tu, KHONG co session).
+// Fix vong 2 (ban nay): KHONG doc Set-Cookie tu header nua. Cookie
+// phien day du chi lay tu localCookie.getCookie() — CookieManager cua
+// app, kiem chung tren may that 2026-11-14 tra 720 ky tu, co ca
+// medoctruyenchu_session (probe 15:25 cung thay localCookie CO session
+// 720 ky tu). GET kem cache-buster (?_=timestamp) de tranh app tra
+// trang chu tu cache voi token cua phien cu (token cu + session moi
+// cung 419). Gap 419 thi GET moi + doc lai localCookie roi thu dung
+// 1 lan. Neu localCookie rong thi POST khong gui header Cookie (de
+// runtime tu gui jar neu co), khong gui Cookie chi co XSRF-TOKEN.
 // POST tu VM chay duoc tu 24/11 (truoc day treo — tarpit IP datacenter
 // co ve da het), nhung kiem chung cuoi van phai tren may that.
 load("config.js");
 load("rate-limit.js");
 
-// Tach "name=value" tu header Set-Cookie cua mot response. headers co the
-// la object {Set-Cookie: ...} voi gia tri la chuoi hoac mang chuoi; runtime
-// co the gop nhieu Set-Cookie thanh 1 chuoi ngan cach bang ", " — nhung
-// Expires cung chua dau phay nen chi tach o dau phay dung truoc ten cookie
-// moi (ten khong chua khoang trang/dau cham phay, dung truoc dau "=").
-// Chi lay cac cap name=value, bo cac thuoc tinh (path, expires, ...).
-function parseSetCookieHeaders(headers) {
-    var pairs = [];
-    if (!headers) return "";
-    var keys = ["Set-Cookie", "set-cookie", "SET-COOKIE"];
-    for (var ki = 0; ki < keys.length; ki++) {
-        var v = null;
-        try {
-            v = headers[keys[ki]];
-        } catch (e) {
-            v = null;
-        }
-        if (v === null || v === undefined || v === "") continue;
-        var chunks = [];
-        if (typeof v === "string") {
-            chunks = v.split(/,\s*(?=[A-Za-z0-9_\-]+\=)/);
-        } else if (v && typeof v.length === "number") {
-            for (var i = 0; i < v.length; i++) chunks.push(String(v[i]));
-        } else {
-            chunks = [String(v)];
-        }
-        for (var j = 0; j < chunks.length; j++) {
-            var c = String(chunks[j] || "");
-            var semi = c.indexOf(";");
-            var pair = (semi >= 0 ? c.substring(0, semi) : c).trim();
-            if (pair && pair.indexOf("=") > 0) pairs.push(pair);
-        }
-        if (pairs.length > 0) break;
-    }
-    return pairs.join("; ");
-}
-
 // GET trang chu: lay token + cookie CUNG phien voi token.
-// Tra {token, cookies} hoac {error}.
+// Tra {token, cookies} hoac {error}. Cache-buster tren URL de tranh
+// app tra trang chu tu cache voi token cua phien cu.
 function fetchTokenAndCookies() {
     var rr = null;
     try {
-        rr = pacedFetch(BASE_URL + "/", { referer: BASE_URL + "/" });
+        rr = pacedFetch(BASE_URL + "/?_=" + new Date().getTime(), { referer: BASE_URL + "/" });
     } catch (e) {
         return { error: "Không tải được dữ liệu (lỗi mạng): " + BASE_URL + "/" };
     }
@@ -83,23 +56,26 @@ function fetchTokenAndCookies() {
     var m = homeText.match(/csrfToken:\s*'([^']+)'/);
     if (!m) return { error: "Không lấy được mã xác thực tìm kiếm, thử lại sau." };
 
-    // Uu tien Set-Cookie tu chinh response GET vua roi (cung phien voi
-    // token). localCookie chi la du phong khi runtime khong tra header
-    // Set-Cookie — no co the tra cookie phien cu da het han (lech phien).
-    var cookies = parseSetCookieHeaders(rr.headers);
-    if (!cookies) {
-        try {
-            if (typeof localCookie !== "undefined" && localCookie.getCookie) {
-                cookies = String(localCookie.getCookie(BASE_URL + "/") || "");
-            }
-        } catch (e3) {
+    // Cookie phien day du chi co trong CookieManager cua app (doc qua
+    // localCookie) — response.headers chi giu gia tri Set-Cookie DAU
+    // TIEN (XSRF-TOKEN), khong thay duoc session cookie. GET vua roi
+    // da lam moi jar (server cap lai ca 2 cookie, kiem chung bang curl
+    // 24/11: gui session cu van cap lai du 2 cookie, gui session gia
+    // thi cap session moi + token moi).
+    var cookies = "";
+    try {
+        if (typeof localCookie !== "undefined" && localCookie.getCookie) {
+            cookies = String(localCookie.getCookie(BASE_URL + "/") || "");
         }
+    } catch (e3) {
     }
     return { token: m[1], cookies: cookies };
 }
 
 // POST /ajax/search-story voi 1 cap token + cookie.
-// Tra {json, status} hoac {error, status}.
+// Tra {json, status} hoac {error, status}. Khong gui header Cookie khi
+// khong co cookie (de runtime tu gui jar neu co) — gui Cookie chi co
+// XSRF-TOKEN thi chac chan 419 vi thieu session.
 function postSearch(q, token, cookies) {
     var headers = {
         "Content-Type": "application/json",

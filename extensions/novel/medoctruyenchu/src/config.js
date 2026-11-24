@@ -25,11 +25,14 @@
 //   /ajax/search-story (JSON {key_word}, header X-CSRF-TOKEN lay tu
 //   window.SuuTruyen.csrfToken tren trang vua GET) — tra JSON
 //   {success, stories: [{name, slug, ...}]}. Token gan voi session nen
-//   POST phai kem cookie CUNG phien: tu task 297 (24/11) search.js lay
-//   Set-Cookie tu chinh response GET vua lay token, localCookie chi du
-//   phong; gap 419 thi lay lai cap moi thu 1 lan. POST chay duoc tu VM
-//   tu 24/11 (truoc day treo — tarpit IP datacenter co ve da het),
-//   nhung kiem chung cuoi van phai tren may that.
+//   POST phai kem cookie CUNG phien: tu task 297 vong 2 (24/11) search.js
+//   lay cookie phien day du tu localCookie (response.headers chi giu
+//   gia tri Set-Cookie DAU TIEN — XSRF-TOKEN — nen doc header khong bao
+//   gio thay session cookie, vong 1 vi the 419 tren may that) va GET kem
+//   cache-buster (?_=timestamp) de tranh token cua phien cu tu cache;
+//   gap 419 thi GET moi + doc lai localCookie roi thu 1 lan. POST chay
+//   duoc tu VM tu 24/11 (truoc day treo — tarpit IP datacenter co ve da
+//   het), nhung kiem chung cuoi van phai tren may that.
 // - www.medoctruyenchu.net 301 ve medoctruyenchu.net nen giu trong
 //   DOMAIN select. Khong co mirror song nao khac duoc kiem chung.
 // - KHAC medoctruyen.vn (#23): site rieng (Laravel, khac backend va
