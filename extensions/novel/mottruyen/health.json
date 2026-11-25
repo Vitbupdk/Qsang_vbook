@@ -1,0 +1,24 @@
+{
+  "cases": [
+    {
+      "name": "Trang chủ Mọt Truyện",
+      "url": "https://mottruyen.app/",
+      "pattern": "api\\.mottruyen\\.app"
+    },
+    {
+      "name": "API chi tiết truyện mẫu 49182",
+      "url": "https://api.mottruyen.app/api/v1/story/49182",
+      "pattern": "dai-lao-quay-ve-gia-thien-kim-dung-dien-nua"
+    },
+    {
+      "name": "API chương 1 truyện mẫu 49182",
+      "url": "https://api.mottruyen.app/api/v1/story/49182/chapter/1",
+      "pattern": "Quan Hủ Hủ"
+    },
+    {
+      "name": "API danh sách thể loại",
+      "url": "https://api.mottruyen.app/api/v1/categories",
+      "pattern": "ngon-tinh"
+    }
+  ]
+}
