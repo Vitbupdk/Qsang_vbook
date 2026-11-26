@@ -1422,6 +1422,17 @@
       "locale": "zh_TW"
     },
     {
+      "name": "飞库文学网",
+      "author": "MuseAi",
+      "path": "https://raw.githubusercontent.com/qsang2025/Qsang_vbook/main/extensions/novel/feiku6/plugin.zip",
+      "version": 1,
+      "source": "https://feiku6.com",
+      "icon": "https://raw.githubusercontent.com/qsang2025/Qsang_vbook/main/extensions/novel/feiku6/icon.png",
+      "description": "飞库文学网 (feiku6.com) — truyện chữ tiếng Trung miễn phí: mục lục tĩnh catalog.js, chương & chi tiết HTML SSR, bảng xếp hạng getRanking và 6 chuyên mục trang chủ (API lọc/tìm kiếm gốc khóa Geetest v4 nên tìm kiếm lọc trực tiếp từ trang chủ + xếp hạng).",
+      "type": "novel",
+      "locale": "zh_CN"
+    },
+    {
       "name": "2048 AI",
       "author": "MuseAi",
       "path": "https://raw.githubusercontent.com/qsang2025/Qsang_vbook/main/extensions/video/2048ai/plugin.zip",

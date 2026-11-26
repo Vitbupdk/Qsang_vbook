@@ -1,0 +1,80 @@
+{
+  "cases": [
+    {
+      "script": "detail.js",
+      "input": "https://feiku6.com/book/s3-chue.html",
+      "expect": {
+        "contains": [
+          "除恶",
+          "雷米"
+        ],
+        "minItems": 1
+      }
+    },
+    {
+      "script": "toc.js",
+      "input": "https://feiku6.com/book/s3-chue.html",
+      "expect": {
+        "contains": [
+          "序章 黑店",
+          "20003703"
+        ],
+        "minItems": 29
+      }
+    },
+    {
+      "script": "chap.js",
+      "input": "https://feiku6.com/read/s3-chue/20003703.html",
+      "expect": {
+        "contains": [
+          "沿河街",
+          "喜德来"
+        ],
+        "minItems": 1
+      }
+    },
+    {
+      "script": "search.js",
+      "input": "狂飙",
+      "expect": {
+        "contains": [
+          "狂飙",
+          "s3-kuangbiao"
+        ],
+        "minItems": 1
+      }
+    },
+    {
+      "script": "home.js",
+      "input": "",
+      "expect": {
+        "contains": [
+          "总排行",
+          "热门推荐"
+        ],
+        "minItems": 7
+      }
+    },
+    {
+      "script": "genre.js",
+      "input": "",
+      "expect": {
+        "contains": [
+          "中文经典",
+          "影视原著"
+        ],
+        "minItems": 6
+      }
+    },
+    {
+      "script": "book.js",
+      "input": "section:热门推荐",
+      "expect": {
+        "contains": [
+          "feiku6.com"
+        ],
+        "minItems": 4
+      }
+    }
+  ]
+}
