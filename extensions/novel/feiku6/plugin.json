@@ -1,0 +1,42 @@
+{
+  "metadata": {
+    "name": "飞库文学网",
+    "author": "MuseAi",
+    "version": 1,
+    "source": "https://feiku6.com",
+    "description": "飞库文学网 (feiku6.com) — truyện chữ tiếng Trung miễn phí: mục lục tĩnh catalog.js, chương & chi tiết HTML SSR, bảng xếp hạng getRanking và 6 chuyên mục trang chủ (API lọc/tìm kiếm gốc khóa Geetest v4 nên tìm kiếm lọc trực tiếp từ trang chủ + xếp hạng).",
+    "locale": "zh_CN",
+    "language": "javascript",
+    "regexp": "^(https?://)?(www\\.)?feiku6\\.com/book/[^/?#]+\\.html/?$",
+    "type": "novel",
+    "nsfw": false,
+    "encrypt": false
+  },
+  "script": {
+    "book": "book.js",
+    "chap": "chap.js",
+    "detail": "detail.js",
+    "genre": "genre.js",
+    "home": "home.js",
+    "search": "search.js",
+    "toc": "toc.js"
+  },
+  "config": {
+    "DOMAIN": {
+      "title": "Domain",
+      "default": "https://feiku6.com",
+      "values": [
+        "https://feiku6.com"
+      ],
+      "mode": "select"
+    },
+    "MIRRORS": {
+      "title": "Mirror dự phòng (cách nhau bằng dấu phẩy, theo thứ tự ưu tiên)",
+      "default": "",
+      "mode": "input",
+      "format": "text"
+    },
+    "thread_num": 1,
+    "delay": 500
+  }
+}

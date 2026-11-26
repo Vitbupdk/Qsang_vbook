@@ -1,0 +1,24 @@
+{
+  "cases": [
+    {
+      "name": "Trang chủ 飞库文学网",
+      "url": "https://feiku6.com/",
+      "pattern": "s3-chue|/book/|热门推荐"
+    },
+    {
+      "name": "Chi tiết truyện mẫu s3-chue",
+      "url": "https://feiku6.com/book/s3-chue.html",
+      "pattern": "除恶"
+    },
+    {
+      "name": "Mục lục tĩnh catalog.js s3-chue",
+      "url": "https://feiku6.com/files/book/scripts/s3-chue/catalog.js",
+      "pattern": "20003703"
+    },
+    {
+      "name": "Chương mở đầu 20003703",
+      "url": "https://feiku6.com/read/s3-chue/20003703.html",
+      "pattern": "沿河街"
+    }
+  ]
+}
