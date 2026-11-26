@@ -241,19 +241,24 @@ function fkParseHomeSection(doc, sectionTitle) {
     var i = 0;
     for (i = 0; i < nodes.size(); i++) {
         var node = nodes.get(i);
-        var tag = String(node.tagName() || "").toLowerCase();
-        if (tag === "h2") {
+        // KHONG dung node.tagName(): runtime vBook khong co ham nay (TypeError, code 403).
+        // Doan loai nut bang class (selector da gioi han dung 1 class moi loai).
+        var cls = " " + String(node.attr("class") || "") + " ";
+        var isH2 = cls.indexOf(" hom-h1 ") !== -1;
+        var isUl = cls.indexOf(" hom-books ") !== -1;
+        var isTable = cls.indexOf(" m-update ") !== -1;
+        if (isH2) {
             currentSection = cleanText(node.text());
             continue;
         }
         if (sectionTitle && currentSection !== sectionTitle) continue;
-        if (tag === "ul") {
+        if (isUl) {
             var lis = node.select("li");
             var j = 0;
             for (j = 0; j < lis.size(); j++) {
                 fkMergeItem(items, seenIndex, fkParseBookCard(lis.get(j)));
             }
-        } else if (tag === "table") {
+        } else if (isTable) {
             var rowItems = fkParseUpdateRows(node);
             var k = 0;
             for (k = 0; k < rowItems.length; k++) {
