@@ -72,7 +72,7 @@ AZTruyen.TOP; hai site là kho truyện RIÊNG, không phải mirror của nhau)
 ## Kết quả test
 
 - `validate`: **PASS — 31 nguồn, 0 cảnh báo** (2026-11-12).
-- Test trên máy thật (HONOR PTP-AN10, dev server 100.90.26.91:8080,
+- Test trên máy thật (HONOR PTP-AN10, dev server `<tailnet-ip>:8080`,
   2026-11-12 09:57 UTC — log `work/ext-review/truyen247-device-test.log`):
   **8/8 case code 0**:
   - `home.js`: 2 tab (Top Truyện Hay / Mới cập nhật).

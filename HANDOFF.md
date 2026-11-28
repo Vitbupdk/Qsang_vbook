@@ -15,7 +15,7 @@ Khách hàng yêu cầu xây dựng ít nhất **2 extension thể loại Video*
 - **Tuyệt đối không để xảy ra lỗi**: *"Không thể tải máy chủ này. Hãy thử máy chủ khác."*.
 - Đóng gói thành file `plugin.zip`, cập nhật catalog `plugin.json` ở root repo, vượt qua `validate.js` và `health-check.js`.
 - Đồng bộ và duy trì ở cả 2 repo:
-  - `qsang2025/Qsang_vbook` (`/home/antigravity/qsang2025/Qsang_vbook`)
+  - `Vitbupdk/Qsang_vbook` (`/home/antigravity/qsang2025/Qsang_vbook`)
   - `qsang2025/Qsang_vbook_pro` (`/home/antigravity/qsang2025/Qsang_vbook_pro`)
 
 ---

@@ -41,7 +41,7 @@ def entry_folder(repo, entry):
     """Suy ra thư mục nguồn trên đĩa từ path trong registry.
 
     path dạng:
-      https://raw.githubusercontent.com/qsang2025/Qsang_vbook/main/extensions/<loại>/<tên>/plugin.zip
+      https://raw.githubusercontent.com/Vitbupdk/Qsang_vbook/main/extensions/<loại>/<tên>/plugin.zip
     -> extensions/<loại>/<tên>
     """
     raw_path = (entry.get("path") or "").strip()

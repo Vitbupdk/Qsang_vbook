@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 # Source: Darkrai9x/vbook-extensions, scripts/build_registry.py (branch master).
-# Adapted for qsang2025/Qsang_vbook, branch main. Original attribution retained.
+# Adapted for Vitbupdk/Qsang_vbook, branch main. Original attribution retained.
 # Note: the original file contained no Darkrai9x repo/branch string to rename,
 # so this copy is otherwise verbatim.
 """

@@ -189,7 +189,7 @@ jobs:
               for e in entries:
                   # test-results.json ghi ext theo đường dẫn thư mục, vd. extensions/novel/ten.
                   ext_dir = e.get("path", "").replace(
-                      "https://raw.githubusercontent.com/qsang2025/Qsang_vbook/main/", ""
+                      "https://raw.githubusercontent.com/Vitbupdk/Qsang_vbook/main/", ""
                   ).replace("/plugin.zip", "")
                   row = results.get(ext_dir) or {}
                   status = row.get("status") or "CHƯA TEST"
