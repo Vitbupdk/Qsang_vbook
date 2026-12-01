@@ -1,19 +1,26 @@
 // helper.js — ham dung chung cua extension 2048 AI.
 //
-// Nguon: API JSON cong khai https://madouai.xyz/api/v1 (khao sat 2026-11-22,
-// bao cao PROBE-2048AI-2026-11-22.md):
+// Nguon: API JSON cong khai https://mdaiapi.2346dv1m.work/api/v1 (khao sat
+// 2026-11-22, doi host 2026-11-30 — TG-158; host cu madouai.xyz/api/v1 chi
+// tra trang SPA, khong tra JSON):
 //   danh sach:  /api/v1/videos?categoryId=<id>&page=N&size=20
 //               -> {code, message, data: {items, total, page, size, totalPages}}
 //   tim kiem:   /api/v1/videos/search?q=<tu>&page=N&size=20 (cung shape)
 //   chi tiet:   /api/v1/videos/<id> (kem header X-Visitor-Id) — TREO tu VM
-//               (noi duoc, khong tra byte nao, thu 4 lan); co the chay tu
-//               dien thoai (IP khac). Vi vay detail/toc/chap uu tien doc
-//               cache localStorage do search.js ghi truoc, chi goi API
+//               truoc 30/11 (noi duoc, khong tra byte nao, thu 4 lan); het
+//               treo tren host API moi (TG-158 muc 10: tra JSON sau 0,97s).
+//               Van giu cache-first + timeout 8 giay de du phong, co the
+//               chay tu dien thoai (IP khac). Vi vay detail/toc/chap uu tien
+//               doc cache localStorage do search.js ghi truoc, chi goi API
 //               chi tiet khi cache trong (co timeout 8 giay).
-//   anh: coverUrl tuong doi "/api/v1/image/proxy?path=..." -> ghep BASE_URL.
+//   anh: coverUrl tuong doi "image/...", "spf/...", "spc/..." -> qua
+//         proxy /api/v1/image/proxy?path=<encoded> tren API_BASE_URL;
+//         "/api/v1/image/proxy?..." -> ghep API_BASE_URL; tuyet doi giu
+//         nguyen. Link /media/... ghep BASE_URL.
 //   phat: videoUrl tuong doi .m3u8 -> proxy /api/v1/m3u8/proxy?path=<encoded>
-//         (xem track.js); .mp4 giu nguyen. Playlist HLS AES-128, segment co
-//         auth_key het han theo thoi gian -> resolve luc bam Play.
+//         tren API_BASE_URL (xem track.js); .mp4 giu nguyen. Playlist HLS
+//         AES-128, segment co auth_key het han theo thoi gian -> resolve
+//         luc bam Play.
 //
 // PHAM VI NOI DUNG (Anh chot 23/11 16:46, task 254 — mo lai het tru 1 muc):
 //   v1/v2 chi giu 4 muc phim truong (9, 6, 10, 2). v3 mo lai 19 muc video
@@ -81,7 +88,7 @@ var PAGE_SIZE = 20;
 function fetchJson(url, timeoutMs) {
     var res = null;
     try {
-        rateLimitDelay(BASE_URL, 400, 1000);
+        rateLimitDelay(API_BASE_URL, 400, 1000);
     } catch (e0) {
     }
     try {
@@ -132,11 +139,11 @@ function visitorId() {
 function fetchDetailApi(id) {
     var res = null;
     try {
-        rateLimitDelay(BASE_URL, 400, 1000);
+        rateLimitDelay(API_BASE_URL, 400, 1000);
     } catch (e0) {
     }
     try {
-        res = fetch(BASE_URL + "/api/v1/videos/" + id, {
+        res = fetch(API_BASE_URL + "/api/v1/videos/" + id, {
             headers: { "Accept": "application/json", "X-Visitor-Id": visitorId() },
             timeout: 8000
         });
@@ -191,15 +198,23 @@ function getVideo(id) {
     return item;
 }
 
-// Anh cover cua API: tuong doi ("/api/v1/image/proxy?...") -> ghep BASE_URL;
-// tuyet doi giu nguyen.
+// Anh cover cua API — 3 dang gap tren host API moi (kiem chung live
+// 30/11/2026, TG-158 bo sung):
+//   - tuyet doi "https://..." (CDN anh) -> giu nguyen;
+//   - "/api/v1/image/proxy?path=..." -> ghep API_BASE_URL;
+//   - tuong doi "image/...", "spf/...", "spc/..." -> qua proxy anh cua
+//     host API: API_BASE_URL + "/api/v1/image/proxy?path=<encoded>".
+//     (Duong dan tuong doi truc tiep tra 401 tren host API moi, 404 tren
+//     host hien thi — khong ghep thang vao host nao.)
+// Duong dan tuyet doi "/media/..." (neu co) -> ghep BASE_URL (hien thi).
 function coverUrl(u) {
     var s = String(u === undefined || u === null ? "" : u);
     if (!s) return "";
     if (s.indexOf("http") === 0) return s;
     if (s.indexOf("//") === 0) return "https:" + s;
+    if (s.indexOf("/api/") === 0) return API_BASE_URL + s;
     if (s.charAt(0) === "/") return BASE_URL + s;
-    return BASE_URL + "/" + s;
+    return API_BASE_URL + "/api/v1/image/proxy?path=" + encodeURIComponent(s);
 }
 
 // Ghe / thay so trang ?page=N vao URL danh sach cua API.
@@ -304,11 +319,11 @@ function episodeNoFromUrl(url) {
 function fetchDramaApi(id) {
     var res = null;
     try {
-        rateLimitDelay(BASE_URL, 400, 1000);
+        rateLimitDelay(API_BASE_URL, 400, 1000);
     } catch (e0) {
     }
     try {
-        res = fetch(BASE_URL + "/api/v1/short-dramas/" + id + "?productId=1", {
+        res = fetch(API_BASE_URL + "/api/v1/short-dramas/" + id + "?productId=1", {
             headers: { "Accept": "application/json", "X-Visitor-Id": visitorId() },
             timeout: 8000
         });

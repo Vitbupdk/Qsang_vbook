@@ -17,11 +17,13 @@ function execute(query, page) {
     var url = "";
     if (query.indexOf("/") === 0 || query.indexOf("http") === 0) {
         // Duyet tab: query la duong dan danh sach cua API hoac URL day du.
-        url = query.indexOf("http") === 0 ? query : BASE_URL + query;
+        // Duong dan "/api/v1/..." goi qua host API (API_BASE_URL); URL day
+        // du giu nguyen.
+        url = query.indexOf("http") === 0 ? query : API_BASE_URL + query;
     } else {
         // Tu khoa: /api/v1/videos/search?q=
         if (!query) return Response.error("Nhập từ khóa để tìm kiếm.");
-        url = BASE_URL + "/api/v1/videos/search?q=" + encodeURIComponent(query);
+        url = API_BASE_URL + "/api/v1/videos/search?q=" + encodeURIComponent(query);
     }
     url = apiPagedUrl(url, page);
     if (url.indexOf("size=") === -1) {
