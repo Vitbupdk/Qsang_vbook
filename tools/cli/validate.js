@@ -44,7 +44,7 @@ const zlib = require("zlib");
 const crypto = require("crypto");
 const childProcess = require("child_process");
 
-const REPO = "qsang2025/Qsang_vbook";
+const REPO = "Vitbupdk/Qsang_vbook";
 const BRANCH = "main";
 const RAW_BASE = "https://raw.githubusercontent.com/" + REPO + "/" + BRANCH;
 const LOCALES = ["vi_VN", "zh_CN", "ja_JP", "en_US", "zh_TW"];

@@ -7,10 +7,10 @@
     {
       "name": "17k",
       "author": "MuseAi",
-      "path": "https://raw.githubusercontent.com/qsang2025/Qsang_vbook/main/extensions/chinese_novel/17k/plugin.zip",
+      "path": "https://raw.githubusercontent.com/Vitbupdk/Qsang_vbook/main/extensions/chinese_novel/17k/plugin.zip",
       "version": 1,
       "source": "https://www.17k.com",
-      "icon": "https://raw.githubusercontent.com/qsang2025/Qsang_vbook/main/extensions/chinese_novel/17k/icon.png",
+      "icon": "https://raw.githubusercontent.com/Vitbupdk/Qsang_vbook/main/extensions/chinese_novel/17k/icon.png",
       "description": "17k (17K小说网) — đọc truyện chữ tiếng Trung: 14 thể loại, bảng xếp hạng, chi tiết, mục lục đầy đủ trong 1 trang, đọc chương miễn phí (HTML thuần). CHỈ đọc chương miễn phí — chương VIP trả lỗi rõ ràng, không mở khóa. KHÔNG có tìm kiếm: API tìm kiếm cũ của site đã chết (61000 '请升级版本') và form web search.17k.com bị tường lửa Alibaba chặn cả trên VM lẫn máy thật. Port từ 17k v3 của hajljnopera (ref: vbook-ext_hajljnopera).",
       "type": "chinese_novel",
       "locale": "zh_CN"
@@ -18,10 +18,10 @@
     {
       "name": "52书库",
       "author": "MuseAi",
-      "path": "https://raw.githubusercontent.com/qsang2025/Qsang_vbook/main/extensions/chinese_novel/52shuku/plugin.zip",
+      "path": "https://raw.githubusercontent.com/Vitbupdk/Qsang_vbook/main/extensions/chinese_novel/52shuku/plugin.zip",
       "version": 1,
       "source": "https://www.52shuku.net",
-      "icon": "https://raw.githubusercontent.com/qsang2025/Qsang_vbook/main/extensions/chinese_novel/52shuku/icon.png",
+      "icon": "https://raw.githubusercontent.com/Vitbupdk/Qsang_vbook/main/extensions/chinese_novel/52shuku/icon.png",
       "description": "52书库 — đọc truyện chữ tiếng Trung trên 52shuku.net (chủ yếu truyện hoàn thành). Chương đọc đủ, không cần đăng nhập. Lưu ý: site phân trang toàn bộ văn bản truyện (mục lục là danh sách trang '第N页', không phải tên chương); tìm kiếm hoạt động nhưng không phân trang (chỉ 20 kết quả đầu). Port từ 52shuku v12 của Moleys (fork trên đĩa, đọc được, không mã hóa — bản BaoBao666888 thì mã hóa, không dùng được làm code), viết lại hoàn toàn theo hợp đồng hiện tại — base dùng let/const/arrow function, return null, không pacing, không có search.js.",
       "type": "chinese_novel",
       "locale": "zh_CN"
@@ -29,10 +29,10 @@
     {
       "name": "85 Novel",
       "author": "MuseAi",
-      "path": "https://raw.githubusercontent.com/qsang2025/Qsang_vbook/main/extensions/chinese_novel/85novel/plugin.zip",
+      "path": "https://raw.githubusercontent.com/Vitbupdk/Qsang_vbook/main/extensions/chinese_novel/85novel/plugin.zip",
       "version": 1,
       "source": "https://www.85novel.com",
-      "icon": "https://raw.githubusercontent.com/qsang2025/Qsang_vbook/main/extensions/chinese_novel/85novel/icon.png",
+      "icon": "https://raw.githubusercontent.com/Vitbupdk/Qsang_vbook/main/extensions/chinese_novel/85novel/icon.png",
       "description": "Truyện chữ tiếng Trung trên 85novel.com (85小說網) — đọc đủ, không cần đăng nhập. Site cảnh báo tải nhanh sẽ bị ban IP nên extension giữ 1 luồng, chờ 30 giây giữa các request — mở mục lục truyện dài sẽ hơi chậm. Tìm kiếm đôi khi bị Cloudflare chặn (thử lại sau). Port từ 85 Novel v7 của duongden (fork trên đĩa, đọc được, không mã hoá), viết lại hoàn toàn theo hợp đồng hiện tại.",
       "type": "chinese_novel",
       "locale": "zh_CN"
@@ -40,10 +40,10 @@
     {
       "name": "alicesw",
       "author": "MuseAi",
-      "path": "https://raw.githubusercontent.com/qsang2025/Qsang_vbook/main/extensions/chinese_novel/alicesw/plugin.zip",
+      "path": "https://raw.githubusercontent.com/Vitbupdk/Qsang_vbook/main/extensions/chinese_novel/alicesw/plugin.zip",
       "version": 1,
       "source": "https://www.alicesw.com",
-      "icon": "https://raw.githubusercontent.com/qsang2025/Qsang_vbook/main/extensions/chinese_novel/alicesw/icon.png",
+      "icon": "https://raw.githubusercontent.com/Vitbupdk/Qsang_vbook/main/extensions/chinese_novel/alicesw/icon.png",
       "description": "alicesw (爱丽丝书屋) — đọc truyện chữ tiếng Trung: 33 thể loại, bảng xếp hạng ngày/tuần/tháng/tổng, tìm kiếm, chi tiết, mục lục đầy đủ trong 1 trang, đọc chương HTML thuần, bình luận. Port từ alicesw v5 của hieu05 (ref: yae-miko-313). Lưu ý: site chỉ trả nội dung cho UA mobile.",
       "type": "chinese_novel",
       "locale": "zh_CN",
@@ -52,10 +52,10 @@
     {
       "name": "Banshanren",
       "author": "MuseAi",
-      "path": "https://raw.githubusercontent.com/qsang2025/Qsang_vbook/main/extensions/chinese_novel/banshanren/plugin.zip",
+      "path": "https://raw.githubusercontent.com/Vitbupdk/Qsang_vbook/main/extensions/chinese_novel/banshanren/plugin.zip",
       "version": 1,
       "source": "https://www.banshanren.com",
-      "icon": "https://raw.githubusercontent.com/qsang2025/Qsang_vbook/main/extensions/chinese_novel/banshanren/icon.png",
+      "icon": "https://raw.githubusercontent.com/Vitbupdk/Qsang_vbook/main/extensions/chinese_novel/banshanren/icon.png",
       "description": "Banshanren — đọc truyện chữ tiếng Trung 18+ trên banshanren.com (搬山人小说网). Chương đọc đủ, không cần đăng nhập. Site có nhiều truyện người lớn nên nguồn gắn cờ nsfw. Ảnh bìa của site bị mã hoá nên truyện không có ảnh bìa. Port từ Banshanren v3 của ustaezav (fork trên đĩa, đọc được, không mã hoá), viết lại hoàn toàn theo hợp đồng hiện tại; đã bỏ hệ thống thumb ngẫu nhiên của base (gọi worker bên thứ ba + ảnh NSFW).",
       "type": "chinese_novel",
       "locale": "zh_CN",
@@ -64,10 +64,10 @@
     {
       "name": "Biqugezz",
       "author": "MuseAi",
-      "path": "https://raw.githubusercontent.com/qsang2025/Qsang_vbook/main/extensions/chinese_novel/biqugezz/plugin.zip",
+      "path": "https://raw.githubusercontent.com/Vitbupdk/Qsang_vbook/main/extensions/chinese_novel/biqugezz/plugin.zip",
       "version": 2,
       "source": "https://www.biqugezz.com/",
-      "icon": "https://raw.githubusercontent.com/qsang2025/Qsang_vbook/main/extensions/chinese_novel/biqugezz/icon.png",
+      "icon": "https://raw.githubusercontent.com/Vitbupdk/Qsang_vbook/main/extensions/chinese_novel/biqugezz/icon.png",
       "description": "笔趣阁 — Biqugezz (biqugezz.com): truyện chữ tiếng Trung, đọc miễn phí, không cần đăng nhập: mới cập nhật, mới lên kệ, thể loại, tìm kiếm, mục lục đầy đủ, chương chia trang tự nối. Port từ Biqugezz v1 của SoulGod (ref: SoulGod, Nahona).",
       "type": "chinese_novel",
       "locale": "zh_CN",
@@ -76,10 +76,10 @@
     {
       "name": "Bixiange",
       "author": "MuseAi",
-      "path": "https://raw.githubusercontent.com/qsang2025/Qsang_vbook/main/extensions/chinese_novel/bixiange/plugin.zip",
+      "path": "https://raw.githubusercontent.com/Vitbupdk/Qsang_vbook/main/extensions/chinese_novel/bixiange/plugin.zip",
       "version": 1,
       "source": "https://m.bixiange.top",
-      "icon": "https://raw.githubusercontent.com/qsang2025/Qsang_vbook/main/extensions/chinese_novel/bixiange/icon.png",
+      "icon": "https://raw.githubusercontent.com/Vitbupdk/Qsang_vbook/main/extensions/chinese_novel/bixiange/icon.png",
       "description": "Truyen chu tieng Trung tren m.bixiange.top (笔仙阁) — doc du, khong can dang nhap. Port tu MeoU bixiange v16, viet lai theo quy tac nha Qsang_vbook (GBK, pacing, safeFirst). Tim kiem qua WebView vi tu khoa phai encode GBK; ket qua phan trang theo searchid.",
       "type": "chinese_novel",
       "locale": "zh_CN"
@@ -87,10 +87,10 @@
     {
       "name": "IHuaBen",
       "author": "MuseAi",
-      "path": "https://raw.githubusercontent.com/qsang2025/Qsang_vbook/main/extensions/chinese_novel/ihuaben/plugin.zip",
+      "path": "https://raw.githubusercontent.com/Vitbupdk/Qsang_vbook/main/extensions/chinese_novel/ihuaben/plugin.zip",
       "version": 1,
       "source": "https://www.ihuaben.com",
-      "icon": "https://raw.githubusercontent.com/qsang2025/Qsang_vbook/main/extensions/chinese_novel/ihuaben/icon.png",
+      "icon": "https://raw.githubusercontent.com/Vitbupdk/Qsang_vbook/main/extensions/chinese_novel/ihuaben/icon.png",
       "description": "话本小说 — 同人文、原创小说免费在线阅读 (ref: mizhm ihuaben v4). Chương đọc đầy đủ, không cần đăng nhập.",
       "type": "chinese_novel",
       "locale": "zh_CN"
@@ -98,10 +98,10 @@
     {
       "name": "NovelCooksTW",
       "author": "MuseAi",
-      "path": "https://raw.githubusercontent.com/qsang2025/Qsang_vbook/main/extensions/chinese_novel/novelcookstw/plugin.zip",
+      "path": "https://raw.githubusercontent.com/Vitbupdk/Qsang_vbook/main/extensions/chinese_novel/novelcookstw/plugin.zip",
       "version": 1,
       "source": "https://novel.cooks.tw",
-      "icon": "https://raw.githubusercontent.com/qsang2025/Qsang_vbook/main/extensions/chinese_novel/novelcookstw/icon.png",
+      "icon": "https://raw.githubusercontent.com/Vitbupdk/Qsang_vbook/main/extensions/chinese_novel/novelcookstw/icon.png",
       "description": "novel.cooks.tw — đọc truyện chữ tiếng Trung phồn thể (Đài Loan): 35 thể loại (đọc live từ API), bảng xếp hạng, tìm kiếm (gõ tiếng Việt không dấu, tên Hán-Việt hoặc tên tiếng Trung đều được), chi tiết, mục lục đầy đủ trong 1 lần gọi, đọc chương miễn phí, không cần đăng nhập. Port từ NovelCooksTW v38 của MeoU (ref: vbook_MeoU_hienpro00123) — viết lại theo hợp đồng vBook hiện tại (pacing, bỏ User-Agent riêng, thể loại đọc live từ API). Từ điển Việt–Trung trong search dùng dữ liệu CC BY-SA 3.0 (Trannosaur/published_dicts, nguồn zh.wiktionary.org).",
       "type": "chinese_novel",
       "locale": "zh_TW"
@@ -109,10 +109,10 @@
     {
       "name": "PO18",
       "author": "MuseAi",
-      "path": "https://raw.githubusercontent.com/qsang2025/Qsang_vbook/main/extensions/chinese_novel/po18me/plugin.zip",
+      "path": "https://raw.githubusercontent.com/Vitbupdk/Qsang_vbook/main/extensions/chinese_novel/po18me/plugin.zip",
       "version": 1,
       "source": "https://wap.po18me.com",
-      "icon": "https://raw.githubusercontent.com/qsang2025/Qsang_vbook/main/extensions/chinese_novel/po18me/icon.png",
+      "icon": "https://raw.githubusercontent.com/Vitbupdk/Qsang_vbook/main/extensions/chinese_novel/po18me/icon.png",
       "description": "po18me.com — PO18 脸红心跳： truyện chữ tiếng Trung 18+ đọc miễn phí, không cần đăng nhập (nguồn người lớn — nsfw: true, chỉ dành cho người lớn). Chương đọc đủ qua fetch tĩnh (div#nr1, ch.1 寄生 ~2.000 ký tự thật); mục lục đủ 223 chương qua /novel/list/<id>/1.html; thể loại /wapsort/<n>_1.html; tìm kiếm POST /s.php. Port từ base ustaezav PO18 v1 (plaintext), đã bỏ thumb.js (ảnh ngẫu nhiên từ worker ngoài + key cứng, không phải cover thật của site) — site không có cover thật nên để trống.",
       "type": "chinese_novel",
       "locale": "zh_CN",
@@ -121,10 +121,10 @@
     {
       "name": "QuanBen",
       "author": "MuseAi",
-      "path": "https://raw.githubusercontent.com/qsang2025/Qsang_vbook/main/extensions/chinese_novel/quanben/plugin.zip",
+      "path": "https://raw.githubusercontent.com/Vitbupdk/Qsang_vbook/main/extensions/chinese_novel/quanben/plugin.zip",
       "version": 1,
       "source": "https://quanben5.com",
-      "icon": "https://raw.githubusercontent.com/qsang2025/Qsang_vbook/main/extensions/chinese_novel/quanben/icon.png",
+      "icon": "https://raw.githubusercontent.com/Vitbupdk/Qsang_vbook/main/extensions/chinese_novel/quanben/icon.png",
       "description": "QuanBen — đọc truyện chữ tiếng Trung miễn phí (toàn bản, 3.800+ chương/truyện dài). Mặc định chạy trên quanben5.com: từ máy thật, quanben.io trả 403 + trang mặc định CentOS (đã kiểm chứng 2026-11-12) trong khi quanben5.com chạy bình thường; quanben.io vẫn để trong cài đặt DOMAIN cho máy nào mở được. Mục lục tĩnh đầy đủ ở xiaoshuo.html (không cần JSONP), tìm kiếm qua JSONP công khai của site, 16 thể loại. Port từ bản hajljnopera v3 (mã nguồn mở, không mã hóa) + viết lại theo hợp đồng vBook hiện tại; bản duongden v5 bị mã hóa (encrypt: true) nên không dùng được code của nó.",
       "type": "chinese_novel",
       "locale": "zh_CN"
@@ -132,10 +132,10 @@
     {
       "name": "SF轻小说",
       "author": "MuseAi",
-      "path": "https://raw.githubusercontent.com/qsang2025/Qsang_vbook/main/extensions/chinese_novel/sfacg/plugin.zip",
+      "path": "https://raw.githubusercontent.com/Vitbupdk/Qsang_vbook/main/extensions/chinese_novel/sfacg/plugin.zip",
       "version": 1,
       "source": "https://book.sfacg.com",
-      "icon": "https://raw.githubusercontent.com/qsang2025/Qsang_vbook/main/extensions/chinese_novel/sfacg/icon.png",
+      "icon": "https://raw.githubusercontent.com/Vitbupdk/Qsang_vbook/main/extensions/chinese_novel/sfacg/icon.png",
       "description": "SF轻小说 — book.sfacg.com: truyện chữ tiếng Trung đọc miễn phí, không cần đăng nhập (chương VIP chỉ xem trước, sẽ báo lỗi rõ, không bypass): mục lục đầy đủ trên 1 trang (64 chương ở sách mẫu, 44 miễn phí + 20 VIP), chương miễn phí đọc đủ thật, tìm kiếm qua s.sfacg.com. Port từ base yae-miko v3, viết lại theo chuẩn nhà (pacing, Response.error tiếng Việt, UA desktop vì site redirect UA mobile sang bản mobile không có mục lục).",
       "type": "chinese_novel",
       "locale": "zh_CN"
@@ -143,10 +143,10 @@
     {
       "name": "Shushuwuxs",
       "author": "MuseAi",
-      "path": "https://raw.githubusercontent.com/qsang2025/Qsang_vbook/main/extensions/chinese_novel/shushuwuxs/plugin.zip",
+      "path": "https://raw.githubusercontent.com/Vitbupdk/Qsang_vbook/main/extensions/chinese_novel/shushuwuxs/plugin.zip",
       "version": 2,
       "source": "https://www.shushuwuxs.com",
-      "icon": "https://raw.githubusercontent.com/qsang2025/Qsang_vbook/main/extensions/chinese_novel/shushuwuxs/icon.png",
+      "icon": "https://raw.githubusercontent.com/Vitbupdk/Qsang_vbook/main/extensions/chinese_novel/shushuwuxs/icon.png",
       "description": "Truyen tieng Trung tren shushuwuxs.com (书书屋小说) — doc du, khong can dang nhap. Kho truyen lon, chuong phan trang (tu noi cac trang). Khong co tim kiem that tren site (form search la Baidu CSE, ket qua chi hien bang JavaScript) nen extension bo search.js, giu trang chu/the loai/muc luc/chuong. Tham khao cau truc the loai va cach noi trang chuong tu extension shushuwuxs cua dat-bi/ext-vbook.",
       "type": "chinese_novel",
       "locale": "zh_CN"
@@ -154,10 +154,10 @@
     {
       "name": "Sto66",
       "author": "MuseAi",
-      "path": "https://raw.githubusercontent.com/qsang2025/Qsang_vbook/main/extensions/chinese_novel/sto66/plugin.zip",
+      "path": "https://raw.githubusercontent.com/Vitbupdk/Qsang_vbook/main/extensions/chinese_novel/sto66/plugin.zip",
       "version": 1,
       "source": "https://www.sto66.com",
-      "icon": "https://raw.githubusercontent.com/qsang2025/Qsang_vbook/main/extensions/chinese_novel/sto66/icon.png",
+      "icon": "https://raw.githubusercontent.com/Vitbupdk/Qsang_vbook/main/extensions/chinese_novel/sto66/icon.png",
       "description": "思兔阅读 (Sto66) — sto66.com: kho truyện chữ tiếng Trung lớn, đọc đầy đủ không cần đăng nhập. Mục lục phân trang 500 chương/trang, tìm kiếm theo từ khoá/tác giả, danh sách theo bảng xếp hạng, cập nhật gần nhất, truyện hoàn thành và thể loại. Port theo pattern extension Sto66 v2 của Meo (chinese_novel/sto66), giữ attribution trong description này.",
       "type": "chinese_novel",
       "locale": "zh_CN"
@@ -165,10 +165,10 @@
     {
       "name": "Tadu",
       "author": "MuseAi",
-      "path": "https://raw.githubusercontent.com/qsang2025/Qsang_vbook/main/extensions/chinese_novel/tadu/plugin.zip",
+      "path": "https://raw.githubusercontent.com/Vitbupdk/Qsang_vbook/main/extensions/chinese_novel/tadu/plugin.zip",
       "version": 2,
       "source": "https://www.tadu.com",
-      "icon": "https://raw.githubusercontent.com/qsang2025/Qsang_vbook/main/extensions/chinese_novel/tadu/icon.png",
+      "icon": "https://raw.githubusercontent.com/Vitbupdk/Qsang_vbook/main/extensions/chinese_novel/tadu/icon.png",
       "description": "Tadu (塔读小说网) — đọc truyện chữ tiếng Trung: duyệt theo 14 thể loại, tìm kiếm, chi tiết, mục lục đầy đủ, đọc chương qua API nội dung của site (JSON, không mã hoá). Port từ Tadu v2 của Nhocconsr (ref: lethituyen).",
       "type": "chinese_novel",
       "locale": "zh_CN"
@@ -176,10 +176,10 @@
     {
       "name": "Trxs",
       "author": "MuseAi",
-      "path": "https://raw.githubusercontent.com/qsang2025/Qsang_vbook/main/extensions/chinese_novel/trxs/plugin.zip",
+      "path": "https://raw.githubusercontent.com/Vitbupdk/Qsang_vbook/main/extensions/chinese_novel/trxs/plugin.zip",
       "version": 1,
       "source": "https://trxs.cc",
-      "icon": "https://raw.githubusercontent.com/qsang2025/Qsang_vbook/main/extensions/chinese_novel/trxs/icon.png",
+      "icon": "https://raw.githubusercontent.com/Vitbupdk/Qsang_vbook/main/extensions/chinese_novel/trxs/icon.png",
       "description": "Truyen dong nhan (同人小说) tieng Trung tren trxs.cc — doc du, khong can dang nhap. Port tu alexsonxxx trxscc v1 (ghi cong trong README); viet lai theo quy tac nha Qsang_vbook (GBK, pacing, mirror www.trxs.cc). Tim kiem qua WebView, site gioi han 1 lan tim / 60 giay.",
       "type": "chinese_novel",
       "locale": "zh_CN"
@@ -187,10 +187,10 @@
     {
       "name": "uu看書",
       "author": "MuseAi",
-      "path": "https://raw.githubusercontent.com/qsang2025/Qsang_vbook/main/extensions/chinese_novel/uuread/plugin.zip",
+      "path": "https://raw.githubusercontent.com/Vitbupdk/Qsang_vbook/main/extensions/chinese_novel/uuread/plugin.zip",
       "version": 1,
       "source": "https://www.uuread.tw",
-      "icon": "https://raw.githubusercontent.com/qsang2025/Qsang_vbook/main/extensions/chinese_novel/uuread/icon.png",
+      "icon": "https://raw.githubusercontent.com/Vitbupdk/Qsang_vbook/main/extensions/chinese_novel/uuread/icon.png",
       "description": "uu看書 (uuread.tw) — đọc truyện chữ tiếng Trung phồn thể (玄幻, 仙俠, 都市...): thể loại, tìm kiếm, chi tiết, mục lục, đọc chương đủ, không cần đăng nhập. Port từ uu看書 v1 của alexsonxxx (ref: alexsonxxx).",
       "type": "chinese_novel",
       "locale": "zh_CN"
@@ -198,10 +198,10 @@
     {
       "name": "Zhenhunxiaoshuo",
       "author": "MuseAi",
-      "path": "https://raw.githubusercontent.com/qsang2025/Qsang_vbook/main/extensions/chinese_novel/zhenhunxiaoshuo/plugin.zip",
+      "path": "https://raw.githubusercontent.com/Vitbupdk/Qsang_vbook/main/extensions/chinese_novel/zhenhunxiaoshuo/plugin.zip",
       "version": 2,
       "source": "https://www.zhenhunxiaoshuo.com",
-      "icon": "https://raw.githubusercontent.com/qsang2025/Qsang_vbook/main/extensions/chinese_novel/zhenhunxiaoshuo/icon.png",
+      "icon": "https://raw.githubusercontent.com/Vitbupdk/Qsang_vbook/main/extensions/chinese_novel/zhenhunxiaoshuo/icon.png",
       "description": "Truyen đam mỹ / ngôn tình tiếng Trung trên zhenhunxiaoshuo.com (镇魂小说网) — đọc đủ, không cần đăng nhập. Gồm 镇魂 (priest), 魔道祖师, 天官赐福 và hơn 400 truyện thuần ái / ngôn tình / bách hợp. Không có tìm kiếm thật trên site (chỉ đoán slug) nên extension bỏ search.js, giữ mục lục + chương.",
       "type": "chinese_novel",
       "locale": "zh_CN"
@@ -209,10 +209,10 @@
     {
       "name": "Zongheng",
       "author": "MuseAi",
-      "path": "https://raw.githubusercontent.com/qsang2025/Qsang_vbook/main/extensions/chinese_novel/zongheng/plugin.zip",
+      "path": "https://raw.githubusercontent.com/Vitbupdk/Qsang_vbook/main/extensions/chinese_novel/zongheng/plugin.zip",
       "version": 3,
       "source": "https://www.zongheng.com",
-      "icon": "https://raw.githubusercontent.com/qsang2025/Qsang_vbook/main/extensions/chinese_novel/zongheng/icon.png",
+      "icon": "https://raw.githubusercontent.com/Vitbupdk/Qsang_vbook/main/extensions/chinese_novel/zongheng/icon.png",
       "description": "Zongheng (纵横中文网) — đọc truyện chữ tiếng Trung: bảng xếp hạng, tìm kiếm qua API JSON, chi tiết, mục lục đầy đủ (đánh dấu chương VIP), đọc chương thường. v2: duyệt theo 12 thể loại + 3 bảng xếp hạng bổ sung (畅销榜/推荐票榜/打赏榜) qua API app công khai của Zongheng. Chương VIP chỉ báo rõ cần mua trên web, không lấy được nội dung. Port từ zongheng v4 của hajljnopera (ref: hajljnopera).",
       "type": "chinese_novel",
       "locale": "zh_CN"
@@ -220,10 +220,10 @@
     {
       "name": "久久小说",
       "author": "MuseAi",
-      "path": "https://raw.githubusercontent.com/qsang2025/Qsang_vbook/main/extensions/chinese_novel/ijjxs/plugin.zip",
+      "path": "https://raw.githubusercontent.com/Vitbupdk/Qsang_vbook/main/extensions/chinese_novel/ijjxs/plugin.zip",
       "version": 4,
       "source": "https://www.ijjxsxzw.com",
-      "icon": "https://raw.githubusercontent.com/qsang2025/Qsang_vbook/main/extensions/chinese_novel/ijjxs/icon.png",
+      "icon": "https://raw.githubusercontent.com/Vitbupdk/Qsang_vbook/main/extensions/chinese_novel/ijjxs/icon.png",
       "description": "久久小说下载网 — ijjxsxzw.com: truyện chữ tiếng Trung đọc miễn phí, không cần đăng nhập: đọc online theo trang (/read/<id>/<n>.html), mục lục đầy đủ trên 1 trang (284 trang ở sách mẫu), chương đọc đủ thật, tìm kiếm qua WebView (POST UTF-8). Port từ base Moleys v1 (plaintext), viết mới search/genre/gen; rescan #11 đã kiểm chứng ch.1 đầy đủ.",
       "type": "chinese_novel",
       "locale": "zh_CN"
@@ -231,10 +231,10 @@
     {
       "name": "乐文小说",
       "author": "MuseAi",
-      "path": "https://raw.githubusercontent.com/qsang2025/Qsang_vbook/main/extensions/chinese_novel/lwxs/plugin.zip",
+      "path": "https://raw.githubusercontent.com/Vitbupdk/Qsang_vbook/main/extensions/chinese_novel/lwxs/plugin.zip",
       "version": 3,
       "source": "https://www.ilwxs.com/",
-      "icon": "https://raw.githubusercontent.com/qsang2025/Qsang_vbook/main/extensions/chinese_novel/lwxs/icon.png",
+      "icon": "https://raw.githubusercontent.com/Vitbupdk/Qsang_vbook/main/extensions/chinese_novel/lwxs/icon.png",
       "description": "乐文小说 — Lwxs (lwxs.com): truyện chữ tiếng Trung, đọc miễn phí: mới cập nhật, mới lên kệ, bảng xếp hạng, thể loại. Port từ Lwxs v2 của SoulGod (ref: SoulGod).",
       "type": "chinese_novel",
       "locale": "zh_CN"
@@ -242,10 +242,10 @@
     {
       "name": "书本书",
       "author": "MuseAi",
-      "path": "https://raw.githubusercontent.com/qsang2025/Qsang_vbook/main/extensions/chinese_novel/shubenshu/plugin.zip",
+      "path": "https://raw.githubusercontent.com/Vitbupdk/Qsang_vbook/main/extensions/chinese_novel/shubenshu/plugin.zip",
       "version": 1,
       "source": "https://www.shubenshu.com",
-      "icon": "https://raw.githubusercontent.com/qsang2025/Qsang_vbook/main/extensions/chinese_novel/shubenshu/icon.png",
+      "icon": "https://raw.githubusercontent.com/Vitbupdk/Qsang_vbook/main/extensions/chinese_novel/shubenshu/icon.png",
       "description": "书本书 — đọc truyện chữ tiếng Trung trên shubenshu.com. Chương đọc đủ, không cần đăng nhập. Port từ shubenshu v3 của yae-miko-313 (fork trên đĩa, đọc được, không mã hóa), viết lại hoàn toàn theo hợp đồng hiện tại.",
       "type": "chinese_novel",
       "locale": "zh_CN"
@@ -253,10 +253,10 @@
     {
       "name": "书迷楼",
       "author": "MuseAi",
-      "path": "https://raw.githubusercontent.com/qsang2025/Qsang_vbook/main/extensions/chinese_novel/shumilouxs/plugin.zip",
+      "path": "https://raw.githubusercontent.com/Vitbupdk/Qsang_vbook/main/extensions/chinese_novel/shumilouxs/plugin.zip",
       "version": 1,
       "source": "http://www.shukuai99.org",
-      "icon": "https://raw.githubusercontent.com/qsang2025/Qsang_vbook/main/extensions/chinese_novel/shumilouxs/icon.png",
+      "icon": "https://raw.githubusercontent.com/Vitbupdk/Qsang_vbook/main/extensions/chinese_novel/shumilouxs/icon.png",
       "description": "书迷楼 — shukuai99.org: truyện chữ tiếng Trung đọc miễn phí, không cần đăng nhập: mục lục đầy đủ qua /indexlist/ (748 chương ở sách mẫu), chương đọc đủ thật (ch.1 欢迎进入梦魇直播间 ~4.600 ký tự, ghép 2 trang), tìm kiếm GET /searche6.html. Port từ base Moleys v3 (plaintext), viết mới search/gen; rescan #10 đã kiểm chứng ch.1 đầy đủ thật. Lưu ý: site dùng http (https trả 000 từ VM), domain cũ shumilouxs.com redirect về shukuai99.org.",
       "type": "chinese_novel",
       "locale": "zh_CN"
@@ -264,10 +264,10 @@
     {
       "name": "全本同人小说",
       "author": "MuseAi",
-      "path": "https://raw.githubusercontent.com/qsang2025/Qsang_vbook/main/extensions/chinese_novel/qbtr/plugin.zip",
+      "path": "https://raw.githubusercontent.com/Vitbupdk/Qsang_vbook/main/extensions/chinese_novel/qbtr/plugin.zip",
       "version": 2,
       "source": "https://www.qbtr.cc",
-      "icon": "https://raw.githubusercontent.com/qsang2025/Qsang_vbook/main/extensions/chinese_novel/qbtr/icon.png",
+      "icon": "https://raw.githubusercontent.com/Vitbupdk/Qsang_vbook/main/extensions/chinese_novel/qbtr/icon.png",
       "description": "全本同人小说 — qbtr.cc: truyện đồng nhân tiếng Trung đọc miễn phí, không cần đăng nhập. Chương đọc đủ qua fetch tĩnh (GBK, .read_chapterDetail) — rescan #12 ghi teaser là sai; mục lục đủ 1.205 chương trên trang chi tiết; tìm kiếm POST EmpireCMS qua WebView; 16 tag qua /e/tags/?tagid= (link đẹp /tags-<id>-0.html chết trên site); không có ảnh bìa trên site. Port base Evamirion v1, viết lại hoàn toàn theo hợp đồng hiện tại.",
       "type": "chinese_novel",
       "locale": "zh_CN"
@@ -275,10 +275,10 @@
     {
       "name": "刺猬猫",
       "author": "MuseAi",
-      "path": "https://raw.githubusercontent.com/qsang2025/Qsang_vbook/main/extensions/chinese_novel/ciweimao/plugin.zip",
+      "path": "https://raw.githubusercontent.com/Vitbupdk/Qsang_vbook/main/extensions/chinese_novel/ciweimao/plugin.zip",
       "version": 1,
       "source": "https://mip.ciweimao.com",
-      "icon": "https://raw.githubusercontent.com/qsang2025/Qsang_vbook/main/extensions/chinese_novel/ciweimao/icon.png",
+      "icon": "https://raw.githubusercontent.com/Vitbupdk/Qsang_vbook/main/extensions/chinese_novel/ciweimao/icon.png",
       "description": "刺猬猫 — mip.ciweimao.com: truyện chữ tiếng Trung đọc miễn phí, không cần đăng nhập (chương mới nhất khóa sau đăng nhập sẽ báo lỗi rõ, không bypass): mục lục đầy đủ trên 1 trang (749 chương ở sách mẫu), chương đọc đủ thật, lọc watermark 6 ký tự cuối mỗi đoạn, danh sách qua API JSONP của site. Không có tìm kiếm trên site nên search.js được cắt. Port từ base Moleys v4 (plaintext), viết mới config/gen/detail/toc/chap; rescan #11 đã kiểm chứng ch.1 + ch.19 đầy đủ.",
       "type": "chinese_novel",
       "locale": "zh_CN"
@@ -286,10 +286,10 @@
     {
       "name": "同人社",
       "author": "MuseAi",
-      "path": "https://raw.githubusercontent.com/qsang2025/Qsang_vbook/main/extensions/chinese_novel/tongrenshe/plugin.zip",
+      "path": "https://raw.githubusercontent.com/Vitbupdk/Qsang_vbook/main/extensions/chinese_novel/tongrenshe/plugin.zip",
       "version": 1,
       "source": "https://m.tongrenshe.cc",
-      "icon": "https://raw.githubusercontent.com/qsang2025/Qsang_vbook/main/extensions/chinese_novel/tongrenshe/icon.png",
+      "icon": "https://raw.githubusercontent.com/Vitbupdk/Qsang_vbook/main/extensions/chinese_novel/tongrenshe/icon.png",
       "description": "同人社 — m.tongrenshe.cc: truyện đồng nhân (fanfic) tiếng Trung đọc miễn phí, không cần đăng nhập: mục lục đầy đủ trên trang chi tiết (426 chương ở sách mẫu), chương đọc đủ thật, tìm kiếm qua WebView (POST GBK). Port từ base Evamirion v6 (plaintext), viết mới genre/search/gen; rescan #10 đã kiểm chứng ch.1 人在箱庭，是纯血龙种 đầy đủ thật.",
       "type": "chinese_novel",
       "locale": "zh_CN"
@@ -297,10 +297,10 @@
     {
       "name": "图书迷",
       "author": "MuseAi",
-      "path": "https://raw.githubusercontent.com/qsang2025/Qsang_vbook/main/extensions/chinese_novel/tushumi/plugin.zip",
+      "path": "https://raw.githubusercontent.com/Vitbupdk/Qsang_vbook/main/extensions/chinese_novel/tushumi/plugin.zip",
       "version": 1,
       "source": "https://www.tushumi.cc/",
-      "icon": "https://raw.githubusercontent.com/qsang2025/Qsang_vbook/main/extensions/chinese_novel/tushumi/icon.png",
+      "icon": "https://raw.githubusercontent.com/Vitbupdk/Qsang_vbook/main/extensions/chinese_novel/tushumi/icon.png",
       "description": "图书迷 — tushumi.cc: truyện chữ tiếng Trung, đọc miễn phí, không cần đăng nhập: mới cập nhật, mới lên kệ, thể loại, tìm kiếm, mục lục đầy đủ, chương đọc đủ. Port từ tushumi.cc v4 của QuocBao (ref: QuocBao, BaoBao666888).",
       "type": "chinese_novel",
       "locale": "zh_CN"
@@ -308,10 +308,10 @@
     {
       "name": "天涯书库",
       "author": "MuseAi",
-      "path": "https://raw.githubusercontent.com/qsang2025/Qsang_vbook/main/extensions/chinese_novel/tyshu/plugin.zip",
+      "path": "https://raw.githubusercontent.com/Vitbupdk/Qsang_vbook/main/extensions/chinese_novel/tyshu/plugin.zip",
       "version": 1,
       "source": "https://www.tyshu.cc",
-      "icon": "https://raw.githubusercontent.com/qsang2025/Qsang_vbook/main/extensions/chinese_novel/tyshu/icon.png",
+      "icon": "https://raw.githubusercontent.com/Vitbupdk/Qsang_vbook/main/extensions/chinese_novel/tyshu/icon.png",
       "description": "天涯书库 — tyshu.cc: truyện chữ tiếng Trung đọc miễn phí, không cần đăng nhập. Build theo research task 222, Anh duyệt 16:54 23/11 (task 255; site có điều khoản cấm phần mềm tự động抓书 — extension chỉ đọc từng chương theo yêu cầu người dùng như trình duyệt). Site SSR tĩnh: truyện /<thể-loại>/<id>/, chương /<thể-loại>/<id>/<cid>.html, nội dung article.article-post (kiểm chứng 23/11/2026: chương 1 truyện mẫu 献鱼 ~3.694 ký tự, 0 ký tự PUA, không VIP/login). Mục lục 1 trang trên trang chi tiết (85 chương ở sách mẫu, không cần page.js); danh sách thể loại 1 trang không phân trang, không bìa trong list (/ys/ có 820 truyện); 15 thể loại. Tìm kiếm qua WebView form /e/search/index.php (đường /e/search/ bị Cloudflare chặn từ VM — cần device test xác nhận). Chỉ nội dung FREE công khai; chương trả phí (nếu có) báo lỗi tiếng Việt, không mở khóa.",
       "type": "chinese_novel",
       "locale": "zh_CN"
@@ -319,10 +319,10 @@
     {
       "name": "微風小說網",
       "author": "MuseAi",
-      "path": "https://raw.githubusercontent.com/qsang2025/Qsang_vbook/main/extensions/chinese_novel/wfxs/plugin.zip",
+      "path": "https://raw.githubusercontent.com/Vitbupdk/Qsang_vbook/main/extensions/chinese_novel/wfxs/plugin.zip",
       "version": 1,
       "source": "https://www.wfxs.tw",
-      "icon": "https://raw.githubusercontent.com/qsang2025/Qsang_vbook/main/extensions/chinese_novel/wfxs/icon.png",
+      "icon": "https://raw.githubusercontent.com/Vitbupdk/Qsang_vbook/main/extensions/chinese_novel/wfxs/icon.png",
       "description": "微風小說網 (wfxs.tw) — đọc truyện chữ tiếng Trung: 10 thể loại, bảng xếp hạng, tìm kiếm, chi tiết, mục lục đầy đủ một trang, đọc chương đủ, không cần đăng nhập. Viết lại hoàn toàn theo hợp đồng hiện tại từ base longvuu v4 (ref: longvuu) — base dùng arrow function/template literal/return null, không pacing, selector sai, source.js tải 5 trang/lần.",
       "type": "chinese_novel",
       "locale": "zh_CN"
@@ -330,10 +330,10 @@
     {
       "name": "手机小说",
       "author": "MuseAi",
-      "path": "https://raw.githubusercontent.com/qsang2025/Qsang_vbook/main/extensions/chinese_novel/sjks88/plugin.zip",
+      "path": "https://raw.githubusercontent.com/Vitbupdk/Qsang_vbook/main/extensions/chinese_novel/sjks88/plugin.zip",
       "version": 2,
       "source": "http://www.sjks88.com",
-      "icon": "https://raw.githubusercontent.com/qsang2025/Qsang_vbook/main/extensions/chinese_novel/sjks88/icon.png",
+      "icon": "https://raw.githubusercontent.com/Vitbupdk/Qsang_vbook/main/extensions/chinese_novel/sjks88/icon.png",
       "description": "手机小说 — sjks88.com: truyện chữ tiếng Trung đọc miễn phí, không cần đăng nhập: mục lục đầy đủ trên trang chi tiết (240 chương ở sách mẫu), chương đọc đủ thật, tìm kiếm qua WebView (POST GBK). Port từ base Moleys v1 (plaintext), viết mới search/gen; rescan #11 đã kiểm chứng ch.1 全球修仙：只有我商城降价十亿倍 đầy đủ thật.",
       "type": "chinese_novel",
       "locale": "zh_CN"
@@ -341,10 +341,10 @@
     {
       "name": "抖音小说",
       "author": "MuseAi",
-      "path": "https://raw.githubusercontent.com/qsang2025/Qsang_vbook/main/extensions/chinese_novel/douyinxs/plugin.zip",
-      "version": 2,
+      "path": "https://raw.githubusercontent.com/Vitbupdk/Qsang_vbook/main/extensions/chinese_novel/douyinxs/plugin.zip",
+      "version": 3,
       "source": "https://m.douyinxs.com",
-      "icon": "https://raw.githubusercontent.com/qsang2025/Qsang_vbook/main/extensions/chinese_novel/douyinxs/icon.png",
+      "icon": "https://raw.githubusercontent.com/Vitbupdk/Qsang_vbook/main/extensions/chinese_novel/douyinxs/icon.png",
       "description": "抖音小说 — douyinxs.com: truyện chữ tiếng Trung, đọc miễn phí, không cần đăng nhập: 11 thể loại, tìm kiếm, mục lục phân trang, chương đọc đủ (nối trang _2.html). Port từ douyinxs v1 của SoulGod (ref: SoulGod).",
       "type": "chinese_novel",
       "locale": "zh_CN"
@@ -352,10 +352,10 @@
     {
       "name": "晋江文学城",
       "author": "MuseAi",
-      "path": "https://raw.githubusercontent.com/qsang2025/Qsang_vbook/main/extensions/chinese_novel/jjwxc/plugin.zip",
+      "path": "https://raw.githubusercontent.com/Vitbupdk/Qsang_vbook/main/extensions/chinese_novel/jjwxc/plugin.zip",
       "version": 2,
       "source": "https://www.jjwxc.net",
-      "icon": "https://raw.githubusercontent.com/qsang2025/Qsang_vbook/main/extensions/chinese_novel/jjwxc/icon.png",
+      "icon": "https://raw.githubusercontent.com/Vitbupdk/Qsang_vbook/main/extensions/chinese_novel/jjwxc/icon.png",
       "description": "晋江文学城 (Tấn Giang) — jjwxc.net: truyện chữ tiếng Trung mã hoá GBK. Đọc chương MIỄN PHÍ đầy đủ không cần đăng nhập; chương VIP được đánh dấu [VIP] + khoá trong mục lục và báo lỗi rõ khi mở, KHÔNG bypass VIP/đăng nhập/mua chương (sách mẫu 砸锅卖铁去上学: 338 chương, 15 miễn phí + 323 VIP). Mục lục đầy đủ trên trang truyện, tìm kiếm qua WebView (form GBK), danh sách theo cập nhật/miễn phí/hoàn kết/điểm + thể loại 言情/纯爱/百合/无CP/多元. Không có ảnh bìa trên trang truyện nên cover để trống.",
       "type": "chinese_novel",
       "locale": "zh_CN"
@@ -363,10 +363,10 @@
     {
       "name": "海棠文学",
       "author": "MuseAi",
-      "path": "https://raw.githubusercontent.com/qsang2025/Qsang_vbook/main/extensions/chinese_novel/danmeis/plugin.zip",
+      "path": "https://raw.githubusercontent.com/Vitbupdk/Qsang_vbook/main/extensions/chinese_novel/danmeis/plugin.zip",
       "version": 2,
       "source": "https://www.danmeis.com",
-      "icon": "https://raw.githubusercontent.com/qsang2025/Qsang_vbook/main/extensions/chinese_novel/danmeis/icon.png",
+      "icon": "https://raw.githubusercontent.com/Vitbupdk/Qsang_vbook/main/extensions/chinese_novel/danmeis/icon.png",
       "description": "海棠文学 — danmeis.com: truyện đam mỹ 18+ tiếng Trung đọc miễn phí, không cần đăng nhập (nguồn 18+, chỉ dành cho người lớn). Chương đọc đủ qua fetch tĩnh (#TextContent, ch.1 7.871 ký tự); mục lục đủ 872 chương trên trang chi tiết; tìm kiếm POST /search.html qua WebView. Port base Moleys v2 (haitang16), viết lại hoàn toàn theo hợp đồng hiện tại.",
       "type": "chinese_novel",
       "locale": "zh_CN",
@@ -375,10 +375,10 @@
     {
       "name": "無限小說",
       "author": "MuseAi",
-      "path": "https://raw.githubusercontent.com/qsang2025/Qsang_vbook/main/extensions/chinese_novel/8book/plugin.zip",
+      "path": "https://raw.githubusercontent.com/Vitbupdk/Qsang_vbook/main/extensions/chinese_novel/8book/plugin.zip",
       "version": 1,
       "source": "https://www.8book.com",
-      "icon": "https://raw.githubusercontent.com/qsang2025/Qsang_vbook/main/extensions/chinese_novel/8book/icon.png",
+      "icon": "https://raw.githubusercontent.com/Vitbupdk/Qsang_vbook/main/extensions/chinese_novel/8book/icon.png",
       "description": "無限小說 — 8book.com: truyện chữ tiếng Trung đọc miễn phí, không cần đăng nhập. Chương đọc qua WebView (HTML tĩnh của trang chương rỗng, nội dung nạp qua JS + iframe); link mục lục trỏ về host spam sport.thepaperbooks.com nhưng episode id là thật nên extension viết lại host về 8book.com. Mục lục đủ 1 trang (120 chương ở sách mẫu), chương 1 đọc đủ thật (2.116 ký tự), tìm kiếm GET /search/?key=. Viết mới hoàn toàn (base duongden v7 mã hoá không dùng được).",
       "type": "chinese_novel",
       "locale": "zh_CN"
@@ -386,10 +386,10 @@
     {
       "name": "爱寻书",
       "author": "MuseAi",
-      "path": "https://raw.githubusercontent.com/qsang2025/Qsang_vbook/main/extensions/chinese_novel/ixunshu/plugin.zip",
+      "path": "https://raw.githubusercontent.com/Vitbupdk/Qsang_vbook/main/extensions/chinese_novel/ixunshu/plugin.zip",
       "version": 2,
       "source": "https://ixunshu.net",
-      "icon": "https://raw.githubusercontent.com/qsang2025/Qsang_vbook/main/extensions/chinese_novel/ixunshu/icon.png",
+      "icon": "https://raw.githubusercontent.com/Vitbupdk/Qsang_vbook/main/extensions/chinese_novel/ixunshu/icon.png",
       "description": "爱寻书 — ixunshu.net: kho truyện 18+ (nghiêng đam mỹ) tiếng Trung đọc miễn phí, không cần đăng nhập. Chương đọc đủ qua fetch tĩnh (#booktxt, có phân trang ?page=); mục lục đủ trên trang chi tiết; tìm kiếm ĐÃ BỎ (GET /zhao/ trả trang captcha cả trên VM lẫn máy thật — tiền lệ Sách Hay Online/17k); không có ảnh bìa trên site. Lưu ý: một số sách cũ (ví dụ 乐可, 2022) bị đảo đoạn văn ở phía server, không đọc đúng thứ tự được — đa số sách khác đọc bình thường. Port base Darkrai9x v1, viết lại hoàn toàn theo hợp đồng hiện tại.",
       "type": "chinese_novel",
       "locale": "zh_CN",
@@ -398,10 +398,10 @@
     {
       "name": "爱趣书网",
       "author": "MuseAi",
-      "path": "https://raw.githubusercontent.com/qsang2025/Qsang_vbook/main/extensions/chinese_novel/iqushuwang/plugin.zip",
+      "path": "https://raw.githubusercontent.com/Vitbupdk/Qsang_vbook/main/extensions/chinese_novel/iqushuwang/plugin.zip",
       "version": 1,
       "source": "https://www.iqushuwang.com",
-      "icon": "https://raw.githubusercontent.com/qsang2025/Qsang_vbook/main/extensions/chinese_novel/iqushuwang/icon.png",
+      "icon": "https://raw.githubusercontent.com/Vitbupdk/Qsang_vbook/main/extensions/chinese_novel/iqushuwang/icon.png",
       "description": "iqushuwang.com — 爱趣书网： truyện chữ tiếng Trung đọc miễn phí, không cần đăng nhập (nguồn 18+ — mục 耽美同人 có nội dung người lớn, chỉ dành cho người lớn). Chương đọc đủ qua fetch tĩnh (div#novelcontent, ch.1 568+578 ký tự thật); mục lục 20 chương/trang qua /book/<id>/<n>/; thể loại /list/<cat>/<page>.html; tìm kiếm POST /search.html qua WebView (POST treo từ VM). Viết mới hoàn toàn theo template mobile (base SoulGod v1 đã chết trên template hiện tại).",
       "type": "chinese_novel",
       "locale": "zh_CN",
@@ -410,10 +410,10 @@
     {
       "name": "破万卷小说",
       "author": "MuseAi",
-      "path": "https://raw.githubusercontent.com/qsang2025/Qsang_vbook/main/extensions/chinese_novel/powanjuan/plugin.zip",
+      "path": "https://raw.githubusercontent.com/Vitbupdk/Qsang_vbook/main/extensions/chinese_novel/powanjuan/plugin.zip",
       "version": 1,
       "source": "http://www.powanjuan.cc",
-      "icon": "https://raw.githubusercontent.com/qsang2025/Qsang_vbook/main/extensions/chinese_novel/powanjuan/icon.png",
+      "icon": "https://raw.githubusercontent.com/Vitbupdk/Qsang_vbook/main/extensions/chinese_novel/powanjuan/icon.png",
       "description": "破万卷小说 — powanjuan.cc: truyện chữ tiếng Trung đọc miễn phí, không cần đăng nhập: mục lục đầy đủ trên trang chi tiết (2.460 chương ở sách mẫu), chương đọc đủ thật, tìm kiếm qua WebView (POST GBK). Port từ base Moleys v1 (plaintext), viết mới search/gen/zen; rescan #11 đã kiểm chứng ch.1 đầy đủ.",
       "type": "chinese_novel",
       "locale": "zh_CN"
@@ -421,10 +421,10 @@
     {
       "name": "精品小說網",
       "author": "MuseAi",
-      "path": "https://raw.githubusercontent.com/qsang2025/Qsang_vbook/main/extensions/chinese_novel/jpxs123/plugin.zip",
+      "path": "https://raw.githubusercontent.com/Vitbupdk/Qsang_vbook/main/extensions/chinese_novel/jpxs123/plugin.zip",
       "version": 1,
       "source": "https://www.jpxs123.com",
-      "icon": "https://raw.githubusercontent.com/qsang2025/Qsang_vbook/main/extensions/chinese_novel/jpxs123/icon.png",
+      "icon": "https://raw.githubusercontent.com/Vitbupdk/Qsang_vbook/main/extensions/chinese_novel/jpxs123/icon.png",
       "description": "精品小說網 — jpxs123.com: truyện chữ tiếng Trung đọc miễn phí, không cần đăng nhập: mục lục đầy đủ trên trang chi tiết (402 chương ở sách mẫu), chương đọc đủ thật, tìm kiếm qua WebView (POST GBK). Port từ base Moleys v2 (plaintext), viết mới genre/search/gen; rescan #10 đã kiểm chứng ch.1 人在綜武，開始劇透人生 đầy đủ thật (3.086 ký tự).",
       "type": "chinese_novel",
       "locale": "zh_CN"
@@ -432,10 +432,10 @@
     {
       "name": "腐小说",
       "author": "MuseAi",
-      "path": "https://raw.githubusercontent.com/qsang2025/Qsang_vbook/main/extensions/chinese_novel/fuxsb/plugin.zip",
+      "path": "https://raw.githubusercontent.com/Vitbupdk/Qsang_vbook/main/extensions/chinese_novel/fuxsb/plugin.zip",
       "version": 1,
       "source": "https://www.fuxsb.com",
-      "icon": "https://raw.githubusercontent.com/qsang2025/Qsang_vbook/main/extensions/chinese_novel/fuxsb/icon.png",
+      "icon": "https://raw.githubusercontent.com/Vitbupdk/Qsang_vbook/main/extensions/chinese_novel/fuxsb/icon.png",
       "description": "腐小说 — fuxsb.com: truyện đam mỹ/BL tiếng Trung đọc miễn phí, không cần đăng nhập. Sách không có chương riêng — mỗi sách phân trang thành nhiều trang, mỗi trang là 1 mục chương (ch.1 2.790 + ch.2 2.787 ký tự, văn xuôi thật, đã kiểm chứng trên máy thật). Tìm kiếm GET EmpireCMS (302 theo searchid) + dự phòng WebView POST; 23 tag; không có ảnh bìa trên site. Trang chi tiết từng bị Cloudflare chặn theo đường dẫn — Anh đã qua challenge 1 lần trong trình duyệt của app nên fetch của extension đọc được (probe 2026-11-16). Port base Moleys v7, viết lại hoàn toàn theo hợp đồng hiện tại.",
       "type": "chinese_novel",
       "locale": "zh_CN",
@@ -444,10 +444,10 @@
     {
       "name": "速读谷",
       "author": "MuseAi",
-      "path": "https://raw.githubusercontent.com/qsang2025/Qsang_vbook/main/extensions/chinese_novel/sudugu520/plugin.zip",
+      "path": "https://raw.githubusercontent.com/Vitbupdk/Qsang_vbook/main/extensions/chinese_novel/sudugu520/plugin.zip",
       "version": 1,
       "source": "https://www.sudugu520.com",
-      "icon": "https://raw.githubusercontent.com/qsang2025/Qsang_vbook/main/extensions/chinese_novel/sudugu520/icon.png",
+      "icon": "https://raw.githubusercontent.com/Vitbupdk/Qsang_vbook/main/extensions/chinese_novel/sudugu520/icon.png",
       "description": "速读谷 — sudugu520.com: truyện chữ tiếng Trung đọc miễn phí, không cần đăng nhập: mục lục đầy đủ, chương chia nhiều trang được ghép đủ, tìm kiếm qua /i/sor.aspx. Viết mới từ khảo sát trực tiếp (không có base; rescan #10 đã kiểm chứng ch.1 苟在两界修仙 đầy đủ thật, 4 trang ghép).",
       "type": "chinese_novel",
       "locale": "zh_CN"
@@ -455,10 +455,10 @@
     {
       "name": "顶点小说",
       "author": "MuseAi",
-      "path": "https://raw.githubusercontent.com/qsang2025/Qsang_vbook/main/extensions/chinese_novel/dingdian666/plugin.zip",
+      "path": "https://raw.githubusercontent.com/Vitbupdk/Qsang_vbook/main/extensions/chinese_novel/dingdian666/plugin.zip",
       "version": 1,
       "source": "https://www.dingdian666.com",
-      "icon": "https://raw.githubusercontent.com/qsang2025/Qsang_vbook/main/extensions/chinese_novel/dingdian666/icon.png",
+      "icon": "https://raw.githubusercontent.com/Vitbupdk/Qsang_vbook/main/extensions/chinese_novel/dingdian666/icon.png",
       "description": "顶点小说 — dingdian666.com: truyện chữ tiếng Trung, đọc miễn phí, không cần đăng nhập: 9 thể loại, tìm kiếm, mục lục đầy đủ, chương đọc đủ. Port từ dingdian v1 của lethituyen (ref: lethituyen).",
       "type": "chinese_novel",
       "locale": "zh_CN"
@@ -466,10 +466,10 @@
     {
       "name": "飘天文学",
       "author": "MuseAi",
-      "path": "https://raw.githubusercontent.com/qsang2025/Qsang_vbook/main/extensions/chinese_novel/piaotia/plugin.zip",
+      "path": "https://raw.githubusercontent.com/Vitbupdk/Qsang_vbook/main/extensions/chinese_novel/piaotia/plugin.zip",
       "version": 1,
       "source": "https://www.piaotia.com",
-      "icon": "https://raw.githubusercontent.com/qsang2025/Qsang_vbook/main/extensions/chinese_novel/piaotia/icon.png",
+      "icon": "https://raw.githubusercontent.com/Vitbupdk/Qsang_vbook/main/extensions/chinese_novel/piaotia/icon.png",
       "description": "飘天文学 — piaotia.com: truyện chữ tiếng Trung, đọc miễn phí, không cần đăng nhập: 9 thể loại, tìm kiếm (WebView, form GBK của site), mục lục đầy đủ 1 trang, chương đọc đủ. Port từ piaotian5 v4 của hajljnopera (ref: hajljnopera) — viết mới gần hết selector theo giao diện live (chap.js cũ chọn #content không còn khớp).",
       "type": "chinese_novel",
       "locale": "zh_CN"
@@ -477,10 +477,10 @@
     {
       "name": "饭饭小说",
       "author": "MuseAi",
-      "path": "https://raw.githubusercontent.com/qsang2025/Qsang_vbook/main/extensions/chinese_novel/ffxs8/plugin.zip",
+      "path": "https://raw.githubusercontent.com/Vitbupdk/Qsang_vbook/main/extensions/chinese_novel/ffxs8/plugin.zip",
       "version": 1,
       "source": "https://www.ffxs8.com",
-      "icon": "https://raw.githubusercontent.com/qsang2025/Qsang_vbook/main/extensions/chinese_novel/ffxs8/icon.png",
+      "icon": "https://raw.githubusercontent.com/Vitbupdk/Qsang_vbook/main/extensions/chinese_novel/ffxs8/icon.png",
       "description": "饭饭小说 — ffxs8.com: truyện chữ tiếng Trung đọc miễn phí, không cần đăng nhập: mục lục đầy đủ trên trang chi tiết (1.791 chương ở sách mẫu), chương đọc đủ thật, tìm kiếm qua WebView (POST GBK). Port từ base Moleys v2 (plaintext), viết mới genre/search/gen; rescan #10 đã kiểm chứng ch.1 吞噬星空之主宰 đầy đủ thật.",
       "type": "chinese_novel",
       "locale": "zh_CN"
@@ -488,10 +488,10 @@
     {
       "name": "墨坛文学网",
       "author": "MuseAi",
-      "path": "https://raw.githubusercontent.com/qsang2025/Qsang_vbook/main/extensions/chinese_novel/22mt/plugin.zip",
+      "path": "https://raw.githubusercontent.com/Vitbupdk/Qsang_vbook/main/extensions/chinese_novel/22mt/plugin.zip",
       "version": 1,
       "source": "https://www.22mt.net",
-      "icon": "https://raw.githubusercontent.com/qsang2025/Qsang_vbook/main/extensions/chinese_novel/22mt/icon.png",
+      "icon": "https://raw.githubusercontent.com/Vitbupdk/Qsang_vbook/main/extensions/chinese_novel/22mt/icon.png",
       "description": "墨坛文学网 — 22mt.net: truyện chữ tiếng Trung, đọc miễn phí, không cần đăng nhập: 8 thể loại, tìm kiếm, mục lục phân trang, chương chia trang tự gộp đủ. Port từ 22mt v1 của SoulGod (ref: SoulGodEve9x9).",
       "type": "chinese_novel",
       "locale": "zh_CN"
@@ -499,10 +499,10 @@
     {
       "name": "MangaDex",
       "author": "MuseAi",
-      "path": "https://raw.githubusercontent.com/qsang2025/Qsang_vbook/main/extensions/comic/mangadex/plugin.zip",
+      "path": "https://raw.githubusercontent.com/Vitbupdk/Qsang_vbook/main/extensions/comic/mangadex/plugin.zip",
       "version": 1,
       "source": "https://mangadex.org",
-      "icon": "https://raw.githubusercontent.com/qsang2025/Qsang_vbook/main/extensions/comic/mangadex/icon.png",
+      "icon": "https://raw.githubusercontent.com/Vitbupdk/Qsang_vbook/main/extensions/comic/mangadex/icon.png",
       "description": "MangaDex (mangadex.org) — truyện tranh manga/manhwa/manhua bản dịch fan (scanlation), đọc qua API JSON công khai api.mangadex.org. Ưu tiên bản dịch tiếng Việt, dự phòng tiếng Anh khi truyện chưa có bản Việt. Chương trỏ ra ngoài (externalUrl, vd MangaPlus) được bỏ qua vì không đọc trực tiếp được trong app.",
       "type": "comic",
       "locale": "vi_VN"
@@ -510,10 +510,10 @@
     {
       "name": "NiACG",
       "author": "MuseAi",
-      "path": "https://raw.githubusercontent.com/qsang2025/Qsang_vbook/main/extensions/comic/niacg/plugin.zip",
+      "path": "https://raw.githubusercontent.com/Vitbupdk/Qsang_vbook/main/extensions/comic/niacg/plugin.zip",
       "version": 5,
       "source": "https://www.niacg.com",
-      "icon": "https://raw.githubusercontent.com/qsang2025/Qsang_vbook/main/extensions/comic/niacg/icon.png",
+      "icon": "https://raw.githubusercontent.com/Vitbupdk/Qsang_vbook/main/extensions/comic/niacg/icon.png",
       "description": "NiACG (Xpicvid / 逆次元) — gallery ảnh ACG: COS, CG, 本子, 套图, 日漫, 韩漫. Nội dung 18+ (NSFW). Mỗi tác phẩm là một bộ ảnh, đọc full qua trang moeupup; riêng 日漫/韩漫 có dạng series nhiều chương. Lưu ý: xpicvid.com hiện chỉ redirect 301 về niacg.com, không phải mirror dự phòng độc lập.",
       "type": "comic",
       "locale": "zh_CN",
@@ -522,10 +522,10 @@
     {
       "name": "Otofun",
       "author": "MuseAi",
-      "path": "https://raw.githubusercontent.com/qsang2025/Qsang_vbook/main/extensions/forum/otofun/plugin.zip",
+      "path": "https://raw.githubusercontent.com/Vitbupdk/Qsang_vbook/main/extensions/forum/otofun/plugin.zip",
       "version": 4,
       "source": "https://www.otofun.net.vn",
-      "icon": "https://raw.githubusercontent.com/qsang2025/Qsang_vbook/main/extensions/forum/otofun/icon.png",
+      "icon": "https://raw.githubusercontent.com/Vitbupdk/Qsang_vbook/main/extensions/forum/otofun/icon.png",
       "description": "Dien dan Otofun (otofun.net.vn) — doc thread xe hoi mien phi, khong can dang nhap. Chi doc: bam thread mo thang reader, khong dang bai/like/tra loi. KHONG co tim kiem tu khoa: XenForo bat cookie CSRF (xf_csrf) ma runtime vBook khong doc duoc (da thu 3 cach ngay 20/11 deu HTTP 400) — hay duyet bang Trang chu / The loai. Phan trang bai trong thread dung /page-N.",
       "type": "forum",
       "locale": "vi_VN"
@@ -533,10 +533,10 @@
     {
       "name": "Tinhte Forum",
       "author": "MuseAi",
-      "path": "https://raw.githubusercontent.com/qsang2025/Qsang_vbook/main/extensions/forum/tinhte/plugin.zip",
+      "path": "https://raw.githubusercontent.com/Vitbupdk/Qsang_vbook/main/extensions/forum/tinhte/plugin.zip",
       "version": 1,
       "source": "https://tinhte.vn",
-      "icon": "https://raw.githubusercontent.com/qsang2025/Qsang_vbook/main/extensions/forum/tinhte/icon.png",
+      "icon": "https://raw.githubusercontent.com/Vitbupdk/Qsang_vbook/main/extensions/forum/tinhte/icon.png",
       "description": "Dien dan Tinhte (tinhte.vn) — doc thread cong nghe mien phi, khong can dang nhap. Chi doc: bam thread mo thang reader, khong dang bai/like/tra loi. KHONG co tim kiem tu khoa: XenForo bat cookie CSRF (xf_csrf) ma runtime vBook khong doc duoc (da thu 3 cach ngay 20/11 deu HTTP 400) — hay duyet bang Trang chu / The loai. Board dung /forums/<slug>.<id>/ (12 board that, lay tu /forums/), thread dung /thread/<slug>.<id>/, phan trang danh sach va bai trong thread dung /page-N. Trang thread la Next.js nen bai viet doc tu JSON __NEXT_DATA__ (job posts), khong phai .message XenForo.",
       "type": "forum",
       "locale": "vi_VN"
@@ -544,10 +544,10 @@
     {
       "name": "VOZ Forum",
       "author": "MuseAi",
-      "path": "https://raw.githubusercontent.com/qsang2025/Qsang_vbook/main/extensions/forum/voz/plugin.zip",
+      "path": "https://raw.githubusercontent.com/Vitbupdk/Qsang_vbook/main/extensions/forum/voz/plugin.zip",
       "version": 1,
       "source": "https://voz.vn",
-      "icon": "https://raw.githubusercontent.com/qsang2025/Qsang_vbook/main/extensions/forum/voz/icon.png",
+      "icon": "https://raw.githubusercontent.com/Vitbupdk/Qsang_vbook/main/extensions/forum/voz/icon.png",
       "description": "Dien dan VOZ (voz.vn) — doc thread cong nghe, doi song mien phi, khong can dang nhap. Chi doc: bam thread mo thang reader, khong dang bai/like/tra loi. KHONG co tim kiem tu khoa: XenForo bat cookie CSRF (xf_csrf) ma runtime vBook khong doc duoc (da thu 3 cach ngay 20/11 deu HTTP 400) — hay duyet bang Trang chu / The loai. Muc dung /s/<slug>.<id>/, thread dung /t/<slug>.<id>/, phan trang bai trong thread dung /page-N.",
       "type": "forum",
       "locale": "vi_VN"
@@ -555,10 +555,10 @@
     {
       "name": "VnExpress",
       "author": "MuseAi",
-      "path": "https://raw.githubusercontent.com/qsang2025/Qsang_vbook/main/extensions/news/vnexpress/plugin.zip",
+      "path": "https://raw.githubusercontent.com/Vitbupdk/Qsang_vbook/main/extensions/news/vnexpress/plugin.zip",
       "version": 2,
       "source": "https://vnexpress.net",
-      "icon": "https://raw.githubusercontent.com/qsang2025/Qsang_vbook/main/extensions/news/vnexpress/icon.png",
+      "icon": "https://raw.githubusercontent.com/Vitbupdk/Qsang_vbook/main/extensions/news/vnexpress/icon.png",
       "description": "VnExpress (vnexpress.net) — đọc tin tức loại news: trang chủ theo chuyên mục, danh sách bài, tìm kiếm và đọc bài đầy đủ trong reader (nghe TTS được). Extension news đầu tiên của repo, build theo hợp đồng loại news (home/genre/search/article, không qua trang detail) khảo sát live 2026-11-20. Bài trả phí của VnExpress sẽ báo lỗi rõ ràng, không vượt paywall.",
       "type": "news",
       "locale": "vi_VN"
@@ -566,10 +566,10 @@
     {
       "name": "AkayTruyen",
       "author": "MuseAi",
-      "path": "https://raw.githubusercontent.com/qsang2025/Qsang_vbook/main/extensions/novel/akaytruyen/plugin.zip",
+      "path": "https://raw.githubusercontent.com/Vitbupdk/Qsang_vbook/main/extensions/novel/akaytruyen/plugin.zip",
       "version": 1,
       "source": "https://akaytruyen.com",
-      "icon": "https://raw.githubusercontent.com/qsang2025/Qsang_vbook/main/extensions/novel/akaytruyen/icon.png",
+      "icon": "https://raw.githubusercontent.com/Vitbupdk/Qsang_vbook/main/extensions/novel/akaytruyen/icon.png",
       "description": "AkayTruyen — đọc truyện chữ tiếng Việt trên akaytruyen.com (truyện sáng tác của AkayHau và các tác giả khác). Chương đọc đủ, không cần đăng nhập. Lưu ý: tìm kiếm của site chỉ trả kết quả khi gõ có dấu (vd \"con đường\", không phải \"con duong\"). Port từ AkayTruyen v3 của Ivan1hai (fork trên đĩa), viết lại hoàn toàn theo hợp đồng hiện tại — base dùng let/arrow function và fetch không pacing, chỉ tham khảo endpoint + selector.",
       "type": "novel",
       "locale": "vi_VN"
@@ -577,10 +577,10 @@
     {
       "name": "App Truyện Chữ",
       "author": "MuseAi",
-      "path": "https://raw.githubusercontent.com/qsang2025/Qsang_vbook/main/extensions/novel/apptruyenchu/plugin.zip",
+      "path": "https://raw.githubusercontent.com/Vitbupdk/Qsang_vbook/main/extensions/novel/apptruyenchu/plugin.zip",
       "version": 10,
       "source": "https://apptruyenchu.pro",
-      "icon": "https://raw.githubusercontent.com/qsang2025/Qsang_vbook/main/extensions/novel/apptruyenchu/icon.png",
+      "icon": "https://raw.githubusercontent.com/Vitbupdk/Qsang_vbook/main/extensions/novel/apptruyenchu/icon.png",
       "description": "App Truyện Chữ - Truyện Dịch & Truyện Convert. Next.js App Router. Code viết mới từ khảo sát site ngày 2026-11-06; chỉ tham khảo tên/nguồn công khai và icon của bản ivanzzz (Ivan1hai/ext), không dùng code mã hóa của bản đó.",
       "type": "novel",
       "locale": "vi_VN"
@@ -588,10 +588,10 @@
     {
       "name": "AzTruyen",
       "author": "MuseAi",
-      "path": "https://raw.githubusercontent.com/qsang2025/Qsang_vbook/main/extensions/novel/aztruyen/plugin.zip",
+      "path": "https://raw.githubusercontent.com/Vitbupdk/Qsang_vbook/main/extensions/novel/aztruyen/plugin.zip",
       "version": 2,
       "source": "https://aztruyen.top",
-      "icon": "https://raw.githubusercontent.com/qsang2025/Qsang_vbook/main/extensions/novel/aztruyen/icon.png",
+      "icon": "https://raw.githubusercontent.com/Vitbupdk/Qsang_vbook/main/extensions/novel/aztruyen/icon.png",
       "description": "AzTruyen — đọc truyện chữ tiếng Việt miễn phí trên aztruyen.top (fanfiction, ngôn tình, đam mỹ, truyện teen...). LƯU Ý: chức năng tìm kiếm của chính site hiện đang lỗi (mọi từ khóa đều trả về trang lỗi, đã kiểm chứng 2026-11-11) nên extension không có tìm kiếm; hãy duyệt bằng Trang chủ / Thể loại. Truyện rất dài có thể chỉ liệt kê 200 chương mới nhất trong mục lục (truyện 800 chương chỉ hiện 601–800).",
       "type": "novel",
       "locale": "vi_VN"
@@ -599,10 +599,10 @@
     {
       "name": "Bàn Long",
       "author": "MuseAi",
-      "path": "https://raw.githubusercontent.com/qsang2025/Qsang_vbook/main/extensions/novel/blhvip/plugin.zip",
+      "path": "https://raw.githubusercontent.com/Vitbupdk/Qsang_vbook/main/extensions/novel/blhvip/plugin.zip",
       "version": 1,
       "source": "https://blhvip.vn",
-      "icon": "https://raw.githubusercontent.com/qsang2025/Qsang_vbook/main/extensions/novel/blhvip/icon.png",
+      "icon": "https://raw.githubusercontent.com/Vitbupdk/Qsang_vbook/main/extensions/novel/blhvip/icon.png",
       "description": "Đọc truyện chữ tiếng Việt miễn phí trên blhvip.vn (Bàn Long) — đọc đủ chương, không cần đăng nhập. Port từ Darkrai9x banlong v8 (fork trên đĩa, src đọc được trong plugin.zip) — viết lại theo quy tắc nhà: var thay let, selFirst thay .first() truthy, pacing qua file rate-limit.js, detail trả genres/suggests, query tự nối vào URL (pacedFetch không truyền queries). Site SSR + API JSON riêng: mục lục qua API /v1/story/<slug>/chapter_list (50 chương/trang), chương trong #chapter-content .published-content, tìm kiếm API /v1/search (chạy cả có dấu và không dấu). Chương VIP (is_vip / .content-lock) chỉ báo lỗi tiếng Việt rõ ràng, không mở khóa — chưa gặp mẫu VIP live.",
       "type": "novel",
       "locale": "vi_VN"
@@ -610,10 +610,10 @@
     {
       "name": "Bqgoo",
       "author": "MuseAi",
-      "path": "https://raw.githubusercontent.com/qsang2025/Qsang_vbook/main/extensions/novel/bqgoo/plugin.zip",
+      "path": "https://raw.githubusercontent.com/Vitbupdk/Qsang_vbook/main/extensions/novel/bqgoo/plugin.zip",
       "version": 2,
       "source": "https://www.bqgooo.cc",
-      "icon": "https://raw.githubusercontent.com/qsang2025/Qsang_vbook/main/extensions/novel/bqgoo/icon.png",
+      "icon": "https://raw.githubusercontent.com/Vitbupdk/Qsang_vbook/main/extensions/novel/bqgoo/icon.png",
       "description": "Bqgoo (bqgooo.cc) — truyện chữ giản thể miễn phí qua API JSON riêng (apibi.cc): huyền huyễn, võ hiệp, đô thị, lịch sử, võng du, khoa huyễn, nữ sinh, hoàn bản. Chương đọc miễn phí toàn văn, không khóa VIP; mục lục 7.854 chương với 夫人她马甲又轰动全城了. Site đã đổi domain bqgoo.cc → bqgooo.cc (domain cũ chuyển hướng 301).",
       "type": "novel",
       "locale": "zh_CN"
@@ -621,10 +621,10 @@
     {
       "name": "DocLN",
       "author": "MuseAi",
-      "path": "https://raw.githubusercontent.com/qsang2025/Qsang_vbook/main/extensions/novel/docln/plugin.zip",
+      "path": "https://raw.githubusercontent.com/Vitbupdk/Qsang_vbook/main/extensions/novel/docln/plugin.zip",
       "version": 1,
       "source": "https://docln.sbs",
-      "icon": "https://raw.githubusercontent.com/qsang2025/Qsang_vbook/main/extensions/novel/docln/icon.png",
+      "icon": "https://raw.githubusercontent.com/Vitbupdk/Qsang_vbook/main/extensions/novel/docln/icon.png",
       "description": "Doc truyen Light Novel tieng Viet tren docln.sbs (Cong Light Novel, he Hako) — doc du, khong can dang nhap. Build moi tu khao sat site (base Darkrai9x hako v13 va Ivan1hai DocLN v1 deu ma hoa, chi dung metadata tham khao); chuong giai ma xor_shuffle tu JS cong khai cua site. The loai doc live tu bo loc /danh-sach (60 the loai).",
       "type": "novel",
       "locale": "vi_VN"
@@ -632,10 +632,10 @@
     {
       "name": "DocTruyen14",
       "author": "MuseAi",
-      "path": "https://raw.githubusercontent.com/qsang2025/Qsang_vbook/main/extensions/novel/doctruyen14/plugin.zip",
+      "path": "https://raw.githubusercontent.com/Vitbupdk/Qsang_vbook/main/extensions/novel/doctruyen14/plugin.zip",
       "version": 1,
       "source": "https://doctruyen14.biz",
-      "icon": "https://raw.githubusercontent.com/qsang2025/Qsang_vbook/main/extensions/novel/doctruyen14/icon.png",
+      "icon": "https://raw.githubusercontent.com/Vitbupdk/Qsang_vbook/main/extensions/novel/doctruyen14/icon.png",
       "description": "DocTruyen14 — đọc truyện ngắn tiếng Việt online miễn phí trên doctruyen14.biz. NGUỒN 18+ (nsfw): truyện sex người lớn, truyện ma, truyện teen, tình cảm, truyện cười, truyện gay, truyện les. Truyện ngắn một kỳ, đọc trọn trong một trang, không cần đăng nhập, không khóa VIP. Viết mới hoàn toàn từ khảo sát site (base longvuu v4 mã hoá, không dùng được).",
       "type": "novel",
       "locale": "vi_VN",
@@ -644,10 +644,10 @@
     {
       "name": "FanMTL",
       "author": "MuseAi",
-      "path": "https://raw.githubusercontent.com/qsang2025/Qsang_vbook/main/extensions/novel/fanmtl/plugin.zip",
+      "path": "https://raw.githubusercontent.com/Vitbupdk/Qsang_vbook/main/extensions/novel/fanmtl/plugin.zip",
       "version": 1,
       "source": "https://www.fanmtl.com",
-      "icon": "https://raw.githubusercontent.com/qsang2025/Qsang_vbook/main/extensions/novel/fanmtl/icon.png",
+      "icon": "https://raw.githubusercontent.com/Vitbupdk/Qsang_vbook/main/extensions/novel/fanmtl/icon.png",
       "description": "FanMTL — truyện fan-fiction & web novel tiếng Anh đọc miễn phí trên fanmtl.com, không cần đăng nhập, không khóa VIP. Viết mới hoàn toàn từ khảo sát site (base Ivan1hai v1 mã hoá, không dùng được). Thể loại smut/ecchi/lolicon đã lọc khỏi danh sách thể loại. Nguồn gắn cờ 18+.",
       "type": "novel",
       "locale": "en_US",
@@ -656,10 +656,10 @@
     {
       "name": "iSach",
       "author": "MuseAi",
-      "path": "https://raw.githubusercontent.com/qsang2025/Qsang_vbook/main/extensions/novel/isach/plugin.zip",
+      "path": "https://raw.githubusercontent.com/Vitbupdk/Qsang_vbook/main/extensions/novel/isach/plugin.zip",
       "version": 1,
       "source": "https://isach.info",
-      "icon": "https://raw.githubusercontent.com/qsang2025/Qsang_vbook/main/extensions/novel/isach/icon.png",
+      "icon": "https://raw.githubusercontent.com/Vitbupdk/Qsang_vbook/main/extensions/novel/isach/icon.png",
       "description": "iSach — đọc sách tiếng Việt online miễn phí trên isach.info (Thư Viện Online). Chương đọc đủ, không cần đăng nhập. Bản tải ePub/mobi/PDF trên web cần đăng nhập và tốn gạo nên app không mở được. Port từ iSach v3 của Darkrai9x (fork trên đĩa, đọc được, không mã hoá), viết lại hoàn toàn theo hợp đồng hiện tại; base cũ tìm mục lục bằng chuỗi có ngoặc kép trong khi site dùng nháy đơn nên luôn rơi về fallback.",
       "type": "novel",
       "locale": "vi_VN"
@@ -667,10 +667,10 @@
     {
       "name": "Kakuyomu",
       "author": "MuseAi",
-      "path": "https://raw.githubusercontent.com/qsang2025/Qsang_vbook/main/extensions/novel/kakuyomu/plugin.zip",
+      "path": "https://raw.githubusercontent.com/Vitbupdk/Qsang_vbook/main/extensions/novel/kakuyomu/plugin.zip",
       "version": 1,
       "source": "https://kakuyomu.jp",
-      "icon": "https://raw.githubusercontent.com/qsang2025/Qsang_vbook/main/extensions/novel/kakuyomu/icon.png",
+      "icon": "https://raw.githubusercontent.com/Vitbupdk/Qsang_vbook/main/extensions/novel/kakuyomu/icon.png",
       "description": "カクヨム (kakuyomu.jp) — tiểu thuyết tiếng Nhật: bảng xếp hạng, thể loại, tìm kiếm. Nội dung đọc ẩn danh, không cần đăng nhập. Viết lại từ __NEXT_DATA__ vì site đã đổi giao diện (base khoa301020 v1, ref: khoa301020).",
       "type": "novel",
       "locale": "ja_JP"
@@ -678,10 +678,10 @@
     {
       "name": "Kho Truyện Chữ",
       "author": "MuseAi",
-      "path": "https://raw.githubusercontent.com/qsang2025/Qsang_vbook/main/extensions/novel/khotruyenchu/plugin.zip",
+      "path": "https://raw.githubusercontent.com/Vitbupdk/Qsang_vbook/main/extensions/novel/khotruyenchu/plugin.zip",
       "version": 1,
       "source": "https://khotruyenchu.fun",
-      "icon": "https://raw.githubusercontent.com/qsang2025/Qsang_vbook/main/extensions/novel/khotruyenchu/icon.png",
+      "icon": "https://raw.githubusercontent.com/Vitbupdk/Qsang_vbook/main/extensions/novel/khotruyenchu/icon.png",
       "description": "Kho Truyện Chữ (khotruyenchu.fun, Tàng Kinh Các) — truyện chữ tiên hiệp, huyền huyễn, đô thị tiếng Việt, đọc miễn phí không cần tài khoản. Mục lục phân trang 50 chương/trang. Lưu ý: một dải chương giữa của một số truyện (vd. Trận Vấn Trường Sinh, trang mục lục 10–22) web gốc để trống nội dung — chap.js báo lỗi tiếng Việt rõ ràng cho các chương đó thay vì trả rỗng.",
       "type": "novel",
       "locale": "vi_VN"
@@ -689,10 +689,10 @@
     {
       "name": "Kỳ Huyễn",
       "author": "MuseAi",
-      "path": "https://raw.githubusercontent.com/qsang2025/Qsang_vbook/main/extensions/novel/kyhuyen/plugin.zip",
+      "path": "https://raw.githubusercontent.com/Vitbupdk/Qsang_vbook/main/extensions/novel/kyhuyen/plugin.zip",
       "version": 2,
       "source": "https://kyhuyen.com",
-      "icon": "https://raw.githubusercontent.com/qsang2025/Qsang_vbook/main/extensions/novel/kyhuyen/icon.png",
+      "icon": "https://raw.githubusercontent.com/Vitbupdk/Qsang_vbook/main/extensions/novel/kyhuyen/icon.png",
       "description": "Kỳ Huyễn — đọc truyện chữ tiếng Việt trên kyhuyen.com (truyện convert, truyện dịch, sáng tác). Tìm kiếm qua /tim-kiem?q=, 24 truyện/trang, mục lục đầy đủ trên trang chi tiết (chia tab 200 chương), chương đọc đủ không login/VIP. Port từ base kychi_kyhuyen của kychitoge/vbook-ext (ref: kychi), viết lại theo chuẩn nhà Qsang_vbook, selector kiểm chứng live 2026-11-18.",
       "type": "novel",
       "locale": "vi_VN"
@@ -700,10 +700,10 @@
     {
       "name": "La Cà Truyện",
       "author": "MuseAi",
-      "path": "https://raw.githubusercontent.com/qsang2025/Qsang_vbook/main/extensions/novel/lacatruyen/plugin.zip",
+      "path": "https://raw.githubusercontent.com/Vitbupdk/Qsang_vbook/main/extensions/novel/lacatruyen/plugin.zip",
       "version": 8,
       "source": "https://lacatruyen.site",
-      "icon": "https://raw.githubusercontent.com/qsang2025/Qsang_vbook/main/extensions/novel/lacatruyen/icon.png",
+      "icon": "https://raw.githubusercontent.com/Vitbupdk/Qsang_vbook/main/extensions/novel/lacatruyen/icon.png",
       "description": "Đọc truyện chữ trên La Cà Truyện (lacatruyen.site). Hỗ trợ giải mã mục lục và chương tự động; có thể cấu hình TOKEN hoặc đăng nhập trình duyệt vBook để đọc đầy đủ các chương yêu cầu đăng nhập (ref: QuocBao, ivanzzz).",
       "type": "novel",
       "locale": "vi_VN"
@@ -711,10 +711,10 @@
     {
       "name": "LilyHub",
       "author": "MuseAi",
-      "path": "https://raw.githubusercontent.com/qsang2025/Qsang_vbook/main/extensions/novel/lilyhub/plugin.zip",
+      "path": "https://raw.githubusercontent.com/Vitbupdk/Qsang_vbook/main/extensions/novel/lilyhub/plugin.zip",
       "version": 1,
       "source": "https://www.lilyhub.top",
-      "icon": "https://raw.githubusercontent.com/qsang2025/Qsang_vbook/main/extensions/novel/lilyhub/icon.png",
+      "icon": "https://raw.githubusercontent.com/Vitbupdk/Qsang_vbook/main/extensions/novel/lilyhub/icon.png",
       "description": "Đọc truyện Bách Hợp / GL / ABO miễn phí trên lilyhub.top (LilyHub) — đọc đủ chương, không cần đăng nhập. Port từ alexsonxxx alex_lilyhub v3 (fork trên đĩa, src đọc được) — viết lại theo quy tắc nhà: config.js dùng chung (API host thử db.lilyhub.top trước rồi fallback supabase.co trực tiếp, đúng thứ tự như client web của site; khóa publishable công khai của Supabase), pacing qua file rate-limit.js, next token \"\" thay cho null, detail trả đủ url/type/format/suggests, chap trả kèm tiêu đề chương; bỏ page.js (mục lục đủ 1 lần qua API, limit=2000). Site là React SPA, dữ liệu qua API PostgREST Supabase; nội dung chương là file .txt trên media.lilyhub.top. Lưu ý: từ VM (IP datacenter) cả 2 API host đều treo ở bước TLS (0 byte, timeout) — chỉ test trên máy thật mới kết luận được.",
       "type": "novel",
       "locale": "vi_VN"
@@ -722,10 +722,10 @@
     {
       "name": "MattReading",
       "author": "MuseAi",
-      "path": "https://raw.githubusercontent.com/qsang2025/Qsang_vbook/main/extensions/novel/mattreading/plugin.zip",
+      "path": "https://raw.githubusercontent.com/Vitbupdk/Qsang_vbook/main/extensions/novel/mattreading/plugin.zip",
       "version": 1,
       "source": "https://mattreadingtranslations.com",
-      "icon": "https://raw.githubusercontent.com/qsang2025/Qsang_vbook/main/extensions/novel/mattreading/icon.png",
+      "icon": "https://raw.githubusercontent.com/Vitbupdk/Qsang_vbook/main/extensions/novel/mattreading/icon.png",
       "description": "MattReading — mattreadingtranslations.com: truyện dịch tiếng Anh đọc miễn phí, không cần đăng nhập: 8 truyện (Tyrant of a Defense Game 885 chương, Slit-Eyed, S-Classes...), tìm kiếm, mục lục đầy đủ, chương đọc đủ. Viết mới từ khảo sát trực tiếp (base Ivan1hai v4 đã mã hoá, không dùng được).",
       "type": "novel",
       "locale": "en_US"
@@ -733,10 +733,10 @@
     {
       "name": "Mê Đọc Truyện",
       "author": "MuseAi",
-      "path": "https://raw.githubusercontent.com/qsang2025/Qsang_vbook/main/extensions/novel/medoctruyen/plugin.zip",
+      "path": "https://raw.githubusercontent.com/Vitbupdk/Qsang_vbook/main/extensions/novel/medoctruyen/plugin.zip",
       "version": 1,
       "source": "https://medoctruyen.vn",
-      "icon": "https://raw.githubusercontent.com/qsang2025/Qsang_vbook/main/extensions/novel/medoctruyen/icon.png",
+      "icon": "https://raw.githubusercontent.com/Vitbupdk/Qsang_vbook/main/extensions/novel/medoctruyen/icon.png",
       "description": "Mê Đọc Truyện — đọc truyện chữ tiếng Việt trên medoctruyen.vn (tiên hiệp, huyền huyễn, đô thị...). Tìm kiếm qua /browse?q=, 10 truyện/trang, mục lục 24 chương/trang. Chương chỉ đọc được bản xem trước khi chưa đăng nhập (site khóa nội dung đầy đủ sau cổng đăng nhập); có thể dán cookie phiên của bạn vào cấu hình COOKIE để đọc đủ chương (chưa kiểm chứng). Port mới từ khảo sát site (2 base fork Ivan1hai v5 và kychi v1 đều mã hóa, không dùng được làm code).",
       "type": "novel",
       "locale": "vi_VN"
@@ -744,21 +744,21 @@
     {
       "name": "Mê Đọc Truyện Chữ",
       "author": "MuseAi",
-      "path": "https://raw.githubusercontent.com/qsang2025/Qsang_vbook/main/extensions/novel/medoctruyenchu/plugin.zip",
-      "version": 2,
+      "path": "https://raw.githubusercontent.com/Vitbupdk/Qsang_vbook/main/extensions/novel/medoctruyenchu/plugin.zip",
+      "version": 4,
       "source": "https://medoctruyenchu.net",
-      "icon": "https://raw.githubusercontent.com/qsang2025/Qsang_vbook/main/extensions/novel/medoctruyenchu/icon.png",
-      "description": "Đọc truyện chữ tiếng Việt miễn phí trên medoctruyenchu.net (Mê Đọc Truyện Chữ) — đọc đủ chương, không cần đăng nhập. Port từ Darkrai9x medoctruyenchu v3 (fork trên đĩa, src đọc được trong plugin.zip) nhưng base cũ đã chết hẳn (site đổi sang Laravel) nên viết mới hoàn toàn theo quy tắc nhà: mục lục phân trang 50 chương/trang (?page=N, có page.js), chương trong .chapter-content, tìm kiếm qua POST /ajax/search-story (cần CSRF token; POST này treo từ VM, chỉ kiểm chứng được trên máy thật). Nội dung chương thật + đủ (ch.1 Ta Có Một Toà Đạo Quan 122 đoạn / 14.057 ký tự; ch.177 cuối 422 đoạn / 61.058 ký tự). Site riêng, khác medoctruyen.vn (#23).",
+      "icon": "https://raw.githubusercontent.com/Vitbupdk/Qsang_vbook/main/extensions/novel/medoctruyenchu/icon.png",
+      "description": "Đọc truyện chữ tiếng Việt miễn phí trên medoctruyenchu.net (Mê Đọc Truyện Chữ) — đọc đủ chương, không cần đăng nhập. Port từ Darkrai9x medoctruyenchu v3 (fork trên đĩa, src đọc được trong plugin.zip) nhưng base cũ đã chết hẳn (site đổi sang Laravel) nên viết mới hoàn toàn theo quy tắc nhà: mục lục phân trang 50 chương/trang (?page=N, có page.js), chương trong .chapter-content, tìm kiếm qua POST /ajax/search-story (cần CSRF token + cookie cùng phiên; 419 do lệch phiên đã sửa ở task 297, kiểm chứng cuối trên máy thật). Nội dung chương thật + đủ (ch.1 Ta Có Một Toà Đạo Quan 122 đoạn / 14.057 ký tự; ch.177 cuối 422 đoạn / 61.058 ký tự). Site riêng, khác medoctruyen.vn (#23).",
       "type": "novel",
       "locale": "vi_VN"
     },
     {
       "name": "Mê Truyện Chữ",
       "author": "MuseAi",
-      "path": "https://raw.githubusercontent.com/qsang2025/Qsang_vbook/main/extensions/novel/metruyenchu/plugin.zip",
+      "path": "https://raw.githubusercontent.com/Vitbupdk/Qsang_vbook/main/extensions/novel/metruyenchu/plugin.zip",
       "version": 8,
       "source": "https://metruyenchu.com.vn",
-      "icon": "https://raw.githubusercontent.com/qsang2025/Qsang_vbook/main/extensions/novel/metruyenchu/icon.png",
+      "icon": "https://raw.githubusercontent.com/Vitbupdk/Qsang_vbook/main/extensions/novel/metruyenchu/icon.png",
       "description": "Mê Truyện Chữ VN — truyện chữ tiếng Việt miễn phí, kho convert & dịch lớn: Tiên Hiệp, Huyền Huyễn, Đô Thị, Dị Giới, Võng Du... Cập nhật liên tục.",
       "type": "novel",
       "locale": "vi_VN"
@@ -766,10 +766,10 @@
     {
       "name": "Mê Truyện Chữ Org",
       "author": "MuseAi",
-      "path": "https://raw.githubusercontent.com/qsang2025/Qsang_vbook/main/extensions/novel/metruyenchu-org/plugin.zip",
+      "path": "https://raw.githubusercontent.com/Vitbupdk/Qsang_vbook/main/extensions/novel/metruyenchu-org/plugin.zip",
       "version": 3,
       "source": "https://metruyenchu.org",
-      "icon": "https://raw.githubusercontent.com/qsang2025/Qsang_vbook/main/extensions/novel/metruyenchu-org/icon.png",
+      "icon": "https://raw.githubusercontent.com/Vitbupdk/Qsang_vbook/main/extensions/novel/metruyenchu-org/icon.png",
       "description": "Mê Truyện Chữ Org — đọc truyện chữ tiếng Việt miễn phí trên metruyenchu.org (site độc lập với metruyenchu.com.vn: backend Laravel, kho truyện riêng): Tiên Hiệp, Xuyên Không, Điền Văn, Ngôn Tình... Tìm kiếm, chi tiết, mục lục và nội dung chương lấy từ HTML tĩnh.",
       "type": "novel",
       "locale": "vi_VN"
@@ -777,10 +777,10 @@
     {
       "name": "Mê Truyện Hot VN",
       "author": "MuseAi",
-      "path": "https://raw.githubusercontent.com/qsang2025/Qsang_vbook/main/extensions/novel/metruyenhotvn/plugin.zip",
+      "path": "https://raw.githubusercontent.com/Vitbupdk/Qsang_vbook/main/extensions/novel/metruyenhotvn/plugin.zip",
       "version": 3,
       "source": "https://metruyenhotvn.com",
-      "icon": "https://raw.githubusercontent.com/qsang2025/Qsang_vbook/main/extensions/novel/metruyenhotvn/icon.png",
+      "icon": "https://raw.githubusercontent.com/Vitbupdk/Qsang_vbook/main/extensions/novel/metruyenhotvn/icon.png",
       "description": "Mê Truyện Hot VN — đọc truyện chữ tiếng Việt miễn phí trên metruyenhotvn.com (tên cũ metruyenhot.vn): Tiên Hiệp, Huyền Huyễn, Ngôn Tình, Đam Mỹ, Đô Thị... Tìm kiếm qua API gợi ý /ajax/suggest-story, mục lục đầy đủ qua API /ajax/list-chapter, nội dung chương toàn văn.",
       "type": "novel",
       "locale": "vi_VN"
@@ -788,10 +788,10 @@
     {
       "name": "Mê Truyện Sáng Tác",
       "author": "MuseAi",
-      "path": "https://raw.githubusercontent.com/qsang2025/Qsang_vbook/main/extensions/novel/metruyensangtac/plugin.zip",
+      "path": "https://raw.githubusercontent.com/Vitbupdk/Qsang_vbook/main/extensions/novel/metruyensangtac/plugin.zip",
       "version": 1,
       "source": "https://metruyensangtac.vn",
-      "icon": "https://raw.githubusercontent.com/qsang2025/Qsang_vbook/main/extensions/novel/metruyensangtac/icon.png",
+      "icon": "https://raw.githubusercontent.com/Vitbupdk/Qsang_vbook/main/extensions/novel/metruyensangtac/icon.png",
       "description": "Truyện chữ tiếng Việt trên metruyensangtac.vn (Mê Truyện Sáng Tác) — mỗi truyện có một số chương đầu đọc miễn phí đầy đủ, không cần đăng nhập; các chương sau bị khóa (500 Gold/chương trên web) — extension báo rõ chương khóa, không mở khóa, không hiện bản xem trước làm nội dung. Danh sách và mục lục qua API POST của site; tìm kiếm qua API gợi ý. Port từ MeoU v6 (đọc được, không mã hoá), viết lại hoàn toàn theo hợp đồng hiện tại.",
       "type": "novel",
       "locale": "vi_VN"
@@ -799,22 +799,33 @@
     {
       "name": "MongTruyen",
       "author": "MuseAi",
-      "path": "https://raw.githubusercontent.com/qsang2025/Qsang_vbook/main/extensions/novel/mongtruyen/plugin.zip",
+      "path": "https://raw.githubusercontent.com/Vitbupdk/Qsang_vbook/main/extensions/novel/mongtruyen/plugin.zip",
       "version": 1,
       "source": "https://mongtruyen.com",
-      "icon": "https://raw.githubusercontent.com/qsang2025/Qsang_vbook/main/extensions/novel/mongtruyen/icon.png",
+      "icon": "https://raw.githubusercontent.com/Vitbupdk/Qsang_vbook/main/extensions/novel/mongtruyen/icon.png",
       "description": "Mộng Truyện - Đọc truyện ngôn tình miễn phí (ref: hieu45666 MongTruyen v2). Site có nội dung 18+ và chương VIP — chương VIP không mở khóa.",
       "type": "novel",
       "locale": "vi_VN",
       "nsfw": true
     },
     {
+      "name": "Mọt Truyện",
+      "author": "MuseAi",
+      "path": "https://raw.githubusercontent.com/Vitbupdk/Qsang_vbook/main/extensions/novel/mottruyen/plugin.zip",
+      "version": 1,
+      "source": "https://mottruyen.app",
+      "icon": "https://raw.githubusercontent.com/Vitbupdk/Qsang_vbook/main/extensions/novel/mottruyen/icon.png",
+      "description": "Mọt Truyện (mottruyen.app) — truyện chữ tiếng Việt qua API chính thức (api.mottruyen.app), hỗ trợ trang chủ, thể loại, tìm kiếm, chi tiết, phân trang mục lục và đọc chương miễn phí; phòng thủ chương khóa/trả phí và pacing chống rate-limit.",
+      "type": "novel",
+      "locale": "vi_VN"
+    },
+    {
       "name": "Novel Next",
       "author": "MuseAi",
-      "path": "https://raw.githubusercontent.com/qsang2025/Qsang_vbook/main/extensions/novel/novelnext/plugin.zip",
+      "path": "https://raw.githubusercontent.com/Vitbupdk/Qsang_vbook/main/extensions/novel/novelnext/plugin.zip",
       "version": 1,
       "source": "https://novelnext.me",
-      "icon": "https://raw.githubusercontent.com/qsang2025/Qsang_vbook/main/extensions/novel/novelnext/icon.png",
+      "icon": "https://raw.githubusercontent.com/Vitbupdk/Qsang_vbook/main/extensions/novel/novelnext/icon.png",
       "description": "Novel Next — novelnext.me: truyện dịch tiếng Anh đọc miễn phí, không cần đăng nhập: 8.091 truyện, tìm kiếm qua API, mục lục đầy đủ, chương đọc đủ. Viết mới từ khảo sát trực tiếp (2 base Ivan1hai v2 + duongden v6 đều đã mã hoá, không dùng được). Lưu ý: site có thể loại Adult (đã lọc khỏi danh sách thể loại) và thỉnh thoảng giới hạn request 429.",
       "type": "novel",
       "locale": "en_US",
@@ -823,10 +834,10 @@
     {
       "name": "NovelPhoenix",
       "author": "MuseAi",
-      "path": "https://raw.githubusercontent.com/qsang2025/Qsang_vbook/main/extensions/novel/novelphoenix/plugin.zip",
+      "path": "https://raw.githubusercontent.com/Vitbupdk/Qsang_vbook/main/extensions/novel/novelphoenix/plugin.zip",
       "version": 1,
       "source": "https://novelphoenix.net",
-      "icon": "https://raw.githubusercontent.com/qsang2025/Qsang_vbook/main/extensions/novel/novelphoenix/icon.png",
+      "icon": "https://raw.githubusercontent.com/Vitbupdk/Qsang_vbook/main/extensions/novel/novelphoenix/icon.png",
       "description": "NovelPhoenix — web novel & light novel tiếng Anh đọc miễn phí trên novelphoenix.net, không cần đăng nhập, không khóa VIP. Viết mới hoàn toàn từ khảo sát site (registry-only, không có base). Thể loại Mature/Ecchi/Adult/Smut/Hentai đã lọc khỏi danh sách thể loại. Nguồn gắn cờ 18+.",
       "type": "novel",
       "locale": "en_US",
@@ -835,10 +846,10 @@
     {
       "name": "QuyKhu",
       "author": "MuseAi",
-      "path": "https://raw.githubusercontent.com/qsang2025/Qsang_vbook/main/extensions/novel/quykhu/plugin.zip",
+      "path": "https://raw.githubusercontent.com/Vitbupdk/Qsang_vbook/main/extensions/novel/quykhu/plugin.zip",
       "version": 1,
       "source": "https://quykhu.com",
-      "icon": "https://raw.githubusercontent.com/qsang2025/Qsang_vbook/main/extensions/novel/quykhu/icon.png",
+      "icon": "https://raw.githubusercontent.com/Vitbupdk/Qsang_vbook/main/extensions/novel/quykhu/icon.png",
       "description": "QuyKhu (quykhu.com) — đọc truyện chữ tiếng Việt, nổi bật Truyện Voz: truyện ma, tâm linh, tự truyện. Port từ Vozer v6 của mizhm (ref: mizhm).",
       "type": "novel",
       "locale": "vi_VN"
@@ -846,10 +857,10 @@
     {
       "name": "ReaderNovel",
       "author": "MuseAi",
-      "path": "https://raw.githubusercontent.com/qsang2025/Qsang_vbook/main/extensions/novel/readernovel/plugin.zip",
+      "path": "https://raw.githubusercontent.com/Vitbupdk/Qsang_vbook/main/extensions/novel/readernovel/plugin.zip",
       "version": 1,
       "source": "https://www.readernovel.net",
-      "icon": "https://raw.githubusercontent.com/qsang2025/Qsang_vbook/main/extensions/novel/readernovel/icon.png",
+      "icon": "https://raw.githubusercontent.com/Vitbupdk/Qsang_vbook/main/extensions/novel/readernovel/icon.png",
       "description": "ReaderNovel — light novel tiếng Anh đọc miễn phí trên readernovel.net, không cần đăng nhập, không khóa VIP. Viết lại gần như toàn bộ từ khảo sát site (base Evamirion v1 tối giản, chap.js gốc sai cú pháp). Thể loại Adult/Ecchi/Erotic/Lolicon/Mature/Smut đã lọc khỏi danh sách thể loại. Nguồn gắn cờ 18+.",
       "type": "novel",
       "locale": "en_US",
@@ -858,10 +869,10 @@
     {
       "name": "Sách Hay Online",
       "author": "MuseAi",
-      "path": "https://raw.githubusercontent.com/qsang2025/Qsang_vbook/main/extensions/novel/sachhayonline/plugin.zip",
+      "path": "https://raw.githubusercontent.com/Vitbupdk/Qsang_vbook/main/extensions/novel/sachhayonline/plugin.zip",
       "version": 1,
       "source": "https://www.sachhayonline.com",
-      "icon": "https://raw.githubusercontent.com/qsang2025/Qsang_vbook/main/extensions/novel/sachhayonline/icon.png",
+      "icon": "https://raw.githubusercontent.com/Vitbupdk/Qsang_vbook/main/extensions/novel/sachhayonline/icon.png",
       "description": "Sách Hay Online — đọc sách tiếng Việt online miễn phí trên sachhayonline.com (Thư Viện Sách Online). Chương đọc đủ, không cần đăng nhập. Site không có chức năng tìm kiếm (mọi endpoint tìm kiếm đều 404, không có form tìm kiếm) nên extension không có tìm kiếm; bản tải ePub/mobi/PDF không đưa vào app. Port từ sachhayonline v2 của lethituyen (fork trên đĩa, đọc được, không mã hoá), viết lại hoàn toàn theo hợp đồng hiện tại.",
       "type": "novel",
       "locale": "vi_VN"
@@ -869,10 +880,10 @@
     {
       "name": "Sáng Tác Việt APP",
       "author": "MuseAi",
-      "path": "https://raw.githubusercontent.com/qsang2025/Qsang_vbook/main/extensions/novel/sangtacvietapp/plugin.zip",
+      "path": "https://raw.githubusercontent.com/Vitbupdk/Qsang_vbook/main/extensions/novel/sangtacvietapp/plugin.zip",
       "version": 7,
       "source": "https://sangtacviet.app",
-      "icon": "https://raw.githubusercontent.com/qsang2025/Qsang_vbook/main/extensions/novel/sangtacvietapp/icon.png",
+      "icon": "https://raw.githubusercontent.com/Vitbupdk/Qsang_vbook/main/extensions/novel/sangtacvietapp/icon.png",
       "description": "Sáng Tác Việt APP — nguồn gộp duy nhất (gộp SangtacvietApp v5 + Sáng Tác Việt v10, P3 2026-11-10): JSON-first + HTML fallback, smart key caching, direct-read fallback; đọc truyện dịch máy / convert từ Qidian, Fanqie, 69shu, uukanshu...",
       "type": "novel",
       "locale": "vi_VN"
@@ -880,10 +891,10 @@
     {
       "name": "Si Truyện CV",
       "author": "MuseAi",
-      "path": "https://raw.githubusercontent.com/qsang2025/Qsang_vbook/main/extensions/novel/sitruyencv/plugin.zip",
+      "path": "https://raw.githubusercontent.com/Vitbupdk/Qsang_vbook/main/extensions/novel/sitruyencv/plugin.zip",
       "version": 1,
       "source": "https://sitruyencv.com",
-      "icon": "https://raw.githubusercontent.com/qsang2025/Qsang_vbook/main/extensions/novel/sitruyencv/icon.png",
+      "icon": "https://raw.githubusercontent.com/Vitbupdk/Qsang_vbook/main/extensions/novel/sitruyencv/icon.png",
       "description": "Si Truyện CV — đọc truyện chữ tiếng Việt (Convert + Dịch) trên sitruyencv.com. Chương thường đọc đủ, không cần đăng nhập; chương VIP (từ chương vip_from_chapter) cần đăng nhập/mua trên site. Lưu ý: tìm kiếm chỉ có dấu (gõ không dấu không ra kết quả). Port từ Si Truyện CV v3 của Klein (fork trên đĩa, đọc được, không mã hoá), viết lại hoàn toàn theo hợp đồng hiện tại.",
       "type": "novel",
       "locale": "vi_VN"
@@ -891,10 +902,10 @@
     {
       "name": "SS Truyện",
       "author": "MuseAi",
-      "path": "https://raw.githubusercontent.com/qsang2025/Qsang_vbook/main/extensions/novel/sstruyen/plugin.zip",
+      "path": "https://raw.githubusercontent.com/Vitbupdk/Qsang_vbook/main/extensions/novel/sstruyen/plugin.zip",
       "version": 4,
       "source": "https://sstruyen.net",
-      "icon": "https://raw.githubusercontent.com/qsang2025/Qsang_vbook/main/extensions/novel/sstruyen/icon.png",
+      "icon": "https://raw.githubusercontent.com/Vitbupdk/Qsang_vbook/main/extensions/novel/sstruyen/icon.png",
       "description": "SS Truyện — đọc truyện chữ tiếng Việt online miễn phí: Ngôn Tình, Xuyên Không, Trọng Sinh, Cổ Đại, Huyền Huyễn, Đô Thị... Tìm kiếm, chi tiết, mục lục phân trang và nội dung chương lấy từ HTML tĩnh của sstruyen.net.",
       "type": "novel",
       "locale": "vi_VN"
@@ -902,10 +913,10 @@
     {
       "name": "Storya",
       "author": "MuseAi",
-      "path": "https://raw.githubusercontent.com/qsang2025/Qsang_vbook/main/extensions/novel/storya/plugin.zip",
+      "path": "https://raw.githubusercontent.com/Vitbupdk/Qsang_vbook/main/extensions/novel/storya/plugin.zip",
       "version": 1,
       "source": "https://storya.click",
-      "icon": "https://raw.githubusercontent.com/qsang2025/Qsang_vbook/main/extensions/novel/storya/icon.png",
+      "icon": "https://raw.githubusercontent.com/Vitbupdk/Qsang_vbook/main/extensions/novel/storya/icon.png",
       "description": "Đọc truyện chữ online miễn phí trên storya.click — đọc đủ chương, không cần đăng nhập. Port từ MeoU storya v7 (fork trên đĩa, src đọc được; base Klein storya v2 dùng API /api/v1 đã chết — trả 404, bỏ). Tìm kiếm chỉ trả kết quả khi gõ có dấu (site tự xử lý vậy). Thể loại đọc live từ /vi/genres (94 thể loại).",
       "type": "novel",
       "locale": "vi_VN"
@@ -913,10 +924,10 @@
     {
       "name": "TacGiaViet",
       "author": "MuseAi",
-      "path": "https://raw.githubusercontent.com/qsang2025/Qsang_vbook/main/extensions/novel/tacgiaviet/plugin.zip",
+      "path": "https://raw.githubusercontent.com/Vitbupdk/Qsang_vbook/main/extensions/novel/tacgiaviet/plugin.zip",
       "version": 1,
       "source": "https://tacgiaviet.com",
-      "icon": "https://raw.githubusercontent.com/qsang2025/Qsang_vbook/main/extensions/novel/tacgiaviet/icon.png",
+      "icon": "https://raw.githubusercontent.com/Vitbupdk/Qsang_vbook/main/extensions/novel/tacgiaviet/icon.png",
       "description": "Tác Giả Việt - Đọc truyện tác giả Việt sáng tác, miễn phí (ref: TamChau tacgiaviet v5)",
       "type": "novel",
       "locale": "vi_VN"
@@ -924,10 +935,10 @@
     {
       "name": "Tang Thu Vien",
       "author": "MuseAi",
-      "path": "https://raw.githubusercontent.com/qsang2025/Qsang_vbook/main/extensions/novel/tangthuvien/plugin.zip",
+      "path": "https://raw.githubusercontent.com/Vitbupdk/Qsang_vbook/main/extensions/novel/tangthuvien/plugin.zip",
       "version": 1,
       "source": "https://tangthuvien.org",
-      "icon": "https://raw.githubusercontent.com/qsang2025/Qsang_vbook/main/extensions/novel/tangthuvien/icon.png",
+      "icon": "https://raw.githubusercontent.com/Vitbupdk/Qsang_vbook/main/extensions/novel/tangthuvien/icon.png",
       "description": "Đọc truyện chữ tiên hiệp miễn phí trên Tàng Thư Viện (tangthuvien.org). Nội dung chương đầy đủ, không cần đăng nhập. Cổng đọc: tangthuvien.org — tangthuvien.vn không dùng được (DNS sinkhole). Port mới từ khảo sát site (base alexsonxxx tangthuvien v1 đã mã hoá src, không dùng được code).",
       "type": "novel",
       "locale": "vi_VN"
@@ -935,10 +946,10 @@
     {
       "name": "TiemtruyenchuVIP",
       "author": "MuseAi",
-      "path": "https://raw.githubusercontent.com/qsang2025/Qsang_vbook/main/extensions/novel/tiemtruyenchu_vip/plugin.zip",
+      "path": "https://raw.githubusercontent.com/Vitbupdk/Qsang_vbook/main/extensions/novel/tiemtruyenchu_vip/plugin.zip",
       "version": 8,
       "source": "https://tiemtruyenchu.cloud",
-      "icon": "https://raw.githubusercontent.com/qsang2025/Qsang_vbook/main/extensions/novel/tiemtruyenchu_vip/icon.png",
+      "icon": "https://raw.githubusercontent.com/Vitbupdk/Qsang_vbook/main/extensions/novel/tiemtruyenchu_vip/icon.png",
       "description": "Bản gộp duy nhất cho Tiệm Truyện Chữ (tiemtruyenchu.cloud) — thay thế cả ext Tiệm Truyện Chữ v6 và bản VIP v4. Không còn đăng nhập tự động (không tài khoản/mật khẩu/OTP); chương miễn phí đọc qua prefetch + cookie, chương VIP đã mua đọc qua Mobile API với vipToken (dán token tay vào TOKEN), chương VIP chưa mua tự lấy truyện gốc tiếng Trung từ ixdzs8 hiển thị nguyên văn (không dịch máy) để tự dịch. Tự tìm truyện gốc theo tên Hán-Việt.",
       "type": "novel",
       "locale": "vi_VN"
@@ -946,10 +957,10 @@
     {
       "name": "Tiên Vực",
       "author": "MuseAi",
-      "path": "https://raw.githubusercontent.com/qsang2025/Qsang_vbook/main/extensions/novel/tienvuc/plugin.zip",
+      "path": "https://raw.githubusercontent.com/Vitbupdk/Qsang_vbook/main/extensions/novel/tienvuc/plugin.zip",
       "version": 1,
       "source": "https://tienvuc.blog",
-      "icon": "https://raw.githubusercontent.com/qsang2025/Qsang_vbook/main/extensions/novel/tienvuc/icon.png",
+      "icon": "https://raw.githubusercontent.com/Vitbupdk/Qsang_vbook/main/extensions/novel/tienvuc/icon.png",
       "description": "Đọc truyện dịch online miễn phí trên tienvuc.blog (Tiên Vực) — đọc đủ chương miễn phí, không cần đăng nhập. Port từ kychi tienvuc v16 (fork trên đĩa, src đọc được), viết lại theo quy tắc nhà. LƯU Ý: chương VIP (đánh dấu [VIP], cần mua bằng xu) trả lỗi tiếng Việt rõ ràng, không mở khóa; mirror tienvuc.me cùng nội dung. Mục lục đủ trong 1 gọi API (Đế Bá 4.941 chương).",
       "type": "novel",
       "locale": "vi_VN"
@@ -957,10 +968,10 @@
     {
       "name": "TrichTinhLau",
       "author": "MuseAi",
-      "path": "https://raw.githubusercontent.com/qsang2025/Qsang_vbook/main/extensions/novel/trichtinhlau/plugin.zip",
+      "path": "https://raw.githubusercontent.com/Vitbupdk/Qsang_vbook/main/extensions/novel/trichtinhlau/plugin.zip",
       "version": 1,
       "source": "https://trichtinhlau.com",
-      "icon": "https://raw.githubusercontent.com/qsang2025/Qsang_vbook/main/extensions/novel/trichtinhlau/icon.png",
+      "icon": "https://raw.githubusercontent.com/Vitbupdk/Qsang_vbook/main/extensions/novel/trichtinhlau/icon.png",
       "description": "Trích Tinh Lâu - Đọc truyện chữ online miễn phí (ref: MeoU trichtinhlau v8)",
       "type": "novel",
       "locale": "vi_VN"
@@ -968,10 +979,10 @@
     {
       "name": "Truyen247",
       "author": "MuseAi",
-      "path": "https://raw.githubusercontent.com/qsang2025/Qsang_vbook/main/extensions/novel/truyen247/plugin.zip",
+      "path": "https://raw.githubusercontent.com/Vitbupdk/Qsang_vbook/main/extensions/novel/truyen247/plugin.zip",
       "version": 1,
       "source": "https://truyen247.pro",
-      "icon": "https://raw.githubusercontent.com/qsang2025/Qsang_vbook/main/extensions/novel/truyen247/icon.png",
+      "icon": "https://raw.githubusercontent.com/Vitbupdk/Qsang_vbook/main/extensions/novel/truyen247/icon.png",
       "description": "Truyen247 — đọc truyện chữ tiếng Việt miễn phí trên truyen247.pro (fanfiction, ngôn tình, đam mỹ, truyện teen...). Copy từ mẫu AzTruyen v2 (cùng giao diện; site từng tên là AZTruyen.TOP, kho truyện RIÊNG). LƯU Ý: chức năng tìm kiếm của chính site hiện đang lỗi (trả trang lỗi với mọi từ khóa, đã kiểm chứng 2026-11-12) nên extension không có tìm kiếm; hãy duyệt bằng Trang chủ / Thể loại. Truyện rất dài có thể chỉ liệt kê 200 chương mới nhất trong mục lục (giới hạn đã kiểm chứng trên aztruyen.top, cùng mẫu).",
       "type": "novel",
       "locale": "vi_VN"
@@ -979,10 +990,10 @@
     {
       "name": "Truyen4u",
       "author": "MuseAi",
-      "path": "https://raw.githubusercontent.com/qsang2025/Qsang_vbook/main/extensions/novel/truyen4u/plugin.zip",
+      "path": "https://raw.githubusercontent.com/Vitbupdk/Qsang_vbook/main/extensions/novel/truyen4u/plugin.zip",
       "version": 1,
       "source": "https://truyen4u.com",
-      "icon": "https://raw.githubusercontent.com/qsang2025/Qsang_vbook/main/extensions/novel/truyen4u/icon.png",
+      "icon": "https://raw.githubusercontent.com/Vitbupdk/Qsang_vbook/main/extensions/novel/truyen4u/icon.png",
       "description": "Truyen4u — đọc truyện chữ tiếng Việt miễn phí trên truyen4u.com (fanfiction, ngôn tình, đam mỹ, truyện teen...). Port từ AzTruyen v2 (cùng mẫu giao diện). Tìm kiếm qua /tim-kiem/<từ khóa> (kết quả khớp mờ theo từ khóa, 20 truyện/trang). Chương có thể đặt slug tự do (không chỉ chuong-/part-). Truyện rất dài có thể chỉ liệt kê 200 chương trong mục lục.",
       "type": "novel",
       "locale": "vi_VN"
@@ -990,10 +1001,10 @@
     {
       "name": "TruyenC",
       "author": "MuseAi",
-      "path": "https://raw.githubusercontent.com/qsang2025/Qsang_vbook/main/extensions/novel/truyenc/plugin.zip",
+      "path": "https://raw.githubusercontent.com/Vitbupdk/Qsang_vbook/main/extensions/novel/truyenc/plugin.zip",
       "version": 7,
       "source": "https://truyenc.net",
-      "icon": "https://raw.githubusercontent.com/qsang2025/Qsang_vbook/main/extensions/novel/truyenc/icon.png",
+      "icon": "https://raw.githubusercontent.com/Vitbupdk/Qsang_vbook/main/extensions/novel/truyenc/icon.png",
       "description": "TruyenC — nền tảng đọc truyện chữ online miễn phí chất lượng cao, đầy đủ bản Dịch và Convert hot: Tiên Hiệp, Huyền Huyễn, Đô Thị, Võng Du, Hệ Thống...",
       "type": "novel",
       "locale": "vi_VN"
@@ -1001,10 +1012,10 @@
     {
       "name": "TruyenC.com",
       "author": "MuseAi",
-      "path": "https://raw.githubusercontent.com/qsang2025/Qsang_vbook/main/extensions/novel/truyenc-com/plugin.zip",
+      "path": "https://raw.githubusercontent.com/Vitbupdk/Qsang_vbook/main/extensions/novel/truyenc-com/plugin.zip",
       "version": 1,
       "source": "https://truyenc.com",
-      "icon": "https://raw.githubusercontent.com/qsang2025/Qsang_vbook/main/extensions/novel/truyenc-com/icon.png",
+      "icon": "https://raw.githubusercontent.com/Vitbupdk/Qsang_vbook/main/extensions/novel/truyenc-com/icon.png",
       "description": "TruyenC.com — đọc truyện ma và truyện cười tiếng Việt online miễn phí trên truyenc.com. Chương đọc đủ, không cần đăng nhập. Mục truyện audio không đưa vào app (player nhúng, không có danh sách chương); mục truyện 18+ cũng không đưa vào. Khác với nguồn \"TruyenC\" (truyenc.net) đã có trên main. Port từ TruyenC v1 của ustaezav (fork trên đĩa, đọc được, không mã hoá), viết lại hoàn toàn theo hợp đồng hiện tại; base cũ là nguồn 18+ (home/genre chỉ lấy mục 18+, không pacing) nên đã đổi phạm vi sang ma + cười, home trả tab tĩnh, thêm pacing và sửa lỗi .first(). Site không có tìm kiếm thật (/tim-kiem trả trang rỗng) nên tìm kiếm khớp từ khóa với slug trong sitemap.xml.",
       "type": "novel",
       "locale": "vi_VN"
@@ -1012,10 +1023,10 @@
     {
       "name": "TruyenChu",
       "author": "MuseAi",
-      "path": "https://raw.githubusercontent.com/qsang2025/Qsang_vbook/main/extensions/novel/truyenchu/plugin.zip",
+      "path": "https://raw.githubusercontent.com/Vitbupdk/Qsang_vbook/main/extensions/novel/truyenchu/plugin.zip",
       "version": 1,
       "source": "https://truyenchu.net",
-      "icon": "https://raw.githubusercontent.com/qsang2025/Qsang_vbook/main/extensions/novel/truyenchu/icon.png",
+      "icon": "https://raw.githubusercontent.com/Vitbupdk/Qsang_vbook/main/extensions/novel/truyenchu/icon.png",
       "description": "Đọc truyện chữ online miễn phí trên truyenchu.net (TruyenChu) — đọc đủ chương, không cần đăng nhập. Port từ MeoU truyenchu v9 (fork trên đĩa, src đọc được) — base đúng phần lớn (site vẫn là Madara WP-Manga): danh sách .page-item-detail, chi tiết .summary_image/.author-content/.genres-content/.post-status/.manga-excerpt, chương .reading-content .text-left đều còn sống. SỬA 1 lỗi ở base: toc.js POST ajax/chapters/ không body thì site trả 400 — phải gửi body manga=<id> (id từ #manga-chapters-holder[data-id]); TOC trả đủ 1 lần, không phân trang (2141 chương Quang Âm Chi Ngoại, 1992 chương Mục Thần Ký), không có page.js. Chương VIP (nếu có) báo lỗi tiếng Việt, không mở khóa. LƯU Ý: chỉ dùng truyenchu.net — truyenchu.vn là DNS sinkhole, không đưa vào mirror.",
       "type": "novel",
       "locale": "vi_VN"
@@ -1023,10 +1034,10 @@
     {
       "name": "TruyenCv",
       "author": "MuseAi",
-      "path": "https://raw.githubusercontent.com/qsang2025/Qsang_vbook/main/extensions/novel/tutien/plugin.zip",
+      "path": "https://raw.githubusercontent.com/Vitbupdk/Qsang_vbook/main/extensions/novel/tutien/plugin.zip",
       "version": 1,
       "source": "https://tutien.pro",
-      "icon": "https://raw.githubusercontent.com/qsang2025/Qsang_vbook/main/extensions/novel/tutien/icon.png",
+      "icon": "https://raw.githubusercontent.com/Vitbupdk/Qsang_vbook/main/extensions/novel/tutien/icon.png",
       "description": "Truyện chữ tiếng Việt trên tutien.pro (TruyenCv — Tu Tiên Game) — đọc miễn phí đầy đủ, không cần đăng nhập; danh sách, chi tiết, mục lục và chương qua API JSON riêng của site. Một số chương có thể bị khóa early-access có thời hạn (mở bằng vé trên web) — extension báo rõ chương khóa, không mở khóa, không hiện bản xem trước làm nội dung. Viết mới hoàn toàn từ khảo sát site (base Ivan1hai v1 đã mã hoá, không dùng được).",
       "type": "novel",
       "locale": "vi_VN"
@@ -1034,10 +1045,10 @@
     {
       "name": "TruyenDich.AI",
       "author": "MuseAi",
-      "path": "https://raw.githubusercontent.com/qsang2025/Qsang_vbook/main/extensions/novel/truyendich/plugin.zip",
+      "path": "https://raw.githubusercontent.com/Vitbupdk/Qsang_vbook/main/extensions/novel/truyendich/plugin.zip",
       "version": 2,
       "source": "https://truyendich.space",
-      "icon": "https://raw.githubusercontent.com/qsang2025/Qsang_vbook/main/extensions/novel/truyendich/icon.png",
+      "icon": "https://raw.githubusercontent.com/Vitbupdk/Qsang_vbook/main/extensions/novel/truyendich/icon.png",
       "description": "Đọc truyện dịch AI & Convert trên TruyenDich.AI. Port từ bản v5 của hieu05 (fork yae-miko-313); domain mặc định truyendich.space (.store redirect sang .space, .ai sang .fit; .us là mirror cùng backend, kiểm chứng 19/11/2026).",
       "type": "novel",
       "locale": "vi_VN"
@@ -1045,10 +1056,10 @@
     {
       "name": "TruyenNow",
       "author": "MuseAi",
-      "path": "https://raw.githubusercontent.com/qsang2025/Qsang_vbook/main/extensions/novel/truyennow/plugin.zip",
+      "path": "https://raw.githubusercontent.com/Vitbupdk/Qsang_vbook/main/extensions/novel/truyennow/plugin.zip",
       "version": 1,
       "source": "https://longthieu.com",
-      "icon": "https://raw.githubusercontent.com/qsang2025/Qsang_vbook/main/extensions/novel/truyennow/icon.png",
+      "icon": "https://raw.githubusercontent.com/Vitbupdk/Qsang_vbook/main/extensions/novel/truyennow/icon.png",
       "description": "Đọc truyện chữ sáng tác gốc miễn phí trên longthieu.com (TruyenNow / Long Thiếu) — đọc đủ chương, không cần đăng nhập. Port từ mizhm truyennow v1 (fork trên đĩa, src đọc được) — base đã chết hoàn toàn (site đổi domain truyen.now → longthieu.com và đổi giao diện sang Tailwind, mọi selector cũ đều trả 0) nên viết lại toàn bộ theo hợp đồng hiện tại. Cơ chế: danh sách thẻ a.group (24 mục/trang), thể loại từ /the-loai (lọc bỏ mục 18+), tìm kiếm GET /tim-kiem?q=, mục lục qua API /api/chapters/<slug> (API chỉ trả tối đa 500 chương đầu — truyện >500 chương dùng thêm page.js với trang SSR ?order=asc&page=N, 50 chương/trang), chương giải mã từ biến _ed (base64 + URL-encode, không khóa) trong trang /doc/<n>. Trang /doc/ chặn UA bot (curl không UA trả 403, UA trình duyệt trả 200) nên toàn bộ request trên host này dùng UA desktop Chrome cố định (ngoại lệ có bằng chứng, như Tadu). Không có chương VIP/login trên site (0 marker vip/lock).",
       "type": "novel",
       "locale": "vi_VN"
@@ -1056,10 +1067,10 @@
     {
       "name": "TruyenTV",
       "author": "MuseAi",
-      "path": "https://raw.githubusercontent.com/qsang2025/Qsang_vbook/main/extensions/novel/tvtruyen/plugin.zip",
+      "path": "https://raw.githubusercontent.com/Vitbupdk/Qsang_vbook/main/extensions/novel/tvtruyen/plugin.zip",
       "version": 2,
       "source": "https://www.tvtruyen1.com",
-      "icon": "https://raw.githubusercontent.com/qsang2025/Qsang_vbook/main/extensions/novel/tvtruyen/icon.png",
+      "icon": "https://raw.githubusercontent.com/Vitbupdk/Qsang_vbook/main/extensions/novel/tvtruyen/icon.png",
       "description": "Đọc truyện chữ online miễn phí trên tvtruyen1.com (TruyenTV) — đọc đủ chương, không cần đăng nhập. Port từ kychi truyentv v7 (fork trên đĩa, src đọc được). LƯU Ý: site hay đổi domain — từ 19/11/2026 www.tvtruyen.space 301 về https://www.tvtruyen1.com (kiểm chứng từ VM: trang chủ + chương mẫu 200 trên domain mới, pattern chương /<slug>/chuong-<n>); tvtruyen.cc/.vip trước đó 301 về .space; tvtruyen.com 403, tvtruyen.net/.org/.xyz/.me chết — mặc định dùng www.tvtruyen1.com, đổi trong cài đặt nếu site đổi domain tiếp. Mục lục phân trang 50 chương/trang (?page=N). Chương đọc đủ trong #chapter-content, strip dòng quảng bá của site (.signature). Bình luận qua API /api/comments (QQ Comment Service, model comics).",
       "type": "novel",
       "locale": "vi_VN"
@@ -1067,10 +1078,10 @@
     {
       "name": "Truyện Full",
       "author": "MuseAi",
-      "path": "https://raw.githubusercontent.com/qsang2025/Qsang_vbook/main/extensions/novel/truyenfull/plugin.zip",
+      "path": "https://raw.githubusercontent.com/Vitbupdk/Qsang_vbook/main/extensions/novel/truyenfull/plugin.zip",
       "version": 5,
       "source": "https://truyenfull.link",
-      "icon": "https://raw.githubusercontent.com/qsang2025/Qsang_vbook/main/extensions/novel/truyenfull/icon.png",
+      "icon": "https://raw.githubusercontent.com/Vitbupdk/Qsang_vbook/main/extensions/novel/truyenfull/icon.png",
       "description": "Truyện Full — truyện chữ tiếng Việt miễn phí, không khóa chương VIP: Tiên Hiệp, Đô Thị, Võng Du, Huyền Huyễn, Kiếm Hiệp... Đọc full chương, cập nhật mỗi ngày.",
       "type": "novel",
       "locale": "vi_VN"
@@ -1078,10 +1089,10 @@
     {
       "name": "Truyện Hay",
       "author": "MuseAi",
-      "path": "https://raw.githubusercontent.com/qsang2025/Qsang_vbook/main/extensions/novel/truyenhay/plugin.zip",
+      "path": "https://raw.githubusercontent.com/Vitbupdk/Qsang_vbook/main/extensions/novel/truyenhay/plugin.zip",
       "version": 1,
       "source": "https://truyenhay.com",
-      "icon": "https://raw.githubusercontent.com/qsang2025/Qsang_vbook/main/extensions/novel/truyenhay/icon.png",
+      "icon": "https://raw.githubusercontent.com/Vitbupdk/Qsang_vbook/main/extensions/novel/truyenhay/icon.png",
       "description": "Truyện Hay — đọc truyện ngắn tiếng Việt trên truyenhay.com (truyện ngắn một kỳ và truyện nhiều kỳ như Tủi phận). Chương đọc đủ, không cần đăng nhập. Site đổi chữ Latin thành ký tự IPA/Cyrillic giống hình trong nội dung nên extension trả lại chữ Latin thật. Port từ TruyenHayVN v4 của Darkrai9x (fork trên đĩa, đọc được, không mã hóa), viết lại hoàn toàn theo hợp đồng hiện tại.",
       "type": "novel",
       "locale": "vi_VN"
@@ -1089,10 +1100,10 @@
     {
       "name": "Truyện Hoàn",
       "author": "MuseAi",
-      "path": "https://raw.githubusercontent.com/qsang2025/Qsang_vbook/main/extensions/novel/truyenhoan/plugin.zip",
+      "path": "https://raw.githubusercontent.com/Vitbupdk/Qsang_vbook/main/extensions/novel/truyenhoan/plugin.zip",
       "version": 6,
       "source": "https://truyenhoan.com",
-      "icon": "https://raw.githubusercontent.com/qsang2025/Qsang_vbook/main/extensions/novel/truyenhoan/icon.png",
+      "icon": "https://raw.githubusercontent.com/Vitbupdk/Qsang_vbook/main/extensions/novel/truyenhoan/icon.png",
       "description": "Truyện Hoàn — kho truyện chữ tiếng Việt miễn phí, truyện full dài tập: Tiên Hiệp, Huyền Huyễn, Đô Thị, Võng Du, Kiếm Hiệp... Lưu ý: mã truyện khác nhau giữa truyenhoan.com và wetruyen.com nên mỗi truyện chỉ đọc trên đúng host của link gốc, không đổi host tự động.",
       "type": "novel",
       "locale": "vi_VN"
@@ -1100,10 +1111,10 @@
     {
       "name": "Truyện Hoàng Dung",
       "author": "MuseAi",
-      "path": "https://raw.githubusercontent.com/qsang2025/Qsang_vbook/main/extensions/novel/truyenhoangdung/plugin.zip",
+      "path": "https://raw.githubusercontent.com/Vitbupdk/Qsang_vbook/main/extensions/novel/truyenhoangdung/plugin.zip",
       "version": 1,
       "source": "https://truyenhoangdung.xyz",
-      "icon": "https://raw.githubusercontent.com/qsang2025/Qsang_vbook/main/extensions/novel/truyenhoangdung/icon.png",
+      "icon": "https://raw.githubusercontent.com/Vitbupdk/Qsang_vbook/main/extensions/novel/truyenhoangdung/icon.png",
       "description": "Đọc truyện chữ tiếng Việt miễn phí trên truyenhoangdung.xyz (Truyện Hoàng Dung) — đọc đủ chương, không cần đăng nhập. Port từ TamChau truyenhoangdung v3 (fork trên đĩa, src đọc được) nhưng viết lại theo hợp đồng hiện tại + quy tắc nhà: thêm genre.js (base thiếu) và gen.js dùng chung cho mọi danh sách, mục lục đủ 1 lần trên trang chi tiết (Cổ Chân Nhân 3.813 chương), phân trang theo offset (25/trang, 50/trang cho tìm kiếm), tìm kiếm chạy cả có dấu và không dấu. Không đưa tab \"Truyện trả phí\" vào trang chủ; chương trả phí/bị khóa chỉ báo lỗi tiếng Việt, không mở khóa. Nội dung chương thật + đủ (Âm Dương Quỷ Đạo ch.1: 100 đoạn / 14.612 ký tự; Cổ Chân Nhân ch.1: 16.941 ký tự, mở đầu \"Phương Nguyên, ngoan ngoãn giao ra Xuân Thu Thiền...\").",
       "type": "novel",
       "locale": "vi_VN"
@@ -1111,10 +1122,10 @@
     {
       "name": "Truyện Kim Dung",
       "author": "MuseAi",
-      "path": "https://raw.githubusercontent.com/qsang2025/Qsang_vbook/main/extensions/novel/truyenkimdung/plugin.zip",
+      "path": "https://raw.githubusercontent.com/Vitbupdk/Qsang_vbook/main/extensions/novel/truyenkimdung/plugin.zip",
       "version": 1,
       "source": "https://truyenkimdung.net",
-      "icon": "https://raw.githubusercontent.com/qsang2025/Qsang_vbook/main/extensions/novel/truyenkimdung/icon.png",
+      "icon": "https://raw.githubusercontent.com/Vitbupdk/Qsang_vbook/main/extensions/novel/truyenkimdung/icon.png",
       "description": "Truyện Kim Dung — thư viện võ hiệp Kim Dung trên truyenkimdung.net (trọn 20 bộ: bản cũ, truyện ngắn, bản tân tu). Tìm kiếm qua /?q=, lọc theo phiên bản qua /?version=, mục lục đầy đủ trên trang chi tiết (/truyen/<slug>/hoi-<n>-...), chương đọc đủ không login/VIP (đăng nhập chỉ để bình luận). Viết theo chuẩn nhà Qsang_vbook, selector kiểm chứng live 2026-11-19; tham khảo pattern bản Truyện Kim Dung v2 của Meo (ref: Meo).",
       "type": "novel",
       "locale": "vi_VN"
@@ -1122,10 +1133,10 @@
     {
       "name": "Truyện Mơ",
       "author": "MuseAi",
-      "path": "https://raw.githubusercontent.com/qsang2025/Qsang_vbook/main/extensions/novel/truyenmo/plugin.zip",
+      "path": "https://raw.githubusercontent.com/Vitbupdk/Qsang_vbook/main/extensions/novel/truyenmo/plugin.zip",
       "version": 1,
       "source": "https://truyenmo.one",
-      "icon": "https://raw.githubusercontent.com/qsang2025/Qsang_vbook/main/extensions/novel/truyenmo/icon.png",
+      "icon": "https://raw.githubusercontent.com/Vitbupdk/Qsang_vbook/main/extensions/novel/truyenmo/icon.png",
       "description": "Đọc truyện chữ online miễn phí trên truyenmo.one (Truyện Mơ) — đọc đủ chương, không cần đăng nhập. Port từ kychi truyenmo v4 (fork trên đĩa, src đọc được). LƯU Ý: site đã chuyển domain từ truyenmo.xyz sang truyenmo.one (truyenmo.xyz 301 về truyenmo.one, kiểm chứng 2026-11-13) — mặc định dùng truyenmo.one. Mục lục đầy đủ ngay trên trang chi tiết (kể cả truyện 1.353 chương) nên không cần page.js. Chương có span chống copy mã hoá bằng CSS :before — đã giải mã trong chap.js.",
       "type": "novel",
       "locale": "vi_VN"
@@ -1133,10 +1144,10 @@
     {
       "name": "TruyệnHD",
       "author": "MuseAi",
-      "path": "https://raw.githubusercontent.com/qsang2025/Qsang_vbook/main/extensions/novel/truyenhdc/plugin.zip",
+      "path": "https://raw.githubusercontent.com/Vitbupdk/Qsang_vbook/main/extensions/novel/truyenhdc/plugin.zip",
       "version": 1,
       "source": "https://truyenhdc.com",
-      "icon": "https://raw.githubusercontent.com/qsang2025/Qsang_vbook/main/extensions/novel/truyenhdc/icon.png",
+      "icon": "https://raw.githubusercontent.com/Vitbupdk/Qsang_vbook/main/extensions/novel/truyenhdc/icon.png",
       "description": "Đọc truyện chữ tiếng Việt miễn phí trên truyenhdc.com (TruyệnHD) — đọc đủ chương, không cần đăng nhập. Port từ Darkrai9x truyenhd v15 (fork trên đĩa, src đọc được) nhưng viết lại theo hợp đồng hiện tại + quy tắc nhà: thêm search.js (base thiếu) và gen.js dùng chung cho danh sách SSR + thể loại qua API JSON của site (trang thể loại không có SSR); mục lục phân trang 50 chương/trang qua POST admin-ajax; chương VIP đánh dấu pay/lock, không mở khóa. Nội dung chương thật + đủ (mẫu ch.1: 2.917 ký tự, mở đầu \"Lạo xạo. Nhật Dạ thận trọng rẽ đám cỏ dại...\"). Site có nội dung 18+ nên gắn cờ nsfw.",
       "type": "novel",
       "locale": "vi_VN",
@@ -1145,10 +1156,10 @@
     {
       "name": "uTruyen",
       "author": "MuseAi",
-      "path": "https://raw.githubusercontent.com/qsang2025/Qsang_vbook/main/extensions/novel/utruyen/plugin.zip",
+      "path": "https://raw.githubusercontent.com/Vitbupdk/Qsang_vbook/main/extensions/novel/utruyen/plugin.zip",
       "version": 1,
       "source": "https://utruyen.com",
-      "icon": "https://raw.githubusercontent.com/qsang2025/Qsang_vbook/main/extensions/novel/utruyen/icon.png",
+      "icon": "https://raw.githubusercontent.com/Vitbupdk/Qsang_vbook/main/extensions/novel/utruyen/icon.png",
       "description": "Đọc truyện chữ online miễn phí trên utruyen.com (uTruyen) — kho ngôn tình/convert, đọc đủ chương, không cần đăng nhập. Build mới theo báo cáo research task 222 (muse-teamwork): site Next.js SSR sạch, truyện /truyen/<slug>, chương /truyen/<slug>/chuong/chuong-<n>, nội dung trong div.content-display (kiểm chứng 22/11/2026: chương 1 truyện mẫu ~10.212 ký tự). Mục lục phân trang ?page=N, 50 chương/trang (page.js + toc.js cắt từ khối \"Danh sách chương\" để không dính khối \"Chương mới nhất\"). Danh sách 42 thẻ/trang, phân trang ?page=N; thể loại đọc live từ /the-loai (~121 mục); tìm kiếm /tim-kiem?q=. Chỉ nội dung FREE công khai; chương VIP (nếu có) báo lỗi tiếng Việt, không mở khóa.",
       "type": "novel",
       "locale": "vi_VN"
@@ -1156,10 +1167,10 @@
     {
       "name": "ValvrareTeam",
       "author": "MuseAi",
-      "path": "https://raw.githubusercontent.com/qsang2025/Qsang_vbook/main/extensions/novel/valvrareteam/plugin.zip",
+      "path": "https://raw.githubusercontent.com/Vitbupdk/Qsang_vbook/main/extensions/novel/valvrareteam/plugin.zip",
       "version": 1,
       "source": "https://valvrareteam.net",
-      "icon": "https://raw.githubusercontent.com/qsang2025/Qsang_vbook/main/extensions/novel/valvrareteam/icon.png",
+      "icon": "https://raw.githubusercontent.com/Vitbupdk/Qsang_vbook/main/extensions/novel/valvrareteam/icon.png",
       "description": "Light Novel Vietsub - Valvrareteam (ref: MeoU valvrareteam v10)",
       "type": "novel",
       "locale": "vi_VN"
@@ -1167,10 +1178,10 @@
     {
       "name": "Việt Nam Thư Quán",
       "author": "MuseAi",
-      "path": "https://raw.githubusercontent.com/qsang2025/Qsang_vbook/main/extensions/novel/vn-thuquan/plugin.zip",
+      "path": "https://raw.githubusercontent.com/Vitbupdk/Qsang_vbook/main/extensions/novel/vn-thuquan/plugin.zip",
       "version": 1,
       "source": "https://vnthuquan.org",
-      "icon": "https://raw.githubusercontent.com/qsang2025/Qsang_vbook/main/extensions/novel/vn-thuquan/icon.png",
+      "icon": "https://raw.githubusercontent.com/Vitbupdk/Qsang_vbook/main/extensions/novel/vn-thuquan/icon.png",
       "description": "Việt Nam Thư Quán — vnthuquan.org: thư viện truyện chữ tiếng Việt miễn phí, văn học cổ điển (Tây Sơn Bi Hùng Truyện, Thủy Hử...). Chương đọc đủ qua fetch tĩnh (ch.2 Tây Sơn 168 đoạn, 19.928 ký tự); mục lục qua API chính thức của site; tìm kiếm GET /Truyen/TimKiem/. Viết mới hoàn toàn (base Ivan1hai v4 mã hoá không dùng được).",
       "type": "novel",
       "locale": "vi_VN"
@@ -1178,10 +1189,10 @@
     {
       "name": "VivuTruyen",
       "author": "MuseAi",
-      "path": "https://raw.githubusercontent.com/qsang2025/Qsang_vbook/main/extensions/novel/vivutruyen/plugin.zip",
+      "path": "https://raw.githubusercontent.com/Vitbupdk/Qsang_vbook/main/extensions/novel/vivutruyen/plugin.zip",
       "version": 1,
       "source": "https://vivutruyen.net",
-      "icon": "https://raw.githubusercontent.com/qsang2025/Qsang_vbook/main/extensions/novel/vivutruyen/icon.png",
+      "icon": "https://raw.githubusercontent.com/Vitbupdk/Qsang_vbook/main/extensions/novel/vivutruyen/icon.png",
       "description": "Đọc truyện chữ online miễn phí trên vivutruyen.net (VivuTruyen) — đọc đủ chương, không cần đăng nhập. Port từ kychi vivutruyen v1 (fork trên đĩa, src đọc được) — base đúng phần lớn (danh sách .uk-cover-container, chi tiết ul.info-truyen, chương div.reading đều còn sống). SỬA nhiều ở base: config.js dùng CONFIG_URL/CONFIG_UA + hard-code UA mobile (site trả 200 cả khi không có UA — bỏ UA, dùng pacedFetch); gen.js/search.js dùng .first() rồi kiểm tra truthy (runtime .first() không bao giờ trả null) và .parent() (runtime không có hàm này) — viết lại bằng safeFirst(); detail.js trả trường link/status/category (không đúng hợp đồng) — viết lại theo hợp đồng url/type/format; chap.js trả chuỗi tiếng Việt làm nội dung khi rỗng — viết lại thành Response.error; toc.js chọn a[href*=\"/chuong-\"] rộng (dính nút Bắt Đầu Đọc) — thu hẹp về div.list a.chap-title; bỏ page.js (TOC đủ 1 lần trên trang chi tiết). Danh sách 28 mục/trang (theo thể loại), tìm kiếm /?s= (gõ có dấu/không dấu đều được), thể loại 54 mục, mục lục đủ 1 lần (chương 6-17 là đủ — chương 1-5 trả 404, không tồn tại trên site). Chương VIP (nếu có) báo lỗi tiếng Việt, không mở khóa.",
       "type": "novel",
       "locale": "vi_VN"
@@ -1189,10 +1200,10 @@
     {
       "name": "Web Truyện Dịch",
       "author": "MuseAi",
-      "path": "https://raw.githubusercontent.com/qsang2025/Qsang_vbook/main/extensions/novel/webtruyendich/plugin.zip",
+      "path": "https://raw.githubusercontent.com/Vitbupdk/Qsang_vbook/main/extensions/novel/webtruyendich/plugin.zip",
       "version": 1,
       "source": "https://webtruyendich.com",
-      "icon": "https://raw.githubusercontent.com/qsang2025/Qsang_vbook/main/extensions/novel/webtruyendich/icon.png",
+      "icon": "https://raw.githubusercontent.com/Vitbupdk/Qsang_vbook/main/extensions/novel/webtruyendich/icon.png",
       "description": "Web Truyện Dịch — đọc truyện dịch tiên hiệp, huyền huyễn (bản dịch Vietphrase). Tìm kiếm + danh sách qua API /api/search-novels của site; thể loại đọc từ trang HTML của site vì API bỏ qua tham số genre (đã kiểm chứng 2026-11-12). Mục lục đầy đủ qua API /api/novels/{id}/chapters (1.814 chương/1 lần gọi, mẫu Cẩu Tại Võ Đạo Thế Giới Thành Thánh). Trang chương có Cloudflare challenge — nếu máy bị chặn, mở truyện trong trình duyệt của app một lần để qua xác minh rồi đọc lại. Port từ bản kychi v2 (mã nguồn mở) + viết lại selector, pacing và xử lý lỗi theo hợp đồng vBook hiện tại.",
       "type": "novel",
       "locale": "vi_VN"
@@ -1200,10 +1211,10 @@
     {
       "name": "Wetruyen",
       "author": "MuseAi",
-      "path": "https://raw.githubusercontent.com/qsang2025/Qsang_vbook/main/extensions/novel/wetruyen/plugin.zip",
+      "path": "https://raw.githubusercontent.com/Vitbupdk/Qsang_vbook/main/extensions/novel/wetruyen/plugin.zip",
       "version": 2,
       "source": "https://wetruyen.com",
-      "icon": "https://raw.githubusercontent.com/qsang2025/Qsang_vbook/main/extensions/novel/wetruyen/icon.png",
+      "icon": "https://raw.githubusercontent.com/Vitbupdk/Qsang_vbook/main/extensions/novel/wetruyen/icon.png",
       "description": "Wetruyen — đọc truyện chữ tiếng Việt online miễn phí: Tiên Hiệp, Kiếm Hiệp, Ngôn Tình, Xuyên Không, Huyền Huyễn, Đô Thị... Tìm kiếm, chi tiết, mục lục phân trang và nội dung chương lấy từ HTML tĩnh của wetruyen.com.",
       "type": "novel",
       "locale": "vi_VN"
@@ -1211,10 +1222,10 @@
     {
       "name": "Wiki Dịch",
       "author": "MuseAi",
-      "path": "https://raw.githubusercontent.com/qsang2025/Qsang_vbook/main/extensions/novel/wikicv/plugin.zip",
+      "path": "https://raw.githubusercontent.com/Vitbupdk/Qsang_vbook/main/extensions/novel/wikicv/plugin.zip",
       "version": 5,
       "source": "https://wikicv.org",
-      "icon": "https://raw.githubusercontent.com/qsang2025/Qsang_vbook/main/extensions/novel/wikicv/icon.png",
+      "icon": "https://raw.githubusercontent.com/Vitbupdk/Qsang_vbook/main/extensions/novel/wikicv/icon.png",
       "description": "Wiki Dịch (wikicv.org) — đọc truyện tiếng Hoa qua bản dịch máy Hán-Việt: chương mới, truyện nam/nữ tần/đam mỹ, tab Review, 25 thể loại + 7 chuyên mục Review, bình luận ở chi tiết truyện (không cần đăng nhập). Chi tiết, chương và mục lục đọc được không cần đăng nhập (mã mục lục ràng buộc theo IP máy, không phải đăng nhập); tìm kiếm, thể loại, bảng xếp hạng cần đăng nhập wikicv.org (xem README). Port từ wikicv v1 của alexsonxxx (ref: alexsonxxx).",
       "type": "novel",
       "locale": "vi_VN"
@@ -1222,10 +1233,10 @@
     {
       "name": "WTR-LAB",
       "author": "MuseAi",
-      "path": "https://raw.githubusercontent.com/qsang2025/Qsang_vbook/main/extensions/novel/wtrlab/plugin.zip",
+      "path": "https://raw.githubusercontent.com/Vitbupdk/Qsang_vbook/main/extensions/novel/wtrlab/plugin.zip",
       "version": 1,
       "source": "https://wtr-lab.com",
-      "icon": "https://raw.githubusercontent.com/qsang2025/Qsang_vbook/main/extensions/novel/wtrlab/icon.png",
+      "icon": "https://raw.githubusercontent.com/Vitbupdk/Qsang_vbook/main/extensions/novel/wtrlab/icon.png",
       "description": "WTR-LAB — kho truyện dịch tiếng Anh (Next.js, API chính thức của site, không cần đăng nhập). Đọc qua POST /api/reader/get + content_url có chữ ký; mục lục 1 lần gọi API; tìm kiếm qua POST /api/search. Chương khóa trả lỗi rõ ràng, không đọc trước nội dung. Nội dung 18+/adult có trên site (nsfw: true). LƯU Ý: POST của site treo từ IP datacenter (VM) nhưng chạy tốt trên máy thật. Rescan #12.",
       "type": "novel",
       "locale": "en_US",
@@ -1234,10 +1245,10 @@
     {
       "name": "WuxiaBox",
       "author": "MuseAi",
-      "path": "https://raw.githubusercontent.com/qsang2025/Qsang_vbook/main/extensions/novel/wuxiabox/plugin.zip",
+      "path": "https://raw.githubusercontent.com/Vitbupdk/Qsang_vbook/main/extensions/novel/wuxiabox/plugin.zip",
       "version": 1,
       "source": "https://www.wuxiabox.com",
-      "icon": "https://raw.githubusercontent.com/qsang2025/Qsang_vbook/main/extensions/novel/wuxiabox/icon.png",
+      "icon": "https://raw.githubusercontent.com/Vitbupdk/Qsang_vbook/main/extensions/novel/wuxiabox/icon.png",
       "description": "WuxiaBox — truyện wuxia & light novel tiếng Anh đọc miễn phí trên wuxiabox.com, không cần đăng nhập, không khóa VIP. Port từ base Moleys v1 (readwn.com), viết lại theo hợp đồng hiện hành; domain đã đổi readwn.com → wuxiabox.com. Thể loại lolicon/hentai đã lọc khỏi danh sách thể loại. Nguồn gắn cờ 18+.",
       "type": "novel",
       "locale": "en_US",
@@ -1246,10 +1257,10 @@
     {
       "name": "WuxiaWorld",
       "author": "MuseAi",
-      "path": "https://raw.githubusercontent.com/qsang2025/Qsang_vbook/main/extensions/novel/wuxiaworld/plugin.zip",
+      "path": "https://raw.githubusercontent.com/Vitbupdk/Qsang_vbook/main/extensions/novel/wuxiaworld/plugin.zip",
       "version": 1,
       "source": "https://lite.wuxiaworld.com",
-      "icon": "https://raw.githubusercontent.com/qsang2025/Qsang_vbook/main/extensions/novel/wuxiaworld/icon.png",
+      "icon": "https://raw.githubusercontent.com/Vitbupdk/Qsang_vbook/main/extensions/novel/wuxiaworld/icon.png",
       "description": "WuxiaWorld — web novel & light novel tiếng Anh đọc miễn phí trên bản lite (lite.wuxiaworld.com), không cần đăng nhập. Chương miễn phí đọc đủ; một số chương mới chỉ có bản xem trước (~900 ký tự) hoặc yêu cầu đăng nhập trên web chính — extension trả bản xem trước kèm ghi chú / báo lỗi rõ ràng, không vượt khóa. Không có duyệt theo thể loại trên bản lite (site không hỗ trợ).",
       "type": "novel",
       "locale": "en_US"
@@ -1257,10 +1268,10 @@
     {
       "name": "Xa Lộ Sách",
       "author": "MuseAi",
-      "path": "https://raw.githubusercontent.com/qsang2025/Qsang_vbook/main/extensions/novel/xalosach/plugin.zip",
+      "path": "https://raw.githubusercontent.com/Vitbupdk/Qsang_vbook/main/extensions/novel/xalosach/plugin.zip",
       "version": 1,
       "source": "https://xalosach.com",
-      "icon": "https://raw.githubusercontent.com/qsang2025/Qsang_vbook/main/extensions/novel/xalosach/icon.png",
+      "icon": "https://raw.githubusercontent.com/Vitbupdk/Qsang_vbook/main/extensions/novel/xalosach/icon.png",
       "description": "Đọc truyện chữ tiếng Việt miễn phí trên xalosach.com (Xa Lộ Sách) — đọc đủ chương, không cần đăng nhập. Port từ Ivan1hai xalosach_ok v3 (registry-only, zip tải từ GitHub raw, src đọc được) nhưng viết lại theo hợp đồng hiện tại + quy tắc nhà: sửa phân trang danh sách/the-loai (tham số ?page=N bị site bỏ qua, trang sau dùng /P{N}/), gộp home-content + genre-content thành gen.js, genre.js đọc live 83 thể loại từ trang chủ, mục lục 100 chương/trang qua ?P=N. Chương lấy qua API riêng của site (POST 5xu.g5manhua.com), fallback preview trên web; chương khóa báo lỗi tiếng Việt rõ ràng, không mở khóa. Nội dung chương thật + đủ (mẫu ch.1: mở đầu \"Đau, đau quá!\").",
       "type": "novel",
       "locale": "vi_VN"
@@ -1268,10 +1279,10 @@
     {
       "name": "XTruyện",
       "author": "MuseAi",
-      "path": "https://raw.githubusercontent.com/qsang2025/Qsang_vbook/main/extensions/novel/xtruyen/plugin.zip",
+      "path": "https://raw.githubusercontent.com/Vitbupdk/Qsang_vbook/main/extensions/novel/xtruyen/plugin.zip",
       "version": 3,
       "source": "https://xtruyen.vn",
-      "icon": "https://raw.githubusercontent.com/qsang2025/Qsang_vbook/main/extensions/novel/xtruyen/icon.png",
+      "icon": "https://raw.githubusercontent.com/Vitbupdk/Qsang_vbook/main/extensions/novel/xtruyen/icon.png",
       "description": "XTruyện (xtruyen.vn) — truyện chữ tiếng Việt: tiên hiệp, kiếm hiệp, ngôn tình, đô thị, huyền huyễn... Nội dung chương giải mã trực tiếp từ window.readingChapterConfig.encodedData (bảng chữ cái tùy chỉnh + zlib); WebView chỉ làm dự phòng; mục lục qua API api-chapters.php của site.",
       "type": "novel",
       "locale": "vi_VN"
@@ -1279,10 +1290,10 @@
     {
       "name": "ZTruyen",
       "author": "MuseAi",
-      "path": "https://raw.githubusercontent.com/qsang2025/Qsang_vbook/main/extensions/novel/ztruyen/plugin.zip",
+      "path": "https://raw.githubusercontent.com/Vitbupdk/Qsang_vbook/main/extensions/novel/ztruyen/plugin.zip",
       "version": 1,
       "source": "https://ztruyen.vn",
-      "icon": "https://raw.githubusercontent.com/qsang2025/Qsang_vbook/main/extensions/novel/ztruyen/icon.png",
+      "icon": "https://raw.githubusercontent.com/Vitbupdk/Qsang_vbook/main/extensions/novel/ztruyen/icon.png",
       "description": "Đọc truyện chữ online miễn phí trên ztruyen.vn (ZTruyen) — đọc đủ chương, không cần đăng nhập. Port từ lethituyen ztruyen v5 (fork trên đĩa, src đọc được) — NHƯNG base đã lỗi thời hoàn toàn: site đổi sang WordPress, URL cũ /truyen/<slug>-<id> và selector cũ đều chết (404), extension viết mới từ khảo sát site 2026-11-13. Mục lục qua AJAX theme_get_chaps (52 chương/trang); chương đọc đủ trong #chap-content-box; chương VIP (nếu có) báo lỗi tiếng Việt, không mở khóa. LƯU Ý: phân trang archive HTML chỉ chạy khi chuyên mục có >10 truyện (vd. /hien-dai/page/2/ 200, 10 truyện khác; /tien-hiep/ chỉ có 1 truyện nên /page/2/ 404 là đúng).",
       "type": "novel",
       "locale": "vi_VN"
@@ -1290,10 +1301,10 @@
     {
       "name": "Zumi Novel",
       "author": "MuseAi",
-      "path": "https://raw.githubusercontent.com/qsang2025/Qsang_vbook/main/extensions/novel/zuminovel/plugin.zip",
+      "path": "https://raw.githubusercontent.com/Vitbupdk/Qsang_vbook/main/extensions/novel/zuminovel/plugin.zip",
       "version": 1,
       "source": "https://zuminovel.com/",
-      "icon": "https://raw.githubusercontent.com/qsang2025/Qsang_vbook/main/extensions/novel/zuminovel/icon.png",
+      "icon": "https://raw.githubusercontent.com/Vitbupdk/Qsang_vbook/main/extensions/novel/zuminovel/icon.png",
       "description": "Zumi Novel (zuminovel.com) — đọc truyện dịch/tiểu thuyết: truyện mới, xem nhiều, thể loại, tìm kiếm, bình luận. Một số truyện thuộc thể loại 18+ (Ecchi/Mature đã ẩn khỏi danh sách thể loại). Port từ Zumi Novel v1 của kychi (ref: kychi).",
       "type": "novel",
       "locale": "vi_VN",
@@ -1302,10 +1313,10 @@
     {
       "name": "七猫免费小说",
       "author": "MuseAi",
-      "path": "https://raw.githubusercontent.com/qsang2025/Qsang_vbook/main/extensions/novel/qimao/plugin.zip",
+      "path": "https://raw.githubusercontent.com/Vitbupdk/Qsang_vbook/main/extensions/novel/qimao/plugin.zip",
       "version": 6,
       "source": "https://www.qimao.com",
-      "icon": "https://raw.githubusercontent.com/qsang2025/Qsang_vbook/main/extensions/novel/qimao/icon.png",
+      "icon": "https://raw.githubusercontent.com/Vitbupdk/Qsang_vbook/main/extensions/novel/qimao/icon.png",
       "description": "七猫免费小说 (qimao.com) — truyện chữ tiếng Trung giản thể miễn phí chính thống: ngôn tình, huyền huyễn, đô thị, lịch sử, khoa huyễn... Đọc nguyên văn tiếng Trung, không dịch máy. Tìm kiếm / chi tiết / mục lục lấy từ API chính thức của app 七猫 (có ký MD5); danh sách lấy từ __NUXT__ state (trang lọc) hoặc DOM gộp anchor trùng link (bảng xếp hạng); trang kiểm tra chống bot (Aliyun WAF) được thử lại qua trình duyệt trong app; nội dung chương lấy từ API chapter/content rồi giải mã AES-128-CBC (chapterData trên trang web chỉ là bản xem trước DES-ECB ~100 chữ). Chương khóa (cần App hoặc会员) được báo rõ thay vì trả nội dung rỗng. v4 (2026-11-10): thêm cây 122 thể loại (Nam/Nữ/Xuất bản) và 3 tab 男频人气/女频人气/最新入库 từ bản Antigravity (đã kiểm chứng mẫu trên máy thật; parser danh sách vẫn dùng __NUXT__ của bản Muse — bìa 15/15 thật, hơn regex của AG 6/15). v6 (2026-11-11): nối rate-limit helper (pacedFetch + cooldown) vào chap.js/book.js cho www.qimao.com, chống chặn 405.",
       "type": "novel",
       "locale": "zh_CN"
@@ -1313,10 +1324,10 @@
     {
       "name": "书海阁",
       "author": "MuseAi",
-      "path": "https://raw.githubusercontent.com/qsang2025/Qsang_vbook/main/extensions/novel/shuhaige/plugin.zip",
+      "path": "https://raw.githubusercontent.com/Vitbupdk/Qsang_vbook/main/extensions/novel/shuhaige/plugin.zip",
       "version": 6,
       "source": "https://www.shuhaige.tw",
-      "icon": "https://raw.githubusercontent.com/qsang2025/Qsang_vbook/main/extensions/novel/shuhaige/icon.png",
+      "icon": "https://raw.githubusercontent.com/Vitbupdk/Qsang_vbook/main/extensions/novel/shuhaige/icon.png",
       "description": "书海阁 (www.shuhaige.tw) — truyện chữ giản thể miễn phí: huyền huyễn, võ hiệp, đô thị, lịch sử, khoa huyễn, ngôn tình. Chương đọc miễn phí, nội dung nằm trong HTML SSR.",
       "type": "novel",
       "locale": "zh_CN"
@@ -1324,10 +1335,10 @@
     {
       "name": "和图书",
       "author": "MuseAi",
-      "path": "https://raw.githubusercontent.com/qsang2025/Qsang_vbook/main/extensions/novel/hetushu/plugin.zip",
+      "path": "https://raw.githubusercontent.com/Vitbupdk/Qsang_vbook/main/extensions/novel/hetushu/plugin.zip",
       "version": 2,
       "source": "https://www.hetushu.com",
-      "icon": "https://raw.githubusercontent.com/qsang2025/Qsang_vbook/main/extensions/novel/hetushu/icon.png",
+      "icon": "https://raw.githubusercontent.com/Vitbupdk/Qsang_vbook/main/extensions/novel/hetushu/icon.png",
       "description": "和图书 (hetushu.com) — truyện chữ giản thể miễn phí: huyền huyễn, tiên hiệp, đô thị, lịch sử, võ hiệp... Chương đọc miễn phí, không khóa VIP, toàn bộ HTML tĩnh. Mục lục nằm ngay trên trang chi tiết (1.235 chương với Kiếm Lai).",
       "type": "novel",
       "locale": "zh_CN"
@@ -1335,10 +1346,10 @@
     {
       "name": "小說狂人",
       "author": "MuseAi",
-      "path": "https://raw.githubusercontent.com/qsang2025/Qsang_vbook/main/extensions/novel/czbooks/plugin.zip",
+      "path": "https://raw.githubusercontent.com/Vitbupdk/Qsang_vbook/main/extensions/novel/czbooks/plugin.zip",
       "version": 6,
       "source": "https://czbooks.net",
-      "icon": "https://raw.githubusercontent.com/qsang2025/Qsang_vbook/main/extensions/novel/czbooks/icon.png",
+      "icon": "https://raw.githubusercontent.com/Vitbupdk/Qsang_vbook/main/extensions/novel/czbooks/icon.png",
       "description": "小說狂人 (czbooks.net) — truyện chữ phồn thể miễn phí, 120k+ truyện; catalog có lẫn nội dung NSFW (đánh dấu nsfw).",
       "type": "novel",
       "locale": "zh_TW",
@@ -1347,10 +1358,10 @@
     {
       "name": "小説を読もう！",
       "author": "MuseAi",
-      "path": "https://raw.githubusercontent.com/qsang2025/Qsang_vbook/main/extensions/novel/yomou/plugin.zip",
+      "path": "https://raw.githubusercontent.com/Vitbupdk/Qsang_vbook/main/extensions/novel/yomou/plugin.zip",
       "version": 2,
       "source": "https://yomou.syosetu.com",
-      "icon": "https://raw.githubusercontent.com/qsang2025/Qsang_vbook/main/extensions/novel/yomou/icon.png",
+      "icon": "https://raw.githubusercontent.com/Vitbupdk/Qsang_vbook/main/extensions/novel/yomou/icon.png",
       "description": "小説を読もう！ — kho truyện Nhật miễn phí lớn nhất (Shōsetsuka ni Narō), đọc tiếng Nhật gốc qua API chính thức của site, không cần đăng nhập. Chương đầy đủ, mục lục 100 chương/trang, truyện ngắn đọc ngay trên trang chi tiết. Cờ R15 / 残酷な描写あり hiện trong chi tiết truyện (chỉ là cảnh báo nội dung, không phải khóa trả phí). Không có ảnh bìa trên site. Port base khoa301020 v6, viết lại hoàn toàn theo hợp đồng hiện tại.",
       "type": "novel",
       "locale": "ja_JP"
@@ -1358,10 +1369,10 @@
     {
       "name": "思兔閱讀",
       "author": "MuseAi",
-      "path": "https://raw.githubusercontent.com/qsang2025/Qsang_vbook/main/extensions/novel/sto9/plugin.zip",
+      "path": "https://raw.githubusercontent.com/Vitbupdk/Qsang_vbook/main/extensions/novel/sto9/plugin.zip",
       "version": 7,
       "source": "https://sto9.com",
-      "icon": "https://raw.githubusercontent.com/qsang2025/Qsang_vbook/main/extensions/novel/sto9/icon.png",
+      "icon": "https://raw.githubusercontent.com/Vitbupdk/Qsang_vbook/main/extensions/novel/sto9/icon.png",
       "description": "思兔閱讀 (sto9.com) — truyện chữ phồn thể miễn phí: huyền huyễn, võ hiệp, đô thị, khoa huyễn, ngôn tình. Chương đọc miễn phí, không khóa VIP, nội dung nằm trong HTML SSR.",
       "type": "novel",
       "locale": "zh_TW"
@@ -1369,10 +1380,10 @@
     {
       "name": "爱下电子书",
       "author": "MuseAi",
-      "path": "https://raw.githubusercontent.com/qsang2025/Qsang_vbook/main/extensions/novel/ixdzs8/plugin.zip",
+      "path": "https://raw.githubusercontent.com/Vitbupdk/Qsang_vbook/main/extensions/novel/ixdzs8/plugin.zip",
       "version": 4,
       "source": "https://ixdzs8.com",
-      "icon": "https://raw.githubusercontent.com/qsang2025/Qsang_vbook/main/extensions/novel/ixdzs8/icon.png",
+      "icon": "https://raw.githubusercontent.com/Vitbupdk/Qsang_vbook/main/extensions/novel/ixdzs8/icon.png",
       "description": "爱下电子书 (ixdzs8.com) — truyện chữ tiếng Trung giản thể miễn phí: huyền huyễn, tu chân, đô thị, ngôn tình, khoa huyễn... Đọc nguyên văn tiếng Trung, không dịch máy. Chương đọc miễn phí, nội dung nằm trong HTML SSR.",
       "type": "novel",
       "locale": "zh_CN"
@@ -1380,10 +1391,10 @@
     {
       "name": "稷下書院",
       "author": "MuseAi",
-      "path": "https://raw.githubusercontent.com/qsang2025/Qsang_vbook/main/extensions/novel/novel543/plugin.zip",
+      "path": "https://raw.githubusercontent.com/Vitbupdk/Qsang_vbook/main/extensions/novel/novel543/plugin.zip",
       "version": 2,
       "source": "https://www.novel543.com",
-      "icon": "https://raw.githubusercontent.com/qsang2025/Qsang_vbook/main/extensions/novel/novel543/icon.png",
+      "icon": "https://raw.githubusercontent.com/Vitbupdk/Qsang_vbook/main/extensions/novel/novel543/icon.png",
       "description": "稷下書院 (novel543.com) — truyện chữ phồn thể miễn phí: huyền huyễn, tu chân, đô thị, lịch sử, đồng nhân... Chương đọc miễn phí, không khóa VIP, nội dung nằm trong HTML SSR. Lưu ý: đường tìm kiếm /search/ có thể bị Cloudflare challenge với một số IP — extension sẽ thử qua trình duyệt trong app, nếu vẫn chặn thì làm theo hướng dẫn trong thông báo lỗi.",
       "type": "novel",
       "locale": "zh_TW"
@@ -1391,10 +1402,10 @@
     {
       "name": "笔趣阁",
       "author": "MuseAi",
-      "path": "https://raw.githubusercontent.com/qsang2025/Qsang_vbook/main/extensions/novel/biquge/plugin.zip",
+      "path": "https://raw.githubusercontent.com/Vitbupdk/Qsang_vbook/main/extensions/novel/biquge/plugin.zip",
       "version": 5,
       "source": "https://www.biquge.tw",
-      "icon": "https://raw.githubusercontent.com/qsang2025/Qsang_vbook/main/extensions/novel/biquge/icon.png",
+      "icon": "https://raw.githubusercontent.com/Vitbupdk/Qsang_vbook/main/extensions/novel/biquge/icon.png",
       "description": "笔趣阁 (www.biquge.tw) — truyện chữ giản thể miễn phí: tu tiên/huyền huyễn, đô thị, võng du. Chương đọc miễn phí, không khóa VIP, nội dung nằm trong HTML SSR.",
       "type": "novel",
       "locale": "zh_CN"
@@ -1402,21 +1413,32 @@
     {
       "name": "繁體小說",
       "author": "MuseAi",
-      "path": "https://raw.githubusercontent.com/qsang2025/Qsang_vbook/main/extensions/novel/novels/plugin.zip",
+      "path": "https://raw.githubusercontent.com/Vitbupdk/Qsang_vbook/main/extensions/novel/novels/plugin.zip",
       "version": 7,
       "source": "https://www.novels.com.tw",
-      "icon": "https://raw.githubusercontent.com/qsang2025/Qsang_vbook/main/extensions/novel/novels/icon.png",
+      "icon": "https://raw.githubusercontent.com/Vitbupdk/Qsang_vbook/main/extensions/novel/novels/icon.png",
       "description": "繁體小說 - 小說閱讀網 (www.novels.com.tw). Truyện chữ phồn thể: huyền huyễn, võ hiệp, đô thị, lịch sử, khoa huyễn, trò chơi, nữ sinh, truyện ngắn. Nội dung chương mã hóa AES-128-CBC, key cố định toàn site.",
       "type": "novel",
       "locale": "zh_TW"
     },
     {
+      "name": "飞库文学网",
+      "author": "MuseAi",
+      "path": "https://raw.githubusercontent.com/Vitbupdk/Qsang_vbook/main/extensions/novel/feiku6/plugin.zip",
+      "version": 1,
+      "source": "https://feiku6.com",
+      "icon": "https://raw.githubusercontent.com/Vitbupdk/Qsang_vbook/main/extensions/novel/feiku6/icon.png",
+      "description": "飞库文学网 (feiku6.com) — truyện chữ tiếng Trung miễn phí: mục lục tĩnh catalog.js, chương & chi tiết HTML SSR, bảng xếp hạng getRanking và 6 chuyên mục trang chủ (API lọc/tìm kiếm gốc khóa Geetest v4 nên tìm kiếm lọc trực tiếp từ trang chủ + xếp hạng).",
+      "type": "novel",
+      "locale": "zh_CN"
+    },
+    {
       "name": "2048 AI",
       "author": "MuseAi",
-      "path": "https://raw.githubusercontent.com/qsang2025/Qsang_vbook/main/extensions/video/2048ai/plugin.zip",
+      "path": "https://raw.githubusercontent.com/Vitbupdk/Qsang_vbook/main/extensions/video/2048ai/plugin.zip",
       "version": 4,
       "source": "https://madouai.xyz",
-      "icon": "https://raw.githubusercontent.com/qsang2025/Qsang_vbook/main/extensions/video/2048ai/icon.png",
+      "icon": "https://raw.githubusercontent.com/Vitbupdk/Qsang_vbook/main/extensions/video/2048ai/icon.png",
       "description": "2048 AI (madouai.xyz) — 23 mục video (4 mục phim trường 麻豆传媒AI + 19 mục mở lại 23/11: 国产自拍, 探花大神, 91大神, AV 无码, 清纯少女, 重口调教, 直播大秀, 网红主播, 媚黑母狗, 白虎少女, 黑料吃瓜, 破解偷拍, 反差母狗, 白虎嫩妹, 家庭乱伦, 熟女偷情, 网黄原创, 每日更新, 世界杯专栏) + mục Phim ngắn (short-dramas). Video miễn phí, không cần đăng nhập, phát Native HLS qua proxy m3u8. API host mới mdaiapi.2346dv1m.work từ 30/11/2026 (host cũ chỉ trả trang SPA). Nội dung người lớn 18+ (nsfw). Không gồm mục bài đăng và mục đã tắt trên hệ thống.",
       "type": "video",
       "locale": "vi_VN",
@@ -1425,10 +1447,10 @@
     {
       "name": "91成人短剧",
       "author": "MuseAi",
-      "path": "https://raw.githubusercontent.com/qsang2025/Qsang_vbook/main/extensions/video/91duanju/plugin.zip",
+      "path": "https://raw.githubusercontent.com/Vitbupdk/Qsang_vbook/main/extensions/video/91duanju/plugin.zip",
       "version": 1,
       "source": "https://www.bizqnorh.com",
-      "icon": "https://raw.githubusercontent.com/qsang2025/Qsang_vbook/main/extensions/video/91duanju/icon.png",
+      "icon": "https://raw.githubusercontent.com/Vitbupdk/Qsang_vbook/main/extensions/video/91duanju/icon.png",
       "description": "91成人短剧 (bizqnorh.com) — short drama AI người lớn 18+ miễn phí, chỉ mục 成人短剧: phát Native HLS qua API playback của site, resolve lúc bấm Play.",
       "type": "video",
       "locale": "vi_VN",
@@ -1437,10 +1459,10 @@
     {
       "name": "FQ Video",
       "author": "MuseAi",
-      "path": "https://raw.githubusercontent.com/qsang2025/Qsang_vbook/main/extensions/video/fqvideo/plugin.zip",
+      "path": "https://raw.githubusercontent.com/Vitbupdk/Qsang_vbook/main/extensions/video/fqvideo/plugin.zip",
       "version": 2,
       "source": "https://fanqienovel.com",
-      "icon": "https://raw.githubusercontent.com/qsang2025/Qsang_vbook/main/extensions/video/fqvideo/icon.png",
+      "icon": "https://raw.githubusercontent.com/Vitbupdk/Qsang_vbook/main/extensions/video/fqvideo/icon.png",
       "description": "FQ Video (Fanqie / Hồng Quả) — phim ngắn (真人短剧), mạn kịch / hoạt hình (漫剧) và hoạt hình AI (AI剧) qua API trực tiếp của cổng video chính thức hongguoduanju.com kết hợp mục lục fanqienovel.com, phát MP4 native không proxy. Xây mới clean-room theo giấy phép MIT (không dùng code mã hóa GPL-3.0 từ duongden/vbook). Lưu ý: web công khai chỉ mở miễn phí các tập đầu mỗi bộ (thường 3–5 tập); các tập sau bị khóa trên ứng dụng gốc.",
       "type": "video",
       "locale": "zh_CN"
@@ -1448,10 +1470,10 @@
     {
       "name": "HH3D",
       "author": "MuseAi",
-      "path": "https://raw.githubusercontent.com/qsang2025/Qsang_vbook/main/extensions/video/hh3d/plugin.zip",
+      "path": "https://raw.githubusercontent.com/Vitbupdk/Qsang_vbook/main/extensions/video/hh3d/plugin.zip",
       "version": 1,
       "source": "https://hh3d.ad",
-      "icon": "https://raw.githubusercontent.com/qsang2025/Qsang_vbook/main/extensions/video/hh3d/icon.png",
+      "icon": "https://raw.githubusercontent.com/Vitbupdk/Qsang_vbook/main/extensions/video/hh3d/icon.png",
       "description": "HH3D (hh3d.ad) — xem phim hoạt hình 3D Trung Quốc Vietsub & Thuyết Minh, trích xuất trực tiếp link Native HLS (.m3u8) từ trang tập phim kèm fallback PhimAPI.",
       "type": "video",
       "locale": "vi_VN"
@@ -1459,10 +1481,10 @@
     {
       "name": "HHHTQ",
       "author": "MuseAi",
-      "path": "https://raw.githubusercontent.com/qsang2025/Qsang_vbook/main/extensions/video/hhhtq/plugin.zip",
+      "path": "https://raw.githubusercontent.com/Vitbupdk/Qsang_vbook/main/extensions/video/hhhtq/plugin.zip",
       "version": 3,
       "source": "https://hhhtq.team",
-      "icon": "https://raw.githubusercontent.com/qsang2025/Qsang_vbook/main/extensions/video/hhhtq/icon.png",
+      "icon": "https://raw.githubusercontent.com/Vitbupdk/Qsang_vbook/main/extensions/video/hhhtq/icon.png",
       "description": "HHHTQ (hhhtq.team) — xem phim hoạt hình 3D Trung Quốc Vietsub (Tiên Nghịch, Tru Tiên, Đấu Phá Thương Khung, Sư Huynh Ơi Sư Huynh, Phàm Nhân Tu Tiên...): hỗ trợ cả giao diện mobile và desktop của MacCMS, giải mã link phát native .m3u8/.mp4 trực tiếp từ Dailymotion, Archive.org, DU server và fallback WebView cho các server nhúng khác (ref: kychitoge).",
       "type": "video",
       "locale": "vi_VN"
@@ -1470,10 +1492,10 @@
     {
       "name": "HHKUNGFU",
       "author": "MuseAi",
-      "path": "https://raw.githubusercontent.com/qsang2025/Qsang_vbook/main/extensions/video/hhkungfu/plugin.zip",
+      "path": "https://raw.githubusercontent.com/Vitbupdk/Qsang_vbook/main/extensions/video/hhkungfu/plugin.zip",
       "version": 8,
       "source": "https://hhkungfu.ee",
-      "icon": "https://raw.githubusercontent.com/qsang2025/Qsang_vbook/main/extensions/video/hhkungfu/icon.png",
+      "icon": "https://raw.githubusercontent.com/Vitbupdk/Qsang_vbook/main/extensions/video/hhkungfu/icon.png",
       "description": "HHKUNGFU (hhkungfu.ee) — xem phim hoạt hình 3D Kungfu Trung Quốc Vietsub & Thuyết Minh (Thương Nguyên Đồ, Đấu La Đại Lục 2, Tru Tiên, Tiên Nghịch...): ưu tiên phát Native HLS (.m3u8) tự động qua PhimAPI khi có tập tương ứng, kèm đầy đủ 4 server 1080P V1/V2 & 4K V1/V2 qua AJAX player.php (WebView dynamic-iframe) và Webview Trang Nguồn (ref: Qsang, kychitoge).",
       "type": "video",
       "locale": "vi_VN"
@@ -1481,10 +1503,10 @@
     {
       "name": "HHPanda",
       "author": "MuseAi",
-      "path": "https://raw.githubusercontent.com/qsang2025/Qsang_vbook/main/extensions/video/hhpanda/plugin.zip",
+      "path": "https://raw.githubusercontent.com/Vitbupdk/Qsang_vbook/main/extensions/video/hhpanda/plugin.zip",
       "version": 1,
       "source": "https://hhpanda.st",
-      "icon": "https://raw.githubusercontent.com/qsang2025/Qsang_vbook/main/extensions/video/hhpanda/icon.png",
+      "icon": "https://raw.githubusercontent.com/Vitbupdk/Qsang_vbook/main/extensions/video/hhpanda/icon.png",
       "description": "HHPanda (hhpanda.st / hhpanda.tech) — xem phim hoạt hình 3D Trung Quốc Vietsub & Thuyết Minh: ưu tiên phát Native HLS (.m3u8) tự động qua PhimAPI/hhtq.press khi có tập tương ứng, kèm các server 1080P/4K qua AJAX player.php và Webview Trang Nguồn.",
       "type": "video",
       "locale": "vi_VN"
@@ -1492,10 +1514,10 @@
     {
       "name": "HHTQ 4K",
       "author": "MuseAi",
-      "path": "https://raw.githubusercontent.com/qsang2025/Qsang_vbook/main/extensions/video/hhtq_sh/plugin.zip",
+      "path": "https://raw.githubusercontent.com/Vitbupdk/Qsang_vbook/main/extensions/video/hhtq_sh/plugin.zip",
       "version": 1,
       "source": "https://hhtq.sh",
-      "icon": "https://raw.githubusercontent.com/qsang2025/Qsang_vbook/main/extensions/video/hhtq_sh/icon.png",
+      "icon": "https://raw.githubusercontent.com/Vitbupdk/Qsang_vbook/main/extensions/video/hhtq_sh/icon.png",
       "description": "HHTQ 4K (hhtq.sh) — xem phim hoạt hình 3D Trung Quốc Vietsub & Thuyết Minh: ưu tiên phát Native HLS (.m3u8) tự động qua PhimAPI/hhtq.press khi có tập tương ứng, kèm các server 1080P/4K qua AJAX player.php và Webview Trang Nguồn.",
       "type": "video",
       "locale": "vi_VN"
@@ -1503,10 +1525,10 @@
     {
       "name": "HHTQ IO",
       "author": "MuseAi",
-      "path": "https://raw.githubusercontent.com/qsang2025/Qsang_vbook/main/extensions/video/hhtq_io/plugin.zip",
+      "path": "https://raw.githubusercontent.com/Vitbupdk/Qsang_vbook/main/extensions/video/hhtq_io/plugin.zip",
       "version": 1,
       "source": "https://hhtq.io",
-      "icon": "https://raw.githubusercontent.com/qsang2025/Qsang_vbook/main/extensions/video/hhtq_io/icon.png",
+      "icon": "https://raw.githubusercontent.com/Vitbupdk/Qsang_vbook/main/extensions/video/hhtq_io/icon.png",
       "description": "HHTQ IO (hhtq.io) — xem phim hoạt hình 3D Trung Quốc Vietsub & Thuyết Minh, tự động giải iframe embed -> YanHH3D player -> Native HLS/MP4 kèm fallback PhimAPI.",
       "type": "video",
       "locale": "vi_VN"
@@ -1514,10 +1536,10 @@
     {
       "name": "HHTQ Vietsub",
       "author": "MuseAi",
-      "path": "https://raw.githubusercontent.com/qsang2025/Qsang_vbook/main/extensions/video/hhtqvietsub/plugin.zip",
+      "path": "https://raw.githubusercontent.com/Vitbupdk/Qsang_vbook/main/extensions/video/hhtqvietsub/plugin.zip",
       "version": 4,
       "source": "https://hhtq.press",
-      "icon": "https://raw.githubusercontent.com/qsang2025/Qsang_vbook/main/extensions/video/hhtqvietsub/icon.png",
+      "icon": "https://raw.githubusercontent.com/Vitbupdk/Qsang_vbook/main/extensions/video/hhtqvietsub/icon.png",
       "description": "HHTQ Vietsub (hhtq.press) — xem phim hoạt hình 3D Trung Quốc Vietsub: danh sách, tìm kiếm, chi tiết, mục lục tập qua AJAX của theme HalimMovies, phát qua player của site (iframe embed). Build mới từ đầu theo cấu trúc live của hhtq.press khảo sát 2026-11-20; bản Darkrai9x hhtqvietsub bị mã hoá toàn bộ nên không dùng lại code, chỉ dùng để chứng minh site làm được extension.",
       "type": "video",
       "locale": "vi_VN"
@@ -1525,10 +1547,10 @@
     {
       "name": "Hoạt Hình 3D Trung Quốc",
       "author": "MuseAi",
-      "path": "https://raw.githubusercontent.com/qsang2025/Qsang_vbook/main/extensions/video/hoathinh3d/plugin.zip",
+      "path": "https://raw.githubusercontent.com/Vitbupdk/Qsang_vbook/main/extensions/video/hoathinh3d/plugin.zip",
       "version": 4,
       "source": "https://hoathinh3d.ee",
-      "icon": "https://raw.githubusercontent.com/qsang2025/Qsang_vbook/main/extensions/video/hoathinh3d/icon.png",
+      "icon": "https://raw.githubusercontent.com/Vitbupdk/Qsang_vbook/main/extensions/video/hoathinh3d/icon.png",
       "description": "Hoạt Hình 3D (hoathinh3d.ee) — xem phim hoạt hình 3D Trung Quốc Vietsub & Thuyết Minh: ưu tiên phát Native HLS (.m3u8) tự động qua PhimAPI/hhtq.press khi có tập tương ứng, kèm 4 server 1080P V1/V2 & 4K V1/V2 qua AJAX player.php và Webview Trang Nguồn.",
       "type": "video",
       "locale": "vi_VN"
@@ -1536,10 +1558,10 @@
     {
       "name": "Hoạt Hình AI Trung Quốc",
       "author": "MuseAi",
-      "path": "https://raw.githubusercontent.com/qsang2025/Qsang_vbook/main/extensions/video/hoathinh_ai/plugin.zip",
+      "path": "https://raw.githubusercontent.com/Vitbupdk/Qsang_vbook/main/extensions/video/hoathinh_ai/plugin.zip",
       "version": 5,
       "source": "https://www.dailymotion.com",
-      "icon": "https://raw.githubusercontent.com/qsang2025/Qsang_vbook/main/extensions/video/hoathinh_ai/icon.png",
+      "icon": "https://raw.githubusercontent.com/Vitbupdk/Qsang_vbook/main/extensions/video/hoathinh_ai/icon.png",
       "description": "Hoạt Hình AI Trung Quốc — phim hoạt hình AI, truyện tranh động (漫剧) và short drama Trung Quốc thuyết minh qua Dailymotion: tìm kiếm theo từ khóa, phát trực tiếp bằng link .m3u8 gốc, không qua streamfree.",
       "type": "video",
       "locale": "vi_VN"
@@ -1547,10 +1569,10 @@
     {
       "name": "Hoạt Hình AI YouTube",
       "author": "MuseAi",
-      "path": "https://raw.githubusercontent.com/qsang2025/Qsang_vbook/main/extensions/video/hoathinh_ai_yt/plugin.zip",
+      "path": "https://raw.githubusercontent.com/Vitbupdk/Qsang_vbook/main/extensions/video/hoathinh_ai_yt/plugin.zip",
       "version": 11,
       "source": "https://www.youtube.com",
-      "icon": "https://raw.githubusercontent.com/qsang2025/Qsang_vbook/main/extensions/video/hoathinh_ai_yt/icon.png",
+      "icon": "https://raw.githubusercontent.com/Vitbupdk/Qsang_vbook/main/extensions/video/hoathinh_ai_yt/icon.png",
       "description": "Hoạt Hình AI Trung Quốc trên YouTube — bộ dài tập (playlist), bản full nhiều tiếng (>= 20 phút), kênh tuyển chọn. Lọc bỏ Shorts & video ngắn.",
       "type": "video",
       "locale": "vi_VN"
@@ -1558,10 +1580,10 @@
     {
       "name": "KKPhim",
       "author": "MuseAi",
-      "path": "https://raw.githubusercontent.com/qsang2025/Qsang_vbook/main/extensions/video/kkphim/plugin.zip",
+      "path": "https://raw.githubusercontent.com/Vitbupdk/Qsang_vbook/main/extensions/video/kkphim/plugin.zip",
       "version": 2,
       "source": "https://kkphim.com",
-      "icon": "https://raw.githubusercontent.com/qsang2025/Qsang_vbook/main/extensions/video/kkphim/icon.png",
+      "icon": "https://raw.githubusercontent.com/Vitbupdk/Qsang_vbook/main/extensions/video/kkphim/icon.png",
       "description": "Kho phim tổng hợp KKPhim (kkphim.com) qua API công khai phimapi.com: hoạt hình, phim bộ, phim lẻ Vietsub & Thuyết minh, link m3u8 trực tiếp phát mượt trên ExoPlayer. Không cần đăng nhập.",
       "type": "video",
       "locale": "vi_VN"
@@ -1569,10 +1591,10 @@
     {
       "name": "YanHH3D",
       "author": "MuseAi",
-      "path": "https://raw.githubusercontent.com/qsang2025/Qsang_vbook/main/extensions/video/yanhh3d/plugin.zip",
+      "path": "https://raw.githubusercontent.com/Vitbupdk/Qsang_vbook/main/extensions/video/yanhh3d/plugin.zip",
       "version": 2,
       "source": "https://yanhh3d.baby",
-      "icon": "https://raw.githubusercontent.com/qsang2025/Qsang_vbook/main/extensions/video/yanhh3d/icon.png",
+      "icon": "https://raw.githubusercontent.com/Vitbupdk/Qsang_vbook/main/extensions/video/yanhh3d/icon.png",
       "description": "YanHH3D (yanhh3d.baby) — xem phim hoạt hình 3D 4K Trung Quốc Thuyết Minh & Vietsub, có mục Hoạt Hình AI riêng: server 1080/1080-/HD/4K/4K- phát Native HLS (.m3u8 plain) và MP4 trực tiếp, giải stream lúc bấm Play.",
       "type": "video",
       "locale": "vi_VN"

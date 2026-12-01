@@ -1,0 +1,43 @@
+{
+  "metadata": {
+    "name": "Mọt Truyện",
+    "author": "MuseAi",
+    "version": 1,
+    "source": "https://mottruyen.app",
+    "description": "Mọt Truyện (mottruyen.app) — truyện chữ tiếng Việt qua API chính thức (api.mottruyen.app), hỗ trợ trang chủ, thể loại, tìm kiếm, chi tiết, phân trang mục lục và đọc chương miễn phí; phòng thủ chương khóa/trả phí và pacing chống rate-limit.",
+    "locale": "vi_VN",
+    "language": "javascript",
+    "regexp": "^(https?://)?(www\\.)?mottruyen\\.app/[^/]+-\\d+/?$",
+    "type": "novel",
+    "nsfw": false,
+    "encrypt": false
+  },
+  "script": {
+    "book": "book.js",
+    "chap": "chap.js",
+    "detail": "detail.js",
+    "genre": "genre.js",
+    "home": "home.js",
+    "page": "page.js",
+    "search": "search.js",
+    "toc": "toc.js"
+  },
+  "config": {
+    "DOMAIN": {
+      "title": "Domain",
+      "default": "https://mottruyen.app",
+      "values": [
+        "https://mottruyen.app"
+      ],
+      "mode": "select"
+    },
+    "MIRRORS": {
+      "title": "Mirror dự phòng (cách nhau bằng dấu phẩy, theo thứ tự ưu tiên)",
+      "default": "",
+      "mode": "input",
+      "format": "text"
+    },
+    "thread_num": 1,
+    "delay": 500
+  }
+}

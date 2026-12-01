@@ -31,6 +31,9 @@ and the choice would change behavior, ask.
 - For type-specific fields/chains, read [Type contracts](reference/type-contracts.md).
 - Before any test/build/install, read [CLI](reference/cli.md).
 - When judging script output, use [Verify checklist](reference/verify-checklist.md).
+- For a non-UTF-8 charset (GBK/Big5) or font-encrypted chapter text, read
+  [Handle difficult sites](#handle-difficult-sites) below before choosing a
+  decoding strategy.
 - Templates: the single canonical source is repo-root `templates/<type>/`
   (Qsang style: `var`, Vietnamese comments). The copy under
   `.agents/skills/vbook-extensions/templates/` is an identical mirror kept in
@@ -58,6 +61,58 @@ affected guidance and templates.
   at most 5 MB.
 - The current contract is authoritative. Do not copy patterns from known old-contract
   extensions without migrating them.
+
+## Handle difficult sites
+
+### Big5-encoded Traditional Chinese sources
+
+- Detect first: check Content-Type / `<meta charset>` for `big5`. Note that
+  `file` reports Big5 bytes as "ISO-8859 text" and a UTF-8 decode gives
+  mojibake — confirm with a Big5 decode round-trip before concluding the
+  site is Big5.
+- Decode with `response.html('big5')` / `response.text('big5')` via a
+  `lib/big5.js` copied from `lib/gbk.js` (same pattern: change the charset
+  constant `"gbk"` → `"big5"` and `Accept-Language: zh-CN` → `zh-TW`).
+  Inline it into `src/` at build time exactly like `gbk.js` (AGENTS.md §9).
+- Do NOT create `lib/big5.js` in the repo yet: as of 27/11/2026 no accessible
+  live novel site still serves Big5 — 6/6 live Traditional Chinese sites
+  checked were UTF-8, and the two old Big5 candidates (lkong.net,
+  myfreshnet.com) were unreachable. Big5 now lives mostly in old TXT files.
+  Create the lib only when a live site returning real Big5 is found.
+- Not yet verified end-to-end on the real vBook runtime: `response.html('big5')`
+  is valid per the API contract (charset is a free parameter, same as
+  `"gbk"`), and a byte-level Big5 round-trip passes, but no live site was
+  available to prove it on-device. A device test with a synthetic Big5
+  fixture is still pending (muse-teamwork task 392 §5); if it FAILS, record
+  here that Big5 sites cannot be built instead of guessing a fallback.
+- Do not confuse charset with rendering: 8book is UTF-8, not Big5 — its
+  chapter content is JS-rendered (`#text` empty in static HTML), so it needs
+  WebView, not a charset fix.
+
+### Font encryption (custom webfonts / Private Use Area)
+
+- Recognise it: the chapter page has `@font-face` plus an odd woff/woff2
+  subset AND the chapter text in the DOM contains many Private Use Area
+  characters (U+E000–U+F8FF) while still rendering correctly in a browser.
+- Detection pattern (muse-teamwork task 107): strip tags, count PUA
+  characters in the chapter text; more than 5% PUA means font-encrypted.
+  Only live sample so far: fanqie — 6 `@font-face` blocks, PUA 150/446
+  (34%), subset SourceHanSansSC 362 glyphs; full text gated behind APP/SVIP.
+- Cannot be decoded inside an extension: the vBook runtime cannot parse
+  fonts/cmap. When detected, fail with a clear Vietnamese error message
+  (never silent empty content) and record the site as not buildable for
+  full text.
+- Negative sweep 27/11/2026 (task 1002): 9 sites checked — qidian, jjwxc,
+  zongheng, 17k and faloo free chapters are plain text (0 PUA); ciweimao is
+  JS-encrypted; tadu inserts junk characters in ads only; webnovel was
+  blocked by Cloudflare 403 and is unverified. Fanqie remains the only live
+  font-encryption sample.
+- Encoding trap: when checking a Chinese site for PUA, decode as GBK first
+  if UTF-8 gives mojibake — a UTF-8 mis-decode can fake PUA hits (faloo
+  showed "PUA 10" under UTF-8, 0 under GBK) and hide chapter text (jjwxc).
+- Do not call every anti-copy trick "font encryption": JS encryption
+  (ciweimao), junk-character insertion (tadu, ads only), AES/DES blobs
+  (qimao) are different mechanisms.
 
 ## Resources
 

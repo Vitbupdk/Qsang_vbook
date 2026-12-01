@@ -14,7 +14,7 @@
 const fs = require("fs");
 const path = require("path");
 
-const REPO = "qsang2025/Qsang_vbook";
+const REPO = "Vitbupdk/Qsang_vbook";
 const BRANCH = "main";
 const RAW_BASE = "https://raw.githubusercontent.com/" + REPO + "/" + BRANCH;
 const REGISTRY_AUTHOR = "MuseAi";

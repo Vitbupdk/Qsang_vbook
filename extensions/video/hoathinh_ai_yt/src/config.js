@@ -712,7 +712,7 @@ function getRemoteChannelsUrl() {
             if (u.indexOf("http") === 0) return u;
         }
     } catch (e) {}
-    return "https://raw.githubusercontent.com/qsang2025/Qsang_cloudstream/master/community_channels.json";
+    return "https://raw.githubusercontent.com/Vitbupdk/Qsang_cloudstream/master/community_channels.json";
 }
 
 function getFastCacheMode() {

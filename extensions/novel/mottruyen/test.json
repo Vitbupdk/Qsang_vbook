@@ -1,0 +1,91 @@
+{
+  "cases": [
+    {
+      "script": "detail.js",
+      "input": "https://mottruyen.app/dai-lao-quay-ve-gia-thien-kim-dung-dien-nua-49182",
+      "expect": {
+        "contains": [
+          "Đại Lão Quay Về, Giả Thiên Kim Đừng Diễn Nữa",
+          "Thỏ Bảy Màu"
+        ],
+        "minItems": 1
+      }
+    },
+    {
+      "script": "page.js",
+      "input": "https://mottruyen.app/dai-lao-quay-ve-gia-thien-kim-dung-dien-nua-49182",
+      "expect": {
+        "contains": [
+          "toc_page=0"
+        ],
+        "minItems": 1
+      }
+    },
+    {
+      "script": "toc.js",
+      "input": "https://mottruyen.app/dai-lao-quay-ve-gia-thien-kim-dung-dien-nua-49182?toc_page=0&toc_size=50",
+      "expect": {
+        "contains": [
+          "Trở Về Với Ba Mẹ Ruột Của Cô",
+          "/chuong-1"
+        ],
+        "minItems": 20
+      }
+    },
+    {
+      "script": "chap.js",
+      "input": "https://mottruyen.app/dai-lao-quay-ve-gia-thien-kim-dung-dien-nua-49182/chuong-1",
+      "expect": {
+        "contains": [
+          "Quan Hủ Hủ",
+          "Bạch Thục Cầm"
+        ],
+        "minItems": 1
+      }
+    },
+    {
+      "script": "search.js",
+      "input": "kim dung",
+      "expect": {
+        "contains": [
+          "Đại Lão Quay Về"
+        ],
+        "minItems": 1
+      }
+    },
+    {
+      "script": "home.js",
+      "input": "",
+      "expect": {
+        "contains": [
+          "Truyện mới",
+          "Truyện hot",
+          "Truyện full"
+        ],
+        "minItems": 4
+      }
+    },
+    {
+      "script": "genre.js",
+      "input": "",
+      "expect": {
+        "contains": [
+          "Ngôn Tình",
+          "Đô Thị",
+          "Tiên Hiệp"
+        ],
+        "minItems": 30
+      }
+    },
+    {
+      "script": "book.js",
+      "input": "collection:NEW",
+      "expect": {
+        "contains": [
+          "mottruyen.app"
+        ],
+        "minItems": 5
+      }
+    }
+  ]
+}

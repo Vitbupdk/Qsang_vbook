@@ -12,12 +12,12 @@ VIP hiện thông báo rõ ràng, không mở khóa, không vượt paywall.
 Trong app vBook, thêm repository bằng URL registry thô:
 
 ```
-https://raw.githubusercontent.com/qsang2025/Qsang_vbook/main/plugin.json
+https://raw.githubusercontent.com/Vitbupdk/Qsang_vbook/main/plugin.json
 ```
 
 Các bước: mở vBook → mục Extension / Repository → dán URL trên → chọn
 extension muốn cài. Repo đã có trên GitHub
-(https://github.com/qsang2025/Qsang_vbook, branch `main`) nên URL registry
+(https://github.com/Vitbupdk/Qsang_vbook, branch `main`) nên URL registry
 trên dùng được ngay.
 
 Muốn dùng thêm nguồn từ repo khác, xem `repository.json` (danh sách registry
