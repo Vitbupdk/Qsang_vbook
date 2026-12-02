@@ -32,41 +32,21 @@ function die(msg) { console.error("ERROR: " + msg); process.exit(1); }
 // the repo it is invoked from — resolve everything against the current working dir.
 function repoRoot() { return process.cwd(); }
 
-// One HTTP request returning the raw response body as text (+ status).
-function request(method, urlStr, bodyObj) {
-  return new Promise(function (resolve, reject) {
-    const u = new URL(urlStr);
-    const lib = u.protocol === "https:" ? https : http;
-    const body = bodyObj != null ? JSON.stringify(bodyObj) : null;
-    const headers = { "Accept": "application/json" };
-    if (body != null) {
-      headers["Content-Type"] = "application/json";
-      headers["Content-Length"] = Buffer.byteLength(body);
-    }
-    const req = lib.request({
-      hostname: u.hostname,
-      port: u.port || (u.protocol === "https:" ? 443 : 80),
-      path: u.pathname + u.search,
-      method: method,
-      headers: headers,
-    }, function (res) {
-      let data = "";
-      res.setEncoding("utf8");
-      res.on("data", function (c) { data += c; });
-      res.on("end", function () { resolve({ status: res.statusCode, text: data }); });
-    });
-    req.on("error", reject);
-    if (body != null) req.write(body);
-    req.end();
-  });
+const DEFAULT_REQUEST_TIMEOUT_MS = 45000;
+const MAX_RESPONSE_BYTES = 5 * 1024 * 1024;
+
+// One HTTP request returning { status, text } with default timeout & 5 MB cap.
+function request(method, urlStr, bodyObj, timeoutMs) {
+  return requestTimeout(method, urlStr, bodyObj, timeoutMs || DEFAULT_REQUEST_TIMEOUT_MS);
 }
 
 function parseJson(text) {
   try { return JSON.parse(text); } catch (e) { return null; }
 }
 
-// One HTTP request with a hard timeout (ms). Resolves { status, text } or throws.
+// One HTTP request with a hard timeout (ms) and 5 MB response cap. Resolves { status, text } or throws.
 function requestTimeout(method, urlStr, bodyObj, timeoutMs) {
+  const effectiveTimeout = timeoutMs || DEFAULT_REQUEST_TIMEOUT_MS;
   return new Promise(function (resolve, reject) {
     const u = new URL(urlStr);
     const lib = u.protocol === "https:" ? https : http;
@@ -76,6 +56,12 @@ function requestTimeout(method, urlStr, bodyObj, timeoutMs) {
       headers["Content-Type"] = "application/json";
       headers["Content-Length"] = Buffer.byteLength(body);
     }
+    let settled = false;
+    function fail(err) {
+      if (settled) return;
+      settled = true;
+      reject(err);
+    }
     const req = lib.request({
       hostname: u.hostname,
       port: u.port || (u.protocol === "https:" ? 443 : 80),
@@ -83,13 +69,32 @@ function requestTimeout(method, urlStr, bodyObj, timeoutMs) {
       method: method,
       headers: headers,
     }, function (res) {
-      let data = "";
-      res.setEncoding("utf8");
-      res.on("data", function (c) { data += c; });
-      res.on("end", function () { resolve({ status: res.statusCode, text: data }); });
+      const chunks = [];
+      let totalBytes = 0;
+      res.on("data", function (c) {
+        if (settled) return;
+        const buf = Buffer.isBuffer(c) ? c : Buffer.from(c);
+        totalBytes += buf.length;
+        if (totalBytes > MAX_RESPONSE_BYTES) {
+          res.destroy();
+          fail(new Error("response exceeds " + MAX_RESPONSE_BYTES + " bytes"));
+          return;
+        }
+        chunks.push(buf);
+      });
+      res.on("end", function () {
+        if (settled) return;
+        settled = true;
+        resolve({ status: res.statusCode, text: Buffer.concat(chunks).toString("utf8") });
+      });
+      res.on("error", fail);
     });
-    req.on("error", reject);
-    req.setTimeout(timeoutMs, function () { req.destroy(new Error("timeout after " + timeoutMs + "ms")); });
+    req.on("error", fail);
+    req.setTimeout(effectiveTimeout, function () {
+      const err = new Error("timeout after " + effectiveTimeout + "ms");
+      req.destroy(err);
+      fail(err);
+    });
     if (body != null) req.write(body);
     req.end();
   });
@@ -111,19 +116,38 @@ function pickHost(item) {
   return hostOf(item.link || item.url || "") || hostOf(item.host || "");
 }
 
-// List ext dirs under repo root that have plugin.json + src/.
-function listExtDirs() {
-  const root = repoRoot();
-  return fs.readdirSync(root).filter(function (d) {
-    try {
-      return fs.statSync(path.join(root, d)).isDirectory()
-        && fs.existsSync(path.join(root, d, "plugin.json"))
-        && fs.existsSync(path.join(root, d, "src"));
-    } catch (e) { return false; }
-  }).sort();
+// List ext dirs recursively under extensions/<type>/<name> that have plugin.json + src/.
+function listExtDirs(rootDir) {
+  const root = rootDir || repoRoot();
+  const extRoot = path.join(root, "extensions");
+  if (!fs.existsSync(extRoot)) return [];
+  const out = [];
+  let types = [];
+  try { types = fs.readdirSync(extRoot).sort(); } catch (e) { return []; }
+  for (let i = 0; i < types.length; i++) {
+    const typeDir = path.join(extRoot, types[i]);
+    try { if (!fs.statSync(typeDir).isDirectory()) continue; } catch (e) { continue; }
+    let names = [];
+    try { names = fs.readdirSync(typeDir).sort(); } catch (e) { continue; }
+    for (let j = 0; j < names.length; j++) {
+      const fullDir = path.join(typeDir, names[j]);
+      try {
+        if (
+          fs.statSync(fullDir).isDirectory() &&
+          fs.existsSync(path.join(fullDir, "plugin.json")) &&
+          fs.existsSync(path.join(fullDir, "src"))
+        ) {
+          out.push(["extensions", types[i], names[j]].join("/"));
+        }
+      } catch (e) {
+        // skip unreadable entries
+      }
+    }
+  }
+  return out.sort();
 }
 
-// Run one script against the server, return { code, dataLen, firstHost, empty, err, raw }.
+// Run one script against the server, return { code, dataLen, firstHost, empty, err, raw, out }.
 async function runScript(server, extDir, script, vararg, timeoutMs) {
   const p = buildPayload(extDir, false);
   p.input = JSON.stringify({ script: script, vararg: vararg });
@@ -133,8 +157,9 @@ async function runScript(server, extDir, script, vararg, timeoutMs) {
   } catch (e) {
     return { unreachable: true, err: e.message };
   }
+  const rawSnippet = typeof res.text === "string" ? res.text.slice(0, 4000) : "";
   const j = parseJson(res.text);
-  if (!j) return { err: "bad response: " + res.text.slice(0, 120) };
+  if (!j) return { err: "bad response: " + res.text.slice(0, 120), raw: rawSnippet };
   // Server wraps the script result: outer { code, log, data|message } where data itself
   // is the script's Response object { code, data, data2 }. Unwrap to the inner payload.
   let inner = j.data != null ? j.data : j.message;
@@ -144,7 +169,10 @@ async function runScript(server, extDir, script, vararg, timeoutMs) {
     inner = inner.data;
   }
   const out = inner;
-  const r = { code: scriptCode, log: j.log };
+  const r = { code: scriptCode, log: j.log, raw: rawSnippet, out: out };
+  if (j.code !== 200 && j.code != null && !r.err) {
+    r.err = typeof j.message === "string" ? j.message : ("HTTP/script code=" + j.code);
+  }
   if (typeof out === "string") {
     // string data: either content, an error message, or empty
     r.text = out;
@@ -209,11 +237,10 @@ function readServerList() {
   return list;
 }
 
-// Resolve which server to use:
-//   explicit (--server/env) -> probe it, use if OK
-//   otherwise -> probe each in servers.json, use first that answers
-// Prints the chosen device. Fails loudly with a fix hint otherwise.
-async function resolveServer(explicit) {
+// Resolve which server to use and return { server, device }.
+// When quiet=true, connection status is printed to stderr so stdout stays clean for --json.
+async function resolveServerInfo(explicit, quiet) {
+  const log = quiet ? console.error : console.log;
   if (explicit) {
     const r = await probeServer(explicit);
     if (!r.ok) {
@@ -221,8 +248,8 @@ async function resolveServer(explicit) {
           "  -> On the phone, open the vBook app and turn ON debug/dev mode (starts the local server),\n" +
           "     then re-run with --server http://<ip>:<port> (or set VBOOK_SERVER).");
     }
-    console.log("[connect] device: " + (r.device || "(unknown)") + "  @ " + explicit);
-    return explicit;
+    log("[connect] device: " + (r.device || "(unknown)") + "  @ " + explicit);
+    return { server: explicit, device: r.device || "" };
   }
 
   const list = readServerList();
@@ -242,15 +269,20 @@ async function resolveServer(explicit) {
     const server = list[i];
     const r = await probeServer(server);
     if (r.ok) {
-      console.log("[connect] device: " + (r.device || "(unknown)") + "  @ " + server +
-                  (failures.length ? "  (skipped " + failures.length + " unreachable)" : ""));
-      return server;
+      log("[connect] device: " + (r.device || "(unknown)") + "  @ " + server +
+          (failures.length ? "  (skipped " + failures.length + " unreachable)" : ""));
+      return { server: server, device: r.device || "" };
     }
     failures.push(server + " -> " + r.error);
   }
   die("none of the " + list.length + " server(s) in servers.json responded:\n" +
       failures.map(function (f) { return "  - " + f; }).join("\n") + "\n" +
       "  -> Open the vBook app and turn ON debug/dev mode, confirm the IP:port matches servers.json.");
+}
+
+async function resolveServer(explicit, quiet) {
+  const info = await resolveServerInfo(explicit, quiet);
+  return info.server;
 }
 
 // Display a path relative to the repo root for friendlier messages.
@@ -294,6 +326,336 @@ function extractServer(args) {
   return process.env.VBOOK_SERVER || null;
 }
 
+function resolveItemUrl(rawUrl, fallbackHost, sourceUrl) {
+  const s = typeof rawUrl === "string" ? rawUrl.trim() : "";
+  if (!s) return "";
+  if (/^https?:\/\//i.test(s)) return s;
+  if (s.startsWith("//")) return "https:" + s;
+  let base = (typeof fallbackHost === "string" && fallbackHost.trim()) ||
+             (typeof sourceUrl === "string" && sourceUrl.trim()) || "";
+  if (!base) return s;
+  if (!/^https?:\/\//i.test(base)) {
+    base = base.startsWith("//") ? ("https:" + base) : ("https://" + base);
+  }
+  try {
+    return new URL(s, base).toString();
+  } catch (e) {
+    return s;
+  }
+}
+
+const CF_PATTERNS = [
+  { re: /just a moment/i, label: "Cloudflare Just a moment" },
+  { re: /cf-browser-verification/i, label: "cf-browser-verification" },
+  { re: /cf_chl_opt|cf_chl_prog/i, label: "cf_chl challenge" },
+  { re: /challenges\.cloudflare\.com/i, label: "challenges.cloudflare.com" },
+  { re: /attention required!?\s*\|\s*cloudflare/i, label: "Cloudflare Attention Required" },
+  { re: /verify you are human/i, label: "Human verification challenge" },
+  { re: /enable javascript and cookies to continue/i, label: "JS/cookie challenge" },
+  { re: /checking your browser/i, label: "Browser check challenge" },
+  { re: /cf_clearance/i, label: "cf_clearance required" },
+  { re: /turnstile/i, label: "Cloudflare Turnstile" },
+  { re: /ddos-guard/i, label: "DDoS-Guard challenge" },
+  { re: /(?:http|status|code)[\s:=]*(?:403|503)\b.*(?:cloudflare|challenge|blocked|bot|captcha|cf)/i, label: "HTTP 403/503 anti-bot" },
+  { re: /(?:cloudflare|challenge|captcha|turnstile|anti-bot).*\b(?:403|503)\b/i, label: "Cloudflare 403/503" },
+];
+
+function detectCloudflareChallenge(input) {
+  let parts = [];
+  if (typeof input === "string") {
+    parts.push(input);
+  } else if (input && typeof input === "object") {
+    for (const k of ["text", "err", "log", "raw"]) {
+      if (typeof input[k] === "string" && input[k]) parts.push(input[k]);
+    }
+    if (input.out != null) {
+      parts.push(typeof input.out === "string" ? input.out : JSON.stringify(input.out));
+    }
+  }
+  const haystack = parts.join("\n");
+  if (!haystack) return { matched: false, reason: "" };
+  for (let i = 0; i < CF_PATTERNS.length; i++) {
+    if (CF_PATTERNS[i].re.test(haystack)) {
+      return { matched: true, reason: CF_PATTERNS[i].label };
+    }
+  }
+  return { matched: false, reason: "" };
+}
+
+function stripHtmlText(html) {
+  return String(html || "")
+    .replace(/<script\b[^>]*>[\s\S]*?<\/script>/gi, " ")
+    .replace(/<style\b[^>]*>[\s\S]*?<\/style>/gi, " ")
+    .replace(/<[^>]+>/g, " ")
+    .replace(/&nbsp;/gi, " ")
+    .replace(/&amp;/gi, "&")
+    .replace(/&lt;/gi, "<")
+    .replace(/&gt;/gi, ">")
+    .replace(/\s+/g, " ")
+    .trim();
+}
+
+function validateChapterContent(extType, out, minTextLen) {
+  const minLen = typeof minTextLen === "number" && minTextLen > 0 ? minTextLen : 50;
+  const cf = detectCloudflareChallenge({ out: out });
+  if (cf.matched) {
+    return { ok: false, status: "NEEDS_HUMAN_CF", reason: cf.reason };
+  }
+  const t = String(extType || "novel").toLowerCase();
+  if (t === "comic") {
+    if (!Array.isArray(out) || out.length === 0) {
+      return { ok: false, status: "FAIL", reason: "EMPTY_OR_INVALID_COMIC_IMAGES" };
+    }
+    let validCount = 0;
+    for (let i = 0; i < out.length; i++) {
+      const item = out[i];
+      const u = typeof item === "string" ? item : (item && (item.link || item.data || item.url) || "");
+      if (/^(?:https?:\/\/|data:image\/)/i.test(String(u).trim())) validCount++;
+    }
+    if (validCount === 0) {
+      return { ok: false, status: "FAIL", reason: "EMPTY_OR_INVALID_COMIC_IMAGES" };
+    }
+    return { ok: true, status: "PASS", summary: validCount + " image(s)" };
+  }
+  if (t === "video" || t === "audio") {
+    let validCount = 0;
+    if (Array.isArray(out)) {
+      for (let i = 0; i < out.length; i++) {
+        const item = out[i];
+        const u = typeof item === "string" ? item : (item && (item.data || item.link || item.url) || "");
+        if (String(u).trim()) validCount++;
+      }
+    } else if (out && typeof out === "object") {
+      const u = out.data || out.link || out.url || "";
+      if (String(u).trim()) validCount = 1;
+    } else if (typeof out === "string" && out.trim()) {
+      validCount = 1;
+    }
+    if (validCount === 0) {
+      return { ok: false, status: "FAIL", reason: "EMPTY_OR_INVALID_MEDIA_SOURCES" };
+    }
+    return { ok: true, status: "PASS", summary: validCount + " source(s)" };
+  }
+  if (typeof out !== "string") {
+    return { ok: false, status: "FAIL", reason: "EMPTY_OR_SHORT_CONTENT (non-string)" };
+  }
+  if ((/<!doctype\s+html/i.test(out) || /<html\b/i.test(out)) &&
+      /<title>\s*(?:404|403|500|502|503|504|error|not found|access denied|bad gateway)/i.test(out)) {
+    return { ok: false, status: "FAIL", reason: "JUNK_ERROR_HTML" };
+  }
+  const plain = stripHtmlText(out);
+  if (plain.length < minLen) {
+    return { ok: false, status: "FAIL", reason: "EMPTY_OR_SHORT_CONTENT (" + plain.length + " chars)" };
+  }
+  return { ok: true, status: "PASS", summary: plain.length + " chars" };
+}
+
+function pickDefaultQuery(extDir) {
+  const testPath = path.join(path.resolve(repoRoot(), extDir), "test.json");
+  try {
+    if (!fs.existsSync(testPath)) return "tien";
+    const cfg = JSON.parse(fs.readFileSync(testPath, "utf8"));
+    const cases = Array.isArray(cfg.cases) ? cfg.cases : [];
+    for (let i = 0; i < cases.length; i++) {
+      const c = cases[i];
+      if (c && c.script === "search.js" && typeof c.input === "string") {
+        const inp = c.input.trim();
+        if (inp && !inp.startsWith("/")) return inp;
+      }
+    }
+  } catch (e) {
+    // fallback to default keyword
+  }
+  return "tien";
+}
+
+function inspectStepFailure(run) {
+  if (!run) return { status: "FAIL", reason: "NO_RESPONSE" };
+  if (run.unreachable) return { status: "FAIL", reason: "UNREACHABLE: " + (run.err || "") };
+  const cf = detectCloudflareChallenge(run);
+  if (cf.matched) return { status: "NEEDS_HUMAN_CF", reason: cf.reason };
+  if (run.err) return { status: "FAIL", reason: run.err };
+  if (run.code === 1) return { status: "FAIL", reason: (run.text || "Response.error code=1").slice(0, 160) };
+  return null;
+}
+
+async function runE2e(server, extDir, options) {
+  const opts = options || {};
+  const timeoutMs = opts.timeoutMs || 45000;
+  const minTextLen = opts.minTextLen || 50;
+  const explicitBookUrl = opts.bookUrl || "";
+  const resolvedExtDir = path.resolve(repoRoot(), extDir);
+  const pluginPath = path.join(resolvedExtDir, "plugin.json");
+  const plugin = JSON.parse(fs.readFileSync(pluginPath, "utf8"));
+  const meta = plugin.metadata || {};
+  const scripts = plugin.script || {};
+  const extType = meta.type || "novel";
+  const sourceUrl = meta.source || "";
+  const query = opts.query || pickDefaultQuery(extDir);
+  const steps = [];
+
+  function finish(verdict, bookUrl, chapUrl) {
+    const exitCode = verdict === "PASS" ? 0 : (verdict === "NEEDS_HUMAN_CF" ? 2 : 1);
+    return {
+      verdict: verdict,
+      exitCode: exitCode,
+      server: server,
+      device: opts.device || "",
+      extension: extDir,
+      type: extType,
+      query: query,
+      bookUrl: bookUrl || "",
+      chapUrl: chapUrl || "",
+      steps: steps,
+      verifiedAt: new Date().toISOString(),
+    };
+  }
+
+  async function execStep(stepName, scriptName, vararg) {
+    const t0 = Date.now();
+    const run = await runScript(server, extDir, scriptName, vararg, timeoutMs);
+    const durationMs = Date.now() - t0;
+    const fail = inspectStepFailure(run);
+    return { run: run, durationMs: durationMs, fail: fail };
+  }
+
+  let bookUrl = explicitBookUrl;
+  let cfDetected = false;
+
+  if (!bookUrl) {
+    if (scripts.home) {
+      const h = await execStep("home", scripts.home, []);
+      if (h.fail) {
+        steps.push({ step: "home", script: scripts.home, input: [], ok: false, status: h.fail.status, durationMs: h.durationMs, summary: h.fail.reason, detail: "" });
+        if (h.fail.status === "NEEDS_HUMAN_CF") return finish("NEEDS_HUMAN_CF", "", "");
+      } else if (Array.isArray(h.run.out) && h.run.out.length > 0) {
+        const firstEntry = h.run.out[0];
+        if (firstEntry && typeof firstEntry.script === "string" &&
+            fs.existsSync(path.join(resolvedExtDir, "src", firstEntry.script))) {
+          steps.push({ step: "home", script: scripts.home, input: [], ok: true, status: "PASS", durationMs: h.durationMs, summary: h.run.out.length + " tab(s)", detail: firstEntry.script });
+          const tabInput = firstEntry.input != null ? String(firstEntry.input) : "";
+          const tabStep = await execStep("home_list", firstEntry.script, [tabInput, "1"]);
+          if (tabStep.fail) {
+            steps.push({ step: "home_list", script: firstEntry.script, input: [tabInput, "1"], ok: false, status: tabStep.fail.status, durationMs: tabStep.durationMs, summary: tabStep.fail.reason, detail: "" });
+            if (tabStep.fail.status === "NEEDS_HUMAN_CF") cfDetected = true;
+          } else if (Array.isArray(tabStep.run.out) && tabStep.run.out.length > 0) {
+            const firstBook = tabStep.run.out.find(function (x) { return x && (x.link || x.url); });
+            if (firstBook) {
+              bookUrl = resolveItemUrl(firstBook.link || firstBook.url, firstBook.host, sourceUrl);
+              steps.push({ step: "home_list", script: firstEntry.script, input: [tabInput, "1"], ok: true, status: "PASS", durationMs: tabStep.durationMs, summary: tabStep.run.out.length + " item(s)", detail: bookUrl });
+            } else {
+              steps.push({ step: "home_list", script: firstEntry.script, input: [tabInput, "1"], ok: false, status: "FAIL", durationMs: tabStep.durationMs, summary: "NO_LINK_IN_LIST", detail: "" });
+            }
+          } else {
+            steps.push({ step: "home_list", script: firstEntry.script, input: [tabInput, "1"], ok: false, status: "FAIL", durationMs: tabStep.durationMs, summary: "EMPTY_LIST", detail: "" });
+          }
+        } else if (firstEntry && (firstEntry.link || firstEntry.url)) {
+          bookUrl = resolveItemUrl(firstEntry.link || firstEntry.url, firstEntry.host, sourceUrl);
+          steps.push({ step: "home", script: scripts.home, input: [], ok: true, status: "PASS", durationMs: h.durationMs, summary: h.run.out.length + " item(s)", detail: bookUrl });
+        } else {
+          steps.push({ step: "home", script: scripts.home, input: [], ok: false, status: "FAIL", durationMs: h.durationMs, summary: "NO_USABLE_HOME_TAB", detail: "" });
+        }
+      } else {
+        steps.push({ step: "home", script: scripts.home, input: [], ok: false, status: "FAIL", durationMs: h.durationMs, summary: "EMPTY_HOME", detail: "" });
+      }
+    }
+
+    if (!bookUrl && !cfDetected && scripts.search) {
+      const s = await execStep("search", scripts.search, [query, "1"]);
+      if (s.fail) {
+        steps.push({ step: "search", script: scripts.search, input: [query, "1"], ok: false, status: s.fail.status, durationMs: s.durationMs, summary: s.fail.reason, detail: "" });
+        if (s.fail.status === "NEEDS_HUMAN_CF") return finish("NEEDS_HUMAN_CF", "", "");
+      } else if (Array.isArray(s.run.out) && s.run.out.length > 0) {
+        const firstBook = s.run.out.find(function (x) { return x && (x.link || x.url); });
+        if (firstBook) {
+          bookUrl = resolveItemUrl(firstBook.link || firstBook.url, firstBook.host, sourceUrl);
+          steps.push({ step: "search", script: scripts.search, input: [query, "1"], ok: true, status: "PASS", durationMs: s.durationMs, summary: s.run.out.length + " item(s)", detail: bookUrl });
+        } else {
+          steps.push({ step: "search", script: scripts.search, input: [query, "1"], ok: false, status: "FAIL", durationMs: s.durationMs, summary: "NO_LINK_IN_SEARCH", detail: "" });
+        }
+      } else {
+        steps.push({ step: "search", script: scripts.search, input: [query, "1"], ok: false, status: "FAIL", durationMs: s.durationMs, summary: "EMPTY_SEARCH", detail: "" });
+      }
+    }
+
+    if (!bookUrl) {
+      return finish(cfDetected ? "NEEDS_HUMAN_CF" : "FAIL", "", "");
+    }
+  }
+
+  if (scripts.detail) {
+    const d = await execStep("detail", scripts.detail, [bookUrl]);
+    if (d.fail) {
+      steps.push({ step: "detail", script: scripts.detail, input: [bookUrl], ok: false, status: d.fail.status, durationMs: d.durationMs, summary: d.fail.reason, detail: "" });
+      return finish(d.fail.status, bookUrl, "");
+    }
+    const obj = d.run.out;
+    if (!obj || typeof obj !== "object" || Array.isArray(obj) || !(obj.name || obj.title)) {
+      steps.push({ step: "detail", script: scripts.detail, input: [bookUrl], ok: false, status: "FAIL", durationMs: d.durationMs, summary: "INVALID_OR_EMPTY_DETAIL", detail: "" });
+      return finish("FAIL", bookUrl, "");
+    }
+    steps.push({ step: "detail", script: scripts.detail, input: [bookUrl], ok: true, status: "PASS", durationMs: d.durationMs, summary: String(obj.name || obj.title), detail: bookUrl });
+  }
+
+  let tocInput = bookUrl;
+  if (scripts.page) {
+    const p = await execStep("page", scripts.page, [bookUrl]);
+    if (p.fail) {
+      steps.push({ step: "page", script: scripts.page, input: [bookUrl], ok: false, status: p.fail.status, durationMs: p.durationMs, summary: p.fail.reason, detail: "" });
+      return finish(p.fail.status, bookUrl, "");
+    }
+    const pages = p.run.out;
+    if (!Array.isArray(pages) || pages.length === 0 || !String(pages[0] || "").trim()) {
+      steps.push({ step: "page", script: scripts.page, input: [bookUrl], ok: false, status: "FAIL", durationMs: p.durationMs, summary: "EMPTY_PAGE_LIST", detail: "" });
+      return finish("FAIL", bookUrl, "");
+    }
+    tocInput = resolveItemUrl(String(pages[0]), bookUrl, sourceUrl);
+    steps.push({ step: "page", script: scripts.page, input: [bookUrl], ok: true, status: "PASS", durationMs: p.durationMs, summary: pages.length + " page(s)", detail: tocInput });
+  }
+
+  let chapUrl = "";
+  if (scripts.toc) {
+    const t = await execStep("toc", scripts.toc, [tocInput]);
+    if (t.fail) {
+      steps.push({ step: "toc", script: scripts.toc, input: [tocInput], ok: false, status: t.fail.status, durationMs: t.durationMs, summary: t.fail.reason, detail: "" });
+      return finish(t.fail.status, bookUrl, "");
+    }
+    const chaps = t.run.out;
+    if (!Array.isArray(chaps) || chaps.length === 0) {
+      steps.push({ step: "toc", script: scripts.toc, input: [tocInput], ok: false, status: "FAIL", durationMs: t.durationMs, summary: "EMPTY_TOC", detail: "" });
+      return finish("FAIL", bookUrl, "");
+    }
+    const picked = chaps.find(function (c) { return c && c.pay !== true && (c.url || c.link); }) ||
+                   chaps.find(function (c) { return c && (c.url || c.link); });
+    if (!picked) {
+      steps.push({ step: "toc", script: scripts.toc, input: [tocInput], ok: false, status: "FAIL", durationMs: t.durationMs, summary: "NO_CHAPTER_URL", detail: "" });
+      return finish("FAIL", bookUrl, "");
+    }
+    chapUrl = resolveItemUrl(picked.url || picked.link, picked.host || bookUrl, sourceUrl);
+    steps.push({ step: "toc", script: scripts.toc, input: [tocInput], ok: true, status: "PASS", durationMs: t.durationMs, summary: chaps.length + " chap(s)", detail: chapUrl });
+  } else {
+    chapUrl = bookUrl;
+  }
+
+  if (!scripts.chap) {
+    steps.push({ step: "chap", script: "", input: [chapUrl], ok: false, status: "FAIL", durationMs: 0, summary: "NO_CHAP_SCRIPT", detail: "" });
+    return finish("FAIL", bookUrl, chapUrl);
+  }
+
+  const c = await execStep("chap", scripts.chap, [chapUrl]);
+  if (c.fail) {
+    steps.push({ step: "chap", script: scripts.chap, input: [chapUrl], ok: false, status: c.fail.status, durationMs: c.durationMs, summary: c.fail.reason, detail: "" });
+    return finish(c.fail.status, bookUrl, chapUrl);
+  }
+  const check = validateChapterContent(extType, c.run.out, minTextLen);
+  if (!check.ok) {
+    steps.push({ step: "chap", script: scripts.chap, input: [chapUrl], ok: false, status: check.status, durationMs: c.durationMs, summary: check.reason, detail: "" });
+    return finish(check.status, bookUrl, chapUrl);
+  }
+  steps.push({ step: "chap", script: scripts.chap, input: [chapUrl], ok: true, status: "PASS", durationMs: c.durationMs, summary: check.summary, detail: chapUrl });
+  return finish("PASS", bookUrl, chapUrl);
+}
+
 async function main() {
   const argv = process.argv.slice(2);
   const noIcon = argv.indexOf("--no-icon") !== -1;
@@ -306,6 +668,42 @@ async function main() {
     return;
   }
 
+  if (cmd === "e2e") {
+    let query = "", timeoutMs = 45000, bookUrl = "", minTextLen = 50, jsonMode = false;
+    const cleaned = [];
+    for (let i = 1; i < args.length; i++) {
+      const a = args[i];
+      if (a === "--query") { query = args[++i] || ""; }
+      else if (a === "--timeout") { timeoutMs = parseInt(args[++i], 10) || 45000; }
+      else if (a === "--url") { bookUrl = args[++i] || ""; }
+      else if (a === "--min-chars") { minTextLen = parseInt(args[++i], 10) || 50; }
+      else if (a === "--json") { jsonMode = true; }
+      else { cleaned.push(a); }
+    }
+    const extDir = cleaned[0];
+    if (!extDir) {
+      console.error("usage: node scripts/cli.js e2e <ext-dir> [--query kw] [--url bookUrl] [--timeout ms] [--min-chars n] [--json] [--server url]");
+      process.exit(2);
+    }
+    const info = await resolveServerInfo(explicit, jsonMode);
+    const res = await runE2e(info.server, extDir, {
+      query: query,
+      timeoutMs: timeoutMs,
+      bookUrl: bookUrl,
+      minTextLen: minTextLen,
+      device: info.device,
+    });
+    if (jsonMode) {
+      console.log(JSON.stringify(res, null, 2));
+    } else {
+      console.log("[e2e] " + res.extension + " (" + res.type + ") -> " + res.verdict);
+      res.steps.forEach(function (st) {
+        console.log("  - " + padStatus(st.step) + " " + padStatus(st.status) + " " + (st.summary || "") + (st.detail ? " @ " + st.detail : ""));
+      });
+    }
+    process.exit(res.exitCode);
+  }
+
   if (cmd === "testall") {
     // node vbook.js testall [ext1 ext2 ...] [--query tien] [--timeout 40000] [--json out.json]
     let query = "tien", timeoutMs = 45000, jsonOut = null;
@@ -314,6 +712,10 @@ async function main() {
     const ji = args.indexOf("--json"); if (ji !== -1) { jsonOut = args[ji + 1]; args.splice(ji, 2); }
     const explicitDirs = args.slice(1);
     const dirs = explicitDirs.length ? explicitDirs : listExtDirs();
+    if (dirs.length === 0) {
+      console.error("[testall] ERROR: no extensions found under extensions/<type>/<name>");
+      process.exit(1);
+    }
 
     let server = await resolveServer(explicit);
     console.log("[testall] " + dirs.length + " extensions, query=\"" + query + "\", timeout=" + timeoutMs + "ms");
@@ -372,12 +774,15 @@ async function main() {
     });
     flush();
     if (jsonOut) console.log("\n[testall] wrote " + jsonOut);
-    return;
+    const hasHardFail = results.some(function (r) {
+      return r.status === "CRASH" || r.status === "UNREACHABLE" || r.status === "BAD_PLUGIN" || r.status === "ERROR";
+    });
+    process.exit(hasHardFail ? 1 : 0);
   }
 
   const extDir = args[1];
   if (!cmd || !extDir) {
-    console.error("usage: node .agents/skills/vbook-extensions/scripts/vbook.js <connect|install|build|test|testall> <ext-dir> [...] [--server <url>] [--no-icon]");
+    console.error("usage: node .agents/skills/vbook-extensions/scripts/vbook.js <connect|install|build|test|testall|e2e> <ext-dir> [...] [--server <url>] [--no-icon]");
     process.exit(2);
   }
 
@@ -432,4 +837,25 @@ async function main() {
   }
 }
 
-main().catch(function (e) { die(e.message); });
+if (typeof module !== "undefined" && module.exports) {
+  module.exports = {
+    DEFAULT_REQUEST_TIMEOUT_MS,
+    MAX_RESPONSE_BYTES,
+    listExtDirs,
+    request,
+    requestTimeout,
+    resolveItemUrl,
+    detectCloudflareChallenge,
+    stripHtmlText,
+    validateChapterContent,
+    pickDefaultQuery,
+    inspectStepFailure,
+    runE2e,
+    runScript,
+    main,
+  };
+}
+
+if (require.main === module) {
+  main().catch(function (e) { die(e.message); });
+}
