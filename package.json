@@ -17,6 +17,7 @@
     "build": "node scripts/cli.js build",
     "build-catalog": "node scripts/cli.js build-catalog",
     "connect": "node scripts/cli.js connect",
+    "e2e": "node scripts/cli.js e2e",
     "health-check": "node scripts/cli.js health-check",
     "install": "node scripts/cli.js install",
     "test": "node scripts/cli.js test",

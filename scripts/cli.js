@@ -30,9 +30,7 @@ const childProcess = require("child_process");
 
 const ROOT = path.resolve(__dirname, "..");
 const TOOLS_DIR = path.join(ROOT, "tools", "cli");
-const SKILL_VBOOK = path.join(
-  ROOT, ".agents", "skills", "vbook-extensions", "scripts", "vbook.js"
-);
+const SKILL_VBOOK = path.join(ROOT, "scripts", "vbook.js");
 
 function printHelp() {
   console.log(
@@ -46,12 +44,13 @@ function printHelp() {
       "  node scripts/cli.js connect                      Kiểm tra developer server\n" +
       "  node scripts/cli.js test <ext> <script> [args...]\n" +
       "  node scripts/cli.js testall [ext...] [--query ...] [--json ...]\n" +
+      "  node scripts/cli.js e2e <ext> [--query ...] [--url ...] [--json]\n" +
       "  node scripts/cli.js install <ext>\n" +
       "\n" +
       "Ghi chú:\n" +
       "  - build: chạy offline bằng zip local (tools/cli/build.js), không cần\n" +
       "    điện thoại. Không cho ext-dir thì build hết các nguồn trong extensions/.\n" +
-      "  - connect / test / testall / install: cần điện thoại mở app vBook, bật\n" +
+      "  - connect / test / testall / e2e / install: cần điện thoại mở app vBook, bật\n" +
       "    dev mode (xem scripts/vbook.js và servers.json).\n" +
       "  - health-check: cần scripts/health-check.js (giai đoạn 1).\n" +
       "\n" +
@@ -159,6 +158,7 @@ function main() {
     case "connect":
     case "test":
     case "testall":
+    case "e2e":
     case "install":
       runScript(SKILL_VBOOK, [cmd].concat(rest));
       break;
