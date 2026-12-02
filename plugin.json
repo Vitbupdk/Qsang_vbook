@@ -1592,10 +1592,10 @@
       "name": "YanHH3D",
       "author": "MuseAi",
       "path": "https://raw.githubusercontent.com/Vitbupdk/Qsang_vbook/main/extensions/video/yanhh3d/plugin.zip",
-      "version": 2,
-      "source": "https://yanhh3d.baby",
+      "version": 3,
+      "source": "https://yanhh3d.you",
       "icon": "https://raw.githubusercontent.com/Vitbupdk/Qsang_vbook/main/extensions/video/yanhh3d/icon.png",
-      "description": "YanHH3D (yanhh3d.baby) — xem phim hoạt hình 3D 4K Trung Quốc Thuyết Minh & Vietsub, có mục Hoạt Hình AI riêng: server 1080/1080-/HD/4K/4K- phát Native HLS (.m3u8 plain) và MP4 trực tiếp, giải stream lúc bấm Play.",
+      "description": "YanHH3D (yanhh3d.you) — xem phim hoạt hình 3D 4K Trung Quốc Thuyết Minh & Vietsub, có mục Hoạt Hình AI riêng: server 1080/1080-/HD/4K/4K- phát Native HLS (.m3u8 plain) và MP4 trực tiếp, giải stream lúc bấm Play.",
       "type": "video",
       "locale": "vi_VN"
     }

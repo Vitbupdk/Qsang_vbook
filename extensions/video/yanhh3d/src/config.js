@@ -1,7 +1,7 @@
-// config.js — cau hinh goc cua extension YanHH3D (yanhh3d.baby).
+// config.js — cau hinh goc cua extension YanHH3D (yanhh3d.you).
 // File nay duoc nap boi cac script khac, KHONG nap them file nao o day.
 // Tuong thich Rhino ES6: chi dung var/function, noi chuoi bang +.
-var BASE_URL = "https://yanhh3d.baby";
+var BASE_URL = "https://yanhh3d.you";
 
 try {
     if (DOMAIN) {
