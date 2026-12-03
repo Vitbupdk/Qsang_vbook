@@ -2,12 +2,12 @@
   "metadata": {
     "name": "Mọt Truyện",
     "author": "MuseAi",
-    "version": 1,
-    "source": "https://mottruyen.app",
-    "description": "Mọt Truyện (mottruyen.app) — truyện chữ tiếng Việt qua API chính thức (api.mottruyen.app), hỗ trợ trang chủ, thể loại, tìm kiếm, chi tiết, phân trang mục lục và đọc chương miễn phí; phòng thủ chương khóa/trả phí và pacing chống rate-limit.",
+    "version": 2,
+    "source": "https://mottruyen.bid",
+    "description": "Mọt Truyện (mottruyen.bid) — truyện chữ tiếng Việt, hỗ trợ trang chủ, thể loại, tìm kiếm, chi tiết, phân trang mục lục và đọc chương miễn phí; phòng thủ chương khóa/trả phí và pacing chống rate-limit.",
     "locale": "vi_VN",
     "language": "javascript",
-    "regexp": "^(https?://)?(www\\.)?mottruyen\\.app/[^/]+-\\d+/?$",
+    "regexp": "^(https?://)?(www\\.)?mottruyen\\.bid/[^/]+-\\d+/?$",
     "type": "novel",
     "nsfw": false,
     "encrypt": false
@@ -25,9 +25,9 @@
   "config": {
     "DOMAIN": {
       "title": "Domain",
-      "default": "https://mottruyen.app",
+      "default": "https://mottruyen.bid",
       "values": [
-        "https://mottruyen.app"
+        "https://mottruyen.bid"
       ],
       "mode": "select"
     },
