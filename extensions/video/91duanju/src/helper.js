@@ -25,13 +25,54 @@ function originOf(url) {
     return m ? m[1] : siteOrigin();
 }
 
+// Bo chu ky het han khoi URL anh bia. Site gan chu ky vao URL anh:
+// the danh sach dung pic.qnlycc.cn/...jpeg?auth_key=<timestamp>-0-0-<hash>,
+// og:image trang chi tiet dung expose.eisees.com/...jpeg?auth=<timestamp>-<hash>.
+// Timestamp la moc het han (~2h ke tu luc trang duoc tao). App luu danh
+// sach lai, qua han thi CDN tra 403/rong, anh bia khong tai duoc. CDN
+// pic.qnlycc.cn khong bat buoc chu ky (URL bo tham so van tra 200, cung
+// dung luong, co/khong Referer deu duoc — kiem chung live 23/11/2026,
+// task 248), nen bo han tham so chu ky de anh khong het han. Host
+// expose.eisees.com cua og:image tra rong khi chu ky het han (trang chi
+// tiet phuc vu chu ky da het han luc kiem chung), trong khi cung duong
+// dan /upload_01/... tren pic.qnlycc.cn tra anh that khong can chu ky —
+// nen doi host expose sang pic, giu nguyen duong dan. Chi bo dung hai
+// khoa auth_key/auth, giu nguyen cac tham so khac.
+function stripCoverSignature(url) {
+    var s = String(url || "");
+    s = s.replace(/^https?:\/\/expose\.eisees\.com\//i, "https://pic.qnlycc.cn/");
+    var q = s.indexOf("?");
+    if (q === -1) return s;
+    var base = s.substring(0, q);
+    var query = s.substring(q + 1);
+    var hash = "";
+    var h = query.indexOf("#");
+    if (h !== -1) {
+        hash = query.substring(h);
+        query = query.substring(0, h);
+    }
+    var parts = query.split("&");
+    var kept = [];
+    var i = 0;
+    for (i = 0; i < parts.length; i++) {
+        var p = parts[i];
+        if (!p) continue;
+        var eq = p.indexOf("=");
+        var key = eq === -1 ? p : p.substring(0, eq);
+        if (key === "auth_key" || key === "auth") continue;
+        kept.push(p);
+    }
+    if (kept.length === 0) return base + hash;
+    return base + "?" + kept.join("&") + hash;
+}
+
 function unwrapCover(src) {
     var s = String(src === undefined || src === null ? "" : src).replace(/^\s+|\s+$/g, "");
     if (!s) return "";
     if (s.indexOf("data:image") === 0) return "";
-    if (s.indexOf("http") === 0) return s;
-    if (s.indexOf("//") === 0) return "https:" + s;
-    return absUrl(s);
+    if (s.indexOf("http") === 0) return stripCoverSignature(s);
+    if (s.indexOf("//") === 0) return stripCoverSignature("https:" + s);
+    return stripCoverSignature(absUrl(s));
 }
 
 // Bo duoi /<so-tap>/ khoi URL trang phat de ve URL chi tiet.

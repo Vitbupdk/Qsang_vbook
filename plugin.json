@@ -497,6 +497,18 @@
       "locale": "zh_CN"
     },
     {
+      "name": "Cứu Truyện",
+      "author": "MuseAi",
+      "path": "https://raw.githubusercontent.com/Vitbupdk/Qsang_vbook/main/extensions/comic/cuutruyen/plugin.zip",
+      "version": 1,
+      "source": "https://cuutruyen.net",
+      "icon": "https://raw.githubusercontent.com/Vitbupdk/Qsang_vbook/main/extensions/comic/cuutruyen/icon.png",
+      "description": "Cứu Truyện (cuutruyen.net) — đọc truyện tranh: mới cập nhật, nổi bật, thể loại, tìm kiếm. Ảnh chương giải mã DRM của site (xem image_decode.js). Thể loại 18+ (nsfw/khỏa thân/bạo lực/ecchi) đã ẩn khỏi danh sách thể loại. Port từ Cứu Truyện v5 của Darkrai9x (ref: Darkrai9x).",
+      "type": "comic",
+      "locale": "vi_VN",
+      "nsfw": true
+    },
+    {
       "name": "MangaDex",
       "author": "MuseAi",
       "path": "https://raw.githubusercontent.com/Vitbupdk/Qsang_vbook/main/extensions/comic/mangadex/plugin.zip",
@@ -1448,7 +1460,7 @@
       "name": "91成人短剧",
       "author": "MuseAi",
       "path": "https://raw.githubusercontent.com/Vitbupdk/Qsang_vbook/main/extensions/video/91duanju/plugin.zip",
-      "version": 1,
+      "version": 2,
       "source": "https://www.bizqnorh.com",
       "icon": "https://raw.githubusercontent.com/Vitbupdk/Qsang_vbook/main/extensions/video/91duanju/icon.png",
       "description": "91成人短剧 (bizqnorh.com) — short drama AI người lớn 18+ miễn phí, chỉ mục 成人短剧: phát Native HLS qua API playback của site, resolve lúc bấm Play.",
