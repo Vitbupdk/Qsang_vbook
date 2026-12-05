@@ -33,3 +33,31 @@ jobs:
         run: |
           node tools/cli/build-catalog.js --check
           git diff --exit-code plugin.json
+
+  bot-approve:
+    needs: validate
+    if: >-
+      github.event_name == 'pull_request' &&
+      github.event.pull_request.head.repo.full_name == github.repository &&
+      github.event.pull_request.base.ref == 'main' &&
+      startsWith(github.head_ref, 'next/')
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pull-requests: write
+    steps:
+      - name: Approve PR as github-actions[bot] after validate PASS
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          PR_NUMBER: ${{ github.event.pull_request.number }}
+          HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+        run: |
+          set -euo pipefail
+          already=$(gh api "repos/${GITHUB_REPOSITORY}/pulls/${PR_NUMBER}/reviews" \
+            --jq "[.[] | select(.user.login == \"github-actions[bot]\" and .commit_id == \"${HEAD_SHA}\" and .state == \"APPROVED\")] | length")
+          if [ "${already}" -gt 0 ]; then
+            echo "Already approved by github-actions[bot] for ${HEAD_SHA}"
+            exit 0
+          fi
+          gh pr review "${PR_NUMBER}" --repo "${GITHUB_REPOSITORY}" --approve \
+            --body "Auto-approved by github-actions[bot]: Validate Extensions & Catalog passed on ${HEAD_SHA}."
