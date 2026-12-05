@@ -1480,6 +1480,17 @@
       "locale": "zh_CN"
     },
     {
+      "name": "Gimy愛劇迷",
+      "author": "MuseAi",
+      "path": "https://raw.githubusercontent.com/Vitbupdk/Qsang_vbook/main/extensions/video/aigm/plugin.zip",
+      "version": 1,
+      "source": "https://aigm.tv",
+      "icon": "https://raw.githubusercontent.com/Vitbupdk/Qsang_vbook/main/extensions/video/aigm/icon.png",
+      "description": "Gimy愛劇迷 (aigm.tv) — kho phim miễn phí không cần đăng nhập: phim bộ/lẻ, hoạt hình,综艺, phim Lục/Hàn/Mỹ/Nhật/Thái/Đài/Hồng Kông, phụ đề tiếng Trung, nhiều tuyến phát. Trang phim /play/<id>, tập ?ep=<mùa>-<tập>. Khảo sát 05/12/2026: trang chủ + 2 trang /play/ đọc được qua trình thu thập (tiêu đề, trạng thái cập nhật, ngày cập nhật, diễn viên, giới thiệu đều thật); site dùng Cloudflare nên fetch từ IP máy chủ trả 403 — trên điện thoại dùng fetch của app hoặc vòng qua trình duyệt của app. Endpoint tìm kiếm thử theo thứ tự ứng viên trong search.js, device test (R2.5) phải xác nhận dạng nào thắng.",
+      "type": "video",
+      "locale": "vi_VN"
+    },
+    {
       "name": "HH3D",
       "author": "MuseAi",
       "path": "https://raw.githubusercontent.com/Vitbupdk/Qsang_vbook/main/extensions/video/hh3d/plugin.zip",
