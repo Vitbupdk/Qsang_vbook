@@ -1,0 +1,25 @@
+{
+  "cases": [
+    {
+      "name": "Danh sách phổ biến",
+      "url": "https://www.gutenberg.org/ebooks/search/?sort_order=downloads",
+      "pattern": "All Books|booklink"
+    },
+    {
+      "name": "Tìm kiếm mẫu (alice)",
+      "url": "https://www.gutenberg.org/ebooks/search/?query=alice",
+      "pattern": "Books: alice"
+    },
+    {
+      "name": "Chi tiết sách mẫu (#11)",
+      "url": "https://www.gutenberg.org/ebooks/11",
+      "pattern": "Alice's Adventures in Wonderland"
+    },
+    {
+      "name": "Bản đọc HTML mẫu (#11)",
+      "url": "https://www.gutenberg.org/ebooks/11.html.images",
+      "pattern": "pg-header|Alice"
+    }
+  ],
+  "note": "CI health-check nhẹ cho Project Gutenberg (www.gutenberg.org), dùng sách phạm vi công cộng #11 (Alice's Adventures in Wonderland)."
+}

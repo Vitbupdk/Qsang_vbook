@@ -856,6 +856,17 @@
       "nsfw": true
     },
     {
+      "name": "Project Gutenberg",
+      "author": "MuseAi",
+      "path": "https://raw.githubusercontent.com/Vitbupdk/Qsang_vbook/main/extensions/novel/gutenberg/plugin.zip",
+      "version": 1,
+      "source": "https://www.gutenberg.org",
+      "icon": "https://raw.githubusercontent.com/Vitbupdk/Qsang_vbook/main/extensions/novel/gutenberg/icon.png",
+      "description": "Project Gutenberg (www.gutenberg.org) - Thư viện sách điện tử phạm vi công cộng miễn phí. Đọc trực tuyến bản HTML/TXT gọn nhẹ với CSS selector.",
+      "type": "novel",
+      "locale": "en_US"
+    },
+    {
       "name": "QuyKhu",
       "author": "MuseAi",
       "path": "https://raw.githubusercontent.com/Vitbupdk/Qsang_vbook/main/extensions/novel/quykhu/plugin.zip",

@@ -1,0 +1,60 @@
+{
+  "cases": [
+    {
+      "script": "home.js",
+      "input": "",
+      "expect": {
+        "contains": ["Phổ biến"],
+        "minItems": 4
+      }
+    },
+    {
+      "script": "genre.js",
+      "input": "",
+      "expect": {
+        "contains": ["Fiction"],
+        "minItems": 12
+      }
+    },
+    {
+      "script": "book.js",
+      "input": "/ebooks/search/?sort_order=downloads",
+      "expect": {
+        "minItems": 20
+      }
+    },
+    {
+      "script": "search.js",
+      "input": "alice",
+      "expect": {
+        "contains": ["Alice"],
+        "minItems": 5
+      }
+    },
+    {
+      "script": "detail.js",
+      "input": "https://www.gutenberg.org/ebooks/11",
+      "expect": {
+        "contains": ["Alice", "Carroll"],
+        "minItems": 1
+      }
+    },
+    {
+      "script": "toc.js",
+      "input": "https://www.gutenberg.org/ebooks/11",
+      "expect": {
+        "contains": ["Rabbit"],
+        "minItems": 10
+      }
+    },
+    {
+      "script": "chap.js",
+      "input": "https://www.gutenberg.org/ebooks/11.html.images#pg=div:0",
+      "expect": {
+        "contains": ["Alice"],
+        "minItems": 1
+      }
+    }
+  ],
+  "note": "Golden fixture cho Project Gutenberg (www.gutenberg.org), sách mẫu #11 Alice's Adventures in Wonderland."
+}
