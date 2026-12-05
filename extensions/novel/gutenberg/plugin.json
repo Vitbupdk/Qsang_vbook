@@ -1,0 +1,39 @@
+{
+  "config": {
+    "DOMAIN": {
+      "default": "https://www.gutenberg.org",
+      "mode": "select",
+      "title": "Domain",
+      "values": [
+        "https://www.gutenberg.org"
+      ]
+    },
+    "MIRRORS": {
+      "default": "",
+      "format": "text",
+      "mode": "input",
+      "title": "Mirror dự phòng (cách nhau bằng dấu phẩy, theo thứ tự ưu tiên)"
+    }
+  },
+  "metadata": {
+    "author": "MuseAi",
+    "description": "Project Gutenberg (www.gutenberg.org) - Thư viện sách điện tử công cộng miễn phí. Dùng HTML/CSS selector gọn nhẹ, tách chương tự động từ bản HTML đọc online.",
+    "encrypt": false,
+    "language": "javascript",
+    "locale": "en_US",
+    "name": "Project Gutenberg",
+    "regexp": "^https?://(www\\.)?gutenberg\\.org/ebooks/\\d+(\\.html\\.images|\\.html\\.noimages)?/?$",
+    "source": "https://www.gutenberg.org",
+    "type": "novel",
+    "version": 1
+  },
+  "script": {
+    "book": "book.js",
+    "chap": "chap.js",
+    "detail": "detail.js",
+    "genre": "genre.js",
+    "home": "home.js",
+    "search": "search.js",
+    "toc": "toc.js"
+  }
+}

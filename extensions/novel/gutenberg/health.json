@@ -1,0 +1,25 @@
+{
+  "cases": [
+    {
+      "name": "Danh sách phổ biến",
+      "pattern": "All Books",
+      "url": "https://www.gutenberg.org/ebooks/search/?sort_order=downloads"
+    },
+    {
+      "name": "Tìm kiếm mẫu (alice)",
+      "pattern": "Books: alice",
+      "url": "https://www.gutenberg.org/ebooks/search/?query=alice"
+    },
+    {
+      "name": "Chi tiết sách mẫu (#84 Frankenstein)",
+      "pattern": "Frankenstein",
+      "url": "https://www.gutenberg.org/ebooks/84"
+    },
+    {
+      "name": "Nội dung HTML sách mẫu (#84)",
+      "pattern": "Frankenstein",
+      "url": "https://www.gutenberg.org/ebooks/84.html.images"
+    }
+  ],
+  "note": "Fixture CI nhẹ cho Project Gutenberg (www.gutenberg.org)."
+}
