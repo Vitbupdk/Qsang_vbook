@@ -1601,6 +1601,18 @@
       "locale": "vi_VN"
     },
     {
+      "name": "Xpink Video",
+      "author": "MuseAi",
+      "path": "https://raw.githubusercontent.com/Vitbupdk/Qsang_vbook/main/extensions/video/xpink/plugin.zip",
+      "version": 1,
+      "source": "https://xpink-video.com",
+      "icon": "https://raw.githubusercontent.com/Vitbupdk/Qsang_vbook/main/extensions/video/xpink/icon.png",
+      "description": "Xpink Video (xpink-video.com) — bảng xếp hạng video X (Twitter) 18+: Mới nhất 24 giờ, Tăng nhanh, 3 ngày, Tuần, Tháng. Mỗi bảng 60 video thật, ảnh bìa pbs.twimg.com, phát trực tiếp .mp4 video.twimg.com (Native). Không hỗ trợ tìm kiếm theo từ khóa.",
+      "type": "video",
+      "locale": "vi_VN",
+      "nsfw": true
+    },
+    {
       "name": "YanHH3D",
       "author": "MuseAi",
       "path": "https://raw.githubusercontent.com/Vitbupdk/Qsang_vbook/main/extensions/video/yanhh3d/plugin.zip",
