@@ -1491,6 +1491,17 @@
       "locale": "zh_CN"
     },
     {
+      "name": "Gimy 愛劇迷",
+      "author": "MuseAi",
+      "path": "https://raw.githubusercontent.com/Vitbupdk/Qsang_vbook/main/extensions/video/aigm/plugin.zip",
+      "version": 1,
+      "source": "https://aigm.tv",
+      "icon": "https://raw.githubusercontent.com/Vitbupdk/Qsang_vbook/main/extensions/video/aigm/icon.png",
+      "description": "Gimy 愛劇迷 (aigm.tv) — Xem phim bộ, phim lẻ, hoạt hình, show giải trí, phim ngắn và AI漫劇 tiếng Trung phồn thể.",
+      "type": "video",
+      "locale": "zh_TW"
+    },
+    {
       "name": "HH3D",
       "author": "MuseAi",
       "path": "https://raw.githubusercontent.com/Vitbupdk/Qsang_vbook/main/extensions/video/hh3d/plugin.zip",

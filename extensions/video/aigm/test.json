@@ -1,0 +1,75 @@
+{
+  "cases": [
+    {
+      "script": "genre.js",
+      "input": "",
+      "expect": {
+        "minItems": 4,
+        "contains": ["電影"]
+      }
+    },
+    {
+      "script": "search.js",
+      "input": "/index.php/ajax/data?mid=1",
+      "expect": {
+        "minItems": 5
+      }
+    },
+    {
+      "script": "detail.js",
+      "input": "https://aigm.tv/play/y2il009nO0j",
+      "expect": {
+        "minItems": 1,
+        "contains": ["終極伐木達人"]
+      }
+    },
+    {
+      "script": "detail.js",
+      "input": "https://aigm.tv/play/BZoMOyMlCNT",
+      "expect": {
+        "minItems": 1,
+        "contains": ["神之珠"]
+      }
+    },
+    {
+      "script": "toc.js",
+      "input": "https://aigm.tv/play/y2il009nO0j",
+      "expect": {
+        "minItems": 6,
+        "contains": ["第01集", "第02集"]
+      }
+    },
+    {
+      "script": "toc.js",
+      "input": "https://aigm.tv/play/tAR19f17IcX",
+      "expect": {
+        "minItems": 6,
+        "contains": ["第01集"]
+      }
+    },
+    {
+      "script": "toc.js",
+      "input": "https://aigm.tv/play/BZoMOyMlCNT",
+      "expect": {
+        "minItems": 1
+      }
+    },
+    {
+      "script": "chap.js",
+      "input": "https://aigm.tv/play/y2il009nO0j?ep=1-6",
+      "expect": {
+        "minItems": 1,
+        "contains": [".m3u8"]
+      }
+    },
+    {
+      "script": "chap.js",
+      "input": "https://aigm.tv/play/BZoMOyMlCNT",
+      "expect": {
+        "minItems": 1,
+        "contains": [".m3u8"]
+      }
+    }
+  ],
+  "note": "search.js với từ khóa (wd= / /search/) đang bị Cloudflare HTTP 403 (Just a moment...) chặn ở cả PC lẫn Mate 20X ngày 06/12/2026; duyệt tab/thể loại dùng /index.php/ajax/data?mid=1&tid=... (HTTP 200); player hỗ trợ cả player_aaaa lẫn data-pk (/api.php/pk/q?k=<pk>)."
+}

@@ -1,0 +1,22 @@
+{
+  "metadata": {
+    "name": "Gimy 愛劇迷",
+    "author": "MuseAi",
+    "version": 1,
+    "source": "https://aigm.tv",
+    "regexp": "https?://(www\\.)?aigm\\.tv/(play/[A-Za-z0-9]+.*|index\\.php/vod/player/.*)",
+    "description": "Gimy 愛劇迷 (aigm.tv) — Xem phim bộ, phim lẻ, hoạt hình, show giải trí, phim ngắn và AI漫劇 tiếng Trung phồn thể.",
+    "locale": "zh_TW",
+    "language": "javascript",
+    "type": "video"
+  },
+  "script": {
+    "home": "home.js",
+    "genre": "genre.js",
+    "detail": "detail.js",
+    "search": "search.js",
+    "toc": "toc.js",
+    "chap": "chap.js",
+    "track": "track.js"
+  }
+}
