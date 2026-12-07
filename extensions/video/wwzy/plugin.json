@@ -1,0 +1,41 @@
+{
+  "config": {
+    "DOMAIN": {
+      "default": "https://tyyszy.com",
+      "mode": "select",
+      "title": "Domain",
+      "values": [
+        "https://tyyszy.com",
+        "https://wwzy.tv"
+      ]
+    },
+    "MIRRORS": {
+      "default": "",
+      "format": "text",
+      "mode": "input",
+      "title": "Mirror dự phòng (cách nhau bằng dấu phẩy)"
+    }
+  },
+  "metadata": {
+    "author": "MuseAi",
+    "description": "Kho phim tổng hợp WWZY / 天涯影视资源 (wwzy.tv chuyển hướng 301 về tyyszy.com) qua API MacCMS JSON công khai, phát trực tiếp luồng HLS .m3u8 (tym3u8). Tìm kiếm qua ajax/suggest do API provide/vod tắt tham số wd.",
+    "encrypt": false,
+    "language": "javascript",
+    "locale": "zh_CN",
+    "name": "WWZY (天涯影视)",
+    "nsfw": false,
+    "regexp": "^https?://(www\\.)?(tyyszy\\.com|wwzy\\.tv)/(index\\.php/vod/(detail|play)/id/\\d+.*|api\\.php/provide/vod/?\\?[^#]*ids=\\d+.*)$",
+    "source": "https://tyyszy.com",
+    "type": "video",
+    "version": 1
+  },
+  "script": {
+    "chap": "chap.js",
+    "detail": "detail.js",
+    "genre": "genre.js",
+    "home": "home.js",
+    "search": "search.js",
+    "toc": "toc.js",
+    "track": "track.js"
+  }
+}

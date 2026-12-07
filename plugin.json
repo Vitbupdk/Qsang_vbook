@@ -1623,6 +1623,17 @@
       "locale": "vi_VN"
     },
     {
+      "name": "WWZY (天涯影视)",
+      "author": "MuseAi",
+      "path": "https://raw.githubusercontent.com/Vitbupdk/Qsang_vbook/main/extensions/video/wwzy/plugin.zip",
+      "version": 1,
+      "source": "https://tyyszy.com",
+      "icon": "https://raw.githubusercontent.com/Vitbupdk/Qsang_vbook/main/extensions/video/wwzy/icon.png",
+      "description": "Kho phim tổng hợp WWZY / 天涯影视资源 (wwzy.tv chuyển hướng 301 về tyyszy.com) qua API MacCMS JSON công khai, phát trực tiếp luồng HLS .m3u8 (tym3u8). Tìm kiếm qua ajax/suggest do API provide/vod tắt tham số wd.",
+      "type": "video",
+      "locale": "zh_CN"
+    },
+    {
       "name": "Xpink Video",
       "author": "MuseAi",
       "path": "https://raw.githubusercontent.com/Vitbupdk/Qsang_vbook/main/extensions/video/xpink/plugin.zip",

@@ -1,0 +1,29 @@
+{
+  "cases": [
+    {
+      "name": "API danh sách mới nhất",
+      "pattern": "\"vod_play_url\":",
+      "url": "https://tyyszy.com/api.php/provide/vod/?ac=detail&pg=1"
+    },
+    {
+      "name": "API danh sách thể loại",
+      "pattern": "\"type_name\":",
+      "url": "https://tyyszy.com/api.php/provide/vod/?ac=list&t=99999"
+    },
+    {
+      "name": "API lọc thể loại con (国产剧 t=13)",
+      "pattern": "\"vod_id\":",
+      "url": "https://tyyszy.com/api.php/provide/vod/?ac=detail&t=13&pg=1"
+    },
+    {
+      "name": "API chi tiết phim mẫu (78182)",
+      "pattern": "index\\.m3u8",
+      "url": "https://tyyszy.com/api.php/provide/vod/?ac=detail&ids=78182"
+    },
+    {
+      "name": "API tìm kiếm ajax/suggest",
+      "pattern": "\"list\":\\[\\{",
+      "url": "https://tyyszy.com/index.php/ajax/suggest?mid=1&wd=%E7%88%B1"
+    }
+  ]
+}
