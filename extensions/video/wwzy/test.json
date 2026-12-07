@@ -1,0 +1,70 @@
+{
+  "cases": [
+    {
+      "script": "home.js",
+      "input": "",
+      "expect": { "contains": ["Mới cập nhật"], "minItems": 5 }
+    },
+    {
+      "script": "genre.js",
+      "input": "",
+      "expect": { "contains": ["动作片", "国产剧", "现代都市"], "minItems": 20 }
+    },
+    {
+      "script": "search.js",
+      "input": "/api.php/provide/vod/?ac=detail",
+      "expect": { "contains": ["/index.php/vod/detail/id/"], "minItems": 10 }
+    },
+    {
+      "script": "search.js",
+      "input": "/api.php/provide/vod/?ac=detail&t=13",
+      "expect": { "contains": ["/index.php/vod/detail/id/"], "minItems": 10 }
+    },
+    {
+      "script": "search.js",
+      "input": "爱",
+      "expect": { "contains": ["爱"], "minItems": 1 }
+    },
+    {
+      "script": "detail.js",
+      "input": "https://tyyszy.com/index.php/vod/detail/id/78182.html",
+      "expect": { "contains": ["携子同行"], "minItems": 1 }
+    },
+    {
+      "script": "detail.js",
+      "input": "https://tyyszy.com/index.php/vod/detail/id/78121.html",
+      "expect": { "contains": ["樱笋", "国产剧"], "minItems": 1 }
+    },
+    {
+      "script": "toc.js",
+      "input": "https://tyyszy.com/index.php/vod/detail/id/78182.html",
+      "expect": { "contains": ["全集"], "minItems": 1 }
+    },
+    {
+      "script": "toc.js",
+      "input": "https://tyyszy.com/index.php/vod/detail/id/78121.html",
+      "expect": { "contains": ["第01集", "第02集", "第03集"], "minItems": 3 }
+    },
+    {
+      "script": "chap.js",
+      "input": "https://tyyszy.com/index.php/vod/detail/id/78182.html?idx=0",
+      "expect": { "contains": ["tym3u8", "index.m3u8"], "minItems": 1 }
+    },
+    {
+      "script": "chap.js",
+      "input": "https://tyyszy.com/index.php/vod/detail/id/78121.html?idx=1&ep=%E7%AC%AC02%E9%9B%86",
+      "expect": { "contains": ["tym3u8", "8a3209/index.m3u8"], "minItems": 1 }
+    },
+    {
+      "script": "track.js",
+      "input": "https://tyyszywvod2.com/videos/202612/06/6b143d9b314e3d44715584d1/0bc0b5/index.m3u8",
+      "expect": { "contains": ["index.m3u8", "native", "application/x-mpegURL"], "minItems": 1 }
+    },
+    {
+      "script": "track.js",
+      "input": "https://tyyszywvod1.com/videos/202603/30/69ca3ad8fb1f93a5139cc6d9/c05c56/index.m3u8",
+      "expect": { "contains": ["index.m3u8", "native", "application/x-mpegURL"], "minItems": 1 }
+    }
+  ],
+  "note": "Golden fixture cho wwzy / tyyszy.com (khao sat 2026-12-07). wwzy.tv 301 ve tyyszy.com; API provide/vod tat tim kiem wd ('暂不支持搜索') nen dung index.php/ajax/suggest (chi tra 1 trang 20 muc). Phim mau: 78182 (1 tap) va 78121 樱笋 (nhieu tap, t=13 国产剧). Da xac minh HTTP 200 #EXTM3U tren ca 3 CDN tyyszywvod2.com, tyyszywvod1.com, tyyszywvod.com. Danh muc cha (1,2,3,4,54) tra list rong; type_id=55 (伦理/NSFW) bi loai."
+}
