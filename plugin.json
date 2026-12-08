@@ -859,7 +859,7 @@
       "name": "Project Gutenberg",
       "author": "MuseAi",
       "path": "https://raw.githubusercontent.com/Vitbupdk/Qsang_vbook/main/extensions/novel/gutenberg/plugin.zip",
-      "version": 2,
+      "version": 3,
       "source": "https://www.gutenberg.org",
       "icon": "https://raw.githubusercontent.com/Vitbupdk/Qsang_vbook/main/extensions/novel/gutenberg/icon.png",
       "description": "Project Gutenberg — thư viện sách công cộng (public domain) tiếng Anh: Pride and Prejudice, Moby Dick, Sherlock Holmes... Đọc toàn văn bản HTML (tách chương theo tiêu đề h2), dự phòng bản text .txt.utf-8 khi sách không có bản HTML.",

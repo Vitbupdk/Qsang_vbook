@@ -1,1 +1,39 @@
-{"cases":[{"name":"Trang chủ","pattern":"Project Gutenberg","url":"https://www.gutenberg.org/"},{"name":"Tìm kiếm Pride and Prejudice","pattern":"Pride and Prejudice","url":"https://www.gutenberg.org/ebooks/search/?query=pride+and+prejudice&submit_search=Go%21"},{"name":"Chi tiết sách #1342","pattern":"Pride and Prejudice by Jane Austen","url":"https://www.gutenberg.org/ebooks/1342"},{"name":"Kệ sách","pattern":"Adventure","url":"https://www.gutenberg.org/ebooks/bookshelf/"},{"name":"Bản text #1342","pattern":"It is a truth universally acknowledged","url":"https://www.gutenberg.org/ebooks/1342.txt.utf-8"},{"name":"Bản HTML đọc online #1342","pattern":"CHAPTER_I","url":"https://www.gutenberg.org/cache/epub/1342/pg1342-images.html"}]}
+{
+  "cases": [
+    {
+      "name": "Trang chủ",
+      "url": "https://www.gutenberg.org/",
+      "pattern": "Project Gutenberg"
+    },
+    {
+      "name": "Tìm kiếm Pride and Prejudice",
+      "url": "https://www.gutenberg.org/ebooks/search/?query=pride+and+prejudice&submit_search=Go%21",
+      "pattern": "Pride and Prejudice"
+    },
+    {
+      "name": "Chi tiết sách #1342",
+      "url": "https://www.gutenberg.org/ebooks/1342",
+      "pattern": "Pride and Prejudice by Jane Austen"
+    },
+    {
+      "name": "Kệ sách",
+      "url": "https://www.gutenberg.org/ebooks/bookshelf/",
+      "pattern": "Adventure"
+    },
+    {
+      "name": "Kệ Khoa học viễn tưởng (#68)",
+      "url": "https://www.gutenberg.org/ebooks/bookshelf/68",
+      "pattern": "Books in Science Fiction"
+    },
+    {
+      "name": "Bản text #1342",
+      "url": "https://www.gutenberg.org/ebooks/1342.txt.utf-8",
+      "pattern": "It is a truth universally acknowledged"
+    },
+    {
+      "name": "Bản HTML đọc online #1342",
+      "url": "https://www.gutenberg.org/cache/epub/1342/pg1342-images.html",
+      "pattern": "CHAPTER_I"
+    }
+  ]
+}
