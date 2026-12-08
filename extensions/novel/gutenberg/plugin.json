@@ -1,1 +1,39 @@
-{"config":{"DOMAIN":{"default":"https://www.gutenberg.org","mode":"select","title":"Domain","values":["https://www.gutenberg.org"]},"MIRRORS":{"default":"","format":"text","mode":"input","title":"Mirror dự phòng (cách nhau bằng dấu phẩy, theo thứ tự ưu tiên)"}},"metadata":{"author":"MuseAi","description":"Project Gutenberg — thư viện sách công cộng (public domain) tiếng Anh: Pride and Prejudice, Moby Dick, Sherlock Holmes... Đọc toàn văn bản HTML (tách chương theo tiêu đề h2), dự phòng bản text .txt.utf-8 khi sách không có bản HTML.","encrypt":false,"language":"javascript","locale":"en_US","name":"Project Gutenberg","regexp":"^https://www\\.gutenberg\\.org/ebooks/\\d+/?$","source":"https://www.gutenberg.org","type":"novel","version":2},"script":{"chap":"chap.js","detail":"detail.js","genre":"genre.js","home":"home.js","list":"list.js","search":"search.js","toc":"toc.js"}}
+{
+  "metadata": {
+    "name": "Project Gutenberg",
+    "author": "MuseAi",
+    "version": 3,
+    "source": "https://www.gutenberg.org",
+    "regexp": "^https://www\\.gutenberg\\.org/ebooks/\\d+/?$",
+    "description": "Project Gutenberg — thư viện sách công cộng (public domain) tiếng Anh: Pride and Prejudice, Moby Dick, Sherlock Holmes... Đọc toàn văn bản HTML (tách chương theo tiêu đề h2), dự phòng bản text .txt.utf-8 khi sách không có bản HTML.",
+    "locale": "en_US",
+    "language": "javascript",
+    "type": "novel",
+    "encrypt": false
+  },
+  "script": {
+    "home": "home.js",
+    "genre": "genre.js",
+    "list": "list.js",
+    "search": "search.js",
+    "detail": "detail.js",
+    "toc": "toc.js",
+    "chap": "chap.js"
+  },
+  "config": {
+    "DOMAIN": {
+      "title": "Domain",
+      "mode": "select",
+      "default": "https://www.gutenberg.org",
+      "values": [
+        "https://www.gutenberg.org"
+      ]
+    },
+    "MIRRORS": {
+      "title": "Mirror dự phòng (cách nhau bằng dấu phẩy, theo thứ tự ưu tiên)",
+      "mode": "input",
+      "format": "text",
+      "default": ""
+    }
+  }
+}

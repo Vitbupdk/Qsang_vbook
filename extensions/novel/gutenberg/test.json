@@ -1,1 +1,75 @@
-{"cases":[{"expect":{"contains":["Phổ biến","Mới nhất","Tiểu thuyết"],"minItems":3},"input":"","script":"home.js"},{"expect":{"contains":["Adventure","Zoology"],"minItems":300},"input":"","script":"genre.js"},{"expect":{"contains":["Pride and Prejudice"],"minItems":10},"input":"/ebooks/search/?query=pride+and+prejudice&submit_search=Go%21","script":"list.js"},{"expect":{"contains":["Pride and Prejudice"],"minItems":1},"input":"pride and prejudice","script":"search.js"},{"expect":{"contains":["Pride and Prejudice","Jane Austen"],"minItems":1},"input":"https://www.gutenberg.org/ebooks/1342","script":"detail.js"},{"expect":{"contains":["Chapter I","Chapter II"],"minItems":60},"input":"https://www.gutenberg.org/ebooks/1342","script":"toc.js"},{"expect":{"contains":["a single man in possession of a good fortune"]},"input":"https://www.gutenberg.org/cache/epub/1342/pg1342-images.html#Chapter_I","script":"chap.js"},{"expect":{"contains":["It is a truth universally acknowledged"],"minItems":1},"input":"https://www.gutenberg.org/ebooks/1342.txt.utf-8#c1","script":"chap.js"}]}
+{
+  "cases": [
+    {
+      "script": "home.js",
+      "input": "",
+      "expect": {
+        "contains": ["Phổ biến", "Mới nhất", "Tiểu thuyết", "Khoa học viễn tưởng"],
+        "minItems": 4
+      }
+    },
+    {
+      "script": "genre.js",
+      "input": "",
+      "expect": {
+        "contains": ["Adventure", "Zoology"],
+        "minItems": 300
+      }
+    },
+    {
+      "script": "list.js",
+      "input": "/ebooks/bookshelf/68",
+      "expect": {
+        "contains": ["The Time Machine"],
+        "minItems": 20
+      }
+    },
+    {
+      "script": "list.js",
+      "input": "/ebooks/search/?query=pride+and+prejudice&submit_search=Go%21",
+      "expect": {
+        "contains": ["Pride and Prejudice"],
+        "minItems": 10
+      }
+    },
+    {
+      "script": "search.js",
+      "input": "pride and prejudice",
+      "expect": {
+        "contains": ["Pride and Prejudice"],
+        "minItems": 1
+      }
+    },
+    {
+      "script": "detail.js",
+      "input": "https://www.gutenberg.org/ebooks/1342",
+      "expect": {
+        "contains": ["Pride and Prejudice", "Jane Austen"],
+        "minItems": 1
+      }
+    },
+    {
+      "script": "toc.js",
+      "input": "https://www.gutenberg.org/ebooks/1342",
+      "expect": {
+        "contains": ["Chapter I", "Chapter II"],
+        "minItems": 60
+      }
+    },
+    {
+      "script": "chap.js",
+      "input": "https://www.gutenberg.org/cache/epub/1342/pg1342-images.html#Chapter_I",
+      "expect": {
+        "contains": ["a single man in possession of a good fortune"]
+      }
+    },
+    {
+      "script": "chap.js",
+      "input": "https://www.gutenberg.org/ebooks/1342.txt.utf-8#c1",
+      "expect": {
+        "contains": ["It is a truth universally acknowledged"],
+        "minItems": 1
+      }
+    }
+  ]
+}

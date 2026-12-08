@@ -11,11 +11,16 @@
 //     Pride and Prejudice, Frankenstein, Moby Dick; phan trang bang
 //     <link rel="next"> start_index nhu cac tab kia). Ke "General
 //     Fiction" (/ebooks/bookshelf/411) chi co 2 sach nen khong dung.
+//   Khoa học viễn tưởng: ke sach "Science Fiction" (/ebooks/bookshelf/68;
+//     kiem chung live 2026-12-09: 25 sach/trang, >125 sach, mo dau la
+//     The Time Machine, The war of the worlds, Twenty Thousand Leagues
+//     under the Sea; phan trang bang <link rel="next"> start_index).
 // Tuong thich Rhino ES6: chi dung var/function, noi chuoi bang +.
 function execute() {
     return Response.success([
         { title: "Phổ biến", input: "/ebooks/search/?sort_order=downloads", script: "list.js" },
         { title: "Mới nhất", input: "/ebooks/search/?sort_order=release_date", script: "list.js" },
-        { title: "Tiểu thuyết", input: "/ebooks/search/?locc=pz", script: "list.js" }
+        { title: "Tiểu thuyết", input: "/ebooks/search/?locc=pz", script: "list.js" },
+        { title: "Khoa học viễn tưởng", input: "/ebooks/bookshelf/68", script: "list.js" }
     ]);
 }
