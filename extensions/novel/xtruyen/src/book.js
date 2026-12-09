@@ -29,22 +29,28 @@ function coverOf(img) {
 // Mo ta dong: the loai + tac gia + chuong moi nhat, noi bang " · ".
 function rowDescription(e) {
     var parts = [];
-    e.select(".chapter-item a[rel='tag']").forEach(function (a) {
+    var seenPart = {};
+    e.select(".xt-archive-meta a, .chapter-item a[rel='tag'], .xt-archive-chap a, .chapter-item a.btn-link").forEach(function (a) {
         var t = cleanText(a.text());
-        if (t) parts.push(t);
+        if (t && !seenPart[t]) {
+            seenPart[t] = true;
+            parts.push(t);
+        }
     });
-    var latest = e.select(".chapter-item a.btn-link").first();
-    if (latest) {
-        var lt = cleanText(latest.text());
-        if (lt) parts.push(lt);
-    }
     return parts.join(" · ");
 }
 
-// So trang ke ("") = het. Quet ca ?page=N va /page/N/ trong phan trang.
+// So trang ke ("") = het. Uu tien #archivePagePicker[data-total], fallback .pagination.
 function nextToken(doc, page) {
     var current = parseInt(page, 10);
     if (isNaN(current) || current < 1) current = 1;
+    var picker = safeFirst(doc.select("#archivePagePicker, .xt-page-picker"));
+    if (picker) {
+        var curAttr = parseInt(picker.attr("data-current"), 10);
+        var totAttr = parseInt(picker.attr("data-total"), 10);
+        var curPage = (!isNaN(curAttr) && curAttr > 0) ? curAttr : current;
+        if (!isNaN(totAttr) && totAttr > curPage) return String(curPage + 1);
+    }
     var last = current;
     doc.select(".pagination a[href]").forEach(function (el) {
         var href = String(el.attr("href") || "");
@@ -78,16 +84,22 @@ function execute(query, page) {
 
     var items = [];
     var seen = {};
-    doc.select(".popular-item-wrap").forEach(function (e) {
-        var title = safeFirst(e.select(".widget-title a"));
-        if (!title) title = safeFirst(e.select(".popular-img a"));
+    var rows = doc.select("article.xt-archive-item");
+    var isNewTheme = rows.size() > 0;
+    if (!isNewTheme) rows = doc.select(".popular-item-wrap");
+    rows.forEach(function (e) {
+        var title = isNewTheme
+            ? (safeFirst(e.select(".xt-archive-title a")) || safeFirst(e.select("a.xt-archive-thumb")))
+            : (safeFirst(e.select(".widget-title a")) || safeFirst(e.select(".popular-img a")));
         if (!title) return;
         var link = absUrl(title.attr("href"));
         if (!link || seen[link]) return;
         var text = cleanText(title.text()) || cleanText(title.attr("title"));
         if (!text) return;
         seen[link] = true;
-        var cover = e.select(".popular-img img").first();
+        var cover = isNewTheme
+            ? safeFirst(e.select(".xt-archive-thumb img, img"))
+            : safeFirst(e.select(".popular-img img"));
         items.push({
             name: text,
             link: link,

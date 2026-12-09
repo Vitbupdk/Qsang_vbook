@@ -13,7 +13,7 @@
     {
       "name": "Video bản full mẫu",
       "url": "https://www.youtube.com/watch?v=vU2qMWj-750",
-      "pattern": "ytInitialPlayerResponse"
+      "pattern": "vU2qMWj-750"
     }
   ]
 }
