@@ -1303,10 +1303,10 @@
       "name": "XTruyện",
       "author": "MuseAi",
       "path": "https://raw.githubusercontent.com/Vitbupdk/Qsang_vbook/main/extensions/novel/xtruyen/plugin.zip",
-      "version": 3,
+      "version": 4,
       "source": "https://xtruyen.vn",
       "icon": "https://raw.githubusercontent.com/Vitbupdk/Qsang_vbook/main/extensions/novel/xtruyen/icon.png",
-      "description": "XTruyện (xtruyen.vn) — truyện chữ tiếng Việt: tiên hiệp, kiếm hiệp, ngôn tình, đô thị, huyền huyễn... Nội dung chương giải mã trực tiếp từ window.readingChapterConfig.encodedData (bảng chữ cái tùy chỉnh + zlib); WebView chỉ làm dự phòng; mục lục qua API api-chapters.php của site.",
+      "description": "XTruyện (xtruyen.vn) — truyện chữ tiếng Việt: tiên hiệp, kiếm hiệp, ngôn tình, đô thị, huyền huyễn... Nội dung chương giải mã trực tiếp từ window.readingChapterConfig.encodedData (bảng chữ cái tùy chỉnh + zlib); WebView chỉ làm dự phòng; mục lục qua DOM & API /api/web/chapters của site.",
       "type": "novel",
       "locale": "vi_VN"
     },

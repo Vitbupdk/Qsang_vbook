@@ -1,43 +1,35 @@
 // toc.js — muc luc chuong cua mot truyen tren XTruyen.
-//
-// Site khong liet ke chuong trong HTML trang chi tiet; lay qua API rieng:
-//   POST {BASE_URL}/api/api-chapters.php
-//   header X-Custom-Auth: abC0000011111 (khoa tinh cua site, giong frontend
-//   cua chinh site gui), Content-Type application/x-www-form-urlencoded
-//   body: manga_id=<id>&from=<dau>&to=<cuoi>&vol=
-// Tra ve JSON mang [{s: slug chuong, n: ten chuong, e: mo ta them}].
-// Lay tung khoang 100 chuong, dung khi khoang tra it hon 100 hoac rong.
-// Ma truyen (manga_id) doc tu data-post="..." trong HTML trang chi tiet.
+// Giao dien moi: nhom dau san trong DOM (#chapterGroupsWrap details.chap-group),
+// cac nhom tiep theo tai qua GET /api/web/chapters?post_id=...&order=asc&slug=...
 // Tuong thich Rhino ES6: chi dung var/function, noi chuoi bang +.
 load('config.js');
+load('safe-first.js');
 load('config-helpers.js');
 load('fetch-helpers.js');
 load('rate-limit.js');
 load('challenge-handler.js');
 
-// Goi API chuong mot khoang. Tra ve mang JSON, null khi loi/challenge.
-function postChapterRange(mangaId, from, to) {
+function fetchWebChapters(postId, slug, volId, offset, limit) {
+    if (!postId) return null;
     rateLimitDelay("xtruyen.vn");
-    var body = "manga_id=" + encodeURIComponent(mangaId) +
-        "&from=" + encodeURIComponent(String(from)) +
-        "&to=" + encodeURIComponent(String(to)) + "&vol=";
+    var apiUrl = BASE_URL + "/api/web/chapters?post_id=" + encodeURIComponent(postId) +
+        "&order=asc&slug=" + encodeURIComponent(slug || "");
+    var parsedVol = (volId !== null && volId !== undefined && String(volId) !== "") ? parseInt(volId, 10) : -1;
+    if (!isNaN(parsedVol) && parsedVol >= 0) {
+        apiUrl += "&volume_id=" + encodeURIComponent(String(parsedVol));
+    } else {
+        apiUrl += "&offset=" + encodeURIComponent(String(offset || "0")) +
+            "&limit=" + encodeURIComponent(String(limit || "100"));
+    }
     var res = null;
     try {
-        res = fetch(BASE_URL + "/api/api-chapters.php", {
-            method: "POST",
-            headers: {
-                "X-Custom-Auth": "abC0000011111",
-                "Content-Type": "application/x-www-form-urlencoded",
-                "Referer": BASE_URL + "/"
-            },
-            body: body
-        });
+        res = fetch(apiUrl, { headers: { "Referer": BASE_URL + "/" } });
     } catch (e) {
-        console.log("toc POST loi: " + e);
+        console.log("toc GET loi: " + e);
         return null;
     }
     if (!res || !res.ok) {
-        console.log("toc POST HTTP " + (res ? res.status : 0) + ": manga " + mangaId + " " + from + "-" + to);
+        console.log("toc GET HTTP " + (res ? res.status : 0) + ": " + apiUrl);
         return null;
     }
     var text = "";
@@ -48,7 +40,7 @@ function postChapterRange(mangaId, from, to) {
         return null;
     }
     if (isChallengeText(text)) {
-        console.log("toc: trang challenge Cloudflare tu API chuong");
+        console.log("toc: trang challenge Cloudflare tu /api/web/chapters");
         return null;
     }
     var json = null;
@@ -58,8 +50,8 @@ function postChapterRange(mangaId, from, to) {
         console.log("toc JSON loi: " + e3);
         return null;
     }
-    if (!json || !(json instanceof Array)) return null;
-    return json;
+    if (!json || !json.ok || !(json.items instanceof Array)) return null;
+    return json.items;
 }
 
 function execute(url) {
@@ -68,42 +60,66 @@ function execute(url) {
     var doc = fetchDoc(url);
     if (!doc) return Response.error(formatChallengeError("XTruyện", url));
 
+    var sec = safeFirst(doc.select("#chapterListSection"));
     var html = doc.html();
-    var mangaIdMatch = html.match(/data-post=["'](\d+)["']/);
-    if (!mangaIdMatch) mangaIdMatch = html.match(/manga_id["']?\s*[:=]\s*["']?(\d+)/);
-    if (!mangaIdMatch) return Response.error("Không đọc được mã truyện trên trang chi tiết (site có thể đã đổi giao diện): " + url);
-    var mangaId = mangaIdMatch[1];
-
-    var storySlug = url.replace(BASE_URL + "/truyen/", "").replace(/\/$/, "");
-    storySlug = storySlug.replace(/\/.*$/, "");
+    var postId = sec ? String(sec.attr("data-post-id") || "") : "";
+    if (!postId) {
+        var mId = html.match(/data-post-id=["'](\d+)["']/) || html.match(/data-post=["'](\d+)["']/);
+        if (mId) postId = mId[1];
+    }
+    var storySlug = sec ? String(sec.attr("data-slug") || "") : "";
+    if (!storySlug) {
+        storySlug = url.replace(BASE_URL + "/truyen/", "").replace(/\/$/, "").replace(/\/.*$/, "");
+    }
 
     var data = [];
     var seen = {};
-    var from = 1;
-    var maxFrom = 2000;
-    while (from <= maxFrom) {
-        var to = from + 99;
-        var json = postChapterRange(mangaId, from, to);
-        if (!json || json.length === 0) break;
-        var before = data.length;
-        for (var j = 0; j < json.length; j++) {
-            var ch = json[j];
-            var slug = ch.s || ch["0"];
-            var name = ch.n || ch["1"];
-            var extra = ch.e || ch["2"] || "";
-            if (extra) name = name + " - " + String(extra).trim();
-            if (slug && name && !seen[slug]) {
-                seen[slug] = true;
-                data.push({
-                    name: cleanText(name),
-                    url: BASE_URL + "/truyen/" + storySlug + "/" + slug + "/",
-                    host: BASE_URL
-                });
+    function addChapter(name, href) {
+        var cUrl = absUrl(href);
+        var cName = cleanText(name);
+        if (!cUrl || !cName || seen[cUrl]) return;
+        seen[cUrl] = true;
+        data.push({ name: cName, url: cUrl, host: BASE_URL });
+    }
+
+    doc.select("#chapterGroupsWrap details.chap-group, details.xt-chap-group").forEach(function (grp) {
+        var links = grp.select(".chap-ul li a");
+        if (grp.attr("data-loaded") === "1" && links.size() > 0) {
+            links.forEach(function (a) {
+                addChapter(a.text(), a.attr("href"));
+            });
+        } else if (postId) {
+            var items = fetchWebChapters(postId, storySlug, grp.attr("data-volume-id"), grp.attr("data-offset") || "0", grp.attr("data-limit") || "100");
+            if (items) {
+                for (var i = 0; i < items.length; i++) {
+                    var it = items[i];
+                    var chHref = it.url || (it.slug ? ("/truyen/" + storySlug + "/" + it.slug + "/") : "");
+                    addChapter(it.title || it.name, chHref);
+                }
             }
         }
-        if (data.length === before) break;
-        if (json.length < 100) break;
-        from = to + 1;
+    });
+
+    if (data.length === 0) {
+        doc.select(".chap-ul li a").forEach(function (a) {
+            addChapter(a.text(), a.attr("href"));
+        });
+    }
+
+    if (data.length === 0 && postId) {
+        var offset = 0;
+        while (offset < 2000) {
+            var batch = fetchWebChapters(postId, storySlug, "-1", String(offset), "100");
+            if (!batch || batch.length === 0) break;
+            var before = data.length;
+            for (var k = 0; k < batch.length; k++) {
+                var bt = batch[k];
+                var bHref = bt.url || (bt.slug ? ("/truyen/" + storySlug + "/" + bt.slug + "/") : "");
+                addChapter(bt.title || bt.name, bHref);
+            }
+            if (data.length === before || batch.length < 100) break;
+            offset += 100;
+        }
     }
 
     if (data.length === 0) return Response.error("Không đọc được mục lục (API chương không trả dữ liệu): " + url);
