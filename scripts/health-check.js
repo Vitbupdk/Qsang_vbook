@@ -46,6 +46,7 @@ const fs = require("fs");
 const path = require("path");
 const http = require("http");
 const https = require("https");
+const zlib = require("zlib");
 
 const TIMEOUT_MS = 10000;
 const MAX_REDIRECTS = 5;
@@ -166,7 +167,8 @@ function fetchOnce(targetUrl, redirectsLeft, deadlineMs) {
     const lib = u.protocol === "https:" ? https : http;
     req = lib.request(u, {
       headers: { "User-Agent": UA, "Accept": "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8" },
-      timeout: TIMEOUT_MS
+      timeout: TIMEOUT_MS,
+      insecureHTTPParser: true
     }, function (res) {
       const status = res.statusCode || 0;
       if (status >= 300 && status < 400 && res.headers.location && redirectsLeft > 0) {
@@ -188,12 +190,44 @@ function fetchOnce(targetUrl, redirectsLeft, deadlineMs) {
         });
         return;
       }
-      let body = "";
-      res.setEncoding("utf8");
+      const chunks = [];
+      let totalBytes = 0;
+      const ce = String(res.headers["content-encoding"] || "").toLowerCase();
+      const maxRead = /gzip|deflate|br/.test(ce) ? BODY_SAMPLE_MAX * 2 : BODY_SAMPLE_MAX;
       res.on("data", function (chunk) {
-        if (body.length < BODY_SAMPLE_MAX) body += chunk;
+        if (totalBytes >= maxRead) return;
+        const remain = maxRead - totalBytes;
+        const slice = chunk.length > remain ? chunk.subarray(0, remain) : chunk;
+        chunks.push(slice);
+        totalBytes += slice.length;
       });
       res.on("end", function () {
+        let buf = Buffer.concat(chunks);
+        try {
+          if (ce.indexOf("gzip") !== -1) buf = zlib.gunzipSync(buf);
+          else if (ce.indexOf("deflate") !== -1) buf = zlib.inflateSync(buf);
+          else if (ce.indexOf("br") !== -1) buf = zlib.brotliDecompressSync(buf);
+        } catch (e) {
+          // Giữ buffer gốc hoặc giải nén một phần nếu luồng nén bị cắt ngắn.
+          if (ce.indexOf("gzip") !== -1) {
+            try { buf = zlib.gunzipSync(buf, { finishFlush: zlib.constants.Z_SYNC_FLUSH }); } catch (e2) {}
+          }
+        }
+        if (buf.length > BODY_SAMPLE_MAX) buf = buf.subarray(0, BODY_SAMPLE_MAX);
+        const ct = String(res.headers["content-type"] || "");
+        const headPeek = buf.subarray(0, 2048).toString("latin1");
+        const isGbk = /charset\s*=\s*["']?\s*(gbk|gb2312|gb18030)/i.test(ct) ||
+          /charset\s*=\s*["']?\s*(gbk|gb2312|gb18030)/i.test(headPeek);
+        let body = "";
+        if (isGbk) {
+          try {
+            body = new TextDecoder("gb18030").decode(buf);
+          } catch (e3) {
+            body = buf.toString("utf8");
+          }
+        } else {
+          body = buf.toString("utf8");
+        }
         done({
           ok: status >= 200 && status < 300,
           status: status,
