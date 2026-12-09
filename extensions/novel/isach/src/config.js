@@ -19,7 +19,7 @@
 // dau tien an toan thi tai file safe-first.js.
 // Tuong thich Rhino ES6: chi dung var/function, noi chuoi bang +.
 
-var BASE_URL = "https://isach.info";
+var BASE_URL = "https://docsach.info";
 
 try {
     if (DOMAIN) {
@@ -29,7 +29,7 @@ try {
 }
 
 // Danh sach mirror mac dinh (khop voi config MIRRORS trong plugin.json).
-var MIRROR_LIST = [];
+var MIRROR_LIST = ["https://isach.info"];
 
 try {
     if (MIRRORS) {
@@ -81,7 +81,7 @@ function fetchPage(url, options) {
     if (!options) options = {};
     try {
         if (typeof rateLimitDelay === "function") {
-            rateLimitDelay("isach.info");
+            rateLimitDelay("docsach.info");
         }
     } catch (e) {
     }

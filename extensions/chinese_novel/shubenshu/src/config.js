@@ -28,7 +28,7 @@
 // duoc tai them file nao khac o day. Script nao dung helper thi tai
 // truoc theo thu tu: file config.js, file rate-limit.js.
 
-var BASE_URL = "https://www.shubenshu.com";
+var BASE_URL = "https://www.haiboluo.com";
 
 try {
     if (typeof DOMAIN !== "undefined" && DOMAIN && String(DOMAIN).trim() !== "") {
@@ -38,7 +38,7 @@ try {
 }
 
 // Mirror: shubenshu.com (khong www) 301 ve www.shubenshu.com.
-var MIRROR_LIST = ["https://shubenshu.com"];
+var MIRROR_LIST = ["https://haiboluo.com", "https://www.shubenshu.com"];
 
 try {
     if (typeof MIRRORS !== "undefined" && MIRRORS) {
@@ -62,7 +62,7 @@ function normalizeUrl(raw) {
         return BASE_URL + u;
     }
     // Cung site, khac host (www / khong www / http): doi ve BASE_URL.
-    var m = u.match(/^https?:\/\/[^\/]*shubenshu\.com(\/.*)?$/i);
+    var m = u.match(/^https?:\/\/[^\/]*(?:haiboluo|shubenshu)\.com(\/.*)?$/i);
     if (m) return BASE_URL + (m[1] || "/");
     return u;
 }
