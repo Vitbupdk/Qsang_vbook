@@ -2,8 +2,8 @@
   "cases": [
     {
       "name": "Trang chủ Mọt Truyện",
-      "url": "https://mottruyen.app/",
-      "pattern": "api\\.mottruyen\\.app"
+      "url": "https://mottruyen.bid/",
+      "pattern": "Mọt truyện"
     },
     {
       "name": "API chi tiết truyện mẫu 49182",

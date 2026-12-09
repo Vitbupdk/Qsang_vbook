@@ -2,7 +2,7 @@
 // File nay duoc nap qua load() boi cac script khac nen KHONG goi load() tai day.
 // DOMAIN / CONFIG_URL / MIRRORS la hang so app inject — chi doc trong try/catch.
 
-var BASE_URL = "https://mottruyen.app";
+var BASE_URL = "https://mottruyen.bid";
 var API_BASE = "https://api.mottruyen.app";
 var STATIC_BASE = "https://static.mottruyen.app";
 
@@ -42,7 +42,7 @@ function parseMirrorList(value) {
     return list;
 }
 
-var MIRROR_LIST = [];
+var MIRROR_LIST = ["https://mottruyen.app"];
 
 try {
     if (MIRRORS) {

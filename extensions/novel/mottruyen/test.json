@@ -2,7 +2,7 @@
   "cases": [
     {
       "script": "detail.js",
-      "input": "https://mottruyen.app/dai-lao-quay-ve-gia-thien-kim-dung-dien-nua-49182",
+      "input": "https://mottruyen.bid/dai-lao-quay-ve-gia-thien-kim-dung-dien-nua-49182",
       "expect": {
         "contains": [
           "Đại Lão Quay Về, Giả Thiên Kim Đừng Diễn Nữa",
@@ -13,7 +13,7 @@
     },
     {
       "script": "page.js",
-      "input": "https://mottruyen.app/dai-lao-quay-ve-gia-thien-kim-dung-dien-nua-49182",
+      "input": "https://mottruyen.bid/dai-lao-quay-ve-gia-thien-kim-dung-dien-nua-49182",
       "expect": {
         "contains": [
           "toc_page=0"
@@ -23,7 +23,7 @@
     },
     {
       "script": "toc.js",
-      "input": "https://mottruyen.app/dai-lao-quay-ve-gia-thien-kim-dung-dien-nua-49182?toc_page=0&toc_size=50",
+      "input": "https://mottruyen.bid/dai-lao-quay-ve-gia-thien-kim-dung-dien-nua-49182?toc_page=0&toc_size=50",
       "expect": {
         "contains": [
           "Trở Về Với Ba Mẹ Ruột Của Cô",
@@ -34,7 +34,7 @@
     },
     {
       "script": "chap.js",
-      "input": "https://mottruyen.app/dai-lao-quay-ve-gia-thien-kim-dung-dien-nua-49182/chuong-1",
+      "input": "https://mottruyen.bid/dai-lao-quay-ve-gia-thien-kim-dung-dien-nua-49182/chuong-1",
       "expect": {
         "contains": [
           "Quan Hủ Hủ",
@@ -82,7 +82,7 @@
       "input": "collection:NEW",
       "expect": {
         "contains": [
-          "mottruyen.app"
+          "mottruyen.bid"
         ],
         "minItems": 5
       }
