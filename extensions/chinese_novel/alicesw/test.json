@@ -1,1 +1,93 @@
-{"cases":[{"expect":{"contains":["本日排行","本周排行","本月排行","总排行"],"minItems":4},"input":"","script":"home.js"},{"expect":{"contains":["科幻","校园","玄幻","都市","穿越"],"minItems":33},"input":"","script":"genre.js"},{"expect":{"contains":["末日：收留无家可归的少女和美妇","钊龙"],"minItems":20},"input":"/lists/71.html","script":"gen.js"},{"expect":{"contains":[],"minItems":10},"input":"/other/rank_hits/order/hits_day.html","script":"gen1.js"},{"expect":{"contains":["换爱家族","江陵小生"],"minItems":1},"input":"换爱","script":"search.js"},{"expect":{"contains":["换爱家族","江陵小生","连载"],"minItems":1},"input":"https://www.alicesw.com/novel/44787.html","script":"detail.js"},{"expect":{"contains":["末日：收留无家可归的少女和美妇","钊龙","已完结"],"minItems":1},"input":"https://www.alicesw.com/novel/53577.html","script":"detail.js"},{"expect":{"contains":["第1章 国王游戏","第477章 久违"],"minItems":477},"input":"https://www.alicesw.com/novel/44787.html","script":"toc.js"},{"expect":{"contains":["第1章 寒雨","第162章 给我吧"],"minItems":160},"input":"https://www.alicesw.com/novel/53577.html","script":"toc.js"},{"expect":{"contains":["大年三十","北方一栋高级公寓内","林建国"],"minItems":1},"input":"https://www.alicesw.com/book/46230/5b6314e4e4a2e.html","script":"chap.js"},{"expect":{"contains":["喜喜","挺好的，看得很舒服"],"minItems":1},"input":"https://www.alicesw.com/index.php?s=/Home/comment/lists/id/46230/type/novel/limit/5/size/12","script":"comment.js"}],"note":"Golden fixture cho alicesw (www.alicesw.com). Truyen mau: 换爱家族 (44787, 江陵小生, 连载, 477 chuong) + 末日：收留无家可归的少女和美妇 (53577, 钊龙, 已完结, 162 chuong). Home 4 tab rank; genre 33 muc; gen.js /lists/N.html?page=N (30 truyen/trang, khong co bia); search /search.html?q=&p= (10 ket qua/trang); detail /novel/N.html; toc /other/chapters/id/N.html (toan bo chuong 1 trang, khong phan trang); chap /book/<id-noi-bo>/<hash>.html (.content_txt); comment 2 buoc (GET lists lay trre roi POST home/comment/tree). Site CHI tra noi dung cho UA mobile (desktop tra template rong)."}
+{
+  "cases": [
+    {
+      "expect": {
+        "contains": ["热度榜", "新书榜", "飙升榜", "收藏榜", "字数榜", "最新更新"],
+        "minItems": 6
+      },
+      "input": "",
+      "script": "home.js"
+    },
+    {
+      "expect": {
+        "contains": ["科幻", "校园", "玄幻", "都市", "穿越"],
+        "minItems": 28
+      },
+      "input": "",
+      "script": "genre.js"
+    },
+    {
+      "expect": {
+        "contains": ["换爱家族"],
+        "minItems": 20
+      },
+      "input": "/search?category=20",
+      "script": "gen.js"
+    },
+    {
+      "expect": {
+        "contains": [],
+        "minItems": 10
+      },
+      "input": "/rankings?tab=18&period=week",
+      "script": "gen1.js"
+    },
+    {
+      "expect": {
+        "contains": ["换爱家族", "江陵小生"],
+        "minItems": 1
+      },
+      "input": "换爱",
+      "script": "search.js"
+    },
+    {
+      "expect": {
+        "contains": ["换爱家族", "江陵小生", "连载中"],
+        "minItems": 1
+      },
+      "input": "https://www.alicesw.com/books/607651",
+      "script": "detail.js"
+    },
+    {
+      "expect": {
+        "contains": ["末日：收留无家可归的少女和美妇", "钊龙", "已完结"],
+        "minItems": 1
+      },
+      "input": "https://www.alicesw.com/books/175368",
+      "script": "detail.js"
+    },
+    {
+      "expect": {
+        "contains": ["第1章 国王游戏"],
+        "minItems": 500
+      },
+      "input": "https://www.alicesw.com/books/607651",
+      "script": "toc.js"
+    },
+    {
+      "expect": {
+        "contains": ["第1章 寒雨"],
+        "minItems": 160
+      },
+      "input": "https://www.alicesw.com/books/175368",
+      "script": "toc.js"
+    },
+    {
+      "expect": {
+        "contains": ["大年三十", "北方一栋高级公寓内", "林建国"],
+        "minItems": 1
+      },
+      "input": "https://www.alicesw.com/read/19298721",
+      "script": "chap.js"
+    },
+    {
+      "expect": {
+        "contains": [],
+        "minItems": 1
+      },
+      "input": "https://www.alicesw.com/api/v1/comments?target_type=book&target_id=43258&limit=20",
+      "script": "comment.js"
+    }
+  ],
+  "note": "Golden fixture cho alicesw (www.alicesw.com Next.js + /api/v1). Truyen mau: 换爱家族 (/books/607651, book_id 43258, 江陵小生, 连载中) + 末日：收留无家可归的少女和美妇 (/books/175368, book_id 50049, 钊龙, 已完结). Khach doc mien phi 3 chuong dau moi truyen."
+}

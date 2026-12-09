@@ -1,1 +1,24 @@
-{"cases":[{"name":"trang chu","pattern":"爱丽丝书屋","url":"https://www.alicesw.com/"},{"name":"chi tiet truyen","pattern":"换爱家族","url":"https://www.alicesw.com/novel/44787.html"},{"name":"danh sach the loai","pattern":"txt-list","url":"https://www.alicesw.com/lists/71.html"}]}
+{
+  "cases": [
+    {
+      "name": "trang chu",
+      "pattern": "爱丽丝书屋",
+      "url": "https://www.alicesw.com/"
+    },
+    {
+      "name": "chi tiet truyen",
+      "pattern": "换爱家族",
+      "url": "https://www.alicesw.com/books/607651"
+    },
+    {
+      "name": "danh sach the loai",
+      "pattern": "\"items\"",
+      "url": "https://www.alicesw.com/api/v1/search?category_id=25&page=1&page_size=20"
+    },
+    {
+      "name": "bang xep hang",
+      "pattern": "book-feature",
+      "url": "https://www.alicesw.com/rankings?tab=18&period=week"
+    }
+  ]
+}

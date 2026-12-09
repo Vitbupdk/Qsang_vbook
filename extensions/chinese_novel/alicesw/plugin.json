@@ -1,1 +1,39 @@
-{"config":{"DOMAIN":{"default":"https://www.alicesw.com","mode":"select","title":"Domain","values":["https://www.alicesw.com","https://alicesw.com"]}},"metadata":{"author":"MuseAi","description":"alicesw (爱丽丝书屋) — đọc truyện chữ tiếng Trung: 33 thể loại, bảng xếp hạng ngày/tuần/tháng/tổng, tìm kiếm, chi tiết, mục lục đầy đủ trong 1 trang, đọc chương HTML thuần, bình luận. Port từ alicesw v5 của hieu05 (ref: yae-miko-313). Lưu ý: site chỉ trả nội dung cho UA mobile.","encrypt":false,"language":"javascript","locale":"zh_CN","name":"alicesw","nsfw":true,"regexp":"https?://(www\\.)?alicesw\\.com/novel/\\d+\\.html","source":"https://www.alicesw.com","type":"chinese_novel","version":1},"script":{"chap":"chap.js","comment":"comment.js","config":"config.js","detail":"detail.js","gen":"gen.js","gen1":"gen1.js","genre":"genre.js","home":"home.js","search":"search.js","suggest1":"suggest1.js","toc":"toc.js"}}
+{
+  "config": {
+    "DOMAIN": {
+      "default": "https://www.alicesw.com",
+      "mode": "select",
+      "title": "Domain",
+      "values": [
+        "https://www.alicesw.com",
+        "https://alicesw.com"
+      ]
+    }
+  },
+  "metadata": {
+    "author": "MuseAi",
+    "description": "alicesw (爱丽丝书屋) — đọc truyện chữ tiếng Trung: 28 thể loại, 5 bảng xếp hạng + mới cập nhật, tìm kiếm API, chi tiết, mục lục & chương qua /api/v1, bình luận. Port từ alicesw v5 của hieu05 (ref: yae-miko-313), viết lại theo giao diện Next.js mới. Lưu ý: khách đọc miễn phí 3 chương đầu mỗi truyện.",
+    "encrypt": false,
+    "language": "javascript",
+    "locale": "zh_CN",
+    "name": "alicesw",
+    "nsfw": true,
+    "regexp": "https?://(www\\.)?alicesw\\.com/(books/\\d+|novel/\\d+\\.html)",
+    "source": "https://www.alicesw.com",
+    "type": "chinese_novel",
+    "version": 2
+  },
+  "script": {
+    "chap": "chap.js",
+    "comment": "comment.js",
+    "config": "config.js",
+    "detail": "detail.js",
+    "gen": "gen.js",
+    "gen1": "gen1.js",
+    "genre": "genre.js",
+    "home": "home.js",
+    "search": "search.js",
+    "suggest1": "suggest1.js",
+    "toc": "toc.js"
+  }
+}
