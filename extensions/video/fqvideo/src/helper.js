@@ -76,15 +76,15 @@ function extractPlayerIds(url) {
     var s = String(url === undefined || url === null ? "" : url).replace(/^\s+|\s+$/g, "");
     var seriesId = "";
     var itemId = "";
-    var m = s.match(/\/player\/(\d+)\/(\d+)/i);
+    var m = s.match(/\/player\/(\d+)\/([^\/\?&#]+)/i);
     if (m) {
         seriesId = m[1];
-        itemId = m[2];
+        itemId = decodeURIComponent(m[2]);
     } else {
         var sm = s.match(/[?&]series_id=(\d+)/i);
-        var im = s.match(/[?&](?:item_id|vid)=(\d+)/i);
+        var im = s.match(/[?&](?:item_id|vid)=([^&#]+)/i);
         if (sm) seriesId = sm[1];
-        if (im) itemId = im[1];
+        if (im) itemId = decodeURIComponent(im[1]);
         if (!seriesId) seriesId = extractSeriesId(s);
     }
     return { seriesId: seriesId, itemId: itemId };
