@@ -1,1 +1,41 @@
-{"config":{"DOMAIN":{"default":"https://hhtq.io","mode":"select","title":"Domain","values":["https://hhtq.io"]},"MIRRORS":{"default":"","format":"text","mode":"input","title":"Mirror dự phòng (cách nhau bằng dấu phẩy, theo thứ tự ưu tiên)"}},"metadata":{"author":"MuseAi","description":"HHTQ IO (hhtq.io) — xem phim hoạt hình 3D Trung Quốc Vietsub & Thuyết Minh, tự động giải iframe embed -> YanHH3D player -> Native HLS/MP4 kèm fallback PhimAPI.","encrypt":false,"language":"javascript","locale":"vi_VN","name":"HHTQ IO","nsfw":false,"regexp":"^https?://(?:www\\.)?hhtq\\.io/(?:phim|xem)/[^/\\?]+(?:/[^/\\?]+)?/?(?:\\?.*)?$","source":"https://hhtq.io","type":"video","version":1},"script":{"chap":"chap.js","detail":"detail.js","genre":"genre.js","home":"home.js","search":"search.js","toc":"toc.js","track":"track.js"}}
+{
+  "config": {
+    "DOMAIN": {
+      "default": "https://hoathinhthuyetminh.cc",
+      "mode": "select",
+      "title": "Domain",
+      "values": [
+        "https://hoathinhthuyetminh.cc",
+        "https://hhtq.io"
+      ]
+    },
+    "MIRRORS": {
+      "default": "",
+      "format": "text",
+      "mode": "input",
+      "title": "Mirror dự phòng (cách nhau bằng dấu phẩy, theo thứ tự ưu tiên)"
+    }
+  },
+  "metadata": {
+    "author": "MuseAi",
+    "description": "HHTQ IO / Hoạt Hình Thuyết Minh (hoathinhthuyetminh.cc, tên cũ hhtq.io) — xem hoạt hình 3D Trung Quốc Vietsub & Thuyết Minh, ưu tiên phát Native HLS (.m3u8) qua PhimAPI / giải player.php kèm dự phòng Webview.",
+    "encrypt": false,
+    "language": "javascript",
+    "locale": "vi_VN",
+    "name": "HHTQ IO",
+    "nsfw": false,
+    "regexp": "^https?://(?:www\\.)?(?:hoathinhthuyetminh\\.cc/(?:phim-[^/\\?]+/[^/\\?]+\\.html|(?!wp-|page/|status/|country/|release/|tag/|most-viewed|completed|last-update|tv-shows|theater-movie|tv-series|movies|latest-movie|az-list|filter-movies)[^/\\?]+)|hhtq\\.io/(?:phim|xem)/[^/\\?]+(?:/[^/\\?]+)?)/?(?:\\?.*)?$",
+    "source": "https://hoathinhthuyetminh.cc",
+    "type": "video",
+    "version": 2
+  },
+  "script": {
+    "chap": "chap.js",
+    "detail": "detail.js",
+    "genre": "genre.js",
+    "home": "home.js",
+    "search": "search.js",
+    "toc": "toc.js",
+    "track": "track.js"
+  }
+}

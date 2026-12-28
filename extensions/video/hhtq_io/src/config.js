@@ -1,7 +1,8 @@
-// config.js — cau hinh goc cua extension HHTQ IO (hhtq.io).
+// config.js — cau hinh goc cua extension HHTQ IO / Hoat Hinh Thuyet Minh
+// (hoathinhthuyetminh.cc, ten cu hhtq.io).
 // Tuong thich Rhino ES6: chi dung var/function, noi chuoi bang +.
 
-var BASE_URL = "https://hhtq.io";
+var BASE_URL = "https://hoathinhthuyetminh.cc";
 
 try {
     if (DOMAIN) {

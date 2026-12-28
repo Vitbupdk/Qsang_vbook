@@ -1560,10 +1560,10 @@
       "name": "HHTQ IO",
       "author": "MuseAi",
       "path": "https://raw.githubusercontent.com/Vitbupdk/Qsang_vbook/main/extensions/video/hhtq_io/plugin.zip",
-      "version": 1,
-      "source": "https://hhtq.io",
+      "version": 2,
+      "source": "https://hoathinhthuyetminh.cc",
       "icon": "https://raw.githubusercontent.com/Vitbupdk/Qsang_vbook/main/extensions/video/hhtq_io/icon.png",
-      "description": "HHTQ IO (hhtq.io) — xem phim hoạt hình 3D Trung Quốc Vietsub & Thuyết Minh, tự động giải iframe embed -> YanHH3D player -> Native HLS/MP4 kèm fallback PhimAPI.",
+      "description": "HHTQ IO / Hoạt Hình Thuyết Minh (hoathinhthuyetminh.cc, tên cũ hhtq.io) — xem hoạt hình 3D Trung Quốc Vietsub & Thuyết Minh, ưu tiên phát Native HLS (.m3u8) qua PhimAPI / giải player.php kèm dự phòng Webview.",
       "type": "video",
       "locale": "vi_VN"
     },

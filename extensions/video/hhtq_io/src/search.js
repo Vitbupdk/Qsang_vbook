@@ -1,4 +1,4 @@
-// search.js — danh sach theo tab/bo loc va tim kiem tren HHTQ IO (hhtq.io).
+// search.js — danh sach theo tab/the loai va tim kiem tren hoathinhthuyetminh.cc.
 // Tuong thich Rhino ES6: chi dung var/function, noi chuoi bang +.
 load('config.js');
 load('config-helpers.js');
@@ -9,19 +9,25 @@ load('helper.js');
 
 function execute(key, page) {
     var input = String(key === undefined || key === null ? "" : key).trim();
-    var p = parseInt(page, 10);
+    var pStr = String(page === undefined || page === null ? "" : page).trim();
+    var p = parseInt(pStr, 10);
     if (isNaN(p) || p < 1) p = 1;
 
     var targetUrl = "";
-    if (!input) {
-        targetUrl = BASE_URL + "/";
+    if (pStr.indexOf("http") === 0) {
+        targetUrl = normalizeUrl(pStr);
+    } else if (!input || input === "/") {
+        targetUrl = p > 1 ? (siteOrigin() + "/page/" + p) : (siteOrigin() + "/");
     } else if (input.indexOf("http") === 0 || input.indexOf("/") === 0) {
-        targetUrl = input.indexOf("http") === 0 ? normalizeUrl(input) : (BASE_URL + input);
+        var base = input.indexOf("http") === 0 ? normalizeUrl(input) : (siteOrigin() + input);
+        base = base.replace(/\/+$/, "");
+        targetUrl = p > 1 ? (base + "/page/" + p) : base;
     } else {
-        targetUrl = BASE_URL + "/?q=" + encodeURIComponent(input);
+        targetUrl = p > 1
+            ? (siteOrigin() + "/page/" + p + "/?s=" + encodeURIComponent(input))
+            : (siteOrigin() + "/?s=" + encodeURIComponent(input));
     }
 
-    targetUrl = buildPagedUrl(targetUrl, p);
     rateLimitDelay(siteOrigin(), 400, 1000);
     var doc = fetchDocWithFallback(targetUrl, MIRROR_LIST);
     if (!doc) return Response.error("Không tải được danh sách phim: " + targetUrl);
