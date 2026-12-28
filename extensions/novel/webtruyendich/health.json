@@ -1,1 +1,24 @@
-{"cases":[{"name":"Trang chủ","pattern":"Web Truyện Dịch","url":"https://webtruyendich.com/"},{"name":"API tìm kiếm","pattern":"novels","url":"https://webtruyendich.com/api/search-novels?page=1"},{"name":"Chi tiết truyện","pattern":"Cẩu Tại Võ Đạo Thế Giới Thành Thánh","url":"https://webtruyendich.com/truyen/cau-tai-vo-dao-the-gioi-thanh-thanh"},{"name":"Thể loại","pattern":"Huyền Huyễn","url":"https://webtruyendich.com/the-loai/huyen-huyen"}]}
+{
+  "cases": [
+    {
+      "name": "Trang chủ",
+      "pattern": "WebTruyenDich|Web Truyện Dịch",
+      "url": "https://webtruyendich.com/"
+    },
+    {
+      "name": "Tìm kiếm SSR",
+      "pattern": "/truyen/",
+      "url": "https://webtruyendich.com/tim-truyen?q=tien&page=1"
+    },
+    {
+      "name": "Chi tiết truyện",
+      "pattern": "Cẩu Tại Võ Đạo Thế Giới Thành Thánh",
+      "url": "https://webtruyendich.com/truyen/cau-tai-vo-dao-the-gioi-thanh-thanh"
+    },
+    {
+      "name": "Thể loại",
+      "pattern": "Huyền Huyễn",
+      "url": "https://webtruyendich.com/the-loai/huyen-huyen"
+    }
+  ]
+}

@@ -44,6 +44,10 @@ function execute(url) {
 
     var descEl = safeFirst(doc.select("div.novel-description-content"));
     var description = descEl ? (descEl.html() + "") : "";
+    if (!description) {
+        var metaDesc = safeFirst(doc.select("meta[property='og:description'], meta[name='description']"));
+        if (metaDesc) description = cleanText(metaDesc.attr("content") + "");
+    }
 
     var status = "";
     var statusEl = safeFirst(doc.select("span.bg-emerald-500\\/10"));
@@ -94,7 +98,7 @@ function execute(url) {
     if (author && author !== "Đang cập nhật") {
         genres.unshift({
             title: author,
-            input: BASE_URL + "/api/search-novels?keyword=" + encodeURIComponent(author) + "&page=1",
+            input: BASE_URL + "/tim-truyen?q=" + encodeURIComponent(author) + "&page=1",
             script: "gen.js"
         });
     }
