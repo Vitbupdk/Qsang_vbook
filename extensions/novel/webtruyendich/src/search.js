@@ -1,5 +1,4 @@
-// search.js — tim truyen qua API /api/search-novels?keyword=...&page=...
-// Tra JSON {novels: [...], page, total_pages}, 20 truyen/trang.
+// search.js — tim truyen qua SSR /tim-truyen?q=<kw>&page=<N> tren Web Truyen Dich.
 // Tuong thich Rhino ES6: chi dung var/function, noi chuoi bang +.
 
 load("config.js");
@@ -11,39 +10,21 @@ function execute(input, page) {
     var curPage = parseInt(page || "1", 10);
     if (isNaN(curPage) || curPage < 1) curPage = 1;
 
-    var searchUrl = BASE_URL + "/api/search-novels?keyword=" + encodeURIComponent(keyword) + "&page=" + curPage;
-    var r = pacedFetch(searchUrl, {
-        headers: { "X-Requested-With": "XMLHttpRequest", "Accept": "application/json, text/plain, */*" }
-    });
-    if (!r.ok) {
-        if (r.status === 429 || r.status === 405) {
-            return Response.error(rateLimitErrorMessage("Web Truyện Dịch", pacedHostOf(searchUrl), r.cooldownRemainingMs));
+    var searchUrl = BASE_URL + "/tim-truyen?q=" + encodeURIComponent(keyword) + "&page=" + curPage;
+    var res = fetchPage(searchUrl);
+    if (!res || !res.ok) {
+        if (res && (res.status === 429 || res.status === 405)) {
+            return Response.error(rateLimitErrorMessage("Web Truyện Dịch", pacedHostOf(searchUrl), cooldownRemainingMs(pacedHostOf(searchUrl))));
         }
-        if (r.status) return Response.error("Không tìm được truyện (HTTP " + r.status + ").");
+        if (res && res.status === 403) {
+            return Response.error("Tìm kiếm bị Cloudflare chặn (HTTP 403). Mở trang nguồn trong app rồi thử lại.");
+        }
+        if (res && res.status) return Response.error("Không tìm được truyện (HTTP " + res.status + ").");
         return Response.error("Không tìm được truyện (lỗi mạng).");
     }
-    var json = null;
-    try {
-        json = r.res.json();
-    } catch (e) {
-        json = null;
-    }
-    if (!json) return Response.success([]);
 
-    var dataArr = json.novels || json.data || json.items || (Array.isArray(json) ? json : []);
-    var books = [];
-    for (var i = 0; i < dataArr.length; i++) {
-        var bk = toBook(dataArr[i]);
-        if (bk && bk.name && bk.link) books.push(bk);
-    }
-
-    var nextPage = "";
-    var current = json.page || json.current_page || curPage;
-    var last = json.total_pages || json.last_page;
-    if (last && current < last) {
-        nextPage = String(current + 1);
-    } else if (books.length >= 20) {
-        nextPage = String(curPage + 1);
-    }
-    return Response.success(books, nextPage);
+    var doc = res.html();
+    if (!doc) return Response.success([]);
+    var out = parseSsrListDoc(doc, doc.html() + "", curPage);
+    return Response.success(out.books, out.nextPage);
 }

@@ -190,6 +190,7 @@ function fetchInvidiousCommentsPage(vid, cont) {
 
 function execute(input, page) {
     page = page ? String(page).trim() : "";
+    if (page === "0" || page === "1") page = "";
 
     if (page.indexOf("piped:") === 0) {
         var pRest = page.substring(6);

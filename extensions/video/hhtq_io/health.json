@@ -1,0 +1,19 @@
+{
+  "cases": [
+    {
+      "name": "Trang chủ Hoạt Hình Thuyết Minh",
+      "url": "https://hoathinhthuyetminh.cc/",
+      "pattern": "hm-poster"
+    },
+    {
+      "name": "Tìm kiếm mẫu",
+      "url": "https://hoathinhthuyetminh.cc/?s=tien",
+      "pattern": "hm-poster"
+    },
+    {
+      "name": "Trang chi tiết phim mẫu",
+      "url": "https://hoathinhthuyetminh.cc/pham-nhan-tu-tien",
+      "pattern": "halim-episode"
+    }
+  ]
+}

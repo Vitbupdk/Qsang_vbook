@@ -2,18 +2,18 @@
   "cases": [
     {
       "name": "ajax-latest",
-      "url": "https://aigm.tv/index.php/ajax/data?mid=1&page=1",
+      "url": "https://gimyai.tw/index.php/ajax/data?mid=1&page=1",
       "pattern": "\"detail_link\""
     },
     {
       "name": "ajax-tvseries",
-      "url": "https://aigm.tv/index.php/ajax/data?mid=1&tid=22&page=1",
-      "pattern": "\"type_id_1\":22"
+      "url": "https://gimyai.tw/index.php/ajax/data?mid=1&tid=2&page=1",
+      "pattern": "\"type_id_1\":2"
     },
     {
-      "name": "ajax-movies",
-      "url": "https://aigm.tv/index.php/ajax/data?mid=1&tid=21&page=1",
-      "pattern": "\"type_id_1\":21"
+      "name": "ajax-anime",
+      "url": "https://gimyai.tw/index.php/ajax/data?mid=1&tid=4&page=1",
+      "pattern": "\"type_id\":4"
     }
   ]
 }

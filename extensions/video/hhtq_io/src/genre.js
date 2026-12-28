@@ -1,35 +1,22 @@
-// genre.js — danh sach the loai phim cua HHTQ IO (hhtq.io).
+// genre.js — danh sach the loai / danh muc tren Hoat Hinh Thuyet Minh (hoathinhthuyetminh.cc).
 // Tuong thich Rhino ES6: chi dung var/function, noi chuoi bang +.
 load('config.js');
-load('config-helpers.js');
-load('fetch-helpers.js');
-load('rate-limit.js');
-load('safe-first.js');
-load('helper.js');
 
 function execute() {
-    var list = [];
-    var seen = {};
-    var doc = fetchDocWithFallback(BASE_URL + "/", MIRROR_LIST);
-    if (doc) {
-        var opts = doc.select("select[name=genre] option");
-        var i = 0;
-        for (i = 0; i < opts.size(); i++) {
-            var opt = opts.get(i);
-            var val = String(opt.attr("value") || "").trim();
-            var title = cleanText(opt.text());
-            if (!val || !title || seen[val]) continue;
-            seen[val] = true;
-            list.push({ title: title, input: "/?genre=" + encodeURIComponent(val), script: "search.js" });
-        }
-    }
-    if (list.length === 0) {
-        list = [
-            { title: "Tập Mới Hôm Nay", input: "/?today=1", script: "search.js" },
-            { title: "Đang Cập Nhật", input: "/?status=ongoing", script: "search.js" },
-            { title: "Hoàn Thành", input: "/?status=completed", script: "search.js" },
-            { title: "Lịch Phim", input: "/lich-phim", script: "search.js" }
-        ];
-    }
-    return Response.success(list);
+    return Response.success([
+        { title: "Hoạt Hình", input: "/hoat-hinh", script: "search.js" },
+        { title: "Tu Tiên", input: "/tu-tien", script: "search.js" },
+        { title: "Huyền Huyễn", input: "/huyen-huyen", script: "search.js" },
+        { title: "Xuyên Không", input: "/xuyen-khong", script: "search.js" },
+        { title: "Kiếm Hiệp", input: "/kiem-hiep", script: "search.js" },
+        { title: "Trùng Sinh", input: "/trung-sinh", script: "search.js" },
+        { title: "Hài Hước", input: "/hai-huoc", script: "search.js" },
+        { title: "Hành Động", input: "/hanh-dong", script: "search.js" },
+        { title: "Trung Quốc", input: "/country/trung-quoc", script: "search.js" },
+        { title: "Đang Chiếu", input: "/status/ongoing", script: "search.js" },
+        { title: "Hoàn Thành", input: "/completed", script: "search.js" },
+        { title: "Xem Nhiều Nhất", input: "/most-viewed", script: "search.js" },
+        { title: "Phim Chiếu Rạp", input: "/theater-movie", script: "search.js" },
+        { title: "Phim Lẻ", input: "/movies", script: "search.js" }
+    ]);
 }

@@ -74,20 +74,31 @@ function execute(url) {
         }
     }
 
-    // Du phong: quet DOM neu khong goi duoc API.
+    // Du phong: quet DOM neu khong goi duoc API (sap xep tang dan theo so chuong).
+    var domList = [];
     doc.select("a[href*='/chuong-']").forEach(function (el) {
         var href = el.attr("href") + "";
         var name = cleanText(el.text() + "");
         if (href && name && href.indexOf("danh-sach-chuong") < 0) {
             var fullUrl = normalizeUrl(href);
             if (!seen[fullUrl]) {
-                allChapters.push({ name: name, url: fullUrl, host: BASE_URL });
+                var numM = fullUrl.match(/\/chuong-(\d+)/i) || name.match(/Chương\s*(\d+)/i);
+                var num = numM ? parseInt(numM[1], 10) : 0;
+                var label = (name === "Đọc từ đầu" && num > 0) ? ("Chương " + num) : name;
+                domList.push({ num: num, name: label, url: fullUrl, host: BASE_URL });
                 seen[fullUrl] = true;
             }
         }
     });
-    if (allChapters.length === 0) {
+    if (domList.length === 0) {
         return Response.error("Không lấy được mục lục.");
+    }
+    domList.sort(function (a, b) {
+        if (a.num > 0 && b.num > 0 && a.num !== b.num) return a.num - b.num;
+        return 0;
+    });
+    for (var d = 0; d < domList.length; d++) {
+        allChapters.push({ name: domList[d].name, url: domList[d].url, host: domList[d].host });
     }
     return Response.success(allChapters);
 }
