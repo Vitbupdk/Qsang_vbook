@@ -65,7 +65,7 @@ function execute(query, page) {
     if (isNaN(p) || p < 1) p = 1;
 
     if (query.indexOf("/") === 0 || query.indexOf("http://") === 0 || query.indexOf("https://") === 0) {
-        var tm = query.match(/\/type\/(\d+)\.html/i);
+        var tm = query.match(/\/(?:type|genre)\/(\d+)\.html/i);
         if (tm) query = "/index.php/ajax/data?mid=1&tid=" + tm[1];
         if (query.indexOf("/ajax/data") !== -1) {
             var r = fetchJson(setPageParam(query, p));
