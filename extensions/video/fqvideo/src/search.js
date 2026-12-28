@@ -70,6 +70,48 @@ function browseList(query, pageNum) {
     return Response.error("Không tìm thấy danh sách phim hợp lệ trên trang này.");
 }
 
+function fetchSignedSearchJson(query, pageNum) {
+    var pageUrl = videoBaseUrl() + "/search/" + encodeURIComponent(query);
+    if (pageNum > 1) pageUrl = pageUrl + "?page=" + pageNum;
+
+    var browser = null;
+    var signedUrl = "";
+    try {
+        browser = Engine.newBrowser();
+        browser.launch(pageUrl, 15000);
+        browser.waitUrl([".*/api/search/result.*"], 12000);
+        var urls = browser.urls();
+        if (urls && urls.length) {
+            var i = 0;
+            for (i = urls.length - 1; i >= 0; i--) {
+                var u = String(urls[i] || "");
+                if (u.indexOf("/api/search/result") !== -1) {
+                    signedUrl = u;
+                    break;
+                }
+            }
+        }
+    } catch (e) {
+        console.log("fqvideo browser search error: " + e);
+    } finally {
+        if (browser) {
+            try { browser.close(); } catch (e2) { }
+        }
+    }
+
+    if (!signedUrl) {
+        return { ok: false, status: 0, json: null, error: "Không lấy được yêu cầu tìm kiếm đã ký từ FQ Video (BDMS)." };
+    }
+
+    return fqFetchJson(signedUrl, {
+        referer: pageUrl,
+        allowMirrors: false,
+        minDelayMs: 300,
+        maxDelayMs: 600,
+        maxRetries: 1
+    }, "Không tìm kiếm được trên FQ Video");
+}
+
 function searchKeyword(query, pageNum) {
     if (query.length > 30) {
         return Response.error("Từ khóa tìm kiếm tối đa 30 ký tự (giới hạn API FQ Video). Vui lòng rút gọn từ khóa.");
@@ -79,8 +121,12 @@ function searchKeyword(query, pageNum) {
 
     var r = fqFetchJson(url, {
         referer: videoBaseUrl() + "/search",
-        allowMirrors: true
+        allowMirrors: true,
+        maxRetries: 1
     }, "Không tìm kiếm được trên FQ Video");
+    if (!r.ok && (r.status === 444 || r.status === 403 || r.status === 0)) {
+        r = fetchSignedSearchJson(query, pageNum);
+    }
     if (!r.ok) return Response.error(r.error);
 
     var data = r.json || {};
