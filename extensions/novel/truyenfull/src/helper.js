@@ -1,76 +1,127 @@
-// helper.js — ham phu cua extension Truyen Full (truyenfull.link).
+// helper.js — ham phu cua extension Truyen Full (truyenfull.live).
 //
-// Ham rieng cho site nay (khao sat 2026-11-06):
-//   - Dong truyen trong trang danh sach la mot .row co itemtype Book:
+// Cau truc truyenfull.live (kiem chung 2026-12-28):
+//   - Dong truyen: .list-truyen .row (27 truyen/trang):
 //     h3.truyen-title a (ten + link), img.cover (anh bia),
-//     span.author a (tac gia), div.col-xs-2 a (chuong moi nhat).
-//   - Phan trang dang /page/N/ (ca danh sach, the loai va tim kiem);
-//     tim kiem dung /page/N/?s=<kw>&post_type=tv6_story.
-//   - URL chuong dang /chuong/<slug>-chuong-<so>/.
-//   - Slug truyen tu URL dang /truyen/<slug>/.
+//     span.author (tac gia), div.col-xs-2 a (chuong moi nhat).
+//   - Phan trang danh sach/the loai/tac gia: /trang-N/.
+//   - Tim kiem: /tim-kiem/?tukhoa=<kw> va /tim-kiem/?tukhoa=<kw>&page=N.
+//   - Chi tiet: /<slug>/, trang muc luc N: /<slug>/trang-N/.
+//   - Chuong: /<slug>/chuong-N/.
 //
-// File nay duoc load() boi cac script can no (viet o dau file script):
-//     file config.js;
-//     file config-helpers.js;
-//     file helper.js;
-// File duoc load KHONG duoc load them file khac, nen helper.js khong load
-// config.js; script phai load config.js TRUOC helper.js vi cac ham duoi
-// day dung BASE_URL (absUrl) va cleanText (config-helpers.js phai duoc
-// load truoc helper.js neu script dung cleanText — cac script deu load
-// config-helpers.js truoc helper.js). Build se copy file nay vao src/.
+// File nay duoc nap sau config.js, config-helpers.js, fetch-helpers.js.
 // Tuong thich Rhino ES6: chi dung var/function, noi chuoi bang +.
 
-// Slug truyen tu URL dang /truyen/<slug> (bo query).
-function bookSlug(url) {
-    var m = String(url || "").match(/\/truyen\/([^\/\?#]+)/);
-    return m ? m[1] : "";
+function selectFirst(parent, selector) {
+    if (!parent) return null;
+    var els = parent.select(selector);
+    if (!els || els.isEmpty()) return null;
+    return els.first();
 }
 
-// So chuong tu URL dang /chuong/<slug>-chuong-<so>/ (vd chuong-48).
-// Tra ve 0 neu khong tach duoc.
-function chapterNumber(url) {
-    var m = String(url || "").match(/chuong-(\d+)\/?$/);
-    return m ? parseInt(m[1], 10) : 0;
+// Tai HTML truc tiep cho truyenfull.live.
+// Khong dung isChallengeDoc() cua fetch-helpers.js vi moi trang that cua
+// truyenfull.live deu nhung widget cf-turnstile trong modal dang nhap an
+// (#modalAuth), gay bao dong gia challenge Cloudflare. Chi kiem tra
+// interstitial that qua header cf-mitigated hoac tieu de trang challenge.
+function isRealInterstitial(doc) {
+    if (!doc) return true;
+    var title = "";
+    try { title = String(doc.select("title").text() || ""); } catch (e) { title = ""; }
+    if (/just a moment/i.test(title)) return true;
+    if (title.indexOf("Chờ một chút") !== -1) return true;
+    if (title.indexOf("Attention Required") !== -1) return true;
+    return false;
 }
 
-// Ghe so trang vao URL danh sach dang /page/N/ cua site nay (WordPress).
-// Trang 1 tra URL goc. URL co query (?s=...&post_type=...) thi chen
-// /page/N/ TRUOC dau "?" (vd /page/2/?s=kw&post_type=tv6_story).
+function fetchLiveDoc(url) {
+    var attempt = 0;
+    for (attempt = 0; attempt < 3; attempt++) {
+        try {
+            var res = fetch(url, { headers: defaultHeaders(BASE_URL + "/") });
+            if (res && res.ok) {
+                var mitigated = null;
+                try {
+                    if (res.headers) {
+                        mitigated = res.headers["cf-mitigated"] || res.headers["Cf-Mitigated"] || null;
+                    }
+                } catch (e0) {
+                }
+                if (mitigated && String(mitigated).toLowerCase().indexOf("challenge") !== -1) {
+                    console.log("fetchLiveDoc: cf-mitigated challenge: " + url);
+                    return null;
+                }
+                var raw = String(res.text());
+                if (!raw) return null;
+                var doc = Html.parse(raw);
+                if (!doc || isRealInterstitial(doc)) {
+                    console.log("fetchLiveDoc: interstitial page: " + url);
+                    return null;
+                }
+                return doc;
+            }
+            var status = res ? res.status : 0;
+            console.log("fetchLiveDoc HTTP " + status + " lan " + (attempt + 1) + ": " + url);
+            if (status === 429) {
+                sleepMs(retryAfterMs(res, attempt));
+                continue;
+            }
+            break;
+        } catch (e) {
+            console.log("fetchLiveDoc loi lan " + (attempt + 1) + ": " + e);
+            sleepMs(500 * (attempt + 1));
+        }
+    }
+    return null;
+}
+
+// Ghe so trang vao URL danh sach (/trang-N/) hoac tim kiem (&page=N).
 function listPageUrl(baseUrl, page) {
     var n = parseInt(page, 10);
     if (isNaN(n) || n < 1) n = 1;
-    if (n === 1) return baseUrl;
-    var q = baseUrl.indexOf("?");
-    var path = q === -1 ? baseUrl : baseUrl.substring(0, q);
-    var query = q === -1 ? "" : baseUrl.substring(q);
-    path = path.replace(/\/+$/, "");
-    return path + "/page/" + n + "/" + query;
+    var clean = String(baseUrl || "").split("#")[0];
+    if (n === 1) return clean;
+    if (clean.indexOf("?") !== -1) {
+        if (/[?&]page=\d+/.test(clean)) {
+            return clean.replace(/([?&]page=)\d+/, "$1" + n);
+        }
+        return clean + "&page=" + n;
+    }
+    var path = clean.replace(/\/trang-\d+\/?$/, "").replace(/\/+$/, "");
+    return path + "/trang-" + n + "/";
 }
 
-// Parse MOT dong truyen trong trang danh sach /danh-sach, /the-loai,
-// ket qua tim kiem. Tra ve doi tuong item hoac null neu khong phai dong
-// truyen. Dong la .row co itemtype Book: h3.truyen-title a (ten + link),
-// img.cover (anh bia), span.author a (tac gia), div.col-xs-2 a (chuong
-// moi nhat, dung lam tag).
+// Giu nguyen CDN host (vd static.truyenfull.live) cho anh bia, khong viet lai
+// host ve BASE_URL nhu absUrl() (absUrl strip subdomain static.).
+function absCoverUrl(href) {
+    if (!href) return "";
+    var u = String(href).replace(/^\s+|\s+$/g, "");
+    if (!u) return "";
+    if (u.indexOf("//") === 0) return "https:" + u;
+    if (/^https?:\/\//i.test(u)) return u.replace(/^http:\/\//i, "https://");
+    if (u.charAt(0) === "/") return siteOrigin() + u;
+    return siteOrigin() + "/" + u;
+}
+
+// Parse mot dong truyen trong .list-truyen .row.
 function parseBookRow(row) {
-    var titleEl = row.select("h3.truyen-title a").first();
-    if (titleEl === null) return null;
+    var titleEl = selectFirst(row, "h3.truyen-title a");
+    if (!titleEl) return null;
     var href = titleEl.attr("href");
     var name = cleanText(titleEl.text()) || cleanText(titleEl.attr("title"));
     if (!href || !name) return null;
 
-    var img = row.select("img.cover").first();
+    var img = selectFirst(row, "img.cover");
     var cover = "";
-    if (img !== null) {
-        cover = img.attr("src") || img.attr("data-src") || "";
-        if (cover) cover = absUrl(cover);
+    if (img) {
+        cover = absCoverUrl(img.attr("src") || img.attr("data-src") || "");
     }
 
-    var authorEl = row.select("span.author a").first();
-    var author = authorEl === null ? "" : cleanText(authorEl.text());
+    var authorEl = selectFirst(row, "span.author");
+    var author = authorEl ? cleanText(authorEl.text()) : "";
 
-    var latestEl = row.select("div.col-xs-2 a").first();
-    var tag = latestEl === null ? "" : cleanText(latestEl.text());
+    var latestEl = selectFirst(row, "div.col-xs-2 a");
+    var tag = latestEl ? cleanText(latestEl.text()) : "";
 
     return {
         name: name,
@@ -82,32 +133,35 @@ function parseBookRow(row) {
     };
 }
 
-// Parse ca trang danh sach (dung chung cho home/genre/search).
-// currentPage: so trang hien tai (mac dinh 1). Tra ve { items, next }.
-// next = so trang ke ("") = het; tinh tu link phan trang /page/N/ lon
-// nhat trong trang (pager cua site hien ca link trang cuoi, vd /page/646/).
+// Parse trang danh sach / the loai / tim kiem va tinh so trang ke.
 function parseListPage(doc, currentPage) {
     var items = [];
     var seen = {};
     var cur = parseInt(currentPage, 10);
     if (isNaN(cur) || cur < 1) cur = 1;
 
-    doc.select(".list-truyen .row").forEach(function (row) {
-        var item = parseBookRow(row);
+    var rows = doc.select(".list-truyen .row");
+    var i = 0;
+    for (i = 0; i < rows.size(); i++) {
+        var item = parseBookRow(rows.get(i));
         if (item && !seen[item.link]) {
             seen[item.link] = true;
             items.push(item);
         }
-    });
+    }
 
     var maxPage = cur;
-    doc.select("a[href]").forEach(function (a) {
-        var m = String(a.attr("href")).match(/\/page\/(\d+)\//);
+    var pagLinks = doc.select("ul.pagination a[href]");
+    if (pagLinks.isEmpty()) pagLinks = doc.select("a[href]");
+    for (i = 0; i < pagLinks.size(); i++) {
+        var href = String(pagLinks.get(i).attr("href") || "");
+        var m = href.match(/\/trang-(\d+)\/?/);
+        if (!m) m = href.match(/[?&]page=(\d+)/);
         if (m) {
             var p = parseInt(m[1], 10);
             if (!isNaN(p) && p > maxPage) maxPage = p;
         }
-    });
+    }
 
     return { items: items, next: maxPage > cur ? String(cur + 1) : "" };
 }

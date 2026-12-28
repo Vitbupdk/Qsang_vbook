@@ -1,28 +1,13 @@
-// config.js — cau hinh goc cua extension Truyen Full (truyenfull.link).
+// config.js — cau hinh goc cua extension Truyen Full (truyenfull.live).
 //
-// BASE_URL mac dinh la domain chinh; nguoi dung doi domain trong cai dat
-// (config DOMAIN trong plugin.json) thi gia tri do se override qua bien
-// DOMAIN duoc app inject. CONFIG_URL (neu co trong plugin.json) override
-// sau cung. Ca hai phep override deu nam trong try/catch: neu app khong
-// inject bien do thi BASE_URL mac dinh van dung duoc.
-//
-// MIRRORS: danh sach mirror theo thu tu uu tien, app inject tu config
-// MIRRORS trong plugin.json duoi dang CHUOI cach nhau bang dau phay.
-// Mirror mac dinh: truyenfull.live (domain chinh cua cung thuong hieu
-// Truyen Full; tu VM nay tra 403 do Cloudflare chan IP datacenter nhung
-// tren dien thoai co the qua duoc). fetchWithFallback() trong
-// fetch-helpers.js dung MIRROR_LIST de thu lan luot cac mirror khi domain
-// chinh chet.
-// Chu y: DOMAIN / CONFIG_URL / MIRRORS la bien do app inject — chi duoc
-// THAM CHIEU trong try/catch, KHONG duoc khai bao var trung ten
-// (se xung dot voi bien inject). Ten noi bo dung o day la MIRROR_LIST.
-//
-// LUU Y load(): file nay duoc load() boi cac script khac, nen KHONG duoc
-// load() them file nao khac o day. Script nao can helper thi tu load()
-// file lib do o dau file cua chinh no.
+// BASE_URL mac dinh la https://truyenfull.live (mirror chinh thuc dang song
+// on dinh sau khi truyenfull.link chuyen sang etruyen.io bi timeout).
+// DOMAIN / CONFIG_URL / MIRRORS la bien do app inject — chi tham chieu
+// trong try/catch, khong khai bao var trung ten.
+// File nay duoc nap boi cac script khac, khong nap them file nao o day.
 // Tuong thich Rhino ES6: chi dung var/function, noi chuoi bang +.
 
-var BASE_URL = "https://truyenfull.link";
+var BASE_URL = "https://truyenfull.live";
 
 try {
     if (DOMAIN) {
@@ -38,8 +23,6 @@ try {
 } catch (e) {
 }
 
-// Tach chuoi mirror cach nhau bang dau phay (hoac mang co san) thanh mang
-// cac base URL sach (bo khoang trang va dau "/" cuoi).
 function parseMirrorList(value) {
     var list = [];
     var parts = [];
@@ -62,10 +45,7 @@ function parseMirrorList(value) {
     return list;
 }
 
-// Danh sach mirror mac dinh (khop voi config MIRRORS trong plugin.json).
-var MIRROR_LIST = [
-    "https://truyenfull.live"
-];
+var MIRROR_LIST = [];
 
 try {
     if (MIRRORS) {
@@ -75,7 +55,6 @@ try {
 } catch (e) {
 }
 
-// BASE_URL khong bao gio nam trong danh sach mirror (tranh thu lap chinh no).
 (function () {
     var kept = [];
     var k = 0;

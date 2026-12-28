@@ -1102,10 +1102,10 @@
       "name": "Truyện Full",
       "author": "MuseAi",
       "path": "https://raw.githubusercontent.com/Vitbupdk/Qsang_vbook/main/extensions/novel/truyenfull/plugin.zip",
-      "version": 5,
-      "source": "https://truyenfull.link",
+      "version": 6,
+      "source": "https://truyenfull.live",
       "icon": "https://raw.githubusercontent.com/Vitbupdk/Qsang_vbook/main/extensions/novel/truyenfull/icon.png",
-      "description": "Truyện Full — truyện chữ tiếng Việt miễn phí, không khóa chương VIP: Tiên Hiệp, Đô Thị, Võng Du, Huyền Huyễn, Kiếm Hiệp... Đọc full chương, cập nhật mỗi ngày.",
+      "description": "Truyện Full (truyenfull.live) — truyện chữ tiếng Việt miễn phí, không khóa chương VIP: Tiên Hiệp, Đô Thị, Võng Du, Huyền Huyễn, Kiếm Hiệp... Đọc full chương, mục lục phân trang 50 chương/trang.",
       "type": "novel",
       "locale": "vi_VN"
     },
