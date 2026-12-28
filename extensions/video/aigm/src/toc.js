@@ -74,6 +74,10 @@ function execute(url) {
     var player = extractPlayerAaaa(html);
     var pk = extractDataPk(html);
     var vodId = player && player.id ? player.id : "";
+    if (!vodId) {
+        var dm = url.match(/\/detail\/(\d+)(?:\.html)?/i);
+        if (dm) vodId = dm[1];
+    }
     var bySid = {};
     var sidOrder = [];
     var seen = {};

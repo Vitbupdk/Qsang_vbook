@@ -48,8 +48,8 @@ function cleanText(s) {
 function isCfChallenge(status, text) {
     if (status !== 403 && status !== 503) return false;
     var s = String(text || "");
-    return s.indexOf("Just a moment") !== -1 || s.indexOf("_cf_chl_opt") !== -1 ||
-        s.indexOf("challenge-platform") !== -1;
+    return s.indexOf("Just a moment") !== -1 || s.indexOf("Attention Required!") !== -1 ||
+        s.indexOf("_cf_chl_opt") !== -1 || s.indexOf("challenge-platform") !== -1;
 }
 
 function sleepBackoff(ms) {
@@ -309,7 +309,10 @@ function findStreamInHtml(html) {
 }
 
 function extractPlayHash(url) {
-    var m = String(url || "").match(/\/play\/([A-Za-z0-9]+)/);
+    var s = String(url || "");
+    var m = s.match(/\/play\/([A-Za-z0-9]+)/);
+    if (m) return m[1];
+    m = s.match(/\/detail\/(\d+)(?:\.html)?/i);
     return m ? m[1] : "";
 }
 
