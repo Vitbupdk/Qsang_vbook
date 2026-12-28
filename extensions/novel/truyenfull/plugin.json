@@ -1,16 +1,15 @@
 {
   "config": {
     "DOMAIN": {
-      "default": "https://truyenfull.link",
+      "default": "https://truyenfull.live",
       "mode": "select",
       "title": "Domain",
       "values": [
-        "https://truyenfull.link",
         "https://truyenfull.live"
       ]
     },
     "MIRRORS": {
-      "default": "https://truyenfull.live",
+      "default": "",
       "format": "text",
       "mode": "input",
       "title": "Mirror dự phòng (cách nhau bằng dấu phẩy, theo thứ tự ưu tiên)"
@@ -18,14 +17,14 @@
   },
   "metadata": {
     "author": "MuseAi",
-    "description": "Truyện Full — truyện chữ tiếng Việt miễn phí, không khóa chương VIP: Tiên Hiệp, Đô Thị, Võng Du, Huyền Huyễn, Kiếm Hiệp... Đọc full chương, cập nhật mỗi ngày.",
+    "description": "Truyện Full (truyenfull.live) — truyện chữ tiếng Việt miễn phí, không khóa chương VIP: Tiên Hiệp, Đô Thị, Võng Du, Huyền Huyễn, Kiếm Hiệp... Đọc full chương, mục lục phân trang 50 chương/trang.",
     "language": "javascript",
     "locale": "vi_VN",
     "name": "Truyện Full",
-    "regexp": "^https://truyenfull\\.link/(truyen|chuong)/[^/]+/?$",
-    "source": "https://truyenfull.link",
+    "regexp": "^https?://(?:www\\.)?truyenfull\\.live/[a-z0-9-]+(?:/chuong-[^/]+)?/?$",
+    "source": "https://truyenfull.live",
     "type": "novel",
-    "version": 5
+    "version": 6
   },
   "script": {
     "book": "book.js",
@@ -34,6 +33,7 @@
     "detail": "detail.js",
     "genre": "genre.js",
     "home": "home.js",
+    "page": "page.js",
     "search": "search.js",
     "toc": "toc.js"
   }

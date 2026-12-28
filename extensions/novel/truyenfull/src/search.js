@@ -1,14 +1,5 @@
-// search.js — tim kiem theo tu khoa cua Truyen Full.
-// Site tim kiem bang /?s=<tu khoa>&post_type=tv6_story (WordPress),
-// 20 truyen/trang, phan trang dang /page/N/?s=<kw>&post_type=tv6_story
-// (khao sat 2026-11-06, tu khoa "cuc dao thien ma" tra ve truyen mau o
-// vi tri dau). Trang ket qua co day du link phan trang nen tinh trang ke
-// tu link /page/N/ lon nhat (xem parseListPage trong helper.js).
-// Neu query la duong dan (/danh-sach/... hoac URL day du) thi duyet thang
-// trang do nhu mot tab danh sach.
-//
-// Load: build se copy config.js, config-helpers.js, fetch-helpers.js,
-// helper.js vao src/.
+// search.js — tim kiem theo tu khoa cua Truyen Full (truyenfull.live).
+// Route tim kiem: /tim-kiem/?tukhoa=<kw> (trang N: &page=N), 27 truyen/trang.
 // Tuong thich Rhino ES6: chi dung var/function, noi chuoi bang +.
 load('config.js');
 load('config-helpers.js');
@@ -23,15 +14,15 @@ function execute(query, page) {
 
     var baseUrl = "";
     if (query.indexOf("/") === 0 || query.indexOf("http") === 0) {
-        // Duyet tab: query la duong dan chuyen muc hoac URL day du.
         baseUrl = query.indexOf("http") === 0 ? query : BASE_URL + query;
     } else {
-        // Tu khoa: /?s=<kw>&post_type=tv6_story
-        baseUrl = BASE_URL + "/?s=" + encodeURIComponent(query) + "&post_type=tv6_story";
+        var kw = String(query).replace(/^\s+|\s+$/g, "");
+        if (!kw) return Response.success([], "");
+        baseUrl = BASE_URL + "/tim-kiem/?tukhoa=" + encodeURIComponent(kw);
     }
     var url = listPageUrl(baseUrl, String(cur));
 
-    var doc = fetchDoc(url);
+    var doc = fetchLiveDoc(url);
     if (!doc) return Response.error("Không tải được kết quả tìm kiếm: " + url);
 
     var parsed = parseListPage(doc, String(cur));

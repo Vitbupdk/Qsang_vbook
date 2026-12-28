@@ -1,1 +1,19 @@
-{"cases":[{"name":"Trang chủ","pattern":"Truyện Full","url":"https://truyenfull.link/"},{"name":"Thể loại Tiên Hiệp","pattern":"Tiên Hiệp","url":"https://truyenfull.link/the-loai/tien-hiep/"},{"name":"Chi tiết truyện","pattern":"Cực Đạo Thiên Ma","url":"https://truyenfull.link/truyen/cuc-dao-thien-ma/"}]}
+{
+  "cases": [
+    {
+      "name": "Trang chủ",
+      "pattern": "Truyenfull",
+      "url": "https://truyenfull.live/"
+    },
+    {
+      "name": "Thể loại Tiên Hiệp",
+      "pattern": "Tiên Hiệp",
+      "url": "https://truyenfull.live/the-loai/tien-hiep/"
+    },
+    {
+      "name": "Chi tiết truyện",
+      "pattern": "Mẹ Kế Huyền Học",
+      "url": "https://truyenfull.live/me-ke-huyen-hoc-va-con-trai-phan-dien/"
+    }
+  ]
+}

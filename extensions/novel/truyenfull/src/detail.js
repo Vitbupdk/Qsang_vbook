@@ -1,27 +1,32 @@
-// detail.js — thong tin chi tiet mot truyen cua Truyen Full.
-// Cau truc trang chi tiet (khao sat 2026-11-06, truyen mau
-// Cực Đạo Thiên Ma):
-//   ten: h1 dau tien
-//   anh bia: img[itemprop="image"] (wp-content/uploads/...jpg)
-//   tac gia: .info a[itemprop="author"]
-//   the loai: .info a[itemprop="genre"] -> /the-loai/<slug>/
-//   trang thai: nhan "Trạng thái:" trong .info — gia tri "Full" nghia la
-//     hoan thanh, "Đang cập nhật" nghia la dang ra (khac voi cach hieu
-//     "Hoan thanh" cua cac site khac, chu y khong dung indexOf("Hoàn")).
-//   mo ta: .desc-text[itemprop="description"]; dong <p> dau tien neu la
-//     dong metadata "<b>Thể loại: </b>...<br><b>Editor: </b>..." thi bo.
-//   goi y: cac link /truyen/ khac tren trang (truyen lien quan).
-//
-// Load: build se copy config.js, config-helpers.js, fetch-helpers.js,
-// helper.js vao src/.
+// detail.js — thong tin chi tiet mot truyen cua Truyen Full (truyenfull.live).
+// Cau truc trang chi tiet (kiem chung 2026-12-28):
+//   ten: h3.title (fallback h1)
+//   anh bia: .book img (src / data-src)
+//   tac gia: .info a[href*="/tac-gia/"]
+//   the loai: .info a[href*="/the-loai/"] -> book.js
+//   trang thai: .info nhan "Trạng thái:" ("Full" = hoan thanh, "Đang ra" = dang cap nhat)
+//   mo ta: .desc-text (fallback .story-summary)
+//   danh gia: .rate .rate-holder[data-score]
 // Tuong thich Rhino ES6: chi dung var/function, noi chuoi bang +.
 load('config.js');
 load('config-helpers.js');
 load('fetch-helpers.js');
 load('helper.js');
 
-// Tim gia tri sau mot nhan trong text: "Nhan ... GiaTri" (nhan va gia tri
-// cach nhau bang khoang trang/dau hai cham), doc toi nhan ke tiep (neu co).
+var RESERVED_SLUGS = {
+    "the-loai": true,
+    "danh-sach": true,
+    "tac-gia": true,
+    "tim-kiem": true,
+    "lien-he": true,
+    "tos": true,
+    "gioi-thieu": true,
+    "chinh-sach": true,
+    "dmca": true,
+    "bang-xep-hang": true,
+    "sitemap": true
+};
+
 function labelValue(text, label, nextLabels) {
     var t = String(text || "");
     var idx = t.indexOf(label);
@@ -37,122 +42,106 @@ function labelValue(text, label, nextLabels) {
 }
 
 function execute(url) {
-    url = normalizeUrl(url);
-    var doc = fetchDoc(url);
+    url = normalizeUrl(url).split("#")[0].split("?")[0];
+    url = url.replace(/\/trang-\d+\/?$/, "/");
+    if (url.charAt(url.length - 1) !== "/") url += "/";
+
+    var doc = fetchLiveDoc(url);
     if (!doc) return Response.error("Không tải được trang truyện: " + url);
 
-    var name = cleanText(doc.select("h1").first() !== null ? doc.select("h1").first().text() : "");
+    var nameEl = selectFirst(doc, "h3.title");
+    if (!nameEl) nameEl = selectFirst(doc, "h1");
+    var name = nameEl ? cleanText(nameEl.text()) : "";
     if (!name) return Response.error("Không đọc được tên truyện: " + url);
 
     var cover = "";
-    var img = doc.select("img[itemprop=\"image\"]").first();
-    if (img !== null) cover = absUrl(img.attr("src") || img.attr("data-src") || "");
-    if (!cover) {
-        var img2 = doc.select(".book-cover img, .cover img").first();
-        if (img2 !== null) cover = absUrl(img2.attr("src") || img2.attr("data-src") || "");
-    }
-    if (cover) cover = cover.replace(/^http:\/\//i, "https://");
+    var img = selectFirst(doc, ".book img");
+    if (!img) img = selectFirst(doc, "img[itemprop=\"image\"]");
+    if (img) cover = absCoverUrl(img.attr("src") || img.attr("data-src") || "");
 
-    var info = doc.select(".info").first();
-    var infoText = info === null ? "" : cleanText(info.text());
+    var infoEl = selectFirst(doc, ".info");
+    var infoText = infoEl ? cleanText(infoEl.text()) : "";
 
     var author = "";
-    var authorEl = doc.select(".info a[itemprop=\"author\"]").first();
-    if (authorEl !== null) author = cleanText(authorEl.text());
-    if (!author) author = labelValue(infoText, "Tác giả", ["Thể loại", "Trạng thái", "Theo dõi"]);
+    var authorUrl = "";
+    var authorEl = selectFirst(doc, ".info a[href*=\"/tac-gia/\"]");
+    if (authorEl) {
+        author = cleanText(authorEl.text());
+        var aHref = authorEl.attr("href");
+        if (aHref) authorUrl = absUrl(aHref);
+    }
+    if (!author) author = labelValue(infoText, "Tác giả", ["Thể loại", "Trạng thái", "Nguồn", "Ngày đăng"]);
 
-    // Trang thai cua site nay: "Full" = hoan thanh, "Đang cập nhật" = dang ra.
-    var statusText = labelValue(infoText, "Trạng thái", ["Theo dõi", "Thể loại"]);
-    var ongoing = statusText.indexOf("Full") === -1;
+    var statusText = labelValue(infoText, "Trạng thái", ["Nguồn", "Ngày đăng", "Thể loại"]);
+    var lowerStatus = statusText.toLowerCase();
+    var ongoing = lowerStatus.indexOf("full") === -1 && lowerStatus.indexOf("hoàn") === -1;
 
-    // Diem danh gia neu co
-    var rateEl = doc.select(".rate").first();
     var rateScore = "";
-    if (rateEl !== null) {
-        var score = cleanText(rateEl.select("[data-rating]").text());
-        var votes = cleanText(rateEl.select("[data-votes]").text());
+    var rateHolder = selectFirst(doc, ".rate .rate-holder");
+    if (rateHolder) {
+        var score = cleanText(rateHolder.attr("data-score"));
         if (score && score !== "0") {
-            rateScore = score + "/10" + (votes && votes !== "0" ? " (" + votes + " lượt)" : "");
+            rateScore = score + "/10";
         }
     }
 
     var genres = [];
     var seenGenre = {};
-    doc.select(".info a[itemprop=\"genre\"]").forEach(function (el) {
-        var href = el.attr("href");
-        var title = cleanText(el.text());
-        if (!href || !title) return;
+    var genreEls = doc.select(".info a[href*=\"/the-loai/\"]");
+    var gi = 0;
+    for (gi = 0; gi < genreEls.size(); gi++) {
+        var gEl = genreEls.get(gi);
+        var href = gEl.attr("href");
+        var title = cleanText(gEl.text());
+        if (!href || !title) continue;
         var link = absUrl(href);
-        if (seenGenre[link]) return;
+        if (seenGenre[link]) continue;
         seenGenre[link] = true;
         genres.push({ title: title, input: link, script: "book.js" });
-    });
+    }
 
-    // Mo ta: .desc-text; bo dong metadata dau tien neu co
-    // ("Thể loại: ... Editor: ...").
     var description = "";
-    var descEl = doc.select(".desc-text[itemprop=\"description\"]").first();
-    if (descEl !== null) {
-        var descHtml = String(descEl.html());
-        descHtml = descHtml.replace(/^\s*<p[^>]*>\s*<b>\s*Thể loại:\s*<\/b>[\s\S]*?<\/p>/i, "");
-        description = descHtml;
+    var descEl = selectFirst(doc, ".desc-text");
+    if (descEl) {
+        description = String(descEl.html());
+    }
+    if (!description) {
+        var sumEl = selectFirst(doc, ".story-summary");
+        if (sumEl) description = String(sumEl.html());
     }
 
     var detailHtml = "";
     if (author) detailHtml += "Tác giả: " + author + "<br>";
-    detailHtml += "Trạng thái: " + (ongoing ? "Đang cập nhật" : "Full") + "<br>";
+    detailHtml += "Trạng thái: " + (ongoing ? "Đang ra" : "Full") + "<br>";
     if (rateScore) detailHtml += "Đánh giá: " + rateScore + "<br>";
     if (genres.length > 0) {
         var gnames = [];
-        var gi = 0;
         for (gi = 0; gi < genres.length; gi++) gnames.push(genres[gi].title);
         detailHtml += "Thể loại: " + gnames.join(", ");
     }
 
-    // Binh luan truyen tren trang
-    var commentList = [];
-    doc.select("#comments .comment-list > .item").forEach(function (el) {
-        var aName = cleanText(el.select(".authorname").first() !== null ? el.select(".authorname").first().text() : "");
-        var aDate = cleanText(el.select(".comment-date").first() !== null ? el.select(".comment-date").first().text() : "");
-        var aContent = cleanText(el.select(".comment-content").first() !== null ? el.select(".comment-content").first().text() : "");
-        var aAvatar = "";
-        var avImg = el.select(".avatar-wrap img").first();
-        if (avImg !== null) aAvatar = absUrl(avImg.attr("src") || avImg.attr("data-src") || "");
-        if (aAvatar) aAvatar = aAvatar.replace(/^http:\/\//i, "https://");
-        if (aContent) {
-            commentList.push({
-                name: aName || "Vô danh",
-                content: aContent,
-                avatar: aAvatar,
-                description: aDate
-            });
-        }
-    });
-
-    var commentConfig = {
-        title: "Bình luận",
-        input: url,
-        script: "comment.js"
-    };
-
-    // Goi y: cac truyen khac tren trang (link /truyen/<slug>, tru trang nay).
-    // Link tren trang la URL tuyet doi nen chuan hoa truoc khi khop mau.
     var suggests = [];
+    if (authorUrl) {
+        suggests.push({ title: "Truyện cùng tác giả", input: authorUrl, script: "book.js" });
+    }
     var seenSug = {};
-    doc.select("a[href]").forEach(function (el) {
-        var href = el.attr("href");
-        if (!href) return;
-        var link = absUrl(href);
-        if (!/\/truyen\/[^\/\?#]+\/?$/.test(link)) return;
-        if (link === url || seenSug[link]) return;
-        var title = "";
-        var im = el.select("img").first();
-        if (im !== null) title = cleanText(im.attr("alt"));
-        if (!title) title = cleanText(el.text());
-        if (!title) return;
-        seenSug[link] = true;
-        suggests.push({ title: title, input: link, script: "detail.js" });
-    });
+    var allLinks = doc.select(".list-truyen a[href]");
+    var si = 0;
+    for (si = 0; si < allLinks.size(); si++) {
+        var aEl = allLinks.get(si);
+        var sHref = aEl.attr("href");
+        if (!sHref) continue;
+        var sLink = absUrl(sHref).split("#")[0].split("?")[0];
+        if (sLink.charAt(sLink.length - 1) !== "/") sLink += "/";
+        var m = sLink.match(/^https?:\/\/[^\/]+\/([a-z0-9-]+)\/$/);
+        if (!m || RESERVED_SLUGS[m[1]]) continue;
+        if (sLink === url || seenSug[sLink]) continue;
+        var sTitle = cleanText(aEl.text()) || cleanText(aEl.attr("title"));
+        if (!sTitle) continue;
+        seenSug[sLink] = true;
+        suggests.push({ title: sTitle, input: sLink, script: "detail.js" });
+        if (suggests.length >= 10) break;
+    }
 
     return Response.success({
         name: name,
@@ -161,12 +150,11 @@ function execute(url) {
         description: description,
         detail: detailHtml,
         url: url,
+        host: siteOrigin(),
         type: "novel",
         format: "novel",
         ongoing: ongoing,
         genres: genres,
-        suggests: suggests.slice(0, 10),
-        comment: commentConfig,
-        comments: commentList
+        suggests: suggests
     });
 }

@@ -1,1 +1,60 @@
-{"cases":[{"expect":{"contains":["Cực Đạo Thiên Ma"],"minItems":1},"input":"cuc dao thien ma","script":"search.js"},{"expect":{"contains":["Cực Đạo Thiên Ma"],"minItems":20},"input":"/the-loai/tien-hiep/","script":"book.js"},{"expect":{"contains":["Cực Đạo Thiên Ma","Cổn Khai"],"minItems":1},"input":"https://truyenfull.link/truyen/cuc-dao-thien-ma/","script":"detail.js"},{"expect":{"contains":["Chương 1: Một cuộc sống mới bên Tẩy Kiếm Trì","Chương 1595"],"minItems":1500},"input":"https://truyenfull.link/truyen/dao-kiem-than-hoang/","script":"toc.js"},{"expect":{"contains":["Gió lạnh như đao cắt"],"minItems":1},"input":"https://truyenfull.link/chuong/cuc-dao-thien-ma-chuong-1/","script":"chap.js"},{"expect":{"contains":["Tiên Hiệp","Đô Thị","Võng Du"],"minItems":40},"input":"","script":"genre.js"}],"note":"Golden fixture cho truyenfull (khao sat 2026-11-06, kiem chung tren may that 2026-11-06). TOC: toc.js lay danh sach chuong day du qua WordPress admin-ajax task=chapters (GET, can nonce + storyId lay tu HTML trang chi tiet); truyen mau Dao Kiem Than Hoang co 1.594 chuong. Genre: site khong co trang /the-loai rieng (404) nen genre.js doc 46 link the loai tu menu trang chu. Trang chi tiet chi render SSR 50 chuong dau; chuong mau Cuc Dao Thien Ma hien chi co 48 chuong tren site (site moi, dang nhap them chuong), khong phai khoa VIP."}
+{
+  "cases": [
+    {
+      "expect": {
+        "contains": ["Bách Luyện Thành Tiên"],
+        "minItems": 10
+      },
+      "input": "tien",
+      "script": "search.js"
+    },
+    {
+      "expect": {
+        "minItems": 20
+      },
+      "input": "/the-loai/tien-hiep/",
+      "script": "book.js"
+    },
+    {
+      "expect": {
+        "contains": ["Mẹ Kế Huyền Học", "Khuyết Danh"],
+        "minItems": 1
+      },
+      "input": "https://truyenfull.live/me-ke-huyen-hoc-va-con-trai-phan-dien/",
+      "script": "detail.js"
+    },
+    {
+      "expect": {
+        "contains": ["trang-2"],
+        "minItems": 2
+      },
+      "input": "https://truyenfull.live/me-ke-huyen-hoc-va-con-trai-phan-dien/",
+      "script": "page.js"
+    },
+    {
+      "expect": {
+        "contains": ["Chương 1"],
+        "minItems": 50
+      },
+      "input": "https://truyenfull.live/me-ke-huyen-hoc-va-con-trai-phan-dien/",
+      "script": "toc.js"
+    },
+    {
+      "expect": {
+        "contains": ["Viện trưởng bệnh viện"],
+        "minItems": 1
+      },
+      "input": "https://truyenfull.live/me-ke-huyen-hoc-va-con-trai-phan-dien/chuong-1/",
+      "script": "chap.js"
+    },
+    {
+      "expect": {
+        "contains": ["Tiên Hiệp", "Đô Thị", "Võng Du"],
+        "minItems": 40
+      },
+      "input": "",
+      "script": "genre.js"
+    }
+  ],
+  "note": "Golden fixture cho truyenfull tren mirror chinh thuc truyenfull.live (chuyen tu truyenfull.link / etruyen.io do etruyen.io timeout). Danh sach .list-truyen .row (27 truyen/trang, phan trang /trang-N/), tim kiem /tim-kiem/?tukhoa=<kw>&page=N, muc luc phan trang 50 chuong/trang qua page.js (#total-page) + toc.js (ul.list-chapter), noi dung chuong #chapter-c."
+}
