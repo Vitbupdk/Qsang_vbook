@@ -52,32 +52,31 @@ var ALLOWED_CATS = {
     24: true, 25: true, 27: true, 28: true
 };
 
-// Ten hien thi cua 23 muc (dung cho home/genre, khop ten that tren site,
-// kiem chung qua /api/v1/categories 23/11/2026).
+// Ten hien thi tieng Viet cua 23 muc video (khop home.js / genre.js).
 var CAT_NAMES = {
-    1: "国产自拍（最新更新）",
-    2: "AV - 中文字幕",
-    4: "探花大神",
-    6: "麻豆原创AI",
-    7: "91大神",
-    8: "AV - 无码流出",
-    9: "麻豆传媒",
-    10: "麻豆x性吧联合原创",
-    13: "清纯少女",
-    14: "重口调教",
-    15: "直播大秀",
-    16: "网红主播",
-    17: "媚黑母狗",
-    18: "白虎少女",
-    19: "黑料吃瓜",
-    20: "破解偷拍",
-    21: "反差母狗",
-    22: "白虎嫩妹",
-    23: "家庭乱伦",
-    24: "熟女偷情",
-    25: "网黄原创",
-    27: "每日更新",
-    28: "世界杯专栏"
+    1: "Tự Quay Nội Địa (Mới)",
+    2: "AV - Phụ Đề Trung",
+    4: "Thám Hoa Đại Thần",
+    6: "Ma Đậu AI Gốc",
+    7: "91 Đại Thần",
+    8: "AV - Không Che",
+    9: "Ma Đậu Truyền Thông",
+    10: "Ma Đậu x Tính Ba",
+    13: "Thiếu Nữ Thanh Thuần",
+    14: "BDSM Nặng Đô",
+    15: "Livestream Trực Tiếp",
+    16: "Hotgirl Streamer",
+    17: "Mị Hắc",
+    18: "Thiếu Nữ Bạch Hổ",
+    19: "Scandal Hóng Biến",
+    20: "Quay Lén Crack",
+    21: "Tương Phản Dâm Đãng",
+    22: "Em Gái Non Bạch Hổ",
+    23: "Gia Đình",
+    24: "Quý Cô Ngoại Tình",
+    25: "Sáng Tạo 18+ Mạng",
+    27: "Cập Nhật Hàng Ngày",
+    28: "Chuyên Mục World Cup"
 };
 
 var PAGE_SIZE = 20;
@@ -198,23 +197,36 @@ function getVideo(id) {
     return item;
 }
 
-// Anh cover cua API — 3 dang gap tren host API moi (kiem chung live
-// 30/11/2026, TG-158 bo sung):
-//   - tuyet doi "https://..." (CDN anh) -> giu nguyen;
-//   - "/api/v1/image/proxy?path=..." -> ghep API_BASE_URL;
-//   - tuong doi "image/...", "spf/...", "spc/..." -> qua proxy anh cua
-//     host API: API_BASE_URL + "/api/v1/image/proxy?path=<encoded>".
-//     (Duong dan tuong doi truc tiep tra 401 tren host API moi, 404 tren
-//     host hien thi — khong ghep thang vao host nao.)
-// Duong dan tuyet doi "/media/..." (neu co) -> ghep BASE_URL (hien thi).
+// Anh cover cua API:
+//   - CDN ma hoa XOR madou*.ymkizv84.work va cloudfront -> tach path tuong
+//     doi day qua API_BASE_URL/api/v1/image/proxy?path=<rel>&size=medium de
+//     server tu giai ma XOR + nen sang JPEG nhe (tru /hr-ai/images/madou/
+//     cua short-dramas bi proxy tra 502 nen giu nguyen URL).
+//   - "/api/v1/image/proxy?..." -> ghep API_BASE_URL + them size=medium.
+//   - duong dan tuong doi ("image/...", "spf/...", "spc/...", ...) -> qua
+//     API_BASE_URL/api/v1/image/proxy?path=<encoded>&size=medium.
+//   - URL tuyet doi khac -> giu nguyen.
 function coverUrl(u) {
-    var s = String(u === undefined || u === null ? "" : u);
+    var s = String(u === undefined || u === null ? "" : u).replace(/^\s+|\s+$/g, "");
     if (!s) return "";
+    if (s.indexOf("//") === 0) s = "https:" + s;
+    var cdnMatch = s.match(/^https?:\/\/(?:madou(?:-test)?\.ymkizv84\.work|d3t4z7ziql7nr5\.cloudfront\.net)\/(.+)$/i);
+    if (cdnMatch) {
+        var rel = cdnMatch[1];
+        if (rel.indexOf("hr-ai/images/madou/") === 0) return s;
+        return API_BASE_URL + "/api/v1/image/proxy?path=" + encodeURIComponent(rel) + "&size=medium";
+    }
     if (s.indexOf("http") === 0) return s;
-    if (s.indexOf("//") === 0) return "https:" + s;
+    if (s.indexOf("/api/v1/image/proxy") === 0) {
+        var proxied = API_BASE_URL + s;
+        if (proxied.indexOf("size=") === -1) {
+            proxied += (proxied.indexOf("?") === -1 ? "?" : "&") + "size=medium";
+        }
+        return proxied;
+    }
     if (s.indexOf("/api/") === 0) return API_BASE_URL + s;
     if (s.charAt(0) === "/") return BASE_URL + s;
-    return API_BASE_URL + "/api/v1/image/proxy?path=" + encodeURIComponent(s);
+    return API_BASE_URL + "/api/v1/image/proxy?path=" + encodeURIComponent(s) + "&size=medium";
 }
 
 // Ghe / thay so trang ?page=N vao URL danh sach cua API.
@@ -255,7 +267,7 @@ function listItems(json) {
         seen[link] = true;
         cacheVideo(it);
         var tag = formatDuration(it.durationSec);
-        var desc = it.categoryName || "";
+        var desc = CAT_NAMES[it.categoryId] || it.categoryName || "";
         if (it.viewCount) desc = desc ? desc + " · " + it.viewCount + " lượt xem" : it.viewCount + " lượt xem";
         out.items.push({
             name: it.title || ("Video " + it.id),
