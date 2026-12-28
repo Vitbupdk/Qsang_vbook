@@ -70,7 +70,14 @@ function collectSearchItems(contents, items, seen, filterMode, minDur) {
     return nextToken;
 }
 
+function normalizePageToken(page) {
+    var p = page ? String(page).trim() : "";
+    if (!p || p === "0" || p === "1") return "";
+    return p;
+}
+
 function searchChannel(cid, page) {
+    page = normalizePageToken(page);
     var items = [];
     var seen = {};
     var i = 0;
@@ -215,7 +222,7 @@ function prioritizeByAudioFilter(items, audioFilter) {
 function execute(query, page) {
     query = cleanText(query);
     if (!query) return Response.error("Chưa nhập từ khóa tìm kiếm");
-    page = page ? String(page).trim() : "";
+    page = normalizePageToken(page);
 
     if (query === "channels:featured") {
         var allChannels = getAllFeaturedChannels();
