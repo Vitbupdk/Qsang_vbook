@@ -1,1 +1,19 @@
-{"cases":[{"name":"API tìm kiếm 剑来","pattern":"剑来","url":"https://apibi.cc/api/search?q=剑来"},{"name":"API chi tiết 1985","pattern":"夫人她马甲","url":"https://apibi.cc/api/book?id=1985"}]}
+{
+  "cases": [
+    {
+      "name": "Trang chủ bqg293.xyz",
+      "pattern": "笔趣阁",
+      "url": "https://www.bqg293.xyz/"
+    },
+    {
+      "name": "API tìm kiếm 剑来",
+      "pattern": "剑来",
+      "url": "https://apibi.cc/api/search?q=剑来"
+    },
+    {
+      "name": "API chi tiết 1985",
+      "pattern": "夫人她马甲",
+      "url": "https://apibi.cc/api/book?id=1985"
+    }
+  ]
+}

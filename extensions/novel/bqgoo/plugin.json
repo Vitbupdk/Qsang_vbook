@@ -1,1 +1,41 @@
-{"config":{"DOMAIN":{"default":"https://apibi.cc","mode":"select","title":"Domain","values":["https://apibi.cc","https://apiqu.cc","https://apige.cc"]},"MIRRORS":{"default":"https://apiqu.cc, https://apige.cc","format":"text","mode":"input","title":"Mirror dự phòng (cách nhau bằng dấu phẩy, theo thứ tự ưu tiên)"}},"metadata":{"author":"MuseAi","description":"Bqgoo (bqgooo.cc) — truyện chữ giản thể miễn phí qua API JSON riêng (apibi.cc): huyền huyễn, võ hiệp, đô thị, lịch sử, võng du, khoa huyễn, nữ sinh, hoàn bản. Chương đọc miễn phí toàn văn, không khóa VIP; mục lục 7.854 chương với 夫人她马甲又轰动全城了. Site đã đổi domain bqgoo.cc → bqgooo.cc (domain cũ chuyển hướng 301).","encrypt":false,"language":"javascript","locale":"zh_CN","name":"Bqgoo","regexp":"^https://www\\.bqgoo(o)?\\.cc/shu/\\d+/","source":"https://www.bqgooo.cc","type":"novel","version":2},"script":{"book":"book.js","chap":"chap.js","detail":"detail.js","genre":"genre.js","home":"home.js","search":"search.js","toc":"toc.js"}}
+{
+  "config": {
+    "DOMAIN": {
+      "default": "https://apibi.cc",
+      "mode": "select",
+      "title": "Domain",
+      "values": [
+        "https://apibi.cc",
+        "https://apiqu.cc",
+        "https://apige.cc"
+      ]
+    },
+    "MIRRORS": {
+      "default": "https://apiqu.cc, https://apige.cc",
+      "format": "text",
+      "mode": "input",
+      "title": "Mirror dự phòng (cách nhau bằng dấu phẩy, theo thứ tự ưu tiên)"
+    }
+  },
+  "metadata": {
+    "author": "MuseAi",
+    "description": "Bqgoo (bqg293.xyz, tên cũ bqgooo.cc / bqgoo.cc) — truyện chữ giản thể miễn phí qua API JSON riêng (apibi.cc / apiqu.cc / apige.cc): huyền huyễn, võ hiệp, đô thị, lịch sử, võng du, khoa huyễn, nữ sinh, hoàn bản. Chương đọc miễn phí toàn văn, không khóa VIP; ảnh bìa trực tiếp từ bqg293.xyz.",
+    "encrypt": false,
+    "language": "javascript",
+    "locale": "zh_CN",
+    "name": "Bqgoo",
+    "regexp": "^https://www\\.(?:bqgoo(o)?\\.cc|bqg293\\.xyz)/(?:shu|#/book|book)/\\d+/",
+    "source": "https://www.bqg293.xyz",
+    "type": "novel",
+    "version": 3
+  },
+  "script": {
+    "book": "book.js",
+    "chap": "chap.js",
+    "detail": "detail.js",
+    "genre": "genre.js",
+    "home": "home.js",
+    "search": "search.js",
+    "toc": "toc.js"
+  }
+}
