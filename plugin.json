@@ -713,10 +713,10 @@
       "name": "La Cà Truyện",
       "author": "MuseAi",
       "path": "https://raw.githubusercontent.com/Vitbupdk/Qsang_vbook/main/extensions/novel/lacatruyen/plugin.zip",
-      "version": 8,
-      "source": "https://lacatruyen.site",
+      "version": 9,
+      "source": "https://lacatruyen.space",
       "icon": "https://raw.githubusercontent.com/Vitbupdk/Qsang_vbook/main/extensions/novel/lacatruyen/icon.png",
-      "description": "Đọc truyện chữ trên La Cà Truyện (lacatruyen.site). Hỗ trợ giải mã mục lục và chương tự động; có thể cấu hình TOKEN hoặc đăng nhập trình duyệt vBook để đọc đầy đủ các chương yêu cầu đăng nhập (ref: QuocBao, ivanzzz).",
+      "description": "Đọc truyện chữ trên La Cà Truyện (lacatruyen.space, tên cũ lacatruyen.site). Hỗ trợ giải mã mục lục và chương tự động; có thể cấu hình TOKEN hoặc đăng nhập trình duyệt vBook để đọc đầy đủ các chương yêu cầu đăng nhập (ref: QuocBao, ivanzzz).",
       "type": "novel",
       "locale": "vi_VN"
     },

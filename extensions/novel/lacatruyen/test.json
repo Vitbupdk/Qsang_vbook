@@ -25,7 +25,7 @@
     {
       "expect": {
         "contains": [
-          "lacatruyen.site"
+          "lacatruyen.space"
         ],
         "minItems": 5
       },
@@ -52,7 +52,7 @@
         ],
         "minItems": 1
       },
-      "input": "https://lacatruyen.site/story/tuc-menh-chi-hoan",
+      "input": "https://lacatruyen.space/story/tuc-menh-chi-hoan",
       "script": "detail.js"
     },
     {
@@ -62,7 +62,7 @@
         ],
         "minItems": 2
       },
-      "input": "https://lacatruyen.site/story/tuc-menh-chi-hoan",
+      "input": "https://lacatruyen.space/story/tuc-menh-chi-hoan",
       "script": "page.js"
     },
     {
@@ -72,7 +72,7 @@
         ],
         "minItems": 100
       },
-      "input": "https://lacatruyen.site/story/tuc-menh-chi-hoan?story_id=424&page=1&size=500",
+      "input": "https://lacatruyen.space/story/tuc-menh-chi-hoan?story_id=424&page=1&size=500",
       "script": "toc.js"
     },
     {
@@ -82,7 +82,7 @@
         ],
         "minItems": 1
       },
-      "input": "https://lacatruyen.site/chapter/Chuong-1-Ngoai-Huong-Nhan",
+      "input": "https://lacatruyen.space/chapter/Chuong-1-Ngoai-Huong-Nhan",
       "script": "chap.js"
     },
     {
@@ -93,9 +93,9 @@
         ],
         "minItems": 1
       },
-      "input": "https://lacatruyen.site/chapter/chuong-1-bang-thong-tin-nghe-nghiep-3682-599697",
+      "input": "https://lacatruyen.space/chapter/chuong-1-bang-thong-tin-nghe-nghiep-3682-599697",
       "script": "chap.js"
     }
   ],
-  "note": "Golden fixture cho La Cà Truyện (https://lacatruyen.site)."
+  "note": "Golden fixture cho La Cà Truyện (https://lacatruyen.space)."
 }

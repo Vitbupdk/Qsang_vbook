@@ -1,9 +1,9 @@
-// config.js — Cau hinh chung va ham tien ich cho La Ca Truyen (lacatruyen.site)
+// config.js — Cau hinh chung va ham tien ich cho La Ca Truyen (lacatruyen.space)
 // QUY TAC: File nay duoc load() vao cac script khac nen TUYET DOI KHONG goi load() o day.
 // -> Script nao goi aesEncrypt/aesDecrypt (toc.js, chap.js, page.js) PHAI file crypto.js
 //    TRUOC file config.js (load() cua runtime khong de quy nen config.js khong tu load duoc).
 
-var BASE_URL = "https://lacatruyen.site";
+var BASE_URL = "https://lacatruyen.space";
 var CDN_URL = "https://cms.metruyen.com/storage/uploads/";
 var MASTER_KEY = "T5Vv41K5zJBHhtODBnOTdrl3shZVEPqzb16Hzfuh4J5tWrb0";
 var USER_TOKEN = "";
@@ -93,9 +93,9 @@ function normalizeUrl(url) {
     var s = String(url).trim();
     if (!s) return BASE_URL;
     if (s.indexOf("http://") === 0 || s.indexOf("https://") === 0) {
-        // Chi nhan dung 6 TLD khai bao trong plugin.json; neo cuoi host (sau TLD phai la "/"
-        // hoac het chuoi) de lacatruyen.site.evil.com / lacatruyen.sitex khong bi rewrite nham.
-        s = s.replace(/^https?:\/\/(www\.|m\.)?lacatruyen\.(site|com|live|homes|store|online)(\/|$)/i, BASE_URL + "$3");
+        // Chi nhan dung 7 TLD khai bao trong plugin.json; neo cuoi host (sau TLD phai la "/"
+        // hoac het chuoi) de lacatruyen.space.evil.com / lacatruyen.spacex khong bi rewrite nham.
+        s = s.replace(/^https?:\/\/(www\.|m\.)?lacatruyen\.(space|site|com|live|homes|store|online)(\/|$)/i, BASE_URL + "$3");
         return s.replace(/\/store\/story\//i, "/story/");
     }
     if (s.indexOf("//") === 0) {

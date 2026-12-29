@@ -2,22 +2,23 @@
   "metadata": {
     "name": "La Cà Truyện",
     "author": "MuseAi",
-    "version": 8,
-    "source": "https://lacatruyen.site",
-    "regexp": "^https?://(www\\.)?lacatruyen\\.(site|com|live|homes|store|online)/story/[0-9a-zA-Z\\-]+/?$",
-    "description": "Đọc truyện chữ trên La Cà Truyện (lacatruyen.site). Hỗ trợ giải mã mục lục và chương tự động; có thể cấu hình TOKEN hoặc đăng nhập trình duyệt vBook để đọc đầy đủ các chương yêu cầu đăng nhập (ref: QuocBao, ivanzzz).",
+    "version": 9,
+    "source": "https://lacatruyen.space",
+    "regexp": "^https?://(www\\.)?lacatruyen\\.(space|site|com|live|homes|store|online)/story/[0-9a-zA-Z\\-]+/?$",
+    "description": "Đọc truyện chữ trên La Cà Truyện (lacatruyen.space, tên cũ lacatruyen.site). Hỗ trợ giải mã mục lục và chương tự động; có thể cấu hình TOKEN hoặc đăng nhập trình duyệt vBook để đọc đầy đủ các chương yêu cầu đăng nhập (ref: QuocBao, ivanzzz).",
     "locale": "vi_VN",
     "language": "javascript",
     "type": "novel"
   },
   "config": {
     "DOMAIN": {
-      "title": "Domain chính (các domain phụ .com/.live/.homes/.store/.online đều redirect về .site — kiểm chứng 2026-11-09)",
+      "title": "Domain chính (lacatruyen.space; các domain cũ .site/.com/.live/.homes/.store/.online redirect về .space)",
       "mode": "select",
       "values": [
+        "https://lacatruyen.space",
         "https://lacatruyen.site"
       ],
-      "default": "https://lacatruyen.site"
+      "default": "https://lacatruyen.space"
     },
     "TOKEN": {
       "title": "Token phiên đăng nhập (giá trị cookie token=... — Không nhập mật khẩu vào plugin, dùng lại session trình duyệt)",
