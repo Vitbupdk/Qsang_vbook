@@ -115,7 +115,7 @@
     {
       "expect": {
         "contains": [
-          "麻豆传媒"
+          "Ma Đậu Truyền Thông"
         ],
         "minItems": 4
       },
@@ -125,7 +125,7 @@
     {
       "expect": {
         "contains": [
-          "麻豆传媒"
+          "Ma Đậu Truyền Thông"
         ],
         "minItems": 4
       },

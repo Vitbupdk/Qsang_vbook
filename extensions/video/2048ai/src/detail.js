@@ -43,13 +43,14 @@ function execute(url) {
     var item = getVideo(id);
     if (!item) return Response.error("Không tải được thông tin video (máy chủ chi tiết không trả lời, thử lại sau): " + url);
 
+    var catLabel = (item.categoryId && CAT_NAMES[item.categoryId]) ? CAT_NAMES[item.categoryId] : (item.categoryName || "");
     var genres = [];
     if (item.categoryId && ALLOWED_CATS[item.categoryId]) {
-        genres.push({ title: item.categoryName || CAT_NAMES[item.categoryId], input: "/api/v1/videos?categoryId=" + item.categoryId, script: "search.js" });
+        genres.push({ title: catLabel, input: "/api/v1/videos?categoryId=" + item.categoryId, script: "search.js" });
     }
 
     var info = "";
-    if (item.categoryName) info += "Chuyên mục: " + item.categoryName;
+    if (catLabel) info += "Chuyên mục: " + catLabel;
     var dur = formatDuration(item.durationSec);
     if (dur) info += (info ? " · " : "") + "Thời lượng: " + dur;
     if (item.viewCount) info += (info ? " · " : "") + "Lượt xem: " + item.viewCount;
