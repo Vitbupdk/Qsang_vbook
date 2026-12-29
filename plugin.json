@@ -623,10 +623,10 @@
       "name": "Bqgoo",
       "author": "MuseAi",
       "path": "https://raw.githubusercontent.com/Vitbupdk/Qsang_vbook/main/extensions/novel/bqgoo/plugin.zip",
-      "version": 2,
-      "source": "https://www.bqgooo.cc",
+      "version": 3,
+      "source": "https://www.bqg293.xyz",
       "icon": "https://raw.githubusercontent.com/Vitbupdk/Qsang_vbook/main/extensions/novel/bqgoo/icon.png",
-      "description": "Bqgoo (bqgooo.cc) — truyện chữ giản thể miễn phí qua API JSON riêng (apibi.cc): huyền huyễn, võ hiệp, đô thị, lịch sử, võng du, khoa huyễn, nữ sinh, hoàn bản. Chương đọc miễn phí toàn văn, không khóa VIP; mục lục 7.854 chương với 夫人她马甲又轰动全城了. Site đã đổi domain bqgoo.cc → bqgooo.cc (domain cũ chuyển hướng 301).",
+      "description": "Bqgoo (bqg293.xyz, tên cũ bqgooo.cc / bqgoo.cc) — truyện chữ giản thể miễn phí qua API JSON riêng (apibi.cc / apiqu.cc / apige.cc): huyền huyễn, võ hiệp, đô thị, lịch sử, võng du, khoa huyễn, nữ sinh, hoàn bản. Chương đọc miễn phí toàn văn, không khóa VIP; ảnh bìa trực tiếp từ bqg293.xyz.",
       "type": "novel",
       "locale": "zh_CN"
     },

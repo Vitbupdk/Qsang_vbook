@@ -11,6 +11,8 @@ function parseBookId(url) {
     var s = String(url || "");
     var m = s.match(/\/shu\/(\d+)/);
     if (m) return parseInt(m[1], 10);
+    m = s.match(/\/book\/(\d+)/);
+    if (m) return parseInt(m[1], 10);
     m = s.match(/[?&]id=(\d+)/);
     if (m) return parseInt(m[1], 10);
     m = s.match(/\/(\d+)\/?$/);
