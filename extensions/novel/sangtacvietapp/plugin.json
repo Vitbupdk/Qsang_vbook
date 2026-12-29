@@ -2,10 +2,10 @@
   "metadata": {
     "name": "Sáng Tác Việt APP",
     "author": "MuseAi",
-    "version": 7,
-    "source": "https://sangtacviet.app",
+    "version": 8,
+    "source": "https://sangtacviet.pro",
     "regexp": "^https?://(www\\.)?(sangtacviet\\.(?:app|vip|com|pro)|dns1\\.stv-appdomain-\\d+\\.org)/truyen/[^/]+/\\d+/\\d+/?$",
-    "description": "Sáng Tác Việt APP — nguồn gộp duy nhất (gộp SangtacvietApp v5 + Sáng Tác Việt v10, P3 2026-11-10): JSON-first + HTML fallback, smart key caching, direct-read fallback; đọc truyện dịch máy / convert từ Qidian, Fanqie, 69shu, uukanshu...",
+    "description": "Sáng Tác Việt APP — nguồn gộp duy nhất (gộp SangtacvietApp v5 + Sáng Tác Việt v10, P3 2026-11-10): JSON-first + HTML fallback, smart key caching, direct-read fallback; đọc truyện dịch máy / convert từ Qidian, Fanqie, 69shu, uukanshu... Mặc định dùng https://sangtacviet.pro (đi thẳng origin, tránh 504 trên .app) kèm failover sang https://sangtacviet.com.",
     "locale": "vi_VN",
     "language": "javascript",
     "type": "novel"
@@ -13,21 +13,21 @@
   "config": {
     "DOMAIN": {
       "title": "Domain Sáng Tác Việt",
-      "subtitle": "Nếu gặp lỗi 504 khi đọc truyện trên mạng 4G/5G, hãy thử đổi sang https://sangtacviet.pro.",
+      "subtitle": "Mặc định dùng https://sangtacviet.pro (tránh lỗi 504 trên .app); có thể đổi sang https://sangtacviet.com khi cần.",
       "mode": "select",
       "values": [
-        "https://sangtacviet.app",
-        "https://sangtacviet.vip",
+        "https://sangtacviet.pro",
         "https://sangtacviet.com",
-        "https://sangtacviet.pro"
+        "https://sangtacviet.app",
+        "https://sangtacviet.vip"
       ],
-      "default": "https://sangtacviet.app"
+      "default": "https://sangtacviet.pro"
     },
     "MIRRORS": {
       "title": "Mirror dự phòng (cách nhau bằng dấu phẩy, theo thứ tự ưu tiên)",
       "mode": "input",
       "format": "text",
-      "default": "https://sangtacviet.pro,https://sangtacviet.vip,https://sangtacviet.com"
+      "default": "https://sangtacviet.com,https://sangtacviet.app,https://sangtacviet.vip"
     }
   },
   "script": {

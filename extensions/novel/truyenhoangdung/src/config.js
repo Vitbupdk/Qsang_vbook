@@ -88,7 +88,14 @@ function selFirst(el, css) {
 function encodePath(url) {
     var u = String(url || "").trim();
     if (!u) return "";
-    var parts = u.split("/");
+    var prefix = "";
+    var rest = u;
+    var m = u.match(/^(https?:\/\/[^\/]+)(.*)$/i);
+    if (m) {
+        prefix = m[1];
+        rest = m[2];
+    }
+    var parts = rest.split("/");
     for (var i = 0; i < parts.length; i++) {
         var seg = parts[i];
         if (seg && seg.indexOf("%") < 0 && /[^A-Za-z0-9\-._~]/.test(seg)) {
@@ -98,7 +105,7 @@ function encodePath(url) {
             }
         }
     }
-    return parts.join("/");
+    return prefix + parts.join("/");
 }
 
 // Bo dau tieng Viet de so sanh ten the loai / tag.

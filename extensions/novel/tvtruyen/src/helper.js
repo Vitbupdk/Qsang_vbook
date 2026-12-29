@@ -1,4 +1,4 @@
-// helper.js — Ham dung chung cho TruyenTV (tvtruyen1.com).
+// helper.js — Ham dung chung cho TruyenTV (tvtruyen2.com).
 //
 // Site VN, SSR day du (khong can giai ma GBK, khong can WebView).
 // Port tu kychi truyentv v7 (fork tren dia, src doc duoc), viet lai theo
@@ -105,7 +105,7 @@ function fetchTvPage(url, options) {
             continue;
         }
         if (isChallengeDoc(doc)) {
-            lastError = "Trang đang yêu cầu xác minh Cloudflare — hãy mở www.tvtruyen1.com trong trình duyệt của app một lần rồi thử lại.";
+            lastError = "Trang đang yêu cầu xác minh Cloudflare — hãy mở www.tvtruyen2.com trong trình duyệt của app một lần rồi thử lại.";
             continue;
         }
         return { doc: doc, rawHtml: rawHtml };
@@ -122,11 +122,12 @@ function normalizeUrl(raw) {
         if (u.charAt(0) !== "/") u = "/" + u;
         return BASE_URL + u;
     }
-    // Domain cu (space/cc/vip) da 301 ve tvtruyen1.com (2026-11-19):
+    // Domain cu (tvtruyen1.com/space/cc/vip) da chuyen ve tvtruyen2.com (2026-12-29):
     // viet lai host cu ve BASE_URL de link trong thu vien tai thang
     // domain moi, khong phu thuoc redirect.
     u = u.replace(/^https?:\/\/(?:www\.)?tvtruyen\.(?:space|cc|vip)(?=\/|$)/i, BASE_URL);
-    u = u.replace(/^https?:\/\/tvtruyen1\.com(?=\/|$)/i, BASE_URL);
+    u = u.replace(/^https?:\/\/(?:www\.)?tvtruyen1\.com(?=\/|$)/i, BASE_URL);
+    u = u.replace(/^https?:\/\/tvtruyen2\.com(?=\/|$)/i, BASE_URL);
     return u.replace(/([^:])\/\/+/g, "$1/");
 }
 

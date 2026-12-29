@@ -22,7 +22,7 @@
 // load() them file nao khac o day.
 // Tuong thich Rhino ES6: chi dung var/function, noi chuoi bang +.
 
-var BASE_URL = "https://sangtacviet.app";
+var BASE_URL = "https://sangtacviet.pro";
 
 // So item toi da mot trang tra ve tu API tim kiem / danh sach cua STV
 // (dem that tu HTML tra ve: 48 muc/trang, khong co phan tu phan trang nao
@@ -82,7 +82,7 @@ function parseMirrorList(value) {
     return list;
 }
 
-var MIRROR_LIST = ["https://sangtacviet.pro", "https://sangtacviet.vip", "https://sangtacviet.com"];
+var MIRROR_LIST = ["https://sangtacviet.com", "https://sangtacviet.app", "https://sangtacviet.vip"];
 
 try {
     if (typeof MIRRORS !== "undefined" && MIRRORS) {
@@ -173,7 +173,7 @@ function gatewayCooldownStatus(host) {
 function stvGatewayErrorMessage(status) {
     if (status !== 502 && status !== 504) return null;
     return "Máy chủ Sáng Tác Việt đang quá tải hoặc gặp chậm trễ khi lấy dữ liệu từ nguồn gốc (HTTP " + status + "). " +
-        "Vui lòng thử lại sau vài giây hoặc đổi sang tên miền https://sangtacviet.pro trong Cài đặt.";
+        "Vui lòng thử lại sau vài giây hoặc đổi sang tên miền https://sangtacviet.com trong Cài đặt.";
 }
 
 // Tach host (viet thuong) tu URL; tra "" neu khong tach duoc.
