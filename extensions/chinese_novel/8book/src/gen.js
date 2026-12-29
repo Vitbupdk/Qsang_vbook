@@ -20,10 +20,10 @@ load('cleanHtml.js');
 load('helper.js');
 
 function execute(url, page) {
-    page = String(page || "");
+    var pageStr = String(page || "").replace(/^\s+|\s+$/g, "");
     var listUrl = "";
-    if (page !== "") {
-        listUrl = normalize8bUrl(page);
+    if (pageStr !== "" && pageStr !== "1" && (pageStr.indexOf("http") === 0 || pageStr.indexOf("/") === 0 || pageStr.indexOf("?") === 0)) {
+        listUrl = normalize8bUrl(pageStr);
     } else {
         var u = String(url || "");
         if (u === "") u = "/booklists/newrelease/";
