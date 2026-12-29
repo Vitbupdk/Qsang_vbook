@@ -20,8 +20,13 @@ load('cleanHtml.js');
 load('helper.js');
 
 function execute(url, page) {
-    var target = String(page || "");
-    if (!target) target = String(url || "");
+    var pageStr = String(page || "").replace(/^\s+|\s+$/g, "");
+    var target = "";
+    if (pageStr !== "" && pageStr !== "1" && (pageStr.indexOf("http") === 0 || pageStr.indexOf("/") === 0 || pageStr.indexOf("?") === 0)) {
+        target = pageStr;
+    } else {
+        target = String(url || "");
+    }
     if (!target) target = BASE_URL + "/chuanyue/";
     target = normalizeFxUrl(target);
     if (!target) return Response.error("Đường dẫn danh sách không hợp lệ.");
