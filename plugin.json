@@ -904,10 +904,10 @@
       "name": "Sáng Tác Việt APP",
       "author": "MuseAi",
       "path": "https://raw.githubusercontent.com/Vitbupdk/Qsang_vbook/main/extensions/novel/sangtacvietapp/plugin.zip",
-      "version": 7,
-      "source": "https://sangtacviet.app",
+      "version": 8,
+      "source": "https://sangtacviet.pro",
       "icon": "https://raw.githubusercontent.com/Vitbupdk/Qsang_vbook/main/extensions/novel/sangtacvietapp/icon.png",
-      "description": "Sáng Tác Việt APP — nguồn gộp duy nhất (gộp SangtacvietApp v5 + Sáng Tác Việt v10, P3 2026-11-10): JSON-first + HTML fallback, smart key caching, direct-read fallback; đọc truyện dịch máy / convert từ Qidian, Fanqie, 69shu, uukanshu...",
+      "description": "Sáng Tác Việt APP — nguồn gộp duy nhất (gộp SangtacvietApp v5 + Sáng Tác Việt v10, P3 2026-11-10): JSON-first + HTML fallback, smart key caching, direct-read fallback; đọc truyện dịch máy / convert từ Qidian, Fanqie, 69shu, uukanshu... Mặc định dùng https://sangtacviet.pro (đi thẳng origin, tránh 504 trên .app) kèm failover sang https://sangtacviet.com.",
       "type": "novel",
       "locale": "vi_VN"
     },
