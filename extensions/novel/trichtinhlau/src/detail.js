@@ -45,26 +45,31 @@ function execute(url) {
         var ogEl = selFirst(doc, "meta[property='og:image']");
         if (ogEl) cover = ogEl.attr("content") || "";
     }
-    if (cover && cover.charAt(0) === 47) cover = BASE_URL + cover;
+    if (cover && cover.charAt(0) === "/") cover = BASE_URL + cover;
 
-    // Tac gia / Editor / So chuong / Doi full / Cap nhat (khoi thong tin).
+    // Tac gia / Editor / So chuong / Doi full / Cap nhat (chi trong section.infobook
+    // de khong bi bat nham chu "tac gia" trong phan mo ta #infomanga khi truyen de trong tac gia).
     var author = "";
     var editor = "";
     var soChuong = "";
     var doiFull = "";
     var capNhat = "";
-    var ps = doc.select("p");
+    var ps = doc.select("section.infobook p");
+    if (ps.size() === 0) ps = doc.select(".infobook p");
     for (var i = 0; i < ps.size(); i++) {
         var pEl = ps.get(i);
-        var pText = pEl.text();
-        if ((pText.indexOf("Tác Giả") !== -1 || pText.indexOf("Tác giả") !== -1) && !author) {
+        var pText = cleanText(pEl.text());
+        if (/^Tác\s+[Gg]iả\b/.test(pText) && !author) {
             var aEl = selFirst(pEl, "a");
             if (aEl) author = cleanText(aEl.text());
             if (!author) {
                 var spanEl = selFirst(pEl, "span.font-weight-bold");
                 if (spanEl) author = cleanText(spanEl.text());
             }
-            if (!author) author = cleanText(pText.replace(/Tác [Gg]iả\s*[:：]?\s*/g, ""));
+            if (!author) {
+                var rawA = cleanText(pText.replace(/^Tác\s+[Gg]iả\s*[:：]?\s*/i, ""));
+                if (rawA && rawA.length <= 100) author = rawA;
+            }
         } else if (pText.indexOf("Editor") !== -1 && !editor) {
             var eaEl = selFirst(pEl, "a");
             if (eaEl) editor = cleanText(eaEl.text());
