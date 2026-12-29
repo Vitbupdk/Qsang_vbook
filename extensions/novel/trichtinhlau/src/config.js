@@ -237,7 +237,7 @@ function parseCards(doc) {
             var imgEl = selFirst(card, "img");
             var cover = "";
             if (imgEl) cover = imgEl.attr("data-src") || imgEl.attr("src") || "";
-            if (cover && cover.charAt(0) === 47) cover = BASE_URL + cover;
+            if (cover && cover.charAt(0) === "/") cover = BASE_URL + cover;
             var link = href.indexOf("http") === 0 ? href : BASE_URL + href;
             result.push({ name: name, link: link, host: BASE_URL, cover: cover, description: "" });
         }
@@ -255,7 +255,7 @@ function parseCards(doc) {
         var imgEl2 = selFirst(a2, "img");
         var cover2 = "";
         if (imgEl2) cover2 = imgEl2.attr("data-src") || imgEl2.attr("src") || "";
-        if (cover2 && cover2.charAt(0) === 47) cover2 = BASE_URL + cover2;
+        if (cover2 && cover2.charAt(0) === "/") cover2 = BASE_URL + cover2;
         var link2 = href2.indexOf("http") === 0 ? href2 : BASE_URL + href2;
         result.push({ name: name2, link: link2, host: BASE_URL, cover: cover2, description: "" });
     }
