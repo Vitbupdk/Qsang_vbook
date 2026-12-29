@@ -19,10 +19,10 @@ load('cleanHtml.js');
 load('helper.js');
 
 function execute(query, page) {
-    page = String(page || "");
+    var pageStr = String(page || "").replace(/^\s+|\s+$/g, "");
     var url = "";
-    if (page !== "") {
-        url = normalize8bUrl(page);
+    if (pageStr !== "" && pageStr !== "1" && (pageStr.indexOf("http") === 0 || pageStr.indexOf("/") === 0 || pageStr.indexOf("?") === 0)) {
+        url = normalize8bUrl(pageStr);
     } else {
         query = String(query || "").trim();
         if (!query) return Response.error("Hãy nhập từ khóa tìm kiếm.");

@@ -19,9 +19,10 @@ load('cleanHtml.js');
 load('helper.js');
 
 function execute(url, page) {
+    var pageStr = String(page || "").replace(/^\s+|\s+$/g, "");
     var listUrl = "";
-    if (page !== undefined && page !== null && String(page) !== "") {
-        listUrl = absUrl(String(page));
+    if (pageStr !== "" && pageStr !== "1" && (pageStr.indexOf("http") === 0 || pageStr.indexOf("/") === 0 || pageStr.indexOf("?") === 0)) {
+        listUrl = absUrl(pageStr);
     } else {
         var u = String(url || "");
         if (u === "") u = "/";

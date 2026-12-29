@@ -25,9 +25,10 @@ load('cleanHtml.js');
 load('helper.js');
 
 function execute(input, page) {
+    var pageStr = String(page || "").replace(/^\s+|\s+$/g, "");
     var listPath = "";
-    if (page !== undefined && page !== null && String(page) !== "") {
-        listPath = String(page);
+    if (pageStr !== "" && pageStr !== "1" && (pageStr.indexOf("http") === 0 || pageStr.indexOf("/") === 0 || pageStr.indexOf("?") === 0)) {
+        listPath = pageStr;
     } else {
         listPath = String(input || "");
     }

@@ -18,9 +18,10 @@ load('helper.js');
 function execute(query, page) {
     var kw = String(query || "").replace(/^\s+|\s+$/g, "");
     if (!kw) return Response.error("Nhập từ khóa để tìm kiếm.");
+    var pageStr = String(page || "").replace(/^\s+|\s+$/g, "");
     var searchUrl = "";
-    if (page !== undefined && page !== null && String(page) !== "") {
-        searchUrl = absUrl(String(page));
+    if (pageStr !== "" && pageStr !== "1" && (pageStr.indexOf("http") === 0 || pageStr.indexOf("/") === 0 || pageStr.indexOf("?") === 0)) {
+        searchUrl = absUrl(pageStr);
     } else {
         searchUrl = BASE_URL + "/search.php?q=" + encodeURIComponent(kw);
     }
