@@ -35,12 +35,12 @@ load('cleanHtml.js');
 load('helper.js');
 
 function execute(query, page) {
-    page = String(page || "");
+    var pageStr = String(page || "").replace(/^\s+|\s+$/g, "");
 
     // Trang sau: page la URL day du (/e/search/result/index.php?...)
     // do lan goi truoc tra ve; fetch truc tiep (GBK, pacing).
-    if (page !== "") {
-        var r = fetchPwDoc(page);
+    if (pageStr !== "" && pageStr !== "1" && (pageStr.indexOf("http") === 0 || pageStr.indexOf("/") === 0 || pageStr.indexOf("?") === 0)) {
+        var r = fetchPwDoc(absUrl(pageStr));
         if (r.error) return Response.error(r.error);
         var items = parseItemList(r.doc);
         if (items.length === 0) {
