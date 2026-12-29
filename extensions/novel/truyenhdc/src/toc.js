@@ -13,11 +13,15 @@ load("rate-limit.js");
 function parseTocDoc(doc, baseUrl) {
     var chapters = [];
     var seen = {};
-    var rows = doc.select("#dsc .listchap li, .listchap li");
+    // Uu tien #dsc .listchap li (muc luc chinh, tu chuong 1 len) de khong
+    // dinh hop "Chuong moi nhat" (.listchap nam tren #dsc o truyen dang ra,
+    // chua 4 chuong moi nhat/VIP khong co badge alt="vip"). Chi fallback
+    // sang .listchap li / li khi doc phan hoi AJAX khong co wrapper #dsc.
+    var rows = doc.select("#dsc .listchap li");
     if (rows.size() === 0) {
-        // Phan hoi AJAX co the chi la cac <li> tran (khong co wrapper
-        // .listchap) — loc theo href chuong de tranh li le (phan trang,
-        // menu) lan vao.
+        rows = doc.select(".listchap li");
+    }
+    if (rows.size() === 0) {
         rows = doc.select("li");
     }
     rows.forEach(function (el) {
@@ -32,8 +36,13 @@ function parseTocDoc(doc, baseUrl) {
         seen[link] = true;
         var vip = false;
         el.select("img").forEach(function (img) {
-            if (String(img.attr("alt") || "").toLowerCase() === "vip") vip = true;
+            var alt = String(img.attr("alt") || "").toLowerCase();
+            var src = String(img.attr("src") || "").toLowerCase();
+            if (alt === "vip" || src.indexOf("/vip") >= 0) vip = true;
         });
+        if (!vip && el.select(".fa-lock, .icon-vip, .vip").size() > 0) {
+            vip = true;
+        }
         var entry = { name: name, url: link, host: BASE_URL };
         if (vip) {
             entry.pay = true;
