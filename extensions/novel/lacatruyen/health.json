@@ -3,17 +3,17 @@
     {
       "name": "API danh sách mới cập nhật",
       "pattern": "\"data\":\\[\\{\"id\":",
-      "url": "https://lacatruyen.site/api/stories/new-updates?page=1&limit=5"
+      "url": "https://lacatruyen.space/api/stories/new-updates?page=1&limit=5"
     },
     {
       "name": "API danh sách thể loại",
       "pattern": "\"slug\":\"tien-hiep\"",
-      "url": "https://lacatruyen.site/api/categories/list"
+      "url": "https://lacatruyen.space/api/categories/list"
     },
     {
       "name": "Trang chi tiết truyện Túc Mệnh Chi Hoàn",
       "pattern": "Túc Mệnh Chi Hoàn",
-      "url": "https://lacatruyen.site/story/tuc-menh-chi-hoan"
+      "url": "https://lacatruyen.space/story/tuc-menh-chi-hoan"
     }
   ]
 }
