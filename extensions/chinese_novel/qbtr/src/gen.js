@@ -23,7 +23,8 @@ load('cleanHtml.js');
 load('helper.js');
 
 function execute(url, page) {
-    var target = String(page || "");
+    var target = String(page || "").replace(/^\s+|\s+$/g, "");
+    if (target === "1") target = "";
     if (!target) target = String(url || "");
     if (!target) target = BASE_URL + "/tongren/";
     target = normalizeQbUrl(target);

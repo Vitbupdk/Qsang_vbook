@@ -18,7 +18,9 @@ load('gbk.js');
 load('helper.js');
 
 function execute(url, page) {
-    var path = page ? String(page) : String(url || "");
+    var p = (page === undefined || page === null) ? "" : String(page).replace(/^\s+|\s+$/g, "");
+    if (p === "1") p = "";
+    var path = p ? p : String(url || "");
     if (!path) return Response.error("Thiếu đường dẫn danh sách.");
     if (path.charAt(0) !== "/") path = "/" + path;
     var fullUrl = siteOrigin() + path;
