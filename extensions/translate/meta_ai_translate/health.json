@@ -1,0 +1,9 @@
+{
+  "cases": [
+    {
+      "name": "Meta AI Home",
+      "url": "https://www.meta.ai/",
+      "pattern": "meta|LSD|abra"
+    }
+  ]
+}

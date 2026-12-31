@@ -1,0 +1,33 @@
+{
+  "cases": [
+    {
+      "script": "language.js",
+      "input": "",
+      "expect": {
+        "minItems": 2
+      }
+    },
+    {
+      "script": "model.js",
+      "input": "",
+      "expect": {
+        "minItems": 1
+      }
+    },
+    {
+      "script": "style.js",
+      "input": "",
+      "expect": {
+        "minItems": 1
+      }
+    },
+    {
+      "script": "config.js",
+      "input": "",
+      "expect": {
+        "minItems": 1
+      }
+    }
+  ],
+  "note": "Offline-safe metadata cases for Muse Translate; live translation requires muse.ai login in vBook browser."
+}

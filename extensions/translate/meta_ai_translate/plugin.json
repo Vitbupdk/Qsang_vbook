@@ -1,0 +1,28 @@
+{
+  "metadata": {
+    "name": "Meta AI Translate",
+    "author": "MuseAi",
+    "version": 1,
+    "source": "https://www.meta.ai",
+    "description": "Dịch truyện bằng tài khoản Meta AI (meta.ai) không cần API key, hỗ trợ 2 chế độ truyền tải (fetch trực tiếp + WebView fallback), bộ nhớ nhân vật/glossary theo đầu sách và giữ phiên hội thoại theo truyện. Đăng nhập meta.ai trong trình duyệt vBook trước khi dùng.",
+    "locale": "global",
+    "regexp": "",
+    "type": "translate",
+    "nsfw": false,
+    "encrypt": false
+  },
+  "script": {
+    "config": "config.js",
+    "action": "action.js",
+    "language": "language.js",
+    "model": "model.js",
+    "style": "style.js",
+    "translate": "translate.js"
+  },
+  "config": {
+    "support_auto_detect": true,
+    "max_line": 5000,
+    "max_length": 20000,
+    "support_url": "https://www.meta.ai"
+  }
+}

@@ -1,0 +1,9 @@
+{
+  "cases": [
+    {
+      "name": "Muse robots.txt",
+      "url": "https://muse.ai/robots.txt",
+      "pattern": "User-agent|Disallow|Allow"
+    }
+  ]
+}

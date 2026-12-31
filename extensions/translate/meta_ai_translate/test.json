@@ -1,0 +1,33 @@
+{
+  "cases": [
+    {
+      "script": "language.js",
+      "input": "",
+      "expect": {
+        "minItems": 2
+      }
+    },
+    {
+      "script": "model.js",
+      "input": "",
+      "expect": {
+        "minItems": 1
+      }
+    },
+    {
+      "script": "style.js",
+      "input": "",
+      "expect": {
+        "minItems": 1
+      }
+    },
+    {
+      "script": "config.js",
+      "input": "",
+      "expect": {
+        "minItems": 1
+      }
+    }
+  ],
+  "note": "Offline-safe metadata cases for Meta AI Translate; live translation requires meta.ai session in vBook browser."
+}

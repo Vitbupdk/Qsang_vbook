@@ -1706,6 +1706,17 @@
       "locale": "vi_VN"
     },
     {
+      "name": "Meta AI Translate",
+      "author": "MuseAi",
+      "path": "https://raw.githubusercontent.com/Vitbupdk/Qsang_vbook/main/extensions/translate/meta_ai_translate/plugin.zip",
+      "version": 1,
+      "source": "https://www.meta.ai",
+      "icon": "https://raw.githubusercontent.com/Vitbupdk/Qsang_vbook/main/extensions/translate/meta_ai_translate/icon.png",
+      "description": "Dịch truyện bằng tài khoản Meta AI (meta.ai) không cần API key, hỗ trợ 2 chế độ truyền tải (fetch trực tiếp + WebView fallback), bộ nhớ nhân vật/glossary theo đầu sách và giữ phiên hội thoại theo truyện. Đăng nhập meta.ai trong trình duyệt vBook trước khi dùng.",
+      "type": "translate",
+      "locale": "global"
+    },
+    {
       "name": "Moldich",
       "author": "MuseAi",
       "path": "https://raw.githubusercontent.com/Vitbupdk/Qsang_vbook/main/extensions/translate/moldich/plugin.zip",
@@ -1713,6 +1724,17 @@
       "source": "https://moldich.eu.org",
       "icon": "https://raw.githubusercontent.com/Vitbupdk/Qsang_vbook/main/extensions/translate/moldich/icon.png",
       "description": "Moldich. Tra Name tiếng Nhật và phương Tây. Chỉ dùng tra từ, không dịch đoạn văn. (Port từ kychitoge/vbook-ext)",
+      "type": "translate",
+      "locale": "global"
+    },
+    {
+      "name": "Muse Translate",
+      "author": "MuseAi",
+      "path": "https://raw.githubusercontent.com/Vitbupdk/Qsang_vbook/main/extensions/translate/muse_translate/plugin.zip",
+      "version": 1,
+      "source": "https://muse.ai",
+      "icon": "https://raw.githubusercontent.com/Vitbupdk/Qsang_vbook/main/extensions/translate/muse_translate/icon.png",
+      "description": "Dịch truyện bằng tài khoản Muse (muse.ai) không cần API key, hỗ trợ bộ nhớ nhân vật/glossary theo đầu sách và side chat liên mạch. Đăng nhập muse.ai trong trình duyệt vBook trước khi dùng. (Port từ Darkrai9x/vbook-extensions v9)",
       "type": "translate",
       "locale": "global"
     },
