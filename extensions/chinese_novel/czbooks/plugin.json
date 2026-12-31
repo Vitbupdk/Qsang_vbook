@@ -1,0 +1,24 @@
+{
+  "metadata": {
+    "name": "czbooks - repo Đường đen",
+    "author": "MuseAi",
+    "version": 5,
+    "source": "https://czbooks.net",
+    "regexp": "czbooks\\.net/n/[^/]+$",
+    "description": "Đọc truyện trên trang https://czbooks.net (Port từ duongden/vbook - Đường đen)",
+    "locale": "zh_CN",
+    "language": "javascript",
+    "type": "chinese_novel",
+    "tag": "nsfw",
+    "encrypt": false
+  },
+  "script": {
+    "detail": "detail.js",
+    "toc": "toc.js",
+    "chap": "chap.js",
+    "home": "home.js",
+    "search": "search.js",
+    "genre": "genre.js",
+    "gen": "gen.js"
+  }
+}

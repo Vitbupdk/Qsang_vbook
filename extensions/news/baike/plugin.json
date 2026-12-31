@@ -1,0 +1,21 @@
+{
+  "metadata": {
+    "name": "baikebaidu",
+    "author": "MuseAi",
+    "version": 6,
+    "source": "https://baike.baidu.com",
+    "description": "Đọc mục từ, TA说 và 图解百科 công khai của Baidu Baike. (Port từ duongden/vbook - Đường đen)",
+    "locale": "zh_CN",
+    "regexp": "^https?://baike\\.baidu\\.com/(?:item/[^?#]+|vbaike/[^/?#]+/\\d+|tashuo/browse/content\\?[^#]*\\bid=[a-fA-F0-9]+[^#]*)(?:[?#].*)?$",
+    "type": "news",
+    "nsfw": false,
+    "encrypt": false,
+    "language": "javascript"
+  },
+  "script": {
+    "home": "home.js",
+    "genre": "genre.js",
+    "search": "search.js",
+    "article": "article.js"
+  }
+}

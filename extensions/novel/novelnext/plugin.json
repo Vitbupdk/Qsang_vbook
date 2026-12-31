@@ -1,1 +1,22 @@
-{"config":{"DOMAIN":{"default":"https://novelnext.me","mode":"select","title":"Domain","values":["https://novelnext.me"]},"MIRRORS":{"default":"","format":"text","mode":"input","title":"Mirror dự phòng (cách nhau bằng dấu phẩy, theo thứ tự ưu tiên)"}},"metadata":{"author":"MuseAi","description":"Novel Next — novelnext.me: truyện dịch tiếng Anh đọc miễn phí, không cần đăng nhập: 8.091 truyện, tìm kiếm qua API, mục lục đầy đủ, chương đọc đủ. Viết mới từ khảo sát trực tiếp (2 base Ivan1hai v2 + duongden v6 đều đã mã hoá, không dùng được). Lưu ý: site có thể loại Adult (đã lọc khỏi danh sách thể loại) và thỉnh thoảng giới hạn request 429.","encrypt":false,"language":"javascript","locale":"en_US","name":"Novel Next","nsfw":true,"regexp":"^https?://(www\\.)?novelnext\\.me/novelnext/[^/]+/?$","source":"https://novelnext.me","type":"novel","version":1},"script":{"chap":"chap.js","detail":"detail.js","gen":"gen.js","genre":"genre.js","home":"home.js","search":"search.js","toc":"toc.js"}}
+{
+  "metadata": {
+    "name": "Novel Next",
+    "author": "MuseAi",
+    "version": 7,
+    "source": "https://novelnext.me",
+    "regexp": "^(?:https?:\\/\\/)?(?:www\\.)?(?:novelnext\\.me|novel-next\\.com)\\/(?:novelnext|novel)\\/[^\\/]+\\/?$",
+    "description": "Đọc truyện trên trang Novel Next (Port từ duongden/vbook - Đường đen)",
+    "locale": "en_US",
+    "type": "novel",
+    "language": "javascript",
+    "encrypt": false
+  },
+  "script": {
+    "home": "home.js",
+    "genre": "genre.js",
+    "detail": "detail.js",
+    "search": "search.js",
+    "toc": "toc.js",
+    "chap": "chap.js"
+  }
+}

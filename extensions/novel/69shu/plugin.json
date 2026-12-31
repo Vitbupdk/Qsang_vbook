@@ -1,0 +1,25 @@
+{
+  "metadata": {
+    "name": "69shu - repo Đường đen",
+    "author": "MuseAi",
+    "version": 58,
+    "source": "https://www.69shuba.com",
+    "regexp": "(?:https?://)?(?:www\\.)?69(?:shu|shuba|xinshu|yuedu)\\.[a-zA-Z.]+/(?:book|b)/\\d+(?:\\.html?)?/?(?:[?#].*)?",
+    "description": "Đọc truyện trên trang 69shuba.com (Port từ duongden/vbook - Đường đen)",
+    "locale": "zh_CN",
+    "language": "javascript",
+    "type": "novel",
+    "encrypt": false
+  },
+  "script": {
+    "home": "home.js",
+    "detail": "detail.js",
+    "toc": "toc.js",
+    "chap": "chap.js",
+    "genre": "genre.js"
+  },
+  "config": {
+    "thread_num": 1,
+    "delay": 7000
+  }
+}

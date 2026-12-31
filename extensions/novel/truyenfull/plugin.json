@@ -1,40 +1,27 @@
 {
-  "config": {
-    "DOMAIN": {
-      "default": "https://truyenfull.live",
-      "mode": "select",
-      "title": "Domain",
-      "values": [
-        "https://truyenfull.live"
-      ]
-    },
-    "MIRRORS": {
-      "default": "",
-      "format": "text",
-      "mode": "input",
-      "title": "Mirror dự phòng (cách nhau bằng dấu phẩy, theo thứ tự ưu tiên)"
-    }
-  },
   "metadata": {
+    "name": "Truyện Full-repo Đường đen",
     "author": "MuseAi",
-    "description": "Truyện Full (truyenfull.live) — truyện chữ tiếng Việt miễn phí, không khóa chương VIP: Tiên Hiệp, Đô Thị, Võng Du, Huyền Huyễn, Kiếm Hiệp... Đọc full chương, mục lục phân trang 50 chương/trang.",
-    "language": "javascript",
-    "locale": "vi_VN",
-    "name": "Truyện Full",
-    "regexp": "^https?://(?:www\\.)?truyenfull\\.live/[a-z0-9-]+(?:/chuong-[^/]+)?/?$",
+    "version": 22,
     "source": "https://truyenfull.live",
+    "regexp": "^https?:\\/\\/(?:www\\.)?truyenfull\\.live\\/[^/]+\\/?$",
+    "description": "Đọc truyện trên trang Truyện Full (Port từ duongden/vbook - Đường đen)",
+    "locale": "vi_VN",
     "type": "novel",
-    "version": 6
+    "language": "javascript",
+    "encrypt": false
   },
   "script": {
-    "book": "book.js",
-    "chap": "chap.js",
-    "comment": "comment.js",
-    "detail": "detail.js",
-    "genre": "genre.js",
     "home": "home.js",
-    "page": "page.js",
+    "genre": "genre.js",
+    "detail": "detail.js",
     "search": "search.js",
-    "toc": "toc.js"
+    "page": "page.js",
+    "toc": "toc.js",
+    "chap": "chap.js"
+  },
+  "config": {
+    "thread_num": 1,
+    "delay": 7000
   }
 }

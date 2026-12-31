@@ -1,0 +1,23 @@
+{
+  "metadata": {
+    "name": "速读谷 - Sudugu",
+    "author": "MuseAi",
+    "version": 11,
+    "source": "https://www.suduguu.com",
+    "regexp": "https?://(?:www\\.)?(?:sudugu\\.(?:org|com)|suduguu\\.com)/\\d+/(?:\\d+(?:-\\d+)?\\.html)?",
+    "description": "Đọc truyện trên trang sudugu (Port từ duongden/vbook - Đường đen)",
+    "locale": "zh_CN",
+    "language": "javascript",
+    "type": "novel",
+    "encrypt": false
+  },
+  "script": {
+    "home": "home.js",
+    "gen": "gen.js",
+    "search": "search.js",
+    "genre": "genre.js",
+    "detail": "detail.js",
+    "toc": "toc.js",
+    "chap": "chap.js"
+  }
+}

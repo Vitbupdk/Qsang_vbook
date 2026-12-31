@@ -1,66 +1,48 @@
-// toc.js — Muc luc chuong cua mot truyen QuanBen (quanben5.com).
-//
-// Trang muc luc `/n/<slug>/xiaoshuo.html` (HTML tinh, kiem chung live
-// 2026-11-12): TOAN BO chuong trong 1 trang duy nhat — truyen mau
-// 傲世丹神 co 3.813 muc / 3.818 chuong (thieu 5 chuong khong ton tai tren
-// site). Moi muc: <ul class="list"><li class="c3"><a
-// href="/n/<slug>/<n>.html"><span>第<n>章 ...</span></a></li>.
-// KHONG can JSONP (khac giao dien cu quanben.io: list.html chi co 47 link
-// + JSONP — xem helper.js). Sap theo so chuong trong URL de dam bao dung
-// thu tu doc.
-//
-// Load: config.js, config-helpers.js, fetch-helpers.js, rate-limit.js,
-// safe-first.js, helper.js (theo thu tu nay — xem helper.js).
 load('config.js');
-load('config-helpers.js');
-load('fetch-helpers.js');
-load('rate-limit.js');
-load('safe-first.js');
-load('helper.js');
-
-// So chuong trong URL chuong /n/<slug>/<n>.html (-1 neu khong co).
-function chapterNum(href) {
-    var m = String(href).match(/\/(\d+)\.html$/);
-    if (!m) return -1;
-    var n = parseInt(m[1], 10);
-    return isNaN(n) ? -1 : n;
-}
-
 function execute(url) {
-    var bookUrl = normalizeUrl(url);
-    if (!bookUrl) return Response.error("Link truyện không hợp lệ.");
-    if (bookUrl.charAt(bookUrl.length - 1) !== "/") bookUrl = bookUrl + "/";
-    var tocUrl = bookUrl + "xiaoshuo.html";
-
-    var r = fetchQBDoc(tocUrl);
-    if (r.error) return Response.error(r.error);
-    var doc = r.doc;
-
-    var chapters = [];
-    var seen = {};
-    doc.select("ul.list li.c3 > a").forEach(function (el) {
-        var href = el.attr("href") || "";
-        if (!href) return;
-        var nameEl = safeFirst(el.select("span"));
-        var name = nameEl !== null ? cleanText(nameEl.text()) : cleanText(el.text());
-        if (!name) return;
-        var link = absUrl(href);
-        if (seen[link]) return;
-        seen[link] = true;
-        chapters.push({ name: name, url: link, description: "", lock: false, pay: false });
-    });
-
-    if (chapters.length === 0) return Response.error("Không đọc được mục lục (site có thể đã đổi giao diện): " + tocUrl);
-
-    // Sap theo so chuong trong URL de dung thu tu doc.
-    chapters.sort(function (a, b) {
-        var na = chapterNum(a.url);
-        var nb = chapterNum(b.url);
-        if (na === -1 && nb === -1) return 0;
-        if (na === -1) return 1;
-        if (nb === -1) return -1;
-        return na - nb;
-    });
-
+    url = normalizeUrl(url);
+    var host = sourceHost(url);
+    var isFive = /quanben5\.com/.test(host);
+    url = url.replace(/\/?$/, "/") + (isFive ? "xiaoshuo.html" : "list.html");
+    var response = fetch(url);
+    if (!response.ok) return Response.error("HTTP " + response.status);
+    var loaded = isFive ? { doc: response.html() } : expandedList(String(response.text()), url);
+    if (loaded.error) return Response.error(loaded.error);
+    var chapters = [], seen = {};
+    function add(links) {
+        links.forEach(function (e) {
+            var href = e.attr("href").replace(/^\/amp\/n\//, "/n/");
+            var link = /^https?:\/\//.test(href) ? href : host + href;
+            if (!e.text() || seen[link]) return;
+            seen[link] = true;
+            chapters.push({ name: e.text(), url: link, host: host });
+        });
+    }
+    if (isFive) add(loaded.doc.select("ul.list li a[href]"));
+    else if (!loaded.middle) add(loaded.doc.select("ul.list3 li a[href]"));
+    else {
+        var lists = loaded.doc.select("ul.list3");
+        var head = lists.first().select("li a[href]");
+        var middle = loaded.middle.select("li a[href]");
+        var amp = loaded.doc.select("link[rel=amphtml]").attr("href");
+        if (!head.size() || !middle.size() || !amp) return Response.error("Mục lục chưa đầy đủ.");
+        add(head);
+        // Only fill the gap at the join. Elsewhere the AMP list can include deleted chapters.
+        var full = fetch(amp);
+        if (!full.ok) return Response.error("HTTP " + full.status);
+        var start = head.last().attr("href"), end = middle.first().attr("href");
+        var gap = [], inside = false, found = false;
+        full.html().select("ul.list3 li a[href]").forEach(function (e) {
+            var href = e.attr("href").replace(/^\/amp\/n\//, "/n/");
+            if (href === start) inside = true;
+            else if (inside && href === end) { inside = false; found = true; }
+            else if (inside) gap.push(e);
+        });
+        if (!found) return Response.error("Không khớp được hai phần mục lục.");
+        add(gap);
+        add(middle);
+        add(lists.last().select("li a[href]"));
+    }
+    if (!chapters.length) return Response.error("Không tìm thấy mục lục.");
     return Response.success(chapters);
 }

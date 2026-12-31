@@ -1,16 +1,107 @@
-// home.js — Cac tab trang chu QuanBen (quanben5.com).
-//
-// Chi tra tab tinh, khong fetch (quy tac 9 AGENTS.md: app chay tab dau
-// tien ngay khi mo extension — fetch loi o do se chan ca trang chu).
-// 6 the loai doc nhieu nhat; moi tab tro ve book.js voi trang 1 cua
-// the loai do (/category/<N>.html). Du the loai: mo tab "Thể loại" (genre.js).
+load('config.js');
 function execute() {
+    if (BASE_URL.indexOf("quanben5.com") >= 0) {
+        var response = fetch(BASE_URL + "/");
+        if (!response.ok) return Response.error("HTTP " + response.status);
+        var items = [], seen = {};
+        response.html().select("a[href^=/category/]").forEach(function (e) {
+            var href = e.attr("href");
+            if (!seen[href]) items.push({ title: e.text(), input: BASE_URL + href, script: "gen.js" });
+            seen[href] = true;
+        });
+        return Response.success(items);
+    }
+
     return Response.success([
-        { title: "玄幻", input: "/category/1.html", script: "book.js" },
-        { title: "都市", input: "/category/2.html", script: "book.js" },
-        { title: "仙侠", input: "/category/3.html", script: "book.js" },
-        { title: "言情", input: "/category/5.html", script: "book.js" },
-        { title: "穿越", input: "/category/6.html", script: "book.js" },
-        { title: "历史", input: "/category/14.html", script: "book.js" }
+        {
+            "input": "/c/xuanhuan_{0}.html",
+            "title": "玄幻",
+            "script": "gen.js"
+        },
+        {
+            "input": "/c/dushi_{0}.html",
+            "title": "都市",
+            "script": "gen.js"
+        },
+        {
+            "input": "/c/yanqing_{0}.html",
+            "title": "言情",
+            "script": "gen.js"
+        },
+        {
+            "input": "/c/chuanyue_{0}.html",
+            "title": "穿越",
+            "script": "gen.js"
+        },
+        {
+            "input": "/c/qingchun_{0}.html",
+            "title": "青春",
+            "script": "gen.js"
+        },
+        {
+            "input": "/c/xianxia_{0}.html",
+            "title": "仙侠",
+            "script": "gen.js"
+        },
+        {
+            "input": "/c/lingyi_{0}.html",
+            "title": "灵异",
+            "script": "gen.js"
+        },
+        {
+            "input": "/c/xuanyi_{0}.html",
+            "title": "悬疑",
+            "script": "gen.js"
+        },
+        {
+            "input": "/c/lishi_{0}.html",
+            "title": "历史",
+            "script": "gen.js"
+        },
+        {
+            "input": "/c/junshi_{0}.html",
+            "title": "军事",
+            "script": "gen.js"
+        },
+        {
+            "input": "/c/youxi_{0}.html",
+            "title": "游戏",
+            "script": "gen.js"
+        },
+        {
+            "input": "/c/jingji_{0}.html",
+            "title": "竞技",
+            "script": "gen.js"
+        },
+        {
+            "input": "/c/kehuan_{0}.html",
+            "title": "科幻",
+            "script": "gen.js"
+        },
+        {
+            "input": "/c/zhichang_{0}.html",
+            "title": "职场",
+            "script": "gen.js"
+        },
+        {
+            "input": "/c/guanchang_{0}.html",
+            "title": "官场",
+            "script": "gen.js"
+        },
+        {
+            "input": "/c/xianyan_{0}.html",
+            "title": "现言",
+            "script": "gen.js"
+        },
+        {
+            "input": "/c/danmei_{0}.html",
+            "title": "耽美",
+            "script": "gen.js"
+        },
+        {
+            "input": "/c/qita_{0}.html",
+            "title": "其它",
+            "script": "gen.js"
+        }
     ]);
 }

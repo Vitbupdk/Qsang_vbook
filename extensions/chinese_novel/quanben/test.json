@@ -1,1 +1,55 @@
-{"cases":[{"expect":{"contains":["傲世丹神","寂小贼"],"minItems":1},"input":"傲世丹神","script":"search.js"},{"expect":{"contains":["傲世丹神","寂小贼","玄幻","Hoàn thành"],"minItems":1},"input":"https://quanben5.com/n/aoshidanshen/","script":"detail.js"},{"expect":{"contains":["第1章","第3818章"],"minItems":3800},"input":"https://quanben5.com/n/aoshidanshen/","script":"toc.js"},{"expect":{"contains":["第1章 地狱灵芝","天空中乌云密布"],"minItems":1},"input":"https://quanben5.com/n/aoshidanshen/1.html","script":"chap.js"},{"expect":{"contains":["玄幻","都市","仙侠","言情","穿越","历史"],"minItems":6},"input":"","script":"home.js"},{"expect":{"contains":["玄幻","都市","仙侠"],"minItems":16},"input":"","script":"genre.js"},{"expect":{"contains":["异世邪君"],"minItems":18},"input":"/category/1.html","script":"book.js"}],"note":"Golden fixture cho QuanBen (quanben5.com — domain mac dinh; quanben.io 403 tu may that, xem README). Truyen mau: 傲世丹神 (aoshidanshen) — tac gia 寂小贼, the loai 玄幻, trang thai 完结, 3.818 chuong tren site (muc luc tinh xiaoshuo.html co 3.813 muc, thieu 5 chuong khong ton tai tren site); ch.1 '第1章 地狱灵芝', mo dau '天空中乌云密布...'. Search qua JSONP /?c=book&a=search.json (khong phan trang). Genre du 16 the loai (1-15 + 18). Trang the loai 18 truyen/trang, phan trang bang link 下一页 (/category/<N>_<P>.html)."}
+{
+  "cases": [
+    {
+      "expect": {
+        "contains": [
+          "傲世丹神",
+          "寂小贼",
+          "玄幻",
+          "Hoàn thành"
+        ],
+        "minItems": 1
+      },
+      "input": "https://quanben5.com/n/aoshidanshen/",
+      "script": "detail.js"
+    },
+    {
+      "expect": {
+        "contains": [
+          "第1章",
+          "第3818章"
+        ],
+        "minItems": 3800
+      },
+      "input": "https://quanben5.com/n/aoshidanshen/",
+      "script": "toc.js"
+    },
+    {
+      "expect": {
+        "contains": [
+          "第1章 地狱灵芝",
+          "天空中乌云密布"
+        ],
+        "minItems": 1
+      },
+      "input": "https://quanben5.com/n/aoshidanshen/1.html",
+      "script": "chap.js"
+    },
+    {
+      "expect": {
+        "contains": [
+          "玄幻",
+          "都市",
+          "仙侠",
+          "言情",
+          "穿越",
+          "历史"
+        ],
+        "minItems": 6
+      },
+      "input": "",
+      "script": "home.js"
+    }
+  ],
+  "note": "Golden fixture cho QuanBen (quanben5.com — domain mac dinh; quanben.io 403 tu may that, xem README). Truyen mau: 傲世丹神 (aoshidanshen) — tac gia 寂小贼, the loai 玄幻, trang thai 完结, 3.818 chuong tren site (muc luc tinh xiaoshuo.html co 3.813 muc, thieu 5 chuong khong ton tai tren site); ch.1 '第1章 地狱灵芝', mo dau '天空中乌云密布...'. Search qua JSONP /?c=book&a=search.json (khong phan trang). Genre du 16 the loai (1-15 + 18). Trang the loai 18 truyen/trang, phan trang bang link 下一页 (/category/<N>_<P>.html)."
+}

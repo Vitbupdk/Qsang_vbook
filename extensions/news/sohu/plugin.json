@@ -1,0 +1,20 @@
+{
+  "metadata": {
+    "name": "sohu",
+    "author": "MuseAi",
+    "version": 7,
+    "source": "https://www.sohu.com",
+    "regexp": "^https?://(?:(?:www|m)\\.)?sohu\\.com/a/\\d+_\\d+/?(?:[?#].*)?$",
+    "description": "Đọc bài viết trên Sohu (Port từ duongden/vbook - Đường đen)",
+    "locale": "zh_CN",
+    "language": "javascript",
+    "type": "news",
+    "encrypt": false
+  },
+  "script": {
+    "home": "home.js",
+    "genre": "genre.js",
+    "search": "search.js",
+    "article": "article.js"
+  }
+}

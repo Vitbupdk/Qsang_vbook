@@ -1,0 +1,21 @@
+{
+  "metadata": {
+    "name": "Xbanxia - repo Đường đen",
+    "author": "MuseAi",
+    "version": 7,
+    "source": "https://www.xbanxia.cc",
+    "regexp": "^https?://(?:www\\.)?(?:xbanxia|banxia)\\.cc/books/\\d+\\.html/?$",
+    "description": "Đọc truyện trên trang Xbanxia (Port từ duongden/vbook - Đường đen)",
+    "locale": "zh_CN",
+    "language": "javascript",
+    "type": "chinese_novel",
+    "encrypt": false
+  },
+  "script": {
+    "home": "home.js",
+    "detail": "detail.js",
+    "search": "search.js",
+    "toc": "toc.js",
+    "chap": "chap.js"
+  }
+}

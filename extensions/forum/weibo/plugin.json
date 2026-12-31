@@ -1,0 +1,20 @@
+{
+  "metadata": {
+    "name": "weibo",
+    "author": "MuseAi",
+    "version": 17,
+    "source": "https://m.weibo.cn",
+    "regexp": "^https?://m\\.weibo\\.cn/(?:detail/\\d+|status/[A-Za-z0-9]+)/?(?:[?#].*)?$",
+    "description": "Đọc bài đăng và bình luận Weibo. Đăng nhập/xác minh qua trình duyệt VBook. (Port từ duongden/vbook - Đường đen)",
+    "locale": "zh_CN",
+    "language": "javascript",
+    "type": "forum",
+    "encrypt": false
+  },
+  "script": {
+    "home": "home.js",
+    "genre": "genre.js",
+    "search": "search.js",
+    "posts": "posts.js"
+  }
+}

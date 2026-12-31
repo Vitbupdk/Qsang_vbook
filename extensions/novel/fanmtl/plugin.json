@@ -1,1 +1,23 @@
-{"config":{"DOMAIN":{"default":"https://www.fanmtl.com","mode":"select","title":"Domain","values":["https://www.fanmtl.com","https://fanmtl.com"]},"MIRRORS":{"default":"https://fanmtl.com","format":"text","mode":"input","title":"Mirror dự phòng (cách nhau bằng dấu phẩy, theo thứ tự ưu tiên)"}},"metadata":{"author":"MuseAi","description":"FanMTL — truyện fan-fiction & web novel tiếng Anh đọc miễn phí trên fanmtl.com, không cần đăng nhập, không khóa VIP. Viết mới hoàn toàn từ khảo sát site (base Ivan1hai v1 mã hoá, không dùng được). Thể loại smut/ecchi/lolicon đã lọc khỏi danh sách thể loại. Nguồn gắn cờ 18+.","encrypt":false,"language":"javascript","locale":"en_US","name":"FanMTL","regexp":"^(?:https?://)?(?:www\\.)?fanmtl\\.com/novel/[^/]+\\.html(?:[?#].*)?$","source":"https://www.fanmtl.com","type":"novel","version":1,"nsfw":true},"script":{"chap":"chap.js","detail":"detail.js","gen":"gen.js","genre":"genre.js","home":"home.js","page":"page.js","search":"search.js","toc":"toc.js"}}
+{
+  "metadata": {
+    "name": "FanMTL",
+    "author": "MuseAi",
+    "version": 3,
+    "source": "https://www.fanmtl.com",
+    "regexp": "^(?:https?:\\/\\/)?(?:www\\.)?fanmtl\\.com\\/novel\\/[^\\/]+(?:_\\d+)?\\.html$",
+    "description": "Đọc fan-fiction và web novels trên FanMTL (Port từ duongden/vbook - Đường đen)",
+    "locale": "en_US",
+    "type": "novel",
+    "language": "javascript",
+    "encrypt": false
+  },
+  "script": {
+    "home": "home.js",
+    "genre": "genre.js",
+    "detail": "detail.js",
+    "search": "search.js",
+    "page": "page.js",
+    "toc": "toc.js",
+    "chap": "chap.js"
+  }
+}

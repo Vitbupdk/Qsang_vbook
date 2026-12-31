@@ -1,0 +1,33 @@
+{
+  "metadata": {
+    "name": "MachuTeam Podcast",
+    "author": "MuseAi",
+    "version": 2,
+    "source": "https://machuteam.vn",
+    "regexp": "https?://(?:www\\.)?machuteam\\.vn/(?!podcast(?:/|$)|review(?:s)?(?:/|$)|blogs?(?:/|$)|dich-vu-san-xuat(?:/|$)|lienhe(?:/|$))[^/?#]+/?$",
+    "description": "Nghe podcast từ MachuTeam Media (Port từ duongden/vbook - Đường đen)",
+    "locale": "zh_CN",
+    "language": "javascript",
+    "type": "audio",
+    "nsfw": false,
+    "encrypt": false
+  },
+  "script": {
+    "home": "home.js",
+    "explore": "explore.js",
+    "genre": "genre.js",
+    "search": "search.js",
+    "detail": "detail.js",
+    "toc": "toc.js",
+    "chap": "chap.js",
+    "track": "track.js"
+  },
+  "config": {
+    "DOMAIN": {
+      "title": "Domain",
+      "default": "https://machuteam.vn",
+      "mode": "input",
+      "format": "text"
+    }
+  }
+}

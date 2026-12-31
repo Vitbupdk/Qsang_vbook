@@ -1,21 +1,2 @@
-// home.js — cac tab trang chu cua Truyen Full.
-// Cac tab deu tro ve book.js (renderer danh sach dung chung); input la
-// duong dan chuyen muc tren site (khao sat 2026-11-06):
-//   /danh-sach/truyen-moi/   "Moi cap nhat"
-//   /danh-sach/truyen-hot/   "Truyen hot"
-//   /the-loai/tien-hiep/     "Tien Hiep"
-//   /the-loai/do-thi/        "Do Thi"
-//   /the-loai/vong-du/       "Vong Du"
-//   /danh-sach/truyen-full/  "Truyen full"
-// Khong can load config.js vi home.js khong fetch gi ca (quy tac 9).
-// Tuong thich Rhino ES6: chi dung var/function, noi chuoi bang +.
-function execute() {
-    return Response.success([
-        { title: "Mới cập nhật", input: "/danh-sach/truyen-moi/", script: "book.js" },
-        { title: "Truyện hot", input: "/danh-sach/truyen-hot/", script: "book.js" },
-        { title: "Tiên Hiệp", input: "/the-loai/tien-hiep/", script: "book.js" },
-        { title: "Đô Thị", input: "/the-loai/do-thi/", script: "book.js" },
-        { title: "Võng Du", input: "/the-loai/vong-du/", script: "book.js" },
-        { title: "Truyện full", input: "/danh-sach/truyen-full/", script: "book.js" }
-    ]);
-}
+load('config.js');
+function execute(){return Response['success']([{'title':'Ghi\x20chú','input':'browser_search_note','script':'gen.js'},{'title':'Truyện\x20mới\x20cập\x20nhật','input':BASE_URL+'/danh-sach/truyen-moi/','script':'gen.js'},{'title':'Truyện\x20Hot','input':BASE_URL+'/danh-sach/truyen-hot/','script':'gen.js'},{'title':'Truyện\x20Full','input':BASE_URL+'/danh-sach/truyen-full/','script':'gen.js'},{'title':'Tiên\x20Hiệp\x20Hay','input':BASE_URL+'/danh-sach/tien-hiep-hay/','script':'gen.js'},{'title':'Kiếm\x20Hiệp\x20Hay','input':BASE_URL+'/danh-sach/kiem-hiep-hay/','script':'gen.js'},{'title':'Truyện\x20Teen\x20Hay','input':BASE_URL+'/danh-sach/truyen-teen-hay/','script':'gen.js'},{'title':'Ngôn\x20Tình\x20Hay','input':BASE_URL+'/danh-sach/ngon-tinh-hay/','script':'gen.js'},{'title':'Ngôn\x20Tình\x20Sắc','input':BASE_URL+'/danh-sach/ngon-tinh-sac/','script':'gen.js'},{'title':'Ngôn\x20Tình\x20Ngược','input':BASE_URL+'/danh-sach/ngon-tinh-nguoc/','script':'gen.js'},{'title':'Ngôn\x20Tình\x20Sủng','input':BASE_URL+'/danh-sach/ngon-tinh-sung/','script':'gen.js'},{'title':'Ngôn\x20Tình\x20Hài','input':BASE_URL+'/danh-sach/ngon-tinh-hai/','script':'gen.js'},{'title':'Đam\x20Mỹ\x20Hài','input':BASE_URL+'/danh-sach/dam-my-hai/','script':'gen.js'},{'title':'Đam\x20Mỹ\x20Hay','input':BASE_URL+'/danh-sach/dam-my-hay/','script':'gen.js'},{'title':'Đam\x20Mỹ\x20H\x20Văn','input':BASE_URL+'/danh-sach/dam-my-h-van/','script':'gen.js'},{'title':'Đam\x20Mỹ\x20Sắc','input':BASE_URL+'/danh-sach/dam-my-sac/','script':'gen.js'}]);}

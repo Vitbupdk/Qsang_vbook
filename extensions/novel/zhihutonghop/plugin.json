@@ -1,0 +1,57 @@
+{
+  "metadata": {
+    "name": "Truyện Zhihu Tổng Hợp",
+    "author": "MuseAi",
+    "version": 12,
+    "source": "https://www.truyendexuat.com",
+    "regexp": "^https?:\\/\\/(?:www\\.)?(?:hoamattroi\\.site|nguyetmongthu\\.com|toctruyen\\.net|yeutruyen\\.me|nguyetlau\\.top|bachngoclau\\.com|comong\\.(?:site|info)|daotruyen\\.me|doctruyenchill\\.(?:net|com)|laophatgia2?\\.fit|metruyen\\.fit|metruyenhd\\.net|monkeydd\\.com|mottruyen\\.top|nangtho\\.site|ocuadua\\.com|saytruyen\\.vn|yeungontinh\\.site|tiemchungot\\.(?:com|net)|ranhladoc\\.com|tieuhoadan\\.com|truyendexuat\\.com|truyentv\\.site|vanmonglau\\.com|vivutruyen\\.net)\\/.*$",
+    "description": "Tổng hợp nguồn truyện Zhihu. (Port từ duongden/vbook - Đường đen)",
+    "locale": "vi_VN",
+    "language": "javascript",
+    "type": "novel",
+    "encrypt": false
+  },
+  "script": {
+    "home": "home.js",
+    "genre": "genre.js",
+    "search": "search.js",
+    "detail": "detail.js",
+    "toc": "toc.js",
+    "chap": "chap.js"
+  },
+  "config": {
+    "SOURCE": {
+      "title": "Nguồn truyện",
+      "default": "Truyện Đề Xuất",
+      "values": [
+        "Hoa Mặt Trời",
+        "Toctruyen",
+        "Đảo Truyện",
+        "MonkeyD",
+        "Mọt Truyện",
+        "Nguyệt Mộng Thư",
+        "Yêu Truyện",
+        "Nguyệt Lâu",
+        "Bạch Ngọc Lâu",
+        "Cổ Mộng",
+        "Cổ Mộng Info",
+        "Đọc Truyện Chill",
+        "Lão Phật Gia",
+        "Mê Truyện",
+        "Nàng Thơ",
+        "Ổ Của Dưa",
+        "Say Truyện",
+        "Tản Mộng",
+        "Tiệm Chữ Ngọt",
+        "Tiểu Hoa Đán",
+        "Truyện Đề Xuất",
+        "Truyện TV",
+        "Vân Mộng Lâu",
+        "Vivu Truyện NET",
+        "Đọc Truyện Chill NET",
+        "Mê Truyện HD"
+      ],
+      "mode": "select"
+    }
+  }
+}

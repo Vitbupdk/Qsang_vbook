@@ -1,1 +1,31 @@
-{"config":{"DOMAIN":{"default":"https://quanben5.com","mode":"select","title":"Domain chính","values":["https://quanben5.com","https://quanben.io"]},"MIRRORS":{"default":"","format":"text","mode":"input","title":"Mirror dự phòng (cách nhau bằng dấu phẩy, theo thứ tự ưu tiên)"}},"metadata":{"author":"MuseAi","description":"QuanBen — đọc truyện chữ tiếng Trung miễn phí (toàn bản, 3.800+ chương/truyện dài). Mặc định chạy trên quanben5.com: từ máy thật, quanben.io trả 403 + trang mặc định CentOS (đã kiểm chứng 2026-11-12) trong khi quanben5.com chạy bình thường; quanben.io vẫn để trong cài đặt DOMAIN cho máy nào mở được. Mục lục tĩnh đầy đủ ở xiaoshuo.html (không cần JSONP), tìm kiếm qua JSONP công khai của site, 16 thể loại. Port từ bản hajljnopera v3 (mã nguồn mở, không mã hóa) + viết lại theo hợp đồng vBook hiện tại; bản duongden v5 bị mã hóa (encrypt: true) nên không dùng được code của nó.","encrypt":false,"language":"javascript","locale":"zh_CN","name":"QuanBen","regexp":"^https://(www\\.)?(quanben\\.io|quanben5\\.com)/n/[^/]+/?$","source":"https://quanben5.com","type":"chinese_novel","version":1},"script":{"book":"book.js","chap":"chap.js","detail":"detail.js","genre":"genre.js","home":"home.js","search":"search.js","toc":"toc.js"}}
+{
+  "metadata": {
+    "name": "quanben - repo duongden",
+    "author": "MuseAi",
+    "version": 6,
+    "source": "https://quanben.io",
+    "regexp": "(https?://)?(?:www\\.|big5\\.)?(?:quanben\\.io|quanben5\\.com)/n/[^/]+/?",
+    "description": "Đọc truyện trên quanben.io và quanben5.com (Port từ duongden/vbook - Đường đen)",
+    "language": "javascript",
+    "type": "chinese_novel",
+    "locale": "zh_CN",
+    "encrypt": false
+  },
+  "script": {
+    "home": "home.js",
+    "detail": "detail.js",
+    "toc": "toc.js",
+    "chap": "chap.js"
+  },
+  "config": {
+    "DOMAIN": {
+      "title": "Nguồn truyện",
+      "mode": "select",
+      "default": "https://quanben.io",
+      "values": [
+        "https://quanben.io",
+        "https://quanben5.com"
+      ]
+    }
+  }
+}

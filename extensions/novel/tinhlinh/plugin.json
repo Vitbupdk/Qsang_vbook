@@ -1,0 +1,22 @@
+{
+  "metadata": {
+    "name": "Tinh Linh",
+    "author": "MuseAi",
+    "version": 6,
+    "source": "https://tinhlinh.com",
+    "regexp": "^https?://(?:www\\.)?tinhlinh\\.com/truyen/[a-z0-9-]+/?$",
+    "description": "Đọc truyện trên tinhlinh.com (Port từ duongden/vbook - Đường đen)",
+    "locale": "vi_VN",
+    "type": "novel",
+    "language": "javascript",
+    "encrypt": false
+  },
+  "script": {
+    "home": "home.js",
+    "genre": "genre.js",
+    "search": "search.js",
+    "detail": "detail.js",
+    "toc": "toc.js",
+    "chap": "chap.js"
+  }
+}

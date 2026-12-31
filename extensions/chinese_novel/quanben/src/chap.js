@@ -1,42 +1,34 @@
-// chap.js — Noi dung 1 chuong truyen QuanBen.
-//
-// Trang chuong `/n/<slug>/<n>.html` (HTML tinh, kiem chung live 2026-11-12):
-// noi dung sach trong `<div id="content">` (cac doan <p>); doan <p> dau
-// tien la tieu de chuong (VD "第1章 地狱灵芝"); co <span id="ad"> quang
-// cao o dau can bo. Tieu de chuong tra ve qua data2.
-// Trang chuong khong co phan trang (1 URL = 1 chuong day du).
-//
-// Load: config.js, config-helpers.js, fetch-helpers.js, rate-limit.js,
-// safe-first.js, helper.js (theo thu tu nay — xem helper.js).
 load('config.js');
-load('config-helpers.js');
-load('fetch-helpers.js');
-load('rate-limit.js');
-load('safe-first.js');
-load('helper.js');
+function chapterTitle(text) {
+    // The heading uses Arabic digits even when the first paragraph spells out the number.
+    return text.replace(/\s+/g, "").replace(/（/g, "(").replace(/）/g, ")")
+        .replace(/^第([零〇一二三四五六七八九十百千]+)章/, function (_, number) {
+            var units = { "十": 10, "百": 100, "千": 1000 };
+            var sum = 0, part = 0;
+            for (var i = 0; i < number.length; i++) {
+                var ch = number.charAt(i);
+                if (units[ch]) {
+                    sum += (part || 1) * units[ch];
+                    part = 0;
+                } else {
+                    part = part * 10 + "零一二三四五六七八九".indexOf(ch === "〇" ? "零" : ch);
+                }
+            }
+            return "第" + (sum + part) + "章";
+        });
+}
 
 function execute(url) {
-    var chapUrl = normalizeUrl(url);
-    if (!chapUrl) return Response.error("Link chương không hợp lệ.");
-
-    var r = fetchQBDoc(chapUrl);
-    if (r.error) return Response.error(r.error);
-    var doc = r.doc;
-
-    var content = safeFirst(doc.select("#content"));
-    if (content === null) return Response.error("Không đọc được nội dung chương: " + chapUrl);
-    content.select("script, style, iframe, ins, #ad, .ads").remove();
-
-    var title = "";
-    var firstP = safeFirst(content.select("p"));
-    if (firstP !== null) title = cleanText(firstP.text());
-    if (!title) {
-        var t = doc.title() || "";
-        title = cleanText(t.split(" - ")[0]);
-    }
-
-    var html = content.html() || "";
-    var text = cleanText(content.text());
-    if (!html || text.length < 20) return Response.error("Nội dung chương trống: " + chapUrl);
-    return Response.success(html, title);
+    var response = fetch(normalizeUrl(url));
+    if (!response.ok) return Response.error("HTTP " + response.status);
+    var doc = response.html();
+    if (doc.select("#detail a[onclick]").size()) return Response.error("Chương này yêu cầu tải phần mở rộng trên trang nguồn.");
+    var content = doc.select("#content");
+    content.select("#ad, #loading, script, style, ins").remove();
+    var title = doc.select("h1").text().trim();
+    var first = content.select("p").first();
+    if (title && first && chapterTitle(first.text()) === chapterTitle(title)) first.remove();
+    var text = content.text().trim();
+    if (!text || text === "文章内容不存在，或已被删除") return Response.error("Không tìm thấy nội dung chương.");
+    return Response.success(content.html().replace(/<!--PAGE \d+-->/g, "").trim());
 }

@@ -1,76 +1,63 @@
-// config.js — cau hinh goc cua extension NovelNext (novelnext.me).
-//
-// BASE_URL mac dinh la domain chinh; nguoi dung doi domain trong cai dat
-// (config DOMAIN trong plugin.json) thi gia tri do se override qua bien
-// DOMAIN duoc app inject. CONFIG_URL (neu co trong plugin.json) override
-// sau cung. Ca hai phep override deu nam trong try/catch: neu app khong
-// inject bien do thi BASE_URL mac dinh van dung duoc.
-//
-// MIRRORS: khong co mirror dung duoc — site chi co bare domain
-// novelnext.me (www chua kiem chung, khong dua vao). MIRROR_LIST de rong.
-//
-// LUU Y: file nay duoc tai len boi cac script khac, nen KHONG duoc
-// tai them file nao khac o day. Script nao can helper thi tu tai
-// file lib do o dau file cua chinh no.
-// Tuong thich Rhino ES6: chi dung var/function, noi chuoi bang +.
-
-var BASE_URL = "https://novelnext.me";
-
+var BASE_URL = 'https://novelnext.me';
 try {
     if (DOMAIN) {
-        BASE_URL = DOMAIN;
+        BASE_URL = String(DOMAIN).replace(/\/+$/, '');
     }
-} catch (e) {
+} catch (error) {
 }
 
-try {
-    if (CONFIG_URL) {
-        BASE_URL = CONFIG_URL;
-    }
-} catch (e) {
+function toUrl(url) {
+    if (!url) return '';
+    url = String(url).trim();
+    if (url.indexOf('//') === 0) url = 'https:' + url;
+    url = url.replace(/^https?:\/\/(?:www\.)?(?:novel-next\.com|novelnext\.me)(?=\/|$)/i, '');
+    if (/^https?:\/\//i.test(url)) return url;
+    if (url.charAt(0) !== '/') url = '/' + url;
+    return BASE_URL + url.replace(/^\/novel\//, '/novelnext/');
 }
 
-// Tach chuoi mirror cach nhau bang dau phay (hoac mang co san) thanh mang
-// cac base URL sach (bo khoang trang va dau "/" cuoi).
-function parseMirrorList(value) {
-    var list = [];
-    var parts = [];
-    var i = 0;
-    if (typeof value === "string") {
-        parts = value.split(",");
-        for (i = 0; i < parts.length; i++) {
-            var u = parts[i].replace(/^\s+|\s+$/g, "").replace(/\/+$/, "");
-            if (u) list.push(u);
-        }
-        return list;
+function novelDocument(url) {
+    // Native requests intermittently return 504 or 429 on the same public pages.
+    var browser;
+    try {
+        browser = Engine.newBrowser();
+        browser.block([".*\\.(jpg|jpeg|webp|gif|png|css|woff2?|js)(\\?.*)?$"]);
+        return browser.launch(toUrl(url), 12000);
+    } catch (error) {
+        return null;
+    } finally {
+        if (browser) browser.close();
     }
-    if (value instanceof Array) {
-        for (i = 0; i < value.length; i++) {
-            var v = String(value[i]).replace(/^\s+|\s+$/g, "").replace(/\/+$/, "");
-            if (v) list.push(v);
-        }
-        return list;
-    }
-    return list;
 }
 
-// Khong co mirror dung duoc.
-var MIRROR_LIST = [];
-
-try {
-    if (MIRRORS) {
-        var injected = parseMirrorList(MIRRORS);
-        if (injected.length > 0) MIRROR_LIST = injected;
+function novelList(url, page) {
+    // The genre route decodes the slug twice, including the literal & and +.
+    if (url.indexOf('/genre/') !== -1) url = url.replace(/%(26|2B)/gi, '%25$1');
+    if (page && page !== '1') {
+        url += (url.indexOf('?') >= 0 ? '&' : '?') + 'page=' + page;
     }
-} catch (e) {
+    var doc = novelDocument(url);
+    if (!doc) return Response.error("Cannot load NovelNext list.");
+
+    var items = [];
+    var list = doc.select(".col-novel-main .list-novel");
+    list.select(".row").forEach(function (e) {
+        var title = e.select(".novel-title a[href]").first();
+        if (!title.attr("href")) return;
+        var image = e.select(".cover").first();
+        items.push({
+            name: title.text(),
+            link: toUrl(title.attr("href")),
+            description: e.select(".author").text(),
+            cover: toUrl(image.attr("data-src") || image.attr("src")),
+            host: BASE_URL
+        });
+    });
+    if (!items.length && !/No results found/i.test(list.text())) {
+        return Response.error("NovelNext list unavailable.");
+    }
+    var href = doc.select(".pagination li.next:not(.disabled) a").attr("href");
+    var match = href.match(/[?&]page=(\d+)/);
+    var next = match && Number(match[1]) > Number(page || 1) ? match[1] : '';
+    return Response.success(items, next);
 }
-
-// BASE_URL khong bao gio nam trong danh sach mirror (tranh thu lap chinh no).
-(function () {
-    var kept = [];
-    var k = 0;
-    for (k = 0; k < MIRROR_LIST.length; k++) {
-        if (MIRROR_LIST[k] !== BASE_URL) kept.push(MIRROR_LIST[k]);
-    }
-    MIRROR_LIST = kept;
-})();

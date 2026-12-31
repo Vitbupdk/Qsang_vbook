@@ -1,0 +1,35 @@
+{
+  "metadata": {
+    "name": "LOFTER",
+    "author": "MuseAi",
+    "version": 21,
+    "source": "https://www.lofter.com/",
+    "description": "Tìm kiếm mặc định trả tuyển tập dạng novel. Dùng @tên để tìm tác giả, 。tên để tìm cả bài lẻ; nội dung giới hạn cần phiên có quyền đọc. (Port từ duongden/vbook - Đường đen)",
+    "locale": "zh_CN",
+    "regexp": "https?://(?:api\\.lofter\\.com/(?:oldapi/post/detail|v1\\.1/postCollection|v2\\.0/blogHomePage)\\.api\\?.+|[\\w-]+\\.lofter\\.com/post/[0-9a-f]+_[0-9a-f]+/?(?:[?#].*)?)",
+    "type": "novel",
+    "nsfw": false,
+    "encrypt": false,
+    "language": "javascript"
+  },
+  "script": {
+    "home": "home.js",
+    "search": "search.js",
+    "posts": "posts.js",
+    "genre": "genre.js",
+    "detail": "detail.js",
+    "page": "page.js",
+    "toc": "toc.js",
+    "chap": "chap.js"
+  },
+  "config": {
+    "DOMAIN": {
+      "title": "Trang nguồn LOFTER",
+      "mode": "select",
+      "default": "https://www.lofter.com/",
+      "values": [
+        "https://www.lofter.com/"
+      ]
+    }
+  }
+}

@@ -1,41 +1,41 @@
-// genre.js — Danh sach the loai doc live tu ul.proplist tren trang danh sach.
-//
-// The loai 18+/nhay cam bi loc khoi danh sach (tien le valvrareteam #39 /
-// banshanren #53): smut, ecchi, lolicon. Dao nguoc duoc neu Anh quyet.
-// Cac the loai romance khac (harem, yaoi, yuri, bl, gl) giu nguyen.
-//
-// Load: file config.js, file rate-limit.js.
 load('config.js');
-load('rate-limit.js');
-
-var BLOCKED_GENRES = ["smut", "ecchi", "lolicon"];
-
 function execute() {
-    var rr = ttlFetchDoc(BASE_URL + "/list/all/all-newstime-0.html");
-    if (rr.error) return Response.error(rr.error);
-    var doc = rr.doc;
-
-    var genres = [];
-    var seen = {};
-    var links = doc.select("ul.proplist a[href^=/list/]");
-    for (var i = 0; i < links.size(); i++) {
-        var a = links.get(i);
-        var href = a.attr("href");
-        var title = cleanText(a.text());
-        if (!href || !title) continue;
-        var m = href.match(/^\/list\/([a-z0-9-]+)\/all-newstime-0\.html$/);
-        if (!m) continue;
-        var slug = m[1];
-        if (slug === "all") continue;
-        var blocked = false;
-        for (var b = 0; b < BLOCKED_GENRES.length; b++) {
-            if (slug === BLOCKED_GENRES[b]) { blocked = true; break; }
-        }
-        if (blocked) continue;
-        if (seen[href]) continue;
-        seen[href] = true;
-        genres.push({ title: title, input: href, script: "gen.js" });
-    }
-    if (genres.length === 0) return Response.error("Không đọc được danh sách thể loại");
-    return Response.success(genres);
+    return Response.success([
+        { title: "All", input: "/list/all/all-newstime-0.html", script: "gen.js" },
+        { title: "Fan-Fiction", input: "/list/fan-fiction/all-newstime-0.html", script: "gen.js" },
+        { title: "Billionaire", input: "/list/billionaire/all-newstime-0.html", script: "gen.js" },
+        { title: "Douluo", input: "/list/douluo/all-newstime-0.html", script: "gen.js" },
+        { title: "Dragon Ball", input: "/list/dragon-ball/all-newstime-0.html", script: "gen.js" },
+        { title: "Football", input: "/list/football/all-newstime-0.html", script: "gen.js" },
+        { title: "Marvel", input: "/list/marvel/all-newstime-0.html", script: "gen.js" },
+        { title: "Pokemon", input: "/list/pokemon/all-newstime-0.html", script: "gen.js" },
+        { title: "Hogwarts", input: "/list/hogwarts/all-newstime-0.html", script: "gen.js" },
+        { title: "System", input: "/list/system/all-newstime-0.html", script: "gen.js" },
+        { title: "Naruto", input: "/list/naruto/all-newstime-0.html", script: "gen.js" },
+        { title: "One Piece", input: "/list/one-piece/all-newstime-0.html", script: "gen.js" },
+        { title: "Villain", input: "/list/villain/all-newstime-0.html", script: "gen.js" },
+        { title: "Action", input: "/list/action/all-newstime-0.html", script: "gen.js" },
+        { title: "Adventure", input: "/list/adventure/all-newstime-0.html", script: "gen.js" },
+        { title: "Anime", input: "/list/anime/all-newstime-0.html", script: "gen.js" },
+        { title: "Comedy", input: "/list/comedy/all-newstime-0.html", script: "gen.js" },
+        { title: "Fantasy", input: "/list/fantasy/all-newstime-0.html", script: "gen.js" },
+        { title: "Fantasy Romance", input: "/list/fantasy-romance/all-newstime-0.html", script: "gen.js" },
+        { title: "Game", input: "/list/game/all-newstime-0.html", script: "gen.js" },
+        { title: "Harem", input: "/list/harem/all-newstime-0.html", script: "gen.js" },
+        { title: "Historical", input: "/list/historical/all-newstime-0.html", script: "gen.js" },
+        { title: "Horror", input: "/list/horror/all-newstime-0.html", script: "gen.js" },
+        { title: "Martial Arts", input: "/list/martial-arts/all-newstime-0.html", script: "gen.js" },
+        { title: "Mystery", input: "/list/mystery/all-newstime-0.html", script: "gen.js" },
+        { title: "Reincarnation", input: "/list/reincarnation/all-newstime-0.html", script: "gen.js" },
+        { title: "Romance", input: "/list/romance/all-newstime-0.html", script: "gen.js" },
+        { title: "School Life", input: "/list/school-life/all-newstime-0.html", script: "gen.js" },
+        { title: "Sci-fi", input: "/list/sci-fi/all-newstime-0.html", script: "gen.js" },
+        { title: "Shounen", input: "/list/shounen/all-newstime-0.html", script: "gen.js" },
+        { title: "Wuxia", input: "/list/wuxia/all-newstime-0.html", script: "gen.js" },
+        { title: "Xianxia", input: "/list/xianxia/all-newstime-0.html", script: "gen.js" },
+        { title: "Xuanhuan", input: "/list/xuanhuan/all-newstime-0.html", script: "gen.js" },
+        { title: "Urban Life", input: "/list/urban-life/all-newstime-0.html", script: "gen.js" },
+        { title: "Rebirth", input: "/list/rebirth/all-newstime-0.html", script: "gen.js" }
+    ]);
 }
+

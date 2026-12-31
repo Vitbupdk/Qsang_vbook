@@ -1,0 +1,19 @@
+{
+  "metadata": {
+    "name": "Viblo",
+    "author": "MuseAi",
+    "version": 8,
+    "source": "https://viblo.asia",
+    "regexp": "^https?:\\/\\/viblo\\.asia\\/(?:p|announcements)\\/[^/?#]+-[A-Za-z0-9]+$",
+    "description": "Đọc viblo trên vbook (Port từ duongden/vbook - Đường đen)",
+    "locale": "vi_VN",
+    "language": "javascript",
+    "type": "news",
+    "encrypt": false
+  },
+  "script": {
+    "home": "home.js",
+    "search": "search.js",
+    "article": "article.js"
+  }
+}

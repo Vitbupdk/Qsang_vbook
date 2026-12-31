@@ -2,7 +2,9 @@
   "cases": [
     {
       "expect": {
-        "contains": ["Bách Luyện Thành Tiên"],
+        "contains": [
+          "Bách Luyện Thành Tiên"
+        ],
         "minItems": 10
       },
       "input": "tien",
@@ -10,14 +12,10 @@
     },
     {
       "expect": {
-        "minItems": 20
-      },
-      "input": "/the-loai/tien-hiep/",
-      "script": "book.js"
-    },
-    {
-      "expect": {
-        "contains": ["Mẹ Kế Huyền Học", "Khuyết Danh"],
+        "contains": [
+          "Mẹ Kế Huyền Học",
+          "Khuyết Danh"
+        ],
         "minItems": 1
       },
       "input": "https://truyenfull.live/me-ke-huyen-hoc-va-con-trai-phan-dien/",
@@ -25,7 +23,9 @@
     },
     {
       "expect": {
-        "contains": ["trang-2"],
+        "contains": [
+          "trang-2"
+        ],
         "minItems": 2
       },
       "input": "https://truyenfull.live/me-ke-huyen-hoc-va-con-trai-phan-dien/",
@@ -33,7 +33,9 @@
     },
     {
       "expect": {
-        "contains": ["Chương 1"],
+        "contains": [
+          "Chương 1"
+        ],
         "minItems": 50
       },
       "input": "https://truyenfull.live/me-ke-huyen-hoc-va-con-trai-phan-dien/",
@@ -41,7 +43,9 @@
     },
     {
       "expect": {
-        "contains": ["Viện trưởng bệnh viện"],
+        "contains": [
+          "Viện trưởng bệnh viện"
+        ],
         "minItems": 1
       },
       "input": "https://truyenfull.live/me-ke-huyen-hoc-va-con-trai-phan-dien/chuong-1/",
@@ -49,7 +53,11 @@
     },
     {
       "expect": {
-        "contains": ["Tiên Hiệp", "Đô Thị", "Võng Du"],
+        "contains": [
+          "Tiên Hiệp",
+          "Đô Thị",
+          "Võng Du"
+        ],
         "minItems": 40
       },
       "input": "",

@@ -38,6 +38,17 @@
       "locale": "zh_CN"
     },
     {
+      "name": "MachuTeam Podcast",
+      "author": "MuseAi",
+      "path": "https://raw.githubusercontent.com/Vitbupdk/Qsang_vbook/main/extensions/audio/machuteam/plugin.zip",
+      "version": 2,
+      "source": "https://machuteam.vn",
+      "icon": "https://raw.githubusercontent.com/Vitbupdk/Qsang_vbook/main/extensions/audio/machuteam/icon.png",
+      "description": "Nghe podcast từ MachuTeam Media (Port từ duongden/vbook - Đường đen)",
+      "type": "audio",
+      "locale": "zh_CN"
+    },
+    {
       "name": "NetEase Music",
       "author": "MuseAi",
       "path": "https://raw.githubusercontent.com/Vitbupdk/Qsang_vbook/main/extensions/audio/netease/plugin.zip",
@@ -151,6 +162,17 @@
       "locale": "zh_CN"
     },
     {
+      "name": "czbooks - repo Đường đen",
+      "author": "MuseAi",
+      "path": "https://raw.githubusercontent.com/Vitbupdk/Qsang_vbook/main/extensions/chinese_novel/czbooks/plugin.zip",
+      "version": 5,
+      "source": "https://czbooks.net",
+      "icon": "https://raw.githubusercontent.com/Vitbupdk/Qsang_vbook/main/extensions/chinese_novel/czbooks/icon.png",
+      "description": "Đọc truyện trên trang https://czbooks.net (Port từ duongden/vbook - Đường đen)",
+      "type": "chinese_novel",
+      "locale": "zh_CN"
+    },
+    {
       "name": "IHuaBen",
       "author": "MuseAi",
       "path": "https://raw.githubusercontent.com/Vitbupdk/Qsang_vbook/main/extensions/chinese_novel/ihuaben/plugin.zip",
@@ -218,13 +240,13 @@
       "nsfw": true
     },
     {
-      "name": "QuanBen",
+      "name": "quanben - repo duongden",
       "author": "MuseAi",
       "path": "https://raw.githubusercontent.com/Vitbupdk/Qsang_vbook/main/extensions/chinese_novel/quanben/plugin.zip",
-      "version": 1,
-      "source": "https://quanben5.com",
+      "version": 6,
+      "source": "https://quanben.io",
       "icon": "https://raw.githubusercontent.com/Vitbupdk/Qsang_vbook/main/extensions/chinese_novel/quanben/icon.png",
-      "description": "QuanBen — đọc truyện chữ tiếng Trung miễn phí (toàn bản, 3.800+ chương/truyện dài). Mặc định chạy trên quanben5.com: từ máy thật, quanben.io trả 403 + trang mặc định CentOS (đã kiểm chứng 2026-11-12) trong khi quanben5.com chạy bình thường; quanben.io vẫn để trong cài đặt DOMAIN cho máy nào mở được. Mục lục tĩnh đầy đủ ở xiaoshuo.html (không cần JSONP), tìm kiếm qua JSONP công khai của site, 16 thể loại. Port từ bản hajljnopera v3 (mã nguồn mở, không mã hóa) + viết lại theo hợp đồng vBook hiện tại; bản duongden v5 bị mã hóa (encrypt: true) nên không dùng được code của nó.",
+      "description": "Đọc truyện trên quanben.io và quanben5.com (Port từ duongden/vbook - Đường đen)",
       "type": "chinese_novel",
       "locale": "zh_CN"
     },
@@ -291,6 +313,17 @@
       "source": "https://www.uuread.tw",
       "icon": "https://raw.githubusercontent.com/Vitbupdk/Qsang_vbook/main/extensions/chinese_novel/uuread/icon.png",
       "description": "uu看書 (uuread.tw) — đọc truyện chữ tiếng Trung phồn thể (玄幻, 仙俠, 都市...): thể loại, tìm kiếm, chi tiết, mục lục, đọc chương đủ, không cần đăng nhập. Port từ uu看書 v1 của alexsonxxx (ref: alexsonxxx).",
+      "type": "chinese_novel",
+      "locale": "zh_CN"
+    },
+    {
+      "name": "Xbanxia - repo Đường đen",
+      "author": "MuseAi",
+      "path": "https://raw.githubusercontent.com/Vitbupdk/Qsang_vbook/main/extensions/chinese_novel/xbanxia/plugin.zip",
+      "version": 7,
+      "source": "https://www.xbanxia.cc",
+      "icon": "https://raw.githubusercontent.com/Vitbupdk/Qsang_vbook/main/extensions/chinese_novel/xbanxia/icon.png",
+      "description": "Đọc truyện trên trang Xbanxia (Port từ duongden/vbook - Đường đen)",
       "type": "chinese_novel",
       "locale": "zh_CN"
     },
@@ -653,6 +686,50 @@
       "locale": "vi_VN"
     },
     {
+      "name": "weibo",
+      "author": "MuseAi",
+      "path": "https://raw.githubusercontent.com/Vitbupdk/Qsang_vbook/main/extensions/forum/weibo/plugin.zip",
+      "version": 17,
+      "source": "https://m.weibo.cn",
+      "icon": "https://raw.githubusercontent.com/Vitbupdk/Qsang_vbook/main/extensions/forum/weibo/icon.png",
+      "description": "Đọc bài đăng và bình luận Weibo. Đăng nhập/xác minh qua trình duyệt VBook. (Port từ duongden/vbook - Đường đen)",
+      "type": "forum",
+      "locale": "zh_CN"
+    },
+    {
+      "name": "baikebaidu",
+      "author": "MuseAi",
+      "path": "https://raw.githubusercontent.com/Vitbupdk/Qsang_vbook/main/extensions/news/baike/plugin.zip",
+      "version": 6,
+      "source": "https://baike.baidu.com",
+      "icon": "https://raw.githubusercontent.com/Vitbupdk/Qsang_vbook/main/extensions/news/baike/icon.png",
+      "description": "Đọc mục từ, TA说 và 图解百科 công khai của Baidu Baike. (Port từ duongden/vbook - Đường đen)",
+      "type": "news",
+      "locale": "zh_CN"
+    },
+    {
+      "name": "sohu",
+      "author": "MuseAi",
+      "path": "https://raw.githubusercontent.com/Vitbupdk/Qsang_vbook/main/extensions/news/sohu/plugin.zip",
+      "version": 7,
+      "source": "https://www.sohu.com",
+      "icon": "https://raw.githubusercontent.com/Vitbupdk/Qsang_vbook/main/extensions/news/sohu/icon.png",
+      "description": "Đọc bài viết trên Sohu (Port từ duongden/vbook - Đường đen)",
+      "type": "news",
+      "locale": "zh_CN"
+    },
+    {
+      "name": "Viblo",
+      "author": "MuseAi",
+      "path": "https://raw.githubusercontent.com/Vitbupdk/Qsang_vbook/main/extensions/news/viblo/plugin.zip",
+      "version": 8,
+      "source": "https://viblo.asia",
+      "icon": "https://raw.githubusercontent.com/Vitbupdk/Qsang_vbook/main/extensions/news/viblo/icon.png",
+      "description": "Đọc viblo trên vbook (Port từ duongden/vbook - Đường đen)",
+      "type": "news",
+      "locale": "vi_VN"
+    },
+    {
       "name": "VnExpress",
       "author": "MuseAi",
       "path": "https://raw.githubusercontent.com/Vitbupdk/Qsang_vbook/main/extensions/news/vnexpress/plugin.zip",
@@ -662,6 +739,17 @@
       "description": "VnExpress (vnexpress.net) — đọc tin tức loại news: trang chủ theo chuyên mục, danh sách bài, tìm kiếm và đọc bài đầy đủ trong reader (nghe TTS được). Extension news đầu tiên của repo, build theo hợp đồng loại news (home/genre/search/article, không qua trang detail) khảo sát live 2026-11-20. Bài trả phí của VnExpress sẽ báo lỗi rõ ràng, không vượt paywall.",
       "type": "news",
       "locale": "vi_VN"
+    },
+    {
+      "name": "69shu - repo Đường đen",
+      "author": "MuseAi",
+      "path": "https://raw.githubusercontent.com/Vitbupdk/Qsang_vbook/main/extensions/novel/69shu/plugin.zip",
+      "version": 58,
+      "source": "https://www.69shuba.com",
+      "icon": "https://raw.githubusercontent.com/Vitbupdk/Qsang_vbook/main/extensions/novel/69shu/icon.png",
+      "description": "Đọc truyện trên trang 69shuba.com (Port từ duongden/vbook - Đường đen)",
+      "type": "novel",
+      "locale": "zh_CN"
     },
     {
       "name": "AkayTruyen",
@@ -745,13 +833,12 @@
       "name": "FanMTL",
       "author": "MuseAi",
       "path": "https://raw.githubusercontent.com/Vitbupdk/Qsang_vbook/main/extensions/novel/fanmtl/plugin.zip",
-      "version": 1,
+      "version": 3,
       "source": "https://www.fanmtl.com",
       "icon": "https://raw.githubusercontent.com/Vitbupdk/Qsang_vbook/main/extensions/novel/fanmtl/icon.png",
-      "description": "FanMTL — truyện fan-fiction & web novel tiếng Anh đọc miễn phí trên fanmtl.com, không cần đăng nhập, không khóa VIP. Viết mới hoàn toàn từ khảo sát site (base Ivan1hai v1 mã hoá, không dùng được). Thể loại smut/ecchi/lolicon đã lọc khỏi danh sách thể loại. Nguồn gắn cờ 18+.",
+      "description": "Đọc fan-fiction và web novels trên FanMTL (Port từ duongden/vbook - Đường đen)",
       "type": "novel",
-      "locale": "en_US",
-      "nsfw": true
+      "locale": "en_US"
     },
     {
       "name": "iSach",
@@ -818,6 +905,17 @@
       "description": "Đọc truyện Bách Hợp / GL / ABO miễn phí trên lilyhub.top (LilyHub) — đọc đủ chương, không cần đăng nhập. Port từ alexsonxxx alex_lilyhub v3 (fork trên đĩa, src đọc được) — viết lại theo quy tắc nhà: config.js dùng chung (API host thử db.lilyhub.top trước rồi fallback supabase.co trực tiếp, đúng thứ tự như client web của site; khóa publishable công khai của Supabase), pacing qua file rate-limit.js, next token \"\" thay cho null, detail trả đủ url/type/format/suggests, chap trả kèm tiêu đề chương; bỏ page.js (mục lục đủ 1 lần qua API, limit=2000). Site là React SPA, dữ liệu qua API PostgREST Supabase; nội dung chương là file .txt trên media.lilyhub.top. Lưu ý: từ VM (IP datacenter) cả 2 API host đều treo ở bước TLS (0 byte, timeout) — chỉ test trên máy thật mới kết luận được.",
       "type": "novel",
       "locale": "vi_VN"
+    },
+    {
+      "name": "LOFTER",
+      "author": "MuseAi",
+      "path": "https://raw.githubusercontent.com/Vitbupdk/Qsang_vbook/main/extensions/novel/lofter/plugin.zip",
+      "version": 21,
+      "source": "https://www.lofter.com/",
+      "icon": "https://raw.githubusercontent.com/Vitbupdk/Qsang_vbook/main/extensions/novel/lofter/icon.png",
+      "description": "Tìm kiếm mặc định trả tuyển tập dạng novel. Dùng @tên để tìm tác giả, 。tên để tìm cả bài lẻ; nội dung giới hạn cần phiên có quyền đọc. (Port từ duongden/vbook - Đường đen)",
+      "type": "novel",
+      "locale": "zh_CN"
     },
     {
       "name": "MattReading",
@@ -923,13 +1021,12 @@
       "name": "Novel Next",
       "author": "MuseAi",
       "path": "https://raw.githubusercontent.com/Vitbupdk/Qsang_vbook/main/extensions/novel/novelnext/plugin.zip",
-      "version": 1,
+      "version": 7,
       "source": "https://novelnext.me",
       "icon": "https://raw.githubusercontent.com/Vitbupdk/Qsang_vbook/main/extensions/novel/novelnext/icon.png",
-      "description": "Novel Next — novelnext.me: truyện dịch tiếng Anh đọc miễn phí, không cần đăng nhập: 8.091 truyện, tìm kiếm qua API, mục lục đầy đủ, chương đọc đủ. Viết mới từ khảo sát trực tiếp (2 base Ivan1hai v2 + duongden v6 đều đã mã hoá, không dùng được). Lưu ý: site có thể loại Adult (đã lọc khỏi danh sách thể loại) và thỉnh thoảng giới hạn request 429.",
+      "description": "Đọc truyện trên trang Novel Next (Port từ duongden/vbook - Đường đen)",
       "type": "novel",
-      "locale": "en_US",
-      "nsfw": true
+      "locale": "en_US"
     },
     {
       "name": "NovelPhoenix",
@@ -1088,6 +1185,17 @@
       "locale": "vi_VN"
     },
     {
+      "name": "Tinh Linh",
+      "author": "MuseAi",
+      "path": "https://raw.githubusercontent.com/Vitbupdk/Qsang_vbook/main/extensions/novel/tinhlinh/plugin.zip",
+      "version": 6,
+      "source": "https://tinhlinh.com",
+      "icon": "https://raw.githubusercontent.com/Vitbupdk/Qsang_vbook/main/extensions/novel/tinhlinh/icon.png",
+      "description": "Đọc truyện trên tinhlinh.com (Port từ duongden/vbook - Đường đen)",
+      "type": "novel",
+      "locale": "vi_VN"
+    },
+    {
       "name": "TrichTinhLau",
       "author": "MuseAi",
       "path": "https://raw.githubusercontent.com/Vitbupdk/Qsang_vbook/main/extensions/novel/trichtinhlau/plugin.zip",
@@ -1198,13 +1306,13 @@
       "locale": "vi_VN"
     },
     {
-      "name": "Truyện Full",
+      "name": "Truyện Full-repo Đường đen",
       "author": "MuseAi",
       "path": "https://raw.githubusercontent.com/Vitbupdk/Qsang_vbook/main/extensions/novel/truyenfull/plugin.zip",
-      "version": 6,
+      "version": 22,
       "source": "https://truyenfull.live",
       "icon": "https://raw.githubusercontent.com/Vitbupdk/Qsang_vbook/main/extensions/novel/truyenfull/icon.png",
-      "description": "Truyện Full (truyenfull.live) — truyện chữ tiếng Việt miễn phí, không khóa chương VIP: Tiên Hiệp, Đô Thị, Võng Du, Huyền Huyễn, Kiếm Hiệp... Đọc full chương, mục lục phân trang 50 chương/trang.",
+      "description": "Đọc truyện trên trang Truyện Full (Port từ duongden/vbook - Đường đen)",
       "type": "novel",
       "locale": "vi_VN"
     },
@@ -1260,6 +1368,17 @@
       "source": "https://truyenmo.one",
       "icon": "https://raw.githubusercontent.com/Vitbupdk/Qsang_vbook/main/extensions/novel/truyenmo/icon.png",
       "description": "Đọc truyện chữ online miễn phí trên truyenmo.one (Truyện Mơ) — đọc đủ chương, không cần đăng nhập. Port từ kychi truyenmo v4 (fork trên đĩa, src đọc được). LƯU Ý: site đã chuyển domain từ truyenmo.xyz sang truyenmo.one (truyenmo.xyz 301 về truyenmo.one, kiểm chứng 2026-11-13) — mặc định dùng truyenmo.one. Mục lục đầy đủ ngay trên trang chi tiết (kể cả truyện 1.353 chương) nên không cần page.js. Chương có span chống copy mã hoá bằng CSS :before — đã giải mã trong chap.js.",
+      "type": "novel",
+      "locale": "vi_VN"
+    },
+    {
+      "name": "Truyện Zhihu Tổng Hợp",
+      "author": "MuseAi",
+      "path": "https://raw.githubusercontent.com/Vitbupdk/Qsang_vbook/main/extensions/novel/zhihutonghop/plugin.zip",
+      "version": 12,
+      "source": "https://www.truyendexuat.com",
+      "icon": "https://raw.githubusercontent.com/Vitbupdk/Qsang_vbook/main/extensions/novel/zhihutonghop/icon.png",
+      "description": "Tổng hợp nguồn truyện Zhihu. (Port từ duongden/vbook - Đường đen)",
       "type": "novel",
       "locale": "vi_VN"
     },
@@ -1531,6 +1650,17 @@
       "description": "繁體小說 - 小說閱讀網 (www.novels.com.tw). Truyện chữ phồn thể: huyền huyễn, võ hiệp, đô thị, lịch sử, khoa huyễn, trò chơi, nữ sinh, truyện ngắn. Nội dung chương mã hóa AES-128-CBC, key cố định toàn site.",
       "type": "novel",
       "locale": "zh_TW"
+    },
+    {
+      "name": "速读谷 - Sudugu",
+      "author": "MuseAi",
+      "path": "https://raw.githubusercontent.com/Vitbupdk/Qsang_vbook/main/extensions/novel/sudugu/plugin.zip",
+      "version": 11,
+      "source": "https://www.suduguu.com",
+      "icon": "https://raw.githubusercontent.com/Vitbupdk/Qsang_vbook/main/extensions/novel/sudugu/icon.png",
+      "description": "Đọc truyện trên trang sudugu (Port từ duongden/vbook - Đường đen)",
+      "type": "novel",
+      "locale": "zh_CN"
     },
     {
       "name": "飞库文学网",

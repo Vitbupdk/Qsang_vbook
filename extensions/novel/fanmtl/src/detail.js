@@ -1,70 +1,47 @@
-// detail.js — Thong tin chi tiet mot truyen: article#novel.
-//
-// Ten h1.novel-title, ten goc h2.alternative-title, tac gia .author
-// span[itemprop=author], bia figure.cover img (data-src), trang thai +
-// so chuong o .header-stats, the loai .categories a.property-item,
-// mo ta #info .summary .content.
-//
-// Load: file config.js, file rate-limit.js.
 load('config.js');
-load('rate-limit.js');
-
 function execute(url) {
-    url = normalizeUrl(url);
-    var rr = ttlFetchDoc(url);
-    if (rr.error) return Response.error(rr.error);
-    var doc = rr.doc;
+    var doc = fanDocument(url, "h1.novel-title");
+    if (!doc) return Response.error("Không tải được chi tiết truyện từ FanMTL.");
 
-    var name = cleanText(doc.select("h1.novel-title").text());
-    if (!name) return Response.error("Không đọc được trang truyện: " + url);
-    var altTitle = cleanText(doc.select("h2.alternative-title").text());
-    var author = cleanText(doc.select(".author span[itemprop=author]").text());
-    var cover = "";
-    var img = selFirst(doc, "figure.cover img");
-    if (img) {
-        cover = img.attr("data-src") || img.attr("src") || "";
-        if (cover.indexOf("placeholder-158") !== -1) cover = "";
-        if (cover) cover = absUrl(cover);
-    }
-    var statsText = cleanText(doc.select(".header-stats").text());
-    var ongoing = statsText.indexOf("Completed") === -1;
-    var chapCount = "";
-    var cm = statsText.match(/([0-9,]+)\s*Chapters/);
-    if (cm) chapCount = cm[1];
-
+    var status = cleanText(doc.select(".header-stats strong").last().text());
     var genres = [];
-    var glinks = doc.select(".categories a.property-item");
-    for (var i = 0; i < glinks.size(); i++) {
-        var a = glinks.get(i);
-        var href = a.attr("href");
-        var title = cleanText(a.text());
-        if (!href || !title) continue;
-        genres.push({ title: title, input: href, script: "gen.js" });
-    }
-    var descEl = selFirst(doc, "#info .summary .content");
-    var description = descEl ? descEl.html() : "";
+    doc.select(".categories a.property-item").forEach(function (e) {
+        var href = e.attr("href");
+        var title = cleanText(e.text());
+        if (href && title) {
+            genres.push({
+                title: title,
+                input: toUrl(href),
+                script: "gen.js"
+            });
+        }
+    });
 
-    var detail = "";
-    if (altTitle) detail += "Tên gốc: " + altTitle + "<br>";
-    if (author) detail += "Tác giả: " + author + "<br>";
-    if (chapCount) detail += "Số chương: " + chapCount + "<br>";
-    detail += ongoing ? "Trạng thái: Ongoing<br>" : "Trạng thái: Completed<br>";
-    if (genres.length > 0) {
-        var gs = [];
-        for (var g = 0; g < genres.length; g++) gs.push(genres[g].title);
-        detail += "Thể loại: " + gs.join(", ");
-    }
+    var suggests = [];
+    doc.select('.related .novel-item a[href*="/novel/"], .recommends .novel-item a[href*="/novel/"]').forEach(function (e) {
+        var title = cleanText(e.select(".novel-title").text()) || cleanText(e.attr("title"));
+        var href = e.attr("href");
+        if (title && href) {
+            suggests.push({
+                title: title,
+                input: toUrl(href),
+                script: "detail.js"
+            });
+        }
+    });
 
     return Response.success({
-        name: name,
-        author: author,
-        cover: cover,
-        description: description,
-        detail: detail,
-        url: url,
+        url: toUrl(url),
         type: "novel",
         format: "novel",
-        ongoing: ongoing,
-        genres: genres
+        name: cleanText(doc.select("h1.novel-title").text()),
+        cover: imageUrl(doc.select(".novel-header figure.cover img, .fixed-img img").first()),
+        author: cleanText(doc.select(".author span[itemprop=author]").text()),
+        description: doc.select("#info .summary .content").html(),
+        detail: doc.select(".header-stats, .categories").html(),
+        ongoing: status.toLowerCase().indexOf("completed") < 0,
+        host: BASE_URL,
+        genres: genres,
+        suggests: suggests
     });
 }
