@@ -1,1 +1,34 @@
-{"config":{"DOMAIN":{"default":"https://metruyensangtac.vn","mode":"select","title":"Domain","values":["https://metruyensangtac.vn"]}},"metadata":{"author":"MuseAi","description":"Truyện chữ tiếng Việt trên metruyensangtac.vn (Mê Truyện Sáng Tác) — mỗi truyện có một số chương đầu đọc miễn phí đầy đủ, không cần đăng nhập; các chương sau bị khóa (500 Gold/chương trên web) — extension báo rõ chương khóa, không mở khóa, không hiện bản xem trước làm nội dung. Danh sách và mục lục qua API POST của site; tìm kiếm qua API gợi ý. Port từ MeoU v6 (đọc được, không mã hoá), viết lại hoàn toàn theo hợp đồng hiện tại.","encrypt":false,"language":"javascript","locale":"vi_VN","name":"Mê Truyện Sáng Tác","regexp":"^(?:https?://)?(?:www\\.)?metruyensangtac\\.vn/truyen/[^/?#]+$","source":"https://metruyensangtac.vn","type":"novel","version":1},"script":{"chap":"chap.js","config":"config.js","detail":"detail.js","genre":"genre.js","genrecontent":"genrecontent.js","home":"home.js","homecontent":"homecontent.js","search":"search.js","toc":"toc.js"}}
+{
+  "config": {
+    "DOMAIN": {
+      "default": "https://metruyensangtac.vn",
+      "mode": "select",
+      "title": "Domain",
+      "values": [
+        "https://metruyensangtac.vn"
+      ]
+    }
+  },
+  "metadata": {
+    "author": "MuseAi",
+    "description": "Truyện chữ tiếng Việt trên metruyensangtac.vn (Mê Truyện Sáng Tác) — mỗi truyện có một số chương đầu đọc miễn phí đầy đủ, không cần đăng nhập; các chương sau bị khóa (500 Gold/chương trên web) — extension báo rõ chương khóa, không mở khóa, không hiện bản xem trước làm nội dung. Danh sách và mục lục qua API POST của site; tìm kiếm qua API gợi ý. Port từ MeoU v6 (đọc được, không mã hoá), viết lại hoàn toàn theo hợp đồng hiện tại.",
+    "encrypt": false,
+    "language": "javascript",
+    "locale": "vi_VN",
+    "name": "Mê Truyện Sáng Tác",
+    "regexp": "^(?:https?://)?(?:www\\.)?metruyensangtac\\.vn/truyen/[^/?#]+$",
+    "source": "https://metruyensangtac.vn",
+    "type": "novel",
+    "version": 2
+  },
+  "script": {
+    "chap": "chap.js",
+    "detail": "detail.js",
+    "genre": "genre.js",
+    "genrecontent": "genrecontent.js",
+    "home": "home.js",
+    "homecontent": "homecontent.js",
+    "search": "search.js",
+    "toc": "toc.js"
+  }
+}

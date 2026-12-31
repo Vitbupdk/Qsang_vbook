@@ -1,1 +1,40 @@
-{"config":{"DOMAIN":{"default":"https://sitruyencv.com","mode":"select","title":"Domain chính","values":["https://sitruyencv.com"]},"MIRRORS":{"default":"","format":"text","mode":"input","title":"Mirror dự phòng (cách nhau bằng dấu phẩy, theo thứ tự ưu tiên)"}},"metadata":{"author":"MuseAi","description":"Si Truyện CV — đọc truyện chữ tiếng Việt (Convert + Dịch) trên sitruyencv.com. Chương thường đọc đủ, không cần đăng nhập; chương VIP (từ chương vip_from_chapter) cần đăng nhập/mua trên site. Lưu ý: tìm kiếm chỉ có dấu (gõ không dấu không ra kết quả). Port từ Si Truyện CV v3 của Klein (fork trên đĩa, đọc được, không mã hoá), viết lại hoàn toàn theo hợp đồng hiện tại.","encrypt":false,"language":"javascript","locale":"vi_VN","name":"Si Truyện CV","regexp":"^https?://(www\\.)?sitruyencv\\.com/story/\\d+(-[^/]*)?/?$","source":"https://sitruyencv.com","type":"novel","version":1},"script":{"chap":"chap.js","config":"config.js","detail":"detail.js","gen":"gen.js","genre":"genre.js","home":"home.js","page":"page.js","search":"search.js","toc":"toc.js"}}
+{
+  "config": {
+    "DOMAIN": {
+      "default": "https://sitruyencv.com",
+      "mode": "select",
+      "title": "Domain chính",
+      "values": [
+        "https://sitruyencv.com"
+      ]
+    },
+    "MIRRORS": {
+      "default": "",
+      "format": "text",
+      "mode": "input",
+      "title": "Mirror dự phòng (cách nhau bằng dấu phẩy, theo thứ tự ưu tiên)"
+    }
+  },
+  "metadata": {
+    "author": "MuseAi",
+    "description": "Si Truyện CV — đọc truyện chữ tiếng Việt (Convert + Dịch) trên sitruyencv.com. Chương thường đọc đủ, không cần đăng nhập; chương VIP (từ chương vip_from_chapter) cần đăng nhập/mua trên site. Lưu ý: tìm kiếm chỉ có dấu (gõ không dấu không ra kết quả). Port từ Si Truyện CV v3 của Klein (fork trên đĩa, đọc được, không mã hoá), viết lại hoàn toàn theo hợp đồng hiện tại.",
+    "encrypt": false,
+    "language": "javascript",
+    "locale": "vi_VN",
+    "name": "Si Truyện CV",
+    "regexp": "^https?://(www\\.)?sitruyencv\\.com/story/\\d+(-[^/]*)?/?$",
+    "source": "https://sitruyencv.com",
+    "type": "novel",
+    "version": 2
+  },
+  "script": {
+    "chap": "chap.js",
+    "detail": "detail.js",
+    "gen": "gen.js",
+    "genre": "genre.js",
+    "home": "home.js",
+    "page": "page.js",
+    "search": "search.js",
+    "toc": "toc.js"
+  }
+}

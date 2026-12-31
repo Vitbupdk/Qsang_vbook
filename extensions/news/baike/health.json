@@ -1,0 +1,9 @@
+{
+  "cases": [
+    {
+      "name": "Trang chủ",
+      "url": "https://baike.baidu.com",
+      "pattern": "baidu"
+    }
+  ]
+}

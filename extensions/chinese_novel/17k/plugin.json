@@ -1,1 +1,34 @@
-{"config":{"DOMAIN":{"default":"https://www.17k.com","mode":"select","title":"Domain","values":["https://www.17k.com","https://17k.com"]}},"metadata":{"author":"MuseAi","description":"17k (17K小说网) — đọc truyện chữ tiếng Trung: 14 thể loại, bảng xếp hạng, chi tiết, mục lục đầy đủ trong 1 trang, đọc chương miễn phí (HTML thuần). CHỈ đọc chương miễn phí — chương VIP trả lỗi rõ ràng, không mở khóa. KHÔNG có tìm kiếm: API tìm kiếm cũ của site đã chết (61000 '请升级版本') và form web search.17k.com bị tường lửa Alibaba chặn cả trên VM lẫn máy thật. Port từ 17k v3 của hajljnopera (ref: vbook-ext_hajljnopera).","encrypt":false,"language":"javascript","locale":"zh_CN","name":"17k","regexp":"https?://(www\\.)?17k\\.com/book/\\d+\\.html","source":"https://www.17k.com","type":"chinese_novel","version":1},"script":{"cat":"cat.js","chap":"chap.js","config":"config.js","detail":"detail.js","gen":"gen.js","genre":"genre.js","home":"home.js","toc":"toc.js"}}
+{
+  "config": {
+    "DOMAIN": {
+      "default": "https://www.17k.com",
+      "mode": "select",
+      "title": "Domain",
+      "values": [
+        "https://www.17k.com",
+        "https://17k.com"
+      ]
+    }
+  },
+  "metadata": {
+    "author": "MuseAi",
+    "description": "17k (17K小说网) — đọc truyện chữ tiếng Trung: 14 thể loại, bảng xếp hạng, chi tiết, mục lục đầy đủ trong 1 trang, đọc chương miễn phí (HTML thuần). CHỈ đọc chương miễn phí — chương VIP trả lỗi rõ ràng, không mở khóa. KHÔNG có tìm kiếm: API tìm kiếm cũ của site đã chết (61000 '请升级版本') và form web search.17k.com bị tường lửa Alibaba chặn cả trên VM lẫn máy thật. Port từ 17k v3 của hajljnopera (ref: vbook-ext_hajljnopera).",
+    "encrypt": false,
+    "language": "javascript",
+    "locale": "zh_CN",
+    "name": "17k",
+    "regexp": "https?://(www\\.)?17k\\.com/book/\\d+\\.html",
+    "source": "https://www.17k.com",
+    "type": "chinese_novel",
+    "version": 2
+  },
+  "script": {
+    "cat": "cat.js",
+    "chap": "chap.js",
+    "detail": "detail.js",
+    "gen": "gen.js",
+    "genre": "genre.js",
+    "home": "home.js",
+    "toc": "toc.js"
+  }
+}

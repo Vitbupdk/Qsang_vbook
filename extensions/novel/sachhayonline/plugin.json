@@ -1,1 +1,38 @@
-{"config":{"DOMAIN":{"default":"https://www.sachhayonline.com","mode":"select","title":"Domain chính","values":["https://www.sachhayonline.com"]},"MIRRORS":{"default":"","format":"text","mode":"input","title":"Mirror dự phòng (cách nhau bằng dấu phẩy, theo thứ tự ưu tiên)"}},"metadata":{"author":"MuseAi","description":"Sách Hay Online — đọc sách tiếng Việt online miễn phí trên sachhayonline.com (Thư Viện Sách Online). Chương đọc đủ, không cần đăng nhập. Site không có chức năng tìm kiếm (mọi endpoint tìm kiếm đều 404, không có form tìm kiếm) nên extension không có tìm kiếm; bản tải ePub/mobi/PDF không đưa vào app. Port từ sachhayonline v2 của lethituyen (fork trên đĩa, đọc được, không mã hoá), viết lại hoàn toàn theo hợp đồng hiện tại.","encrypt":false,"language":"javascript","locale":"vi_VN","name":"Sách Hay Online","regexp":"^https?://(www\\.)?sachhayonline\\.com/tua-sach/[^/]+/?$","source":"https://www.sachhayonline.com","type":"novel","version":1},"script":{"chap":"chap.js","config":"config.js","detail":"detail.js","genre":"genre.js","home":"home.js","list":"list.js","toc":"toc.js"}}
+{
+  "config": {
+    "DOMAIN": {
+      "default": "https://www.sachhayonline.com",
+      "mode": "select",
+      "title": "Domain chính",
+      "values": [
+        "https://www.sachhayonline.com"
+      ]
+    },
+    "MIRRORS": {
+      "default": "",
+      "format": "text",
+      "mode": "input",
+      "title": "Mirror dự phòng (cách nhau bằng dấu phẩy, theo thứ tự ưu tiên)"
+    }
+  },
+  "metadata": {
+    "author": "MuseAi",
+    "description": "Sách Hay Online — đọc sách tiếng Việt online miễn phí trên sachhayonline.com (Thư Viện Sách Online). Chương đọc đủ, không cần đăng nhập. Site không có chức năng tìm kiếm (mọi endpoint tìm kiếm đều 404, không có form tìm kiếm) nên extension không có tìm kiếm; bản tải ePub/mobi/PDF không đưa vào app. Port từ sachhayonline v2 của lethituyen (fork trên đĩa, đọc được, không mã hoá), viết lại hoàn toàn theo hợp đồng hiện tại.",
+    "encrypt": false,
+    "language": "javascript",
+    "locale": "vi_VN",
+    "name": "Sách Hay Online",
+    "regexp": "^https?://(www\\.)?sachhayonline\\.com/tua-sach/[^/]+/?$",
+    "source": "https://www.sachhayonline.com",
+    "type": "novel",
+    "version": 2
+  },
+  "script": {
+    "chap": "chap.js",
+    "detail": "detail.js",
+    "genre": "genre.js",
+    "home": "home.js",
+    "list": "list.js",
+    "toc": "toc.js"
+  }
+}

@@ -1,0 +1,26 @@
+{
+  "cases": [
+    {
+      "script": "home.js",
+      "input": "",
+      "expect": {
+        "minItems": 1
+      }
+    },
+    {
+      "script": "genre.js",
+      "input": "",
+      "expect": {
+        "minItems": 1
+      }
+    },
+    {
+      "script": "search.js",
+      "input": "a",
+      "expect": {
+        "minItems": 1
+      }
+    }
+  ],
+  "note": "Auto-generated smoke fixture for LOFTER"
+}

@@ -1,0 +1,9 @@
+{
+  "cases": [
+    {
+      "name": "Trang chủ",
+      "url": "https://5sing.kugou.com",
+      "pattern": "kugou"
+    }
+  ]
+}

@@ -1,0 +1,9 @@
+{
+  "cases": [
+    {
+      "name": "Trang chủ",
+      "url": "https://gemini.google.com",
+      "pattern": "google"
+    }
+  ]
+}

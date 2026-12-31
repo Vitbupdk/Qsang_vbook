@@ -21,12 +21,11 @@
     "regexp": "https?://(www\\.)?alicesw\\.com/(books/\\d+|novel/\\d+\\.html)",
     "source": "https://www.alicesw.com",
     "type": "chinese_novel",
-    "version": 2
+    "version": 3
   },
   "script": {
     "chap": "chap.js",
     "comment": "comment.js",
-    "config": "config.js",
     "detail": "detail.js",
     "gen": "gen.js",
     "gen1": "gen1.js",

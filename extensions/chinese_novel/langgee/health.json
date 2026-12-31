@@ -1,0 +1,9 @@
+{
+  "cases": [
+    {
+      "name": "Trang chủ",
+      "url": "https://v5.langge.uk",
+      "pattern": "langge"
+    }
+  ]
+}

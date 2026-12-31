@@ -1,1 +1,35 @@
-{"config":{"DOMAIN":{"default":"https://tutien.pro","mode":"select","title":"Domain","values":["https://tutien.pro","https://www.tutien.pro"]}},"metadata":{"author":"MuseAi","description":"Truyện chữ tiếng Việt trên tutien.pro (TruyenCv — Tu Tiên Game) — đọc miễn phí đầy đủ, không cần đăng nhập; danh sách, chi tiết, mục lục và chương qua API JSON riêng của site. Một số chương có thể bị khóa early-access có thời hạn (mở bằng vé trên web) — extension báo rõ chương khóa, không mở khóa, không hiện bản xem trước làm nội dung. Viết mới hoàn toàn từ khảo sát site (base Ivan1hai v1 đã mã hoá, không dùng được).","encrypt":false,"language":"javascript","locale":"vi_VN","name":"TruyenCv","regexp":"^(?:https?://)?(?:www\\.)?tutien\\.pro/truyen/[^/?#]+(?:/chapter-\\d+)?$","source":"https://tutien.pro","type":"novel","version":1},"script":{"chap":"chap.js","config":"config.js","detail":"detail.js","genre":"genre.js","genrecontent":"genrecontent.js","home":"home.js","homecontent":"homecontent.js","search":"search.js","toc":"toc.js"}}
+{
+  "config": {
+    "DOMAIN": {
+      "default": "https://tutien.pro",
+      "mode": "select",
+      "title": "Domain",
+      "values": [
+        "https://tutien.pro",
+        "https://www.tutien.pro"
+      ]
+    }
+  },
+  "metadata": {
+    "author": "MuseAi",
+    "description": "Truyện chữ tiếng Việt trên tutien.pro (TruyenCv — Tu Tiên Game) — đọc miễn phí đầy đủ, không cần đăng nhập; danh sách, chi tiết, mục lục và chương qua API JSON riêng của site. Một số chương có thể bị khóa early-access có thời hạn (mở bằng vé trên web) — extension báo rõ chương khóa, không mở khóa, không hiện bản xem trước làm nội dung. Viết mới hoàn toàn từ khảo sát site (base Ivan1hai v1 đã mã hoá, không dùng được).",
+    "encrypt": false,
+    "language": "javascript",
+    "locale": "vi_VN",
+    "name": "TruyenCv",
+    "regexp": "^(?:https?://)?(?:www\\.)?tutien\\.pro/truyen/[^/?#]+(?:/chapter-\\d+)?$",
+    "source": "https://tutien.pro",
+    "type": "novel",
+    "version": 2
+  },
+  "script": {
+    "chap": "chap.js",
+    "detail": "detail.js",
+    "genre": "genre.js",
+    "genrecontent": "genrecontent.js",
+    "home": "home.js",
+    "homecontent": "homecontent.js",
+    "search": "search.js",
+    "toc": "toc.js"
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "cases": [
+    {
+      "script": "search.js",
+      "input": "a",
+      "expect": {
+        "minItems": 1
+      }
+    }
+  ],
+  "note": "Auto-generated smoke fixture for Legado Bridge"
+}

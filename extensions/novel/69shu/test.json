@@ -1,0 +1,19 @@
+{
+  "cases": [
+    {
+      "script": "home.js",
+      "input": "",
+      "expect": {
+        "minItems": 1
+      }
+    },
+    {
+      "script": "genre.js",
+      "input": "",
+      "expect": {
+        "minItems": 1
+      }
+    }
+  ],
+  "note": "Auto-generated smoke fixture for 69shu - repo Đường đen"
+}

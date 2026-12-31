@@ -1,1 +1,40 @@
-{"config":{"DOMAIN":{"default":"https://doctruyen14.biz","mode":"select","title":"Domain chính","values":["https://doctruyen14.biz"]},"MIRRORS":{"default":"","format":"text","mode":"input","title":"Mirror dự phòng (cách nhau bằng dấu phẩy, theo thứ tự ưu tiên)"}},"metadata":{"author":"MuseAi","description":"DocTruyen14 — đọc truyện ngắn tiếng Việt online miễn phí trên doctruyen14.biz. NGUỒN 18+ (nsfw): truyện sex người lớn, truyện ma, truyện teen, tình cảm, truyện cười, truyện gay, truyện les. Truyện ngắn một kỳ, đọc trọn trong một trang, không cần đăng nhập, không khóa VIP. Viết mới hoàn toàn từ khảo sát site (base longvuu v4 mã hoá, không dùng được).","encrypt":false,"language":"javascript","locale":"vi_VN","name":"DocTruyen14","nsfw":true,"regexp":"^https?://(www\\.)?doctruyen14\\.biz/[a-z0-9\\-]+/?$","source":"https://doctruyen14.biz","type":"novel","version":1},"script":{"chap":"chap.js","config":"config.js","detail":"detail.js","genre":"genre.js","home":"home.js","list":"list.js","search":"search.js","toc":"toc.js"}}
+{
+  "config": {
+    "DOMAIN": {
+      "default": "https://doctruyen14.biz",
+      "mode": "select",
+      "title": "Domain chính",
+      "values": [
+        "https://doctruyen14.biz"
+      ]
+    },
+    "MIRRORS": {
+      "default": "",
+      "format": "text",
+      "mode": "input",
+      "title": "Mirror dự phòng (cách nhau bằng dấu phẩy, theo thứ tự ưu tiên)"
+    }
+  },
+  "metadata": {
+    "author": "MuseAi",
+    "description": "DocTruyen14 — đọc truyện ngắn tiếng Việt online miễn phí trên doctruyen14.biz. NGUỒN 18+ (nsfw): truyện sex người lớn, truyện ma, truyện teen, tình cảm, truyện cười, truyện gay, truyện les. Truyện ngắn một kỳ, đọc trọn trong một trang, không cần đăng nhập, không khóa VIP. Viết mới hoàn toàn từ khảo sát site (base longvuu v4 mã hoá, không dùng được).",
+    "encrypt": false,
+    "language": "javascript",
+    "locale": "vi_VN",
+    "name": "DocTruyen14",
+    "nsfw": true,
+    "regexp": "^https?://(www\\.)?doctruyen14\\.biz/[a-z0-9\\-]+/?$",
+    "source": "https://doctruyen14.biz",
+    "type": "novel",
+    "version": 2
+  },
+  "script": {
+    "chap": "chap.js",
+    "detail": "detail.js",
+    "genre": "genre.js",
+    "home": "home.js",
+    "list": "list.js",
+    "search": "search.js",
+    "toc": "toc.js"
+  }
+}

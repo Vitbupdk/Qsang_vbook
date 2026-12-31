@@ -1,0 +1,9 @@
+{
+  "cases": [
+    {
+      "name": "Trang chủ",
+      "url": "https://czbooks.net",
+      "pattern": "czbooks"
+    }
+  ]
+}

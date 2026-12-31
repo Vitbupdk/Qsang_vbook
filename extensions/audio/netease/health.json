@@ -1,0 +1,9 @@
+{
+  "cases": [
+    {
+      "name": "Trang chủ",
+      "url": "https://music.163.com",
+      "pattern": "163"
+    }
+  ]
+}

@@ -1,0 +1,9 @@
+{
+  "cases": [
+    {
+      "name": "Trang chủ",
+      "url": "https://y.qq.com",
+      "pattern": "qq"
+    }
+  ]
+}

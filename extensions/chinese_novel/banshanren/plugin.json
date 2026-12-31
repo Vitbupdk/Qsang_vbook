@@ -1,1 +1,40 @@
-{"config":{"DOMAIN":{"default":"https://www.banshanren.com","mode":"select","title":"Domain chính","values":["https://www.banshanren.com"]},"MIRRORS":{"default":"","format":"text","mode":"input","title":"Mirror dự phòng (cách nhau bằng dấu phẩy, theo thứ tự ưu tiên)"}},"metadata":{"author":"MuseAi","description":"Banshanren — đọc truyện chữ tiếng Trung 18+ trên banshanren.com (搬山人小说网). Chương đọc đủ, không cần đăng nhập. Site có nhiều truyện người lớn nên nguồn gắn cờ nsfw. Ảnh bìa của site bị mã hoá nên truyện không có ảnh bìa. Port từ Banshanren v3 của ustaezav (fork trên đĩa, đọc được, không mã hoá), viết lại hoàn toàn theo hợp đồng hiện tại; đã bỏ hệ thống thumb ngẫu nhiên của base (gọi worker bên thứ ba + ảnh NSFW).","encrypt":false,"language":"javascript","locale":"zh_CN","name":"Banshanren","nsfw":true,"regexp":"^https?://(www\\.)?banshanren\\.com/novel/[^/]+(/[0-9]+)?/?$","source":"https://www.banshanren.com","type":"chinese_novel","version":1},"script":{"chap":"chap.js","config":"config.js","detail":"detail.js","genre":"genre.js","home":"home.js","list":"list.js","search":"search.js","toc":"toc.js"}}
+{
+  "config": {
+    "DOMAIN": {
+      "default": "https://www.banshanren.com",
+      "mode": "select",
+      "title": "Domain chính",
+      "values": [
+        "https://www.banshanren.com"
+      ]
+    },
+    "MIRRORS": {
+      "default": "",
+      "format": "text",
+      "mode": "input",
+      "title": "Mirror dự phòng (cách nhau bằng dấu phẩy, theo thứ tự ưu tiên)"
+    }
+  },
+  "metadata": {
+    "author": "MuseAi",
+    "description": "Banshanren — đọc truyện chữ tiếng Trung 18+ trên banshanren.com (搬山人小说网). Chương đọc đủ, không cần đăng nhập. Site có nhiều truyện người lớn nên nguồn gắn cờ nsfw. Ảnh bìa của site bị mã hoá nên truyện không có ảnh bìa. Port từ Banshanren v3 của ustaezav (fork trên đĩa, đọc được, không mã hoá), viết lại hoàn toàn theo hợp đồng hiện tại; đã bỏ hệ thống thumb ngẫu nhiên của base (gọi worker bên thứ ba + ảnh NSFW).",
+    "encrypt": false,
+    "language": "javascript",
+    "locale": "zh_CN",
+    "name": "Banshanren",
+    "nsfw": true,
+    "regexp": "^https?://(www\\.)?banshanren\\.com/novel/[^/]+(/[0-9]+)?/?$",
+    "source": "https://www.banshanren.com",
+    "type": "chinese_novel",
+    "version": 2
+  },
+  "script": {
+    "chap": "chap.js",
+    "detail": "detail.js",
+    "genre": "genre.js",
+    "home": "home.js",
+    "list": "list.js",
+    "search": "search.js",
+    "toc": "toc.js"
+  }
+}
