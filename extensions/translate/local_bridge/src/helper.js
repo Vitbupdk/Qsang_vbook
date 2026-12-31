@@ -10,6 +10,8 @@ var DEFAULT_MODEL = "auto";
 var DEFAULT_STYLE = "huyen-huyen";
 var DEFAULT_PROFILE_MODEL = "antigravity-pro";
 var DEFAULT_ROLLING_MODEL = "antigravity-flash";
+var DEFAULT_PREFETCH_CHAPTERS = 3;
+var PREFETCH_MAX_TOTAL_CHARS = 150000;
 var HAN_REGEX = /[\u3400-\u9fff\uf900-\ufaff]/;
 
 function readCfg(key, fallback) {
@@ -966,6 +968,193 @@ function mapFetchError(res, bridgeUrl) {
         return "[Bridge " + (data.error.code || res.status) + "] " + data.error.message;
     }
     return "Local Bridge trả lỗi HTTP " + res.status + (rawText ? ": " + rawText.substring(0, 200) : "");
+}
+
+function normalizeNewlinesSimple(text) {
+    return String(text || "").replace(/\r\n/g, "\n").replace(/\r/g, "\n").trim();
+}
+
+function stripHtmlForMatch(text) {
+    var s = String(text || "");
+    s = s.replace(/<br\s*\/?>/gi, "\n");
+    s = s.replace(/<\/p>/gi, "\n\n");
+    s = s.replace(/<[^>]+>/g, "");
+    s = s.replace(/&nbsp;/gi, " ");
+    s = s.replace(/&lt;/gi, "<").replace(/&gt;/gi, ">").replace(/&amp;/gi, "&").replace(/&quot;/gi, "\"");
+    return normalizeNewlinesSimple(s);
+}
+
+function formatPrefetchText(rawContent, title, mode, sep) {
+    var body = mode === "strip_html" || mode === "title_strip_html"
+        ? stripHtmlForMatch(rawContent)
+        : String(rawContent || "");
+    if (!body.trim()) {
+        return "";
+    }
+    if ((mode === "title_prefix" || mode === "title_strip_html") && title) {
+        if (body.trim().indexOf(title) === 0) {
+            return body;
+        }
+        return title + (sep || "\n\n") + body;
+    }
+    return body;
+}
+
+function detectPrefetchTransform(currentRawText, chapterContent, chapterTitle) {
+    var curNorm = normalizeNewlinesSimple(currentRawText);
+    var rawNorm = normalizeNewlinesSimple(chapterContent);
+    var strippedNorm = stripHtmlForMatch(chapterContent);
+    var titleNorm = normalizeNewlinesSimple(chapterTitle);
+
+    if (rawNorm && curNorm === rawNorm) {
+        return { matched: true, mode: "raw", sep: "\n\n" };
+    }
+    if (strippedNorm && curNorm === strippedNorm) {
+        return { matched: true, mode: "strip_html", sep: "\n\n" };
+    }
+    if (titleNorm && rawNorm) {
+        var seps = ["\n\n", "\n"];
+        for (var i = 0; i < seps.length; i++) {
+            var sp = seps[i];
+            if (curNorm === normalizeNewlinesSimple(titleNorm + sp + rawNorm)) {
+                return { matched: true, mode: "title_prefix", sep: sp };
+            }
+            if (strippedNorm && curNorm === normalizeNewlinesSimple(titleNorm + sp + strippedNorm)) {
+                return { matched: true, mode: "title_strip_html", sep: sp };
+            }
+        }
+    }
+    return { matched: false, mode: "raw", sep: "\n\n" };
+}
+
+function collectPrefetchChapters(currentRawText, count, sendDict) {
+    var cap = parseInt(String(count || 0), 10);
+    if (isNaN(cap) || cap <= 0) {
+        return [];
+    }
+    if (cap > 5) {
+        cap = 5;
+    }
+    var items = [];
+    try {
+        if (
+            typeof localBook === "undefined" ||
+            !localBook ||
+            typeof localBook.getTableOfContent !== "function" ||
+            typeof localBook.getChapterContent !== "function"
+        ) {
+            return items;
+        }
+        var toc = localBook.getTableOfContent();
+        if (!Array.isArray(toc) || toc.length === 0) {
+            return items;
+        }
+
+        var info = safeGetBookInfo();
+        var center = (info && info.lastReadChapterIndex >= 0 && info.lastReadChapterIndex < toc.length)
+            ? info.lastReadChapterIndex
+            : 0;
+
+        var probeIndices = [];
+        var seenProbe = {};
+        function addProbe(idx) {
+            if (idx >= 0 && idx < toc.length && !seenProbe[idx]) {
+                seenProbe[idx] = true;
+                probeIndices.push(idx);
+            }
+        }
+        addProbe(center);
+        addProbe(center + 1);
+        addProbe(center - 1);
+        addProbe(center + 2);
+        addProbe(center - 2);
+        addProbe(0);
+
+        var matchedIdx = -1;
+        var transform = { matched: false, mode: "raw", sep: "\n\n" };
+
+        for (var p = 0; p < probeIndices.length; p++) {
+            var pIdx = probeIndices[p];
+            var pItem = toc[pIdx];
+            if (!pItem) {
+                continue;
+            }
+            var pPos = pItem.position !== undefined ? pItem.position : pIdx;
+            var pObj = null;
+            try {
+                pObj = localBook.getChapterContent(pPos);
+            } catch (e) {
+                pObj = null;
+            }
+            if (!pObj) {
+                continue;
+            }
+            var pContent = extractTextMap(pObj.content !== undefined ? pObj.content : pObj);
+            if (!pContent) {
+                continue;
+            }
+            var pTitle = extractTextMap(pItem.title) || extractTextMap(pItem.name);
+            var detected = detectPrefetchTransform(currentRawText, pContent, pTitle);
+            if (detected.matched) {
+                matchedIdx = pIdx;
+                transform = detected;
+                break;
+            }
+        }
+
+        if (matchedIdx < 0) {
+            if (info && info.lastReadChapterIndex >= 0 && info.lastReadChapterIndex < toc.length) {
+                matchedIdx = info.lastReadChapterIndex;
+            } else {
+                return items;
+            }
+        }
+
+        var totalChars = 0;
+        for (var step = 1; step <= cap; step++) {
+            var nextIdx = matchedIdx + step;
+            if (nextIdx < 0 || nextIdx >= toc.length) {
+                break;
+            }
+            var nItem = toc[nextIdx];
+            if (!nItem) {
+                continue;
+            }
+            var nPos = nItem.position !== undefined ? nItem.position : nextIdx;
+            var nObj = null;
+            try {
+                nObj = localBook.getChapterContent(nPos);
+            } catch (e) {
+                nObj = null;
+            }
+            if (!nObj) {
+                continue;
+            }
+            var nRaw = extractTextMap(nObj.content !== undefined ? nObj.content : nObj);
+            if (!nRaw || nRaw.length < 20) {
+                continue;
+            }
+            var nTitle = extractTextMap(nItem.title) || extractTextMap(nItem.name);
+            var formatted = formatPrefetchText(nRaw, nTitle, transform.mode, transform.sep);
+            if (!formatted || formatted.length < 20 || formatted.length > 40000) {
+                continue;
+            }
+            if (totalChars + formatted.length > PREFETCH_MAX_TOTAL_CHARS) {
+                break;
+            }
+            var itemGlossary = sendDict ? extractMatchedBookGlossary(formatted, 120) : [];
+            items.push({
+                text: formatted,
+                source: "chapterContent",
+                position: nPos,
+                book_glossary: itemGlossary
+            });
+            totalChars += formatted.length;
+        }
+    } catch (e) {
+        return [];
+    }
+    return items;
 }
 
 function getDefaultStyles() {

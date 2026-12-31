@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import hashlib
 import json
+import logging
 import threading
 import time
 from concurrent.futures import ThreadPoolExecutor
@@ -108,6 +109,14 @@ class TranslationOrchestrator:
             }
         self._inflight_lock = threading.Lock()
         self._inflight: dict[str, _InFlightSlot] = {}
+        self._prefetch_lock = threading.Lock()
+        self._prefetch_pending: set[str] = set()
+        self._prefetch_max_pending = 12
+        self._prefetch_max_items = 5
+        self._closed = False
+        self._prefetch_executor = ThreadPoolExecutor(
+            max_workers=1, thread_name_prefix="vbook-prefetch"
+        )
 
     def backend_statuses(self) -> dict[str, str]:
         return {name: adapter.status() for name, adapter in self.backends.items()}
@@ -795,28 +804,21 @@ class TranslationOrchestrator:
             "meta": meta,
         }
 
-    def translate(self, payload: dict[str, Any]) -> dict[str, Any]:
+    def prefetch_pending_count(self) -> int:
+        with self._prefetch_lock:
+            return len(self._prefetch_pending)
+
+    def close(self) -> None:
+        with self._prefetch_lock:
+            self._closed = True
+            self._prefetch_pending.clear()
+        self._prefetch_executor.shutdown(wait=False, cancel_futures=True)
+
+    def _resolve_request_context(self, payload: dict[str, Any]) -> dict[str, Any]:
         raw_text = payload.get("text")
         if not isinstance(raw_text, str):
             raise BackendError("INVALID_PAYLOAD", "Trường 'text' phải là chuỗi.", status_code=400)
-
         normalized_text = normalize_newlines(raw_text)
-        if not normalized_text.strip():
-            return {
-                "ok": True,
-                "text": normalized_text,
-                "cached": False,
-                "meta": {
-                    "backend": "none",
-                    "model": "none",
-                    "chunks": 0,
-                    "glossary_hits": 0,
-                    "repaired_han": 0,
-                    "elapsed_ms": 0,
-                    "cache_key": "",
-                },
-            }
-
         src_lang = str(payload.get("from") or "auto").strip() or "auto"
         dst_lang = str(payload.get("to") or "vi").strip() or "vi"
         source_type = str(payload.get("source") or "chapterContent").strip() or "chapterContent"
@@ -871,6 +873,171 @@ class TranslationOrchestrator:
             glossary_hash=glossary_hash,
             book_profile_prompt=book_profile_prompt,
         )
+        return {
+            "normalized_text": normalized_text,
+            "src_lang": src_lang,
+            "dst_lang": dst_lang,
+            "source_type": source_type,
+            "style_id": style_id,
+            "custom_instruction": custom_instruction,
+            "bypass_cache": bypass_cache,
+            "book_id": book_id,
+            "book_title": book_title,
+            "book_author": book_author,
+            "book_profile_prompt": book_profile_prompt,
+            "resolved": resolved,
+            "prompt_version": prompt_version,
+            "matched_glossary": matched_glossary,
+            "glossary_hash": glossary_hash,
+            "cache_key": cache_key,
+        }
+
+    def _run_prefetch_job(self, cache_key: str, item_payload: dict[str, Any]) -> None:
+        try:
+            self.translate(item_payload)
+        except Exception as exc:
+            logging.getLogger("vbook_bridge").warning(
+                "Prefetch failed for key=%s: %s", cache_key[:12], exc
+            )
+        finally:
+            with self._prefetch_lock:
+                self._prefetch_pending.discard(cache_key)
+
+    def schedule_prefetch(
+        self,
+        base_payload: dict[str, Any],
+        items: list[dict[str, Any]],
+    ) -> dict[str, int]:
+        summary = {
+            "queued": 0,
+            "skipped_cached": 0,
+            "skipped_inflight": 0,
+            "skipped_limit": 0,
+        }
+        if not isinstance(items, list) or not items:
+            return summary
+
+        base_book = base_payload.get("book") if isinstance(base_payload.get("book"), dict) else {}
+        base_from = str(base_payload.get("from") or "auto").strip() or "auto"
+        base_to = str(base_payload.get("to") or "vi").strip() or "vi"
+        base_source = str(base_payload.get("source") or "chapterContent").strip() or "chapterContent"
+        base_model = str(base_payload.get("model") or "auto").strip() or "auto"
+        base_style = str(
+            base_payload.get("style") or self.config.translation.get("default_style") or "huyen-huyen"
+        ).strip()
+        base_use_profile = bool(base_payload.get("use_book_profile", True))
+        base_custom = str(base_payload.get("custom_instruction") or "").strip()
+        base_profile_prompt = str(base_payload.get("book_profile_prompt") or "").strip()
+
+        for raw_item in items[: self._prefetch_max_items]:
+            if not isinstance(raw_item, dict):
+                continue
+            item_text = raw_item.get("text")
+            if not isinstance(item_text, str) or not item_text.strip():
+                continue
+            if len(item_text) > 40000:
+                summary["skipped_limit"] += 1
+                continue
+
+            item_glossary = raw_item.get("book_glossary")
+            if not isinstance(item_glossary, list):
+                item_glossary = []
+
+            item_payload: dict[str, Any] = {
+                "text": item_text,
+                "from": str(raw_item.get("from") or base_from).strip() or base_from,
+                "to": str(raw_item.get("to") or base_to).strip() or base_to,
+                "source": str(raw_item.get("source") or base_source).strip() or base_source,
+                "model": str(raw_item.get("model") or base_model).strip() or base_model,
+                "style": str(raw_item.get("style") or base_style).strip() or base_style,
+                "book": raw_item.get("book") if isinstance(raw_item.get("book"), dict) else base_book,
+                "book_glossary": item_glossary,
+                "use_book_profile": base_use_profile,
+                "custom_instruction": base_custom,
+                "bypass_cache": False,
+            }
+            if base_profile_prompt:
+                item_payload["book_profile_prompt"] = base_profile_prompt
+
+            try:
+                ctx = self._resolve_request_context(item_payload)
+            except BackendError:
+                continue
+
+            cache_key = ctx["cache_key"]
+            if self.storage.get_cache(cache_key) is not None:
+                summary["skipped_cached"] += 1
+                continue
+
+            with self._inflight_lock:
+                in_flight = cache_key in self._inflight
+            if in_flight:
+                summary["skipped_inflight"] += 1
+                continue
+
+            with self._prefetch_lock:
+                if self._closed:
+                    summary["skipped_limit"] += 1
+                    break
+                if cache_key in self._prefetch_pending:
+                    summary["skipped_inflight"] += 1
+                    continue
+                if len(self._prefetch_pending) >= self._prefetch_max_pending:
+                    summary["skipped_limit"] += 1
+                    continue
+                self._prefetch_pending.add(cache_key)
+
+            try:
+                self._prefetch_executor.submit(self._run_prefetch_job, cache_key, item_payload)
+                summary["queued"] += 1
+            except RuntimeError:
+                with self._prefetch_lock:
+                    self._prefetch_pending.discard(cache_key)
+                summary["skipped_limit"] += 1
+
+        if len(items) > self._prefetch_max_items:
+            summary["skipped_limit"] += len(items) - self._prefetch_max_items
+        return summary
+
+    def translate(self, payload: dict[str, Any]) -> dict[str, Any]:
+        raw_text = payload.get("text")
+        if not isinstance(raw_text, str):
+            raise BackendError("INVALID_PAYLOAD", "Trường 'text' phải là chuỗi.", status_code=400)
+
+        normalized_text = normalize_newlines(raw_text)
+        if not normalized_text.strip():
+            return {
+                "ok": True,
+                "text": normalized_text,
+                "cached": False,
+                "meta": {
+                    "backend": "none",
+                    "model": "none",
+                    "chunks": 0,
+                    "glossary_hits": 0,
+                    "repaired_han": 0,
+                    "elapsed_ms": 0,
+                    "cache_key": "",
+                },
+            }
+
+        ctx = self._resolve_request_context(payload)
+        normalized_text = ctx["normalized_text"]
+        src_lang = ctx["src_lang"]
+        dst_lang = ctx["dst_lang"]
+        source_type = ctx["source_type"]
+        style_id = ctx["style_id"]
+        custom_instruction = ctx["custom_instruction"]
+        bypass_cache = ctx["bypass_cache"]
+        book_id = ctx["book_id"]
+        book_title = ctx["book_title"]
+        book_author = ctx["book_author"]
+        book_profile_prompt = ctx["book_profile_prompt"]
+        resolved = ctx["resolved"]
+        prompt_version = ctx["prompt_version"]
+        matched_glossary = ctx["matched_glossary"]
+        glossary_hash = ctx["glossary_hash"]
+        cache_key = ctx["cache_key"]
 
         # Fast-path cache check before joining/creating in-flight slot
         if not bypass_cache:

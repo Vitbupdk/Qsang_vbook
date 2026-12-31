@@ -61,8 +61,15 @@ function execute(text, from, to, source, model, style) {
 
     var bookInfo = safeGetBookInfo();
     var bookGlossary = [];
-    if (sendDict && (sourceType === "chapterContent" || sourceType === "")) {
-        bookGlossary = extractMatchedBookGlossary(rawText, 120);
+    var prefetchItems = [];
+    if (sourceType === "chapterContent" || sourceType === "") {
+        if (sendDict) {
+            bookGlossary = extractMatchedBookGlossary(rawText, 120);
+        }
+        var prefetchCount = readInt("prefetch_chapters", DEFAULT_PREFETCH_CHAPTERS, 0, 5);
+        if (prefetchCount > 0) {
+            prefetchItems = collectPrefetchChapters(rawText, prefetchCount, sendDict);
+        }
     }
 
     var customInstruction = "";
@@ -99,6 +106,9 @@ function execute(text, from, to, source, model, style) {
                 custom_instruction: customInstruction,
                 bypass_cache: bypassCache
             };
+            if (prefetchItems.length > 0) {
+                payload.prefetch_items = prefetchItems;
+            }
             if (ep && ep.role === "local" && localBookPrompt) {
                 payload.book_profile_prompt = localBookPrompt;
             }
