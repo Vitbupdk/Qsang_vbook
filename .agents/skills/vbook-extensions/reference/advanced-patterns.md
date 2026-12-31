@@ -64,3 +64,13 @@ Battle-tested patterns distilled for Rhino ES5 compatibility (`var`/`function` o
 
 - Never use `eval(...)`. When a site serves chapter text as a JS snippet assigning a variable (e.g. `var cctxt = "...";`), execute it safely through the engine sandbox: `Script.execute(code + "\nfunction getTxt() { return cctxt; }", "getTxt", "")`.
   - Reference: `Darkrai9x/vbook-extensions/dizishu` (`chap.js`).
+
+## 10. Zero-Key Local RAG AI (`llms.txt` / `llms-full.txt`)
+
+- For documentation or knowledge-base assistants (`type: "ai"`) that need zero LLM API keys, fetch and cache the target site's `/llms.txt` and `/llms-full.txt` (e.g. GitBook docs), score sections locally in `chatStream`, and emit tokens via `ai.emitToken(...)`.
+  - Reference: `kychitoge_vbook-ext/extensions/ai/vbook_hdsd` (`kb.js`, `chat_stream.js`).
+
+## 11. Transport Layer & Diagnostic Actions (`transport.js`, `check_status.js`, `clear_cache.js`)
+
+- For proxy- or gateway-backed extensions, isolate header signing, endpoint fallback, and timeout handling in a dedicated `transport.js` helper, and pair it with static diagnostic actions (`check_status.js`, `clear_cache.js`) plus a separate `settings.js` so users can inspect proxy health and reset cache without editing `config.js`.
+  - Reference: `kychitoge_vbook-ext/extensions/novel/sangtacviet-proxy`.

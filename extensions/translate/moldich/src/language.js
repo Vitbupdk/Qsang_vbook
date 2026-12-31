@@ -1,0 +1,1 @@
+function execute(){return Response['success']([{'id':'zh-CN','name':'Tiếng\x20Trung\x20(Giản\x20thể)','type':'from'},{'id':'zh-TW','name':'Tiếng\x20Trung\x20(Phồn\x20thể)','type':'from'},{'id':'ja','name':'Tiếng\x20Nhật\x20(Kanji)','type':'from'},{'id':'vi','name':'Tiếng\x20Việt','type':'to'},{'id':'en','name':'Tiếng\x20Anh','type':'to'}]);}

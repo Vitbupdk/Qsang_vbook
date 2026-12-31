@@ -1,0 +1,71 @@
+{
+  "metadata": {
+    "name": "[Fanqie] Cà Chua C2",
+    "author": "MuseAi",
+    "version": 8,
+    "source": "https://fanqienovel.com",
+    "regexp": "(https?://)?(www\\.)?fanqienovel\\.com/(page|reader)/\\d+([?#].*)?/?",
+    "description": "Đọc truyện chữ từ Fanqie Novel (番茄小说) qua proxy, tối giản và ưu tiên tốc độ. (Port từ kychitoge/vbook-ext)",
+    "locale": "zh_CN",
+    "type": "chinese_novel",
+    "language": "javascript",
+    "encrypt": false
+  },
+  "script": {
+    "home": "home.js",
+    "genre": "genre.js",
+    "detail": "detail.js",
+    "search": "search.js",
+    "toc": "toc.js",
+    "chap": "chap.js"
+  },
+  "config": {
+    "CONFIG_GENDER": {
+      "title": "Giới tính",
+      "mode": "select",
+      "values": [
+        "Tất cả",
+        "Nam",
+        "Nữ"
+      ],
+      "default": "Tất cả"
+    },
+    "CONFIG_SUGGEST_SIMILAR": {
+      "title": "Gợi ý truyện",
+      "mode": "select",
+      "values": [
+        "Chỉ cùng tác giả",
+        "Chỉ cùng thể loại",
+        "Cùng tác giả và thể loại",
+        "Tắt gợi ý"
+      ],
+      "default": "Chỉ cùng tác giả"
+    },
+    "CONFIG_MAIN_GENRE_ONLY": {
+      "title": "Chỉ hiện thể loại chính",
+      "subtitle": "Tắt để hiện thêm chủ đề, nhân vật và tình tiết.",
+      "mode": "toggle",
+      "default": "true"
+    },
+    "CONFIG_SHOW_STATUS_TAG": {
+      "title": "Hiện nhãn trạng thái",
+      "subtitle": "Hiển thị nhãn đang ra hoặc hoàn tất ở danh sách truyện.",
+      "mode": "toggle",
+      "default": "true"
+    },
+    "CONFIG_TOC_VOLUME": {
+      "title": "Phân quyển mục lục",
+      "subtitle": "Hiện tiêu đề từng quyển (và ảnh quyển nếu nguồn có).",
+      "mode": "toggle",
+      "default": "false"
+    },
+    "CONFIG_KEEP_IMAGES": {
+      "title": "Hiện ảnh minh họa trong chương",
+      "subtitle": "Tắt để chỉ đọc chữ thuần và tải nhanh hơn.",
+      "mode": "toggle",
+      "default": "true"
+    },
+    "thread_num": 2,
+    "delay": 200
+  }
+}

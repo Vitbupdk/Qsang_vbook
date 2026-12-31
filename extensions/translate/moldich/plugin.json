@@ -1,0 +1,74 @@
+{
+  "metadata": {
+    "name": "Moldich",
+    "author": "MuseAi",
+    "version": 1,
+    "source": "https://moldich.eu.org",
+    "description": "Moldich. Tra Name tiếng Nhật và phương Tây. Chỉ dùng tra từ, không dịch đoạn văn. (Port từ kychitoge/vbook-ext)",
+    "locale": "global",
+    "type": "translate",
+    "nsfw": false,
+    "encrypt": false
+  },
+  "script": {
+    "language": "language.js",
+    "model": "model.js",
+    "style": "style.js",
+    "translate": "translate.js"
+  },
+  "config": {
+    "not_found": {
+      "title": "Cách xử lý tên không tìm thấy",
+      "default": "Hán Việt",
+      "values": [
+        "Hán Việt",
+        "Giữ nguyên",
+        "Để trống"
+      ],
+      "mode": "select"
+    },
+    "prefer_hv_pinyin": {
+      "title": "Đổi tên Trung Pinyin sang Hán Việt",
+      "subtitle": "Chuyển kết quả Pinyin của tên Trung sang Hán Việt và ẩn Pinyin thừa.",
+      "default": "true",
+      "mode": "toggle"
+    },
+    "split_compound": {
+      "title": "Tách tên ghép có dấu nối",
+      "subtitle": "Tự tách tên theo dấu · ・ • * khi không tìm thấy nguyên cụm.",
+      "default": "true",
+      "mode": "toggle"
+    },
+    "max_variants": {
+      "title": "Số cách đọc tối đa",
+      "default": "3",
+      "values": [
+        "2",
+        "3",
+        "5",
+        "10"
+      ],
+      "mode": "select"
+    },
+    "separator": {
+      "title": "Ký tự ngăn cách cách đọc",
+      "default": " / ",
+      "mode": "input"
+    },
+    "batch_first": {
+      "title": "Chỉ lấy 1 cách đọc khi tra hàng loạt",
+      "subtitle": "Giữ mỗi dòng một tên khi tra nhiều tên cùng lúc.",
+      "default": "true",
+      "mode": "toggle"
+    },
+    "chapter_to_qt": {
+      "title": "Dịch chương bằng QT",
+      "subtitle": "Tắt tùy chọn này để chặn dịch chương và nhắc đổi nguồn dịch.",
+      "default": "true",
+      "mode": "toggle"
+    },
+    "support_auto_detect": true,
+    "max_line": 30,
+    "max_length": 1500
+  }
+}

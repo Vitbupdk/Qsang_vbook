@@ -82,6 +82,17 @@
       "locale": "vi_VN"
     },
     {
+      "name": "[Fanqie] Cà Chua C2",
+      "author": "MuseAi",
+      "path": "https://raw.githubusercontent.com/Vitbupdk/Qsang_vbook/main/extensions/chinese_novel/fanqie_c2/plugin.zip",
+      "version": 8,
+      "source": "https://fanqienovel.com",
+      "icon": "https://raw.githubusercontent.com/Vitbupdk/Qsang_vbook/main/extensions/chinese_novel/fanqie_c2/icon.png",
+      "description": "Đọc truyện chữ từ Fanqie Novel (番茄小说) qua proxy, tối giản và ưu tiên tốc độ. (Port từ kychitoge/vbook-ext)",
+      "type": "chinese_novel",
+      "locale": "zh_CN"
+    },
+    {
       "name": "17k",
       "author": "MuseAi",
       "path": "https://raw.githubusercontent.com/Vitbupdk/Qsang_vbook/main/extensions/chinese_novel/17k/plugin.zip",
@@ -1693,6 +1704,17 @@
       "description": "Dịch truyện qua Local HTTP Bridge (dual-bridge failover, Smart Router Lite→Flash/Pro, từ điển Hán-Việt cục bộ, hồ sơ truyện & rolling glossary, auto-prefetch chương sau, cache SQLite). Bridge server đi kèm tại tools/vbook-local-bridge/.",
       "type": "translate",
       "locale": "vi_VN"
+    },
+    {
+      "name": "Moldich",
+      "author": "MuseAi",
+      "path": "https://raw.githubusercontent.com/Vitbupdk/Qsang_vbook/main/extensions/translate/moldich/plugin.zip",
+      "version": 1,
+      "source": "https://moldich.eu.org",
+      "icon": "https://raw.githubusercontent.com/Vitbupdk/Qsang_vbook/main/extensions/translate/moldich/icon.png",
+      "description": "Moldich. Tra Name tiếng Nhật và phương Tây. Chỉ dùng tra từ, không dịch đoạn văn. (Port từ kychitoge/vbook-ext)",
+      "type": "translate",
+      "locale": "global"
     },
     {
       "name": "Bing TTS",

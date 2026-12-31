@@ -1,0 +1,1 @@
+function execute(){return Response['success']([{'id':'all','name':'Tất\x20cả\x20cách\x20đọc','description':'Hiển\x20thị\x20các\x20cách\x20đọc\x20đã\x20lọc\x20trùng,\x20ngăn\x20cách\x20theo\x20ký\x20tự\x20bạn\x20chọn.'},{'id':'first','name':'Một\x20cách\x20đọc','description':'Chỉ\x20hiển\x20thị\x20cách\x20đọc\x20đầu\x20tiên.'}]);}
