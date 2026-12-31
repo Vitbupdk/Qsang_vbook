@@ -237,9 +237,9 @@ function check(name, fn) {
 async function main() {
   // 1. Validate plugin.json
   const manifest = JSON.parse(fs.readFileSync(path.join(EXT_DIR, "plugin.json"), "utf8"));
-  check("plugin.json manifest schema v5", () => {
+  check("plugin.json manifest schema v7+", () => {
     assert.equal(manifest.metadata.type, "translate");
-    assert.equal(manifest.metadata.version, 5);
+    assert.ok(manifest.metadata.version >= 7, "expected version >= 7");
     assert.equal(manifest.metadata.regexp, "");
     assert.equal(manifest.config.support_auto_detect, true);
     assert.equal(typeof manifest.config.max_line, "number");
