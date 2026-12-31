@@ -1,0 +1,35 @@
+{
+  "cases": [
+    {
+      "script": "home.js",
+      "input": "",
+      "expect": { "minItems": 5 }
+    },
+    {
+      "script": "genre.js",
+      "input": "",
+      "expect": { "minItems": 10 }
+    },
+    {
+      "script": "gen.js",
+      "input": "/phim-moi",
+      "expect": { "minItems": 10 }
+    },
+    {
+      "script": "search.js",
+      "input": "tien",
+      "expect": { "minItems": 5 }
+    },
+    {
+      "script": "detail.js",
+      "input": "https://tutienhoi.com/chi-tiet-phim/ai-cho-ke-mu-chu-nay-tu-tien-2750/",
+      "expect": { "contains": ["Ai Cho Kẻ Mù Chữ Này Tu Tiên"] }
+    },
+    {
+      "script": "toc.js",
+      "input": "https://tutienhoi.com/chi-tiet-phim/ai-cho-ke-mu-chu-nay-tu-tien-2750/",
+      "expect": { "minItems": 5 }
+    }
+  ],
+  "note": "Golden fixture for Tu Tiên Hội (tutienhoi.com)."
+}

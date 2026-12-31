@@ -1,0 +1,9 @@
+{
+  "cases": [
+    {
+      "name": "Trang chủ Tu Tiên Hội",
+      "url": "https://tutienhoi.com/",
+      "pattern": "Tu Tiên Hội|chi-tiet-phim"
+    }
+  ]
+}

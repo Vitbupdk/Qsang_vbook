@@ -1,0 +1,34 @@
+{
+  "metadata": {
+    "name": "Tu Tiên Hội",
+    "author": "MuseAi",
+    "version": 1,
+    "source": "https://tutienhoi.com",
+    "regexp": "https?://(?:www\\.)?tutienhoi\\.com/(?:chi-tiet-phim|xem-phim)/[^/?#]+/?(?:[?#].*)?$",
+    "description": "Xem phim Tu Tiên AI, Tiên Hiệp, Huyền Huyễn thuyết minh & Vietsub miễn phí từ Tu Tiên Hội (tutienhoi.com). Phát HLS native kèm phụ đề SRT Việt/Trung.",
+    "locale": "vi_VN",
+    "language": "javascript",
+    "type": "video",
+    "nsfw": false,
+    "encrypt": false
+  },
+  "script": {
+    "home": "home.js",
+    "genre": "genre.js",
+    "search": "search.js",
+    "detail": "detail.js",
+    "toc": "toc.js",
+    "chap": "chap.js",
+    "track": "track.js"
+  },
+  "config": {
+    "DOMAIN": {
+      "title": "Domain",
+      "mode": "select",
+      "values": [
+        "https://tutienhoi.com"
+      ],
+      "default": "https://tutienhoi.com"
+    }
+  }
+}
