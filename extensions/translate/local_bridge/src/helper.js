@@ -5,6 +5,9 @@ var DEFAULT_BRIDGE_URL = "http://127.0.0.1:18765";
 var DEFAULT_LOCAL_BRIDGE_URL = "http://127.0.0.1:18765";
 var DEFAULT_BRIDGE_MODE = "auto_failover";
 var PRIMARY_PROBE_TIMEOUT_MS = 2500;
+var PRIMARY_COOLDOWN_MS = 30000;
+var PRIV_KEY_PRIMARY_DOWN = "lb_primary_down_until";
+var PRIV_KEY_LAST_ROLE = "lb_last_active_role";
 var DEFAULT_TIMEOUT_MS = 180000;
 var DEFAULT_MODEL = "auto";
 var DEFAULT_STYLE = "huyen-huyen";
@@ -149,6 +152,43 @@ function isTransportFailure(res) {
     return !res || res.status === 504 || res.status === 0;
 }
 
+function readPrivateState(key) {
+    try {
+        if (typeof localStorage === "undefined" || !localStorage || typeof localStorage.getItem !== "function") {
+            return "";
+        }
+        var val = localStorage.getItem(key);
+        return val === null || val === undefined ? "" : String(val);
+    } catch (e) {
+        return "";
+    }
+}
+
+function writePrivateState(key, val) {
+    try {
+        if (typeof localStorage === "undefined" || !localStorage || typeof localStorage.setItem !== "function") {
+            return;
+        }
+        localStorage.setItem(key, String(val), true);
+    } catch (e) { }
+}
+
+function isPrimaryInCooldown() {
+    var raw = readPrivateState(PRIV_KEY_PRIMARY_DOWN);
+    var until = parseInt(raw, 10);
+    if (isNaN(until) || until <= 0) return false;
+    return Date.now() < until;
+}
+
+function setPrimaryCooldown(ms) {
+    var dur = typeof ms === "number" && ms > 0 ? ms : PRIMARY_COOLDOWN_MS;
+    writePrivateState(PRIV_KEY_PRIMARY_DOWN, String(Date.now() + dur));
+}
+
+function clearPrimaryCooldown() {
+    writePrivateState(PRIV_KEY_PRIMARY_DOWN, "0");
+}
+
 function probeEndpointHealth(ep, timeoutMs) {
     var tMs = typeof timeoutMs === "number" ? timeoutMs : PRIMARY_PROBE_TIMEOUT_MS;
     var start = Date.now();
@@ -201,8 +241,14 @@ function fetchBridge(path, opts) {
         var hasNext = i + 1 < endpoints.length;
 
         if (hasNext && ep.role === "primary" && probeBeforeHeavy) {
+            if (isPrimaryInCooldown()) {
+                logMessage("[Local Bridge] " + ep.label + " đang trong thời gian chờ hồi phục, chuyển thẳng sang " + endpoints[i + 1].label + "...");
+                errors.push({ endpoint: ep, res: null });
+                continue;
+            }
             var probe = probeEndpointHealth(ep, PRIMARY_PROBE_TIMEOUT_MS);
             if (!probe.ok && isTransportFailure(probe.res)) {
+                setPrimaryCooldown(PRIMARY_COOLDOWN_MS);
                 logMessage("[Local Bridge] " + ep.label + " không phản hồi, tự chuyển sang " + endpoints[i + 1].label + "...");
                 errors.push({ endpoint: ep, res: probe.res });
                 continue;
@@ -231,6 +277,8 @@ function fetchBridge(path, opts) {
         }
 
         if (res && res.ok) {
+            writePrivateState(PRIV_KEY_LAST_ROLE, ep.role);
+            if (ep.role === "primary") clearPrimaryCooldown();
             return {
                 ok: true,
                 res: res,
@@ -242,6 +290,7 @@ function fetchBridge(path, opts) {
 
         errors.push({ endpoint: ep, res: res });
         if (hasNext && isTransportFailure(res)) {
+            if (ep.role === "primary") setPrimaryCooldown(PRIMARY_COOLDOWN_MS);
             logMessage("[Local Bridge] " + ep.label + " lỗi kết nối, tự chuyển sang " + endpoints[i + 1].label + "...");
             continue;
         }

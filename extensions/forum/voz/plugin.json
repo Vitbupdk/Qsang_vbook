@@ -17,17 +17,18 @@
   },
   "metadata": {
     "author": "MuseAi",
-    "description": "Dien dan VOZ (voz.vn) — doc thread cong nghe, doi song mien phi, khong can dang nhap. Chi doc: bam thread mo thang reader, khong dang bai/like/tra loi. KHONG co tim kiem tu khoa: XenForo bat cookie CSRF (xf_csrf) ma runtime vBook khong doc duoc (da thu 3 cach ngay 20/11 deu HTTP 400) — hay duyet bang Trang chu / The loai. Muc dung /s/<slug>.<id>/, thread dung /t/<slug>.<id>/, phan trang bai trong thread dung /page-N.",
+    "description": "Dien dan VOZ (voz.vn) — doc thread cong nghe, doi song mien phi, khong can dang nhap. Chi doc: bam thread mo thang reader, khong dang bai/like/tra loi. Ho tro tuy bien 8 tab Trang chu qua settings.js (ref: dynamic settings pattern from Darkrai9x/vbook-extensions). KHONG co tim kiem tu khoa (XenForo bat cookie CSRF). Muc dung /f/<slug>.<id>/ hoac /s/<slug>.<id>/, thread dung /t/<slug>.<id>/, phan trang bai trong thread dung /page-N.",
     "encrypt": false,
     "language": "javascript",
     "locale": "vi_VN",
     "name": "VOZ Forum",
-    "regexp": "(www\\\\.)?voz\\\\.vn/(t|threads)/[^/]+/?$",
+    "regexp": "(https?://)?(www\\.)?voz\\.vn/(t|threads)/[^/?#]+(?:/page-\\d+)?/?(?:[?#].*)?$",
     "source": "https://voz.vn",
     "type": "forum",
-    "version": 1
+    "version": 2
   },
   "script": {
+    "config": "settings.js",
     "genre": "genre.js",
     "home": "home.js",
     "list": "list.js",

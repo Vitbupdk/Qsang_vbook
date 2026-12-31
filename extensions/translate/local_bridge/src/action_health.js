@@ -19,7 +19,9 @@ function formatProbeLine(tag, ep, probe) {
 }
 
 function execute() {
+    clearPrimaryCooldown();
     var mode = getBridgeMode();
+    var lastRole = readPrivateState(PRIV_KEY_LAST_ROLE) || "chưa có";
     var primary = getPrimaryEndpoint();
     var local = getLocalEndpoint();
     var sameUrl = primary.url === local.url;
@@ -27,7 +29,7 @@ function execute() {
     var pProbe = probeEndpointHealth(primary, PRIMARY_PROBE_TIMEOUT_MS);
     var lProbe = sameUrl ? pProbe : probeEndpointHealth(local, PRIMARY_PROBE_TIMEOUT_MS);
 
-    var lines = ["Chế độ: " + mode];
+    var lines = ["Chế độ: " + mode + " | Endpoint hoạt động gần nhất: " + lastRole];
     var pLine = formatProbeLine("[Chính]", primary, pProbe);
     lines.push(pLine);
     logMessage("[Local Bridge] " + pLine);

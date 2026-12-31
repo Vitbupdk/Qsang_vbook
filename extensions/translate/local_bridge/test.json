@@ -1,0 +1,36 @@
+{
+  "cases": [
+    {
+      "script": "language.js",
+      "input": "",
+      "expect": {
+        "contains": ["zh-CN", "vi-convert"],
+        "minItems": 7
+      }
+    },
+    {
+      "script": "config.js",
+      "input": "",
+      "expect": {
+        "contains": ["bridge_mode", "bridge_url"]
+      }
+    },
+    {
+      "script": "style.js",
+      "input": "",
+      "expect": {
+        "contains": ["huyen-huyen"],
+        "minItems": 3
+      }
+    },
+    {
+      "script": "model.js",
+      "input": "",
+      "expect": {
+        "contains": ["auto", "mock"],
+        "minItems": 3
+      }
+    }
+  ],
+  "note": "Offline-safe golden fixture for Local Bridge Translate v6 (private failover cooldown state via localStorage isPrivate)."
+}
