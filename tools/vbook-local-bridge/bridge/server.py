@@ -43,6 +43,12 @@ class BridgeHTTPServer(ThreadingHTTPServer):
         self.started_at = time.monotonic()
         super().__init__(server_address, BridgeRequestHandler)
 
+    def server_close(self) -> None:
+        try:
+            self.orchestrator.close()
+        finally:
+            super().server_close()
+
 
 class BridgeRequestHandler(BaseHTTPRequestHandler):
     protocol_version = "HTTP/1.1"
@@ -146,6 +152,7 @@ class BridgeRequestHandler(BaseHTTPRequestHandler):
             if path == "/health":
                 uptime = int(time.monotonic() - self.server.started_at)
                 stats = self.server.storage.summary_counts()
+                stats["prefetch_pending"] = self.server.orchestrator.prefetch_pending_count()
                 self._send_json(
                     200,
                     {
@@ -254,6 +261,31 @@ class BridgeRequestHandler(BaseHTTPRequestHandler):
                 self._send_error(500, "INTERNAL_ERROR", str(exc))
             return
 
+        if path == "/prefetch":
+            payload = self._read_json_body()
+            if payload is None:
+                return
+            raw_items = payload.get("items")
+            if raw_items is None:
+                raw_items = payload.get("prefetch_items")
+            if not isinstance(raw_items, list):
+                self._send_error(400, "INVALID_PAYLOAD", "Trường 'items' phải là mảng.")
+                return
+            try:
+                summary = self.server.orchestrator.schedule_prefetch(payload, raw_items)
+                self._send_json(202, {"ok": True, **summary})
+            except BackendError as exc:
+                self._send_error(
+                    exc.status_code,
+                    exc.code,
+                    exc.message,
+                    retryable=exc.retryable,
+                )
+            except Exception as exc:
+                logger.exception("Unhandled error in POST /prefetch")
+                self._send_error(500, "INTERNAL_ERROR", str(exc))
+            return
+
         if path != "/translate":
             self._send_error(404, "NOT_FOUND", f"Không tìm thấy endpoint POST {path}.")
             return
@@ -263,6 +295,12 @@ class BridgeRequestHandler(BaseHTTPRequestHandler):
         try:
             result = self.server.orchestrator.translate(payload)
             self._send_json(200, result)
+            prefetch_items = payload.get("prefetch_items")
+            if isinstance(prefetch_items, list) and prefetch_items:
+                try:
+                    self.server.orchestrator.schedule_prefetch(payload, prefetch_items)
+                except Exception:
+                    logger.exception("Failed to schedule background prefetch")
         except BackendError as exc:
             self._send_error(
                 exc.status_code,

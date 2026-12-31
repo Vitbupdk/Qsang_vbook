@@ -237,9 +237,9 @@ function check(name, fn) {
 async function main() {
   // 1. Validate plugin.json
   const manifest = JSON.parse(fs.readFileSync(path.join(EXT_DIR, "plugin.json"), "utf8"));
-  check("plugin.json manifest schema v4", () => {
+  check("plugin.json manifest schema v5", () => {
     assert.equal(manifest.metadata.type, "translate");
-    assert.equal(manifest.metadata.version, 4);
+    assert.equal(manifest.metadata.version, 5);
     assert.equal(manifest.metadata.regexp, "");
     assert.equal(manifest.config.support_auto_detect, true);
     assert.equal(typeof manifest.config.max_line, "number");
@@ -292,6 +292,9 @@ async function main() {
     assert.equal(typeof noBook.data, "object");
     assert.equal(noBook.data.bridge_mode.default, "auto_failover");
     assert.deepEqual([...noBook.data.bridge_mode.values], ["auto_failover", "primary", "local"]);
+    assert.ok(noBook.data.prefetch_chapters);
+    assert.equal(noBook.data.prefetch_chapters.default, "3");
+    assert.deepEqual([...noBook.data.prefetch_chapters.values], ["0", "1", "2", "3", "5"]);
     assert.ok(noBook.data.bridge_url);
     assert.ok(noBook.data.bridge_token);
     assert.ok(noBook.data.local_bridge_url);
@@ -654,6 +657,91 @@ async function main() {
       });
       assert.equal(c.result.ok, true);
       assert.ok(c.result.data.includes("Đã xóa"));
+    });
+
+    check("translate.js auto-prefetches upcoming chapters and warms Bridge cache", () => {
+      const ch1Raw = "第一章：出发。韩立背上简陋包袱，踏上前往七玄门的山路，心中满怀期待。";
+      const ch2Raw = "第二章：考核。七玄门弟子站在广场上，宣布今年的入门测试正式开始。";
+      const ch3Raw = "第三章：落选。韩立虽然体质平平，却因为墨大夫看中而留在了神手谷。";
+      const ch3Html = "<p>" + ch3Raw + "</p>";
+      const pfBook = {
+        getInfo: () => ({
+          id: "book_pf_01",
+          name: { raw: "Phàm Nhân Prefetch" },
+          author: { raw: "忘语" },
+          totalChapter: 3,
+          lastReadChapterIndex: 0,
+        }),
+        getTableOfContent: () => [
+          { position: 0, title: { raw: "第一章：出发" } },
+          { position: 1, title: { raw: "第二章：考核" } },
+          { position: 2, title: { raw: "第三章：落选" } },
+        ],
+        getChapterContent: (pos) => {
+          if (pos === 0) return { content: { raw: ch1Raw } };
+          if (pos === 1) return { content: { raw: ch2Raw } };
+          if (pos === 2) return { content: { raw: ch3Html } };
+          return null;
+        },
+        getNames: () => ({}),
+        getQtNames: () => ({}),
+      };
+      const pfCaptured = [];
+      const baseFetch = makeSyncFetch();
+      const wrapFetch = (url, opts) => {
+        if (url.endsWith("/translate") && opts && opts.body) {
+          pfCaptured.push(JSON.parse(opts.body));
+        }
+        return baseFetch(url, opts);
+      };
+
+      // Reading chapter 1 triggers prefetch of chapter 2 and 3
+      const r1 = runScript("translate.js", [ch1Raw, "zh-CN", "vi", "chapterContent", "mock", "huyen-huyen"], {
+        config: { bridge_mode: "local", local_bridge_url: bridge.url, prefetch_chapters: "2", send_vbook_dict: "true" },
+        localBook: pfBook,
+        localDatabase: sharedDb,
+        fetch: wrapFetch,
+      });
+      assert.equal(r1.result.ok, true);
+      assert.equal(pfCaptured.length, 1);
+      assert.ok(Array.isArray(pfCaptured[0].prefetch_items));
+      assert.equal(pfCaptured[0].prefetch_items.length, 2);
+      assert.equal(pfCaptured[0].prefetch_items[0].text, ch2Raw);
+
+      // Wait synchronously for Bridge background worker to finish caching ch2
+      const waitDeadline = Date.now() + 5000;
+      const sleepBuf = new Int32Array(new SharedArrayBuffer(4));
+      while (Date.now() < waitDeadline) {
+        const hRes = baseFetch(bridge.url + "/health", { method: "GET" });
+        const hJson = JSON.parse(hRes.text());
+        if (hJson.stats.prefetch_pending === 0 && hJson.stats.cache_entries >= 4) {
+          break;
+        }
+        Atomics.wait(sleepBuf, 0, 0, 60);
+      }
+
+      // Opening chapter 2 should now be an instant cache hit (cached: true)
+      const checkRes = baseFetch(bridge.url + "/translate", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          text: ch2Raw,
+          from: "zh-CN",
+          to: "vi",
+          source: "chapterContent",
+          model: "mock",
+          style: "huyen-huyen",
+          book: { id: "book_pf_01", title: "Phàm Nhân Prefetch", author: "忘语" },
+          book_glossary: [],
+          use_book_profile: true,
+          custom_instruction: "",
+          bypass_cache: false,
+        }),
+      });
+      const checkJson = JSON.parse(checkRes.text());
+      assert.equal(checkJson.ok, true);
+      assert.equal(checkJson.cached, true);
+      assert.equal(checkJson.meta.elapsed_ms, 0);
     });
   } finally {
     bridge.proc.kill("SIGTERM");

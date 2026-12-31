@@ -85,6 +85,13 @@ function execute() {
             default: "false",
             mode: "toggle"
         },
+        prefetch_chapters: {
+            title: "Tự động dịch trước chương sau (Prefetch)",
+            subtitle: "Âm thầm dịch trước 2–3 chương kế tiếp vào cache Bridge khi đang đọc (chỉ áp dụng cho chương đã tải về máy / có trong cache vBook)",
+            default: String(DEFAULT_PREFETCH_CHAPTERS),
+            values: ["0", "1", "2", "3", "5"],
+            mode: "select"
+        },
         send_vbook_dict: {
             title: "Gửi từ điển sách từ vBook",
             subtitle: "Tự lọc Names / QT Names / bridge_glossary khớp trong chương gửi sang Bridge",
