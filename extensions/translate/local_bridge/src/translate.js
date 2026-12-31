@@ -1,10 +1,76 @@
 load('helper.js');
 
-function execute(text, from, to, source, model, style) {
+function _isTimeoutLikeOutcome(outcome) {
+    if (!outcome || outcome.ok) return false;
+    var status = outcome.res && outcome.res.status ? Number(outcome.res.status) : 0;
+    if (status === 408 || status === 504) return true;
+    var err = String(outcome.error || "").toLowerCase();
+    return err.indexOf("timeout") !== -1 || err.indexOf("timed out") !== -1 || err.indexOf("socket") !== -1;
+}
+
+function _callBridgeTranslateOnce(chunkText, ctx, allowPrefetch) {
+    var outcome = fetchBridge("/translate", {
+        method: "POST",
+        timeout: ctx.timeoutMs,
+        probePrimaryBeforeHeavy: true,
+        payloadBuilder: function (ep) {
+            var payload = {
+                text: chunkText,
+                from: ctx.srcLang,
+                to: ctx.dstLang,
+                source: ctx.sourceType || "chapterContent",
+                model: ctx.modelId,
+                style: ctx.styleId,
+                book: ctx.bookInfo ? {
+                    id: ctx.bookInfo.id,
+                    title: ctx.bookInfo.title,
+                    author: ctx.bookInfo.author
+                } : {},
+                book_glossary: ctx.sendDict ? extractMatchedBookGlossary(chunkText, 120) : [],
+                use_book_profile: ctx.useBookProfile,
+                custom_instruction: ctx.customInstruction,
+                bypass_cache: ctx.bypassCache
+            };
+            if (allowPrefetch && ctx.prefetchItems.length > 0) {
+                payload.prefetch_items = ctx.prefetchItems;
+            }
+            if (ep && ep.role === "local" && ctx.localBookPrompt) {
+                payload.book_profile_prompt = ctx.localBookPrompt;
+            }
+            return JSON.stringify(payload);
+        }
+    });
+
+    if (!outcome || !outcome.ok) {
+        return { ok: false, outcome: outcome, text: "", errorMsg: mapMultiFetchError(outcome) };
+    }
+
+    var res = outcome.res;
+    var bodyText = "";
+    try {
+        bodyText = typeof res.text === "function" ? res.text() : "";
+    } catch (e) {
+        bodyText = "";
+    }
+
+    var data = safeJsonParse(bodyText);
+    if (!data) {
+        return { ok: false, outcome: outcome, text: "", errorMsg: "Bridge (" + outcome.endpoint.label + ") trả JSON không hợp lệ." };
+    }
+    if (data.ok === true && typeof data.text === "string" && data.text.length > 0) {
+        return { ok: true, outcome: outcome, text: cleanBridgeOutput(data.text), errorMsg: "" };
+    }
+    if (data.error && data.error.message) {
+        return { ok: false, outcome: outcome, text: "", errorMsg: "[Bridge " + (data.error.code || "ERROR") + "] " + data.error.message };
+    }
+    return { ok: false, outcome: outcome, text: "", errorMsg: "Bridge (" + outcome.endpoint.label + ") trả bản dịch rỗng hoặc sai định dạng." };
+}
+
+function _executeTranslate(text, from, to, source, model, style) {
     if (text === null || text === undefined) {
         return Response.success("");
     }
-    var rawText = String(text);
+    var rawText = stripInvisibleChars(String(text));
     if (!rawText.trim()) {
         return Response.success(rawText);
     }
@@ -60,12 +126,8 @@ function execute(text, from, to, source, model, style) {
     var fallbackQt = readBool("fallback_qt_on_error", false);
 
     var bookInfo = safeGetBookInfo();
-    var bookGlossary = [];
     var prefetchItems = [];
     if (sourceType === "chapterContent" || sourceType === "") {
-        if (sendDict) {
-            bookGlossary = extractMatchedBookGlossary(rawText, 120);
-        }
         var prefetchCount = readInt("prefetch_chapters", DEFAULT_PREFETCH_CHAPTERS, 0, 5);
         if (prefetchCount > 0) {
             prefetchItems = collectPrefetchChapters(rawText, prefetchCount, sendDict);
@@ -84,65 +146,71 @@ function execute(text, from, to, source, model, style) {
         }
     }
 
-    var outcome = fetchBridge("/translate", {
-        method: "POST",
-        timeout: timeoutMs,
-        probePrimaryBeforeHeavy: true,
-        payloadBuilder: function (ep) {
-            var payload = {
-                text: rawText,
-                from: srcLang,
-                to: dstLang,
-                source: sourceType || "chapterContent",
-                model: modelId,
-                style: styleId,
-                book: bookInfo ? {
-                    id: bookInfo.id,
-                    title: bookInfo.title,
-                    author: bookInfo.author
-                } : {},
-                book_glossary: bookGlossary,
-                use_book_profile: useBookProfile,
-                custom_instruction: customInstruction,
-                bypass_cache: bypassCache
-            };
-            if (prefetchItems.length > 0) {
-                payload.prefetch_items = prefetchItems;
-            }
-            if (ep && ep.role === "local" && localBookPrompt) {
-                payload.book_profile_prompt = localBookPrompt;
-            }
-            return JSON.stringify(payload);
-        }
-    });
+    var ctx = {
+        srcLang: srcLang,
+        dstLang: dstLang,
+        sourceType: sourceType,
+        modelId: modelId,
+        styleId: styleId,
+        timeoutMs: timeoutMs,
+        bypassCache: bypassCache,
+        sendDict: sendDict,
+        useBookProfile: useBookProfile,
+        bookInfo: bookInfo,
+        prefetchItems: prefetchItems,
+        customInstruction: customInstruction,
+        localBookPrompt: localBookPrompt
+    };
 
-    if (!outcome || !outcome.ok) {
-        if (fallbackQt && isChineseToVietnamese(srcLang, dstLang)) {
-            var fbText = tryQtTranslate(rawText, sourceType);
-            if (fbText) {
-                return Response.success(fbText);
-            }
+    var firstTry = _callBridgeTranslateOnce(rawText, ctx, true);
+    if (firstTry.ok) {
+        var outText = firstTry.text;
+        if (isChineseToVietnamese(srcLang, dstLang)) {
+            outText = patchRemainingHanLines(outText);
         }
-        return Response.error(mapMultiFetchError(outcome));
+        return Response.success(outText);
     }
 
-    var res = outcome.res;
-    var bodyText = "";
+    // SplitChunk fallback for oversized chapter timeouts
+    if ((sourceType === "chapterContent" || sourceType === "") && rawText.length > 8000 && _isTimeoutLikeOutcome(firstTry.outcome)) {
+        var chunks = splitTextIntoChunks(rawText, 6000, 180, 800);
+        if (chunks.length > 1) {
+            var parts = [];
+            var allOk = true;
+            for (var c = 0; c < chunks.length; c++) {
+                var partRes = _callBridgeTranslateOnce(chunks[c], ctx, false);
+                if (!partRes.ok) {
+                    allOk = false;
+                    break;
+                }
+                parts.push(partRes.text);
+            }
+            if (allOk) {
+                var joined = parts.join("\n");
+                if (isChineseToVietnamese(srcLang, dstLang)) {
+                    joined = patchRemainingHanLines(joined);
+                }
+                return Response.success(joined);
+            }
+        }
+    }
+
+    if (fallbackQt && isChineseToVietnamese(srcLang, dstLang)) {
+        var fbText = tryQtTranslate(rawText, sourceType);
+        if (fbText) {
+            return Response.success(fbText);
+        }
+    }
+    return Response.error(firstTry.errorMsg);
+}
+
+function execute(text, from, to, source, model, style) {
     try {
-        bodyText = typeof res.text === "function" ? res.text() : "";
+        return _executeTranslate(text, from, to, source, model, style);
     } catch (e) {
-        bodyText = "";
+        if (isOutOfMemoryError(e)) {
+            return Response.error("VBook thiếu bộ nhớ khi dịch chương này. Hãy giảm số chương tải trước (prefetch) hoặc mở lại chương.");
+        }
+        return Response.error(String(e && e.message ? e.message : e));
     }
-
-    var data = safeJsonParse(bodyText);
-    if (!data) {
-        return Response.error("Bridge (" + outcome.endpoint.label + ") trả JSON không hợp lệ.");
-    }
-    if (data.ok === true && typeof data.text === "string" && data.text.length > 0) {
-        return Response.success(data.text);
-    }
-    if (data.error && data.error.message) {
-        return Response.error("[Bridge " + (data.error.code || "ERROR") + "] " + data.error.message);
-    }
-    return Response.error("Bridge (" + outcome.endpoint.label + ") trả bản dịch rỗng hoặc sai định dạng.");
 }

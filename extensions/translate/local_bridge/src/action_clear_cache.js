@@ -5,6 +5,7 @@ function execute() {
     if (!book || !book.id) {
         return Response.error("Không xác định được sách hiện tại (chỉ chạy trong ngữ cảnh sách).");
     }
+    clearBookGlossaryCache(book.id);
 
     var outcome = fetchBridge("/cache?book_id=" + encodeURIComponent(book.id), {
         method: "DELETE",

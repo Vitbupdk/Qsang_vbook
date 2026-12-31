@@ -1698,7 +1698,7 @@
       "name": "Local Bridge Translate",
       "author": "MuseAi",
       "path": "https://raw.githubusercontent.com/Vitbupdk/Qsang_vbook/main/extensions/translate/local_bridge/plugin.zip",
-      "version": 6,
+      "version": 7,
       "source": "https://github.com/Vitbupdk/Qsang_vbook",
       "icon": "https://raw.githubusercontent.com/Vitbupdk/Qsang_vbook/main/extensions/translate/local_bridge/icon.png",
       "description": "Dịch truyện qua Local HTTP Bridge (dual-bridge failover, Smart Router Lite→Flash/Pro, từ điển Hán-Việt cục bộ, hồ sơ truyện & rolling glossary, auto-prefetch chương sau, cache SQLite). Bridge server đi kèm tại tools/vbook-local-bridge/.",

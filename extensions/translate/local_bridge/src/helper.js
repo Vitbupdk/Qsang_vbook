@@ -585,21 +585,24 @@ function saveGlossaryToLocalDb(bookId, items) {
             return 0;
         }
         var rows = [];
+        var entryMap = {};
         for (var i = 0; i < items.length; i++) {
             var it = items[i];
             if (!it || !it.src || !it.dst) {
                 continue;
             }
-            rows.push({
-                key: String(it.src).trim(),
-                value: formatGlossaryValueString(it)
-            });
+            var k = String(it.src).trim();
+            var v = formatGlossaryValueString(it);
+            if (!k) continue;
+            entryMap[k] = v;
+            rows.push({ key: k, value: v });
         }
         if (rows.length === 0) {
             return 0;
         }
+        clearBookGlossaryCache(bookId);
         if (typeof localDatabase.upsertAll === "function") {
-            localDatabase.upsertAll(bookId, "bridge_glossary", rows);
+            localDatabase.upsertAll(bookId, "bridge_glossary", entryMap);
             return rows.length;
         }
         if (typeof localDatabase.upsert === "function") {
@@ -907,10 +910,38 @@ function collectRollingChapters(maxChapters, maxTotalChars) {
     return samples;
 }
 
-function collectAllBookGlossary(maxItems) {
+var GLOSSARY_CACHE_PREFIX = "lb_gloss_cache_v1:";
+var GLOSSARY_CACHE_TTL_MS = 10 * 60 * 1000;
+
+function clearBookGlossaryCache(bookId) {
+    if (!bookId) return;
+    try {
+        if (typeof cacheStorage !== "undefined" && cacheStorage && typeof cacheStorage.removeItem === "function") {
+            cacheStorage.removeItem(GLOSSARY_CACHE_PREFIX + String(bookId));
+        }
+    } catch (e) {}
+}
+
+function collectAllBookGlossary(maxItems, bypassCache) {
     var limit = typeof maxItems === "number" ? maxItems : 1000;
-    var merged = {};
     var info = safeGetBookInfo();
+    var bookId = info && info.id ? String(info.id) : "";
+
+    if (!bypassCache && bookId) {
+        try {
+            if (typeof cacheStorage !== "undefined" && cacheStorage && typeof cacheStorage.getItem === "function") {
+                var rawCache = cacheStorage.getItem(GLOSSARY_CACHE_PREFIX + bookId);
+                if (rawCache) {
+                    var parsed = safeJsonParse(rawCache);
+                    if (parsed && Array.isArray(parsed.items) && (Date.now() - Number(parsed.at || 0) < GLOSSARY_CACHE_TTL_MS)) {
+                        return parsed.items.length > limit ? parsed.items.slice(0, limit) : parsed.items;
+                    }
+                }
+            }
+        } catch (eCache) {}
+    }
+
+    var merged = {};
     try {
         if (typeof localBook !== "undefined" && localBook) {
             if (typeof localBook.getQtVietPhrases === "function") {
@@ -926,18 +957,26 @@ function collectAllBookGlossary(maxItems) {
     } catch (e) {
         // localBook may be null or partial
     }
-    var dbItems = readLocalDbGlossary(info ? info.id : "");
+    var dbItems = readLocalDbGlossary(bookId);
     appendDictItems(merged, dbItems, "term");
 
     var keys = Object.keys(merged);
     keys.sort(function (a, b) {
         return b.length - a.length;
     });
-    var result = [];
-    for (var i = 0; i < keys.length && result.length < limit; i++) {
-        result.push(merged[keys[i]]);
+    var fullList = [];
+    for (var i = 0; i < keys.length && fullList.length < 5000; i++) {
+        fullList.push(merged[keys[i]]);
     }
-    return result;
+
+    if (bookId) {
+        try {
+            if (typeof cacheStorage !== "undefined" && cacheStorage && typeof cacheStorage.setItem === "function") {
+                cacheStorage.setItem(GLOSSARY_CACHE_PREFIX + bookId, JSON.stringify({ at: Date.now(), items: fullList }));
+            }
+        } catch (eSave) {}
+    }
+    return fullList.length > limit ? fullList.slice(0, limit) : fullList;
 }
 
 function extractMatchedBookGlossary(text, maxItems) {
@@ -968,13 +1007,83 @@ function tryQtTranslate(text, source) {
             first_line_chapter_name: isToc,
             first_capitalize: true
         });
-        if (typeof res === "string" && res.trim().length > 0) {
-            return res;
+        var out = "";
+        if (typeof res === "string") {
+            out = res;
+        } else if (res && typeof res === "object" && typeof res.translateText === "string") {
+            out = res.translateText;
+        }
+        if (out && out.trim().length > 0) {
+            return out;
         }
     } catch (e) {
         return null;
     }
     return null;
+}
+
+function stripInvisibleChars(text) {
+    return String(text || "").replace(/[\u200B-\u200F\u202A-\u202E\u2060-\u2064\uFEFF]+/g, "");
+}
+
+function isOutOfMemoryError(err) {
+    var msg = err && err.message ? String(err.message) : String(err || "");
+    return /OutOfMemoryError|Java heap space|Failed to allocate a \d+ byte allocation/i.test(msg);
+}
+
+function cleanBridgeOutput(text) {
+    var s = String(text || "").trim();
+    s = s.replace(/^\x60{3}[a-zA-Z0-9_-]*\s*\r?\n?/, "").replace(/\r?\n?\x60{3}\s*$/, "");
+    s = s.replace(/^<(input|result|output)>\s*/i, "").replace(/\s*<\/(input|result|output)>$/i, "");
+    return s.trim();
+}
+
+function splitTextIntoChunks(text, maxLen, maxLines, minTail) {
+    var lines = String(text || "").replace(/\r\n/g, "\n").split("\n");
+    var limitLen = typeof maxLen === "number" && maxLen > 0 ? maxLen : 6000;
+    var limitLines = typeof maxLines === "number" && maxLines > 0 ? maxLines : 180;
+    var tailMin = typeof minTail === "number" && minTail > 0 ? minTail : 800;
+    var chunks = [];
+    var cur = "";
+    var count = 0;
+
+    for (var i = 0; i < lines.length; i++) {
+        var ln = lines[i];
+        var nextLen = cur.length + ln.length + (cur.length > 0 ? 1 : 0);
+        if (cur.length > 0 && (nextLen > limitLen || count >= limitLines)) {
+            chunks.push(cur);
+            cur = ln;
+            count = 1;
+        } else {
+            cur = cur.length > 0 ? (cur + "\n" + ln) : ln;
+            count += 1;
+        }
+    }
+    if (cur.length > 0) chunks.push(cur);
+    if (chunks.length > 1 && chunks[chunks.length - 1].length < tailMin) {
+        var last = chunks.pop();
+        chunks[chunks.length - 1] = chunks[chunks.length - 1] + "\n" + last;
+    }
+    return chunks;
+}
+
+function patchRemainingHanLines(text) {
+    var s = String(text || "");
+    if (!hasHanChars(s)) return s;
+    var lines = s.split("\n");
+    var out = [];
+    for (var i = 0; i < lines.length; i++) {
+        var ln = lines[i];
+        if (hasHanChars(ln)) {
+            var patched = tryQtTranslate(ln, "chapterContent");
+            if (patched && !hasHanChars(patched)) {
+                out.push(patched.trim());
+                continue;
+            }
+        }
+        out.push(ln);
+    }
+    return out.join("\n");
 }
 
 function logMessage(msg) {

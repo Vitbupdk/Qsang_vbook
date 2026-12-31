@@ -6,7 +6,8 @@ function execute() {
         return Response.error("Không xác định được sách hiện tại (chỉ chạy trong ngữ cảnh sách).");
     }
 
-    var items = collectAllBookGlossary(5000);
+    clearBookGlossaryCache(book.id);
+    var items = collectAllBookGlossary(5000, true);
     var localProfile = readBookProfileFromLocalDb(book.id);
     var syncedParts = [];
     var usedLabel = "";
