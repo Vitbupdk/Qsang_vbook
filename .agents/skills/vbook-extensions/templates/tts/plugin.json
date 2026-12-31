@@ -1,1 +1,23 @@
-{"config":{"max_length":300,"preload_parallel":true,"preload_size":2},"metadata":{"author":"Qsang","description":"Engine Text-to-Speech tieng Viet — mau khoi tao tu templates/tts cua Qsang_vbook.","language":"javascript","locale":"global","name":"Ten Engine TTS","regexp":"","source":"https://engine.com","type":"tts","version":1,"encrypt":false},"script":{"tts":"tts.js","voice":"voice.js"}}
+{
+  "config": {
+    "max_length": 300,
+    "preload_parallel": true,
+    "preload_size": 2
+  },
+  "metadata": {
+    "author": "MuseAi",
+    "description": "Engine Text-to-Speech tieng Viet — mau khoi tao tu templates/tts cua Qsang_vbook.",
+    "language": "javascript",
+    "locale": "global",
+    "name": "Ten Engine TTS",
+    "regexp": "",
+    "source": "https://engine.com",
+    "type": "tts",
+    "version": 1,
+    "encrypt": false
+  },
+  "script": {
+    "tts": "tts.js",
+    "voice": "voice.js"
+  }
+}

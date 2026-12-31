@@ -54,7 +54,8 @@ function isCfChallenge(status, text) {
 
 function sleepBackoff(ms) {
     try { if (typeof sleep === "function") { sleep(ms); return; } } catch (e1) { }
-    try { java.lang.Thread.sleep(ms); } catch (e2) { }
+    var end = Date.now() + (Number(ms) || 0);
+    while (Date.now() < end) { }
 }
 
 function unwrapJsonHtml(text) {

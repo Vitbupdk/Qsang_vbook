@@ -1,1 +1,42 @@
-{"config":{"DOMAIN":{"default":"https://example.com","mode":"select","title":"Domain","values":["https://example.com","https://mirror1.example.com"]},"MIRRORS":{"default":"https://mirror1.example.com","format":"text","mode":"input","title":"Mirror du phong (cach nhau bang dau phay, theo thu tu uu tien)"}},"metadata":{"author":"Qsang","description":"Extension nghe audio/truyen audio — mau khoi tao tu templates/audio cua Qsang_vbook. Vong doi chap -> track: chap.js tra handle nguon, track.js giai ra link audio that (khong co duong auto/webview nhu video).","language":"javascript","locale":"vi_VN","name":"Ten Site","regexp":"example\\.com/album/[^/]+/?$","source":"https://example.com","type":"audio","version":1,"encrypt":false},"script":{"chap":"chap.js","detail":"detail.js","genre":"genre.js","home":"home.js","page":"page.js","search":"search.js","toc":"toc.js","track":"track.js","explore":"explore.js"}}
+{
+  "config": {
+    "DOMAIN": {
+      "default": "https://example.com",
+      "mode": "select",
+      "title": "Domain",
+      "values": [
+        "https://example.com",
+        "https://mirror1.example.com"
+      ]
+    },
+    "MIRRORS": {
+      "default": "https://mirror1.example.com",
+      "format": "text",
+      "mode": "input",
+      "title": "Mirror du phong (cach nhau bang dau phay, theo thu tu uu tien)"
+    }
+  },
+  "metadata": {
+    "author": "MuseAi",
+    "description": "Extension nghe audio/truyen audio — mau khoi tao tu templates/audio cua Qsang_vbook. Vong doi chap -> track: chap.js tra handle nguon, track.js giai ra link audio that (khong co duong auto/webview nhu video).",
+    "language": "javascript",
+    "locale": "vi_VN",
+    "name": "Ten Site",
+    "regexp": "example\\.com/album/[^/]+/?$",
+    "source": "https://example.com",
+    "type": "audio",
+    "version": 1,
+    "encrypt": false
+  },
+  "script": {
+    "chap": "chap.js",
+    "detail": "detail.js",
+    "genre": "genre.js",
+    "home": "home.js",
+    "page": "page.js",
+    "search": "search.js",
+    "toc": "toc.js",
+    "track": "track.js",
+    "explore": "explore.js"
+  }
+}

@@ -4,6 +4,11 @@
 // chon (neu khong co thi dung model trong config.js). App rap cac token
 // duoc emit thanh cau tra loi day du. Doi endpoint/parse response khi
 // nha cung cap dung giao thuc khac (khong phai OpenAI-compatible).
+// Ho tro anh dau vao: them "image_input": true trong plugin.json.config de nhan
+// message.images ([{ mime_type: "image/jpeg", data: "<base64>" }]).
+// Voi model co suy luan: emit rieng qua ai.emitStatus(JSON.stringify({ type: "reasoning", text: r })).
+// Trang thai noi bo (token/lock): luu bang localStorage.setItem(key, val, true) (isPrivate).
+// Tool bi tu choi (error: "denied"/"disabled"): chuyen lai cho model, khong goi lai.
 // Tuong thich Rhino ES6: chi dung var/function, noi chuoi bang +.
 load('config.js');
 

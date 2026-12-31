@@ -1,1 +1,40 @@
-{"config":{"DOMAIN":{"default":"https://example.cn","mode":"select","title":"Domain","values":["https://example.cn","https://mirror1.example.cn"]},"MIRRORS":{"default":"https://mirror1.example.cn","format":"text","mode":"input","title":"Mirror du phong (cach nhau bang dau phay, theo thu tu uu tien)"}},"metadata":{"author":"Qsang","description":"Extension truyen chu tieng Trung (GBK/GB2312) — mau khoi tao tu templates/chinese_novel cua Qsang_vbook. Cac script dung lib/gbk.js de giai ma.","language":"javascript","locale":"zh_CN","name":"Ten Site","regexp":"example\\.cn/[a-z0-9-]+/?$","source":"https://example.cn","type":"chinese_novel","version":1,"encrypt":false},"script":{"chap":"chap.js","detail":"detail.js","genre":"genre.js","home":"home.js","page":"page.js","search":"search.js","toc":"toc.js"}}
+{
+  "config": {
+    "DOMAIN": {
+      "default": "https://example.cn",
+      "mode": "select",
+      "title": "Domain",
+      "values": [
+        "https://example.cn",
+        "https://mirror1.example.cn"
+      ]
+    },
+    "MIRRORS": {
+      "default": "https://mirror1.example.cn",
+      "format": "text",
+      "mode": "input",
+      "title": "Mirror du phong (cach nhau bang dau phay, theo thu tu uu tien)"
+    }
+  },
+  "metadata": {
+    "author": "MuseAi",
+    "description": "Extension truyen chu tieng Trung (GBK/GB2312) — mau khoi tao tu templates/chinese_novel cua Qsang_vbook. Cac script dung lib/gbk.js de giai ma.",
+    "language": "javascript",
+    "locale": "zh_CN",
+    "name": "Ten Site",
+    "regexp": "example\\.cn/[a-z0-9-]+/?$",
+    "source": "https://example.cn",
+    "type": "chinese_novel",
+    "version": 1,
+    "encrypt": false
+  },
+  "script": {
+    "chap": "chap.js",
+    "detail": "detail.js",
+    "genre": "genre.js",
+    "home": "home.js",
+    "page": "page.js",
+    "search": "search.js",
+    "toc": "toc.js"
+  }
+}

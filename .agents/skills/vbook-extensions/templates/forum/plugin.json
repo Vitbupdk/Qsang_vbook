@@ -1,1 +1,36 @@
-{"config":{"DOMAIN":{"default":"https://example.com","mode":"select","title":"Domain","values":["https://example.com"]},"MIRRORS":{"default":"","format":"text","mode":"input","title":"Mirror du phong (cach nhau bang dau phay, theo thu tu uu tien)"}},"metadata":{"author":"Qsang","description":"Extension dien dan — mau khoi tao tu templates/forum cua Qsang_vbook (port tu Darkrai9x). Chi doc: bam thread mo thang reader, khong co trang detail.","encrypt":false,"language":"javascript","locale":"vi_VN","name":"Ten Dien Dan","regexp":"example\\.com/threads/[^/]+/?$","source":"https://example.com","type":"forum","version":1},"script":{"genre":"genre.js","home":"home.js","posts":"posts.js","search":"search.js"}}
+{
+  "config": {
+    "DOMAIN": {
+      "default": "https://example.com",
+      "mode": "select",
+      "title": "Domain",
+      "values": [
+        "https://example.com"
+      ]
+    },
+    "MIRRORS": {
+      "default": "",
+      "format": "text",
+      "mode": "input",
+      "title": "Mirror du phong (cach nhau bang dau phay, theo thu tu uu tien)"
+    }
+  },
+  "metadata": {
+    "author": "MuseAi",
+    "description": "Extension dien dan — mau khoi tao tu templates/forum cua Qsang_vbook (port tu Darkrai9x). Chi doc: bam thread mo thang reader, khong co trang detail. Tuy chon dynamic config: khai bao \"config\": \"settings.js\" (khong dat ten config.js de tranh dung thu vien dung chung).",
+    "encrypt": false,
+    "language": "javascript",
+    "locale": "vi_VN",
+    "name": "Ten Dien Dan",
+    "regexp": "example\\.com/threads/[^/]+/?$",
+    "source": "https://example.com",
+    "type": "forum",
+    "version": 1
+  },
+  "script": {
+    "genre": "genre.js",
+    "home": "home.js",
+    "posts": "posts.js",
+    "search": "search.js"
+  }
+}

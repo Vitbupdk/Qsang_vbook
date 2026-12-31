@@ -42,12 +42,12 @@ const fs = require("fs");
 const path = require("path");
 const zlib = require("zlib");
 const crypto = require("crypto");
-const childProcess = require("child_process");
+const vm = require("vm");
 
 const REPO = "Vitbupdk/Qsang_vbook";
 const BRANCH = "main";
 const RAW_BASE = "https://raw.githubusercontent.com/" + REPO + "/" + BRANCH;
-const LOCALES = ["vi_VN", "zh_CN", "ja_JP", "en_US", "zh_TW"];
+const LOCALES = ["vi_VN", "zh_CN", "ja_JP", "en_US", "zh_TW", "global"];
 const TYPES = ["novel", "comic", "chinese_novel", "video", "audio", "translate", "tts", "ai", "forum", "news"];
 // File helper được chấp nhận trong src/ mà không cần có trong script map.
 const HELPER_NAMES = ["config.js", "helper.js"];
@@ -263,9 +263,18 @@ function findLoads(srcDir) {
   return loaded;
 }
 
-// Tìm mọi sub-script được tham chiếu từ script action (vd. script: "action_health.js").
-function findActionScripts(srcDir, scriptMap) {
+// Tìm mọi sub-script được tham chiếu từ script action động (vd. script: "action_health.js")
+// và action tĩnh khai báo trong manifest.actions.*.script.
+function findActionScripts(srcDir, scriptMap, manifestActions) {
   const referenced = new Set();
+  if (manifestActions && typeof manifestActions === "object" && !Array.isArray(manifestActions)) {
+    Object.keys(manifestActions).forEach(function (k) {
+      const entry = manifestActions[k];
+      if (entry && typeof entry.script === "string" && entry.script) {
+        referenced.add(path.basename(entry.script));
+      }
+    });
+  }
   if (!scriptMap || typeof scriptMap.action !== "string" || !scriptMap.action) return referenced;
   const actionPath = path.join(srcDir, path.basename(scriptMap.action));
   if (!fs.existsSync(actionPath)) return referenced;
@@ -450,56 +459,191 @@ function md5Hex(data) {
   return crypto.createHash("md5").update(data).digest("hex");
 }
 
-// node --check: bắt lỗi cú pháp JS thật (linter Rhino ở trên chỉ bắt
-// pattern cú pháp cấm, không parse code — lỗi thừa dấu } từng lọt qua).
-// Trả về null khi parse được, hoặc dòng lỗi đầu tiên khi không parse được.
+// Kiểm tra cú pháp JS bằng vm.Script ngay trong tiến trình (nhanh ~1000x
+// so với spawn node --check cho từng file trên Android ARM64).
 function nodeCheckError(file) {
   try {
-    childProcess.execFileSync(process.execPath, ["--check", file], { stdio: "pipe", encoding: "utf8" });
+    const code = fs.readFileSync(file, "utf8");
+    new vm.Script(code, { filename: file });
     return null;
   } catch (e) {
-    var out = (e.stderr || e.stdout || e.message || "").trim();
-    return out.split("\n")[0] || "lỗi cú pháp (node --check)";
+    const out = (e.message || "").trim();
+    return out.split("\n")[0] || "lỗi cú pháp JS (vm.Script)";
   }
+}
+
+// Tách comment (//, /* */), string ("...", '...'), và regex literal (/.../)
+// bằng state machine đơn giản (giữ nguyên số dòng) để tránh false positive.
+function stripCommentsStringsAndRegex(code) {
+  let out = "";
+  let i = 0;
+  const n = code.length;
+  let lastNonWs = "";
+  const regexPrev = new Set(["", "(", "[", "{", ",", ";", "=", ":", "!", "&", "|", "?", "+", "-", "*", "%", "^", "~", "<", ">"]);
+  while (i < n) {
+    const ch = code[i];
+    const nxt = i + 1 < n ? code[i + 1] : "";
+    if (ch === "/" && nxt === "/") {
+      i += 2;
+      while (i < n && code[i] !== "\n") i++;
+      continue;
+    }
+    if (ch === "/" && nxt === "*") {
+      i += 2;
+      while (i < n && !(code[i] === "*" && code[i + 1] === "/")) {
+        if (code[i] === "\n") out += "\n";
+        i++;
+      }
+      i += 2;
+      continue;
+    }
+    if (ch === '"' || ch === "'") {
+      const q = ch;
+      out += '""';
+      i++;
+      while (i < n && code[i] !== q && code[i] !== "\n") {
+        if (code[i] === "\\") i++;
+        i++;
+      }
+      if (i < n && code[i] === q) i++;
+      lastNonWs = '"';
+      continue;
+    }
+    if (ch === "/" && regexPrev.has(lastNonWs)) {
+      let j = i + 1;
+      let inClass = false;
+      let foundEnd = false;
+      while (j < n && code[j] !== "\n") {
+        if (code[j] === "\\") { j += 2; continue; }
+        if (code[j] === "[") inClass = true;
+        else if (code[j] === "]") inClass = false;
+        else if (code[j] === "/" && !inClass) { foundEnd = true; break; }
+        j++;
+      }
+      if (foundEnd) {
+        out += "/REGEX/";
+        i = j + 1;
+        while (i < n && /[gimsuy]/.test(code[i])) i++;
+        lastNonWs = "/";
+        continue;
+      }
+    }
+    out += ch;
+    if (!/\s/.test(ch)) lastNonWs = ch;
+    i++;
+  }
+  return out;
 }
 
 // (i) Linter Rhino ES6: runtime vBook chỉ chạy Rhino ES6 (xem
 // extension-api.md) — cấm arrow function, async/await, template literal,
-// ?., ??, spread, .flat(). Trả về mảng lỗi dạng "Dòng N: ...".
-// Lưu ý: strip comment // có false-negative nhỏ khi "//" nằm trong chuỗi
-// (vd. "https://...") — chấp nhận được, linter là lưới an toàn, không thay
-// thế việc đọc code. Chuỗi "..." / '...' được strip trước khi check các
-// pattern còn lại để tránh false positive từ nội dung text trong code.
+// ?., ??, spread, .flat(), numeric separators, Java interop, named groups,
+// và lookbehind. Trả về mảng lỗi dạng "Dòng N: ...".
 function lintRhinoES6(code) {
   const errors = [];
-  const lines = code.split("\n");
+  const cleaned = stripCommentsStringsAndRegex(code);
+  const lines = cleaned.split("\n");
   for (let i = 0; i < lines.length; i++) {
     const num = i + 1;
-    const stripped = lines[i].replace(/\/\/.*$/, "").replace(/\/\*.*?\*\//g, "");
-    if (stripped.indexOf("`") !== -1) {
+    const line = lines[i];
+    if (line.indexOf("`") !== -1) {
       errors.push("Dòng " + num + ": template literal (`...`) bị cấm trong Rhino ES6 — dùng nối chuỗi (+).");
     }
-    const noStr = stripped.replace(/"(?:[^"\\\n]|\\.)*"|'(?:[^'\\\n]|\\.)*'/g, '""');
-    if (/(?:\([^\)]*\)|[a-zA-Z0-9_$]+)\s*=>/.test(noStr)) {
+    if (/(?:\([^\)]*\)|[a-zA-Z0-9_$]+)\s*=>/.test(line)) {
       errors.push("Dòng " + num + ": arrow function (=>) bị cấm trong Rhino ES6.");
     }
-    if (/\basync\s+function\b|\bawait\s+/.test(noStr)) {
+    if (/\basync\s+function\b|\bawait\s+/.test(line)) {
       errors.push("Dòng " + num + ": async/await bị cấm trong Rhino ES6.");
     }
-    if (/\?\./.test(noStr)) {
+    if (/\?\./.test(line)) {
       errors.push("Dòng " + num + ": optional chaining (?.) bị cấm trong Rhino ES6.");
     }
-    if (/\?\?/.test(noStr)) {
+    if (/\?\?/.test(line)) {
       errors.push("Dòng " + num + ": nullish coalescing (??) bị cấm trong Rhino ES6 — dùng || hoặc toán tử 3 ngôi.");
     }
-    if (/\.\.\.[a-zA-Z0-9_$]+/.test(noStr)) {
+    if (/\.\.\.[a-zA-Z0-9_$]+/.test(line)) {
       errors.push("Dòng " + num + ": spread (...) bị cấm trong Rhino ES6.");
     }
-    if (/\.(flat|flatMap)\s*\(/.test(noStr)) {
+    if (/\.(flat|flatMap)\s*\(/.test(line)) {
       errors.push("Dòng " + num + ": .flat()/.flatMap() bị cấm trong Rhino ES6.");
     }
+    if (/\b\d+_\d+\b/.test(line)) {
+      errors.push("Dòng " + num + ": numeric separator (1_000) bị cấm trong Rhino ES6.");
+    }
+    if (/\b(?:java|javax|Packages|importPackage|importClass)\./.test(line)) {
+      errors.push("Dòng " + num + ": Java interop bị cấm trong runtime vBook.");
+    }
+  }
+  // Kiểm tra named capture groups / lookbehind trong regex literal (bỏ qua comment/string).
+  let idx = 0;
+  const n = code.length;
+  let lastCh = "";
+  const rPrev = new Set(["", "(", "[", "{", ",", ";", "=", ":", "!", "&", "|", "?", "+", "-", "*", "%", "^", "~", "<", ">"]);
+  let lineNo = 1;
+  while (idx < n) {
+    const ch = code[idx];
+    const nxt = idx + 1 < n ? code[idx + 1] : "";
+    if (ch === "\n") { lineNo++; idx++; continue; }
+    if (ch === "/" && nxt === "/") { while (idx < n && code[idx] !== "\n") idx++; continue; }
+    if (ch === "/" && nxt === "*") {
+      idx += 2;
+      while (idx < n && !(code[idx] === "*" && code[idx + 1] === "/")) {
+        if (code[idx] === "\n") lineNo++;
+        idx++;
+      }
+      idx += 2;
+      continue;
+    }
+    if (ch === '"' || ch === "'") {
+      const q = ch; idx++;
+      while (idx < n && code[idx] !== q && code[idx] !== "\n") {
+        if (code[idx] === "\\") idx++;
+        idx++;
+      }
+      if (idx < n && code[idx] === q) idx++;
+      lastCh = '"';
+      continue;
+    }
+    if (ch === "/" && rPrev.has(lastCh)) {
+      let j = idx + 1; let inCls = false; let okEnd = false;
+      while (j < n && code[j] !== "\n") {
+        if (code[j] === "\\") { j += 2; continue; }
+        if (code[j] === "[") inCls = true;
+        else if (code[j] === "]") inCls = false;
+        else if (code[j] === "/" && !inCls) { okEnd = true; break; }
+        j++;
+      }
+      if (okEnd) {
+        const body = code.slice(idx + 1, j);
+        if (/\(\?<[a-zA-Z_]/.test(body)) {
+          errors.push("Dòng " + lineNo + ": named regex capture group (?<name>...) bị cấm trong Rhino ES6.");
+        }
+        if (/\(\?<[=!]/.test(body)) {
+          errors.push("Dòng " + lineNo + ": regex lookbehind (?<= / ?<!) bị cấm trong Rhino ES6.");
+        }
+        idx = j + 1;
+        while (idx < n && /[gimsuy]/.test(code[idx])) idx++;
+        lastCh = "/";
+        continue;
+      }
+    }
+    if (!/\s/.test(ch)) lastCh = ch;
+    idx++;
   }
   return errors;
+}
+
+// Cảnh báo legacy Http.* (không fail build, chỉ nhắc nâng cấp sang fetch()).
+function checkLegacyHttpWarnings(code) {
+  const cleaned = stripCommentsStringsAndRegex(code);
+  const lines = cleaned.split("\n");
+  const hits = [];
+  for (let i = 0; i < lines.length; i++) {
+    if (/\bHttp\.(?:get|post|fetch)\s*\(/.test(lines[i])) {
+      hits.push("Dòng " + (i + 1) + ": đang dùng legacy Http.* — ưu tiên nâng cấp sang fetch().");
+    }
+  }
+  return hits;
 }
 
 // (j) health.json đúng định dạng fixture nhẹ: mảng case hoặc
@@ -667,7 +811,24 @@ function main() {
 
     // (e) file .js mồ côi trong src/.
     const loaded = findLoads(srcDir);
-    const actionScripts = findActionScripts(srcDir, scriptMap);
+    const manifestActions = (manifest && manifest.actions) || {};
+    const actionScripts = findActionScripts(srcDir, scriptMap, manifestActions);
+    // Kiểm tra mọi script khai báo trong manifest.actions tĩnh đều tồn tại trong src/.
+    if (manifestActions && typeof manifestActions === "object" && !Array.isArray(manifestActions)) {
+      Object.keys(manifestActions).forEach(function (ak) {
+        const entry = manifestActions[ak];
+        if (!entry || typeof entry.script !== "string" || !entry.script) return;
+        const af = path.basename(entry.script);
+        if (!fs.existsSync(path.join(srcDir, af))) {
+          err(label + " actions." + ak + ".script trỏ tới \"" + af + "\" nhưng không tồn tại trong src/.");
+        }
+      });
+    }
+    // Cảnh báo xung đột giữa script.config="config.js" và load('config.js') (runtime.md).
+    // (10 nguồn cũ trong repo đang dùng pattern này; đổi sang warn để không phá build, nguồn mới phải đặt settings.js.)
+    if (scriptMap.config === "config.js" && loaded.has("config.js")) {
+      warn(label + " xung đột config.js: script.config đang trỏ tới \"config.js\" nhưng lại có script khác gọi load('config.js') — đổi dynamic settings script sang tên khác (vd. settings.js).");
+    }
     fs.readdirSync(srcDir).forEach(function (f) {
       if (!f.endsWith(".js")) return;
       if (declared.has(f)) return;
@@ -695,6 +856,9 @@ function main() {
       lintRhinoES6(code).forEach(function (e) {
         err(label + " src/" + f + ": " + e);
       });
+      checkLegacyHttpWarnings(code).forEach(function (w) {
+        warn(label + " src/" + f + ": " + w);
+      });
       // (i+) node --check: bắt lỗi cú pháp JS thật — linter Rhino chỉ bắt
       // pattern, không parse code (lỗi thừa dấu } ở tiemtruyenchu v4 từng
       // lọt qua validate vì thiếu bước này).
@@ -715,9 +879,13 @@ function main() {
           }
         }
       }
-      // Script chạy được phải có function execute(...); bỏ qua helper
-      // (config.js/helper.js) và file lib đã inline vào src/.
-      if (HELPER_NAMES.indexOf(f) === -1 && !libNames.has(f)) {
+      // Script chạy được phải có function execute(...); bỏ qua helper được
+      // load() (hoặc config.js/helper.js khi KHÔNG nằm trong script map) và file lib.
+      const isLegacyConfigLib = f === "config.js" && loaded.has("config.js");
+      const needsExecute = !libNames.has(f) && !isLegacyConfigLib &&
+        (declared.has(f) || actionScripts.has(f) ||
+          (!loaded.has(f) && HELPER_NAMES.indexOf(f) === -1));
+      if (needsExecute) {
         if (!/\bfunction\s+execute\s*\(/.test(code)) {
           err(label + " src/" + f + ": thiếu function execute(...) bắt buộc.");
         }
@@ -790,6 +958,34 @@ function main() {
       err("có file zip lạ trong extensions/: " + rel + " — chỉ plugin.zip của nguồn mới được commit, xóa file này đi.");
     }
   });
+
+  // (h+) Đồng bộ extension-api.md (root ≡ skill reference) & templates/.
+  const apiRoot = path.join(root, "extension-api.md");
+  const apiRef = path.join(root, ".agents", "skills", "vbook-extensions", "reference", "extension-api.md");
+  if (fs.existsSync(apiRoot) && fs.existsSync(apiRef)) {
+    const h1 = md5Hex(fs.readFileSync(apiRoot));
+    const h2 = md5Hex(fs.readFileSync(apiRef));
+    if (h1 !== h2) {
+      err("extension-api.md lệch md5 giữa root (" + h1.slice(0, 8) + ") và .agents/skills/vbook-extensions/reference/extension-api.md (" + h2.slice(0, 8) + ").");
+    }
+  }
+  const tplRoot = path.join(root, "templates");
+  const tplSkill = path.join(root, ".agents", "skills", "vbook-extensions", "templates");
+  if (fs.existsSync(tplRoot) && fs.existsSync(tplSkill)) {
+    const rFiles = walkFiles(tplRoot, "").sort();
+    const sFiles = walkFiles(tplSkill, "").sort();
+    if (rFiles.join("\n") !== sFiles.join("\n")) {
+      warn("templates/ ở root và .agents/skills/vbook-extensions/templates/ khác danh sách file.");
+    } else {
+      rFiles.forEach(function (rel) {
+        const b1 = fs.readFileSync(path.join(tplRoot, rel));
+        const b2 = fs.readFileSync(path.join(tplSkill, rel));
+        if (!b1.equals(b2)) {
+          warn("templates/" + rel + " lệch nội dung với .agents/skills/vbook-extensions/templates/" + rel + ".");
+        }
+      });
+    }
+  }
 
   // ---- In kết quả ----
   errors.forEach(function (e) { console.error("LỖI: " + e); });

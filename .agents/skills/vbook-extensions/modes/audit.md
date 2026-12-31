@@ -17,6 +17,20 @@ repo", "report status of every ext". For a deep audit of one extension's scripts
   the on-disk dirs; note any published-but-missing or present-but-unpublished mismatch
   if the user cares about the registry.
 
+## Phase 0.5 — offline static audit (run before device `testall`)
+
+```text
+node scripts/cli.js validate
+node scripts/cli.js build-catalog --check
+```
+
+For multi-repo benchmarking or encrypted `plugin.zip` (`v1`/`v2`) audits, invoke the
+global `vbook-ext-audit-bench` skill (`audit_bench.py <repo1> [repo2 ...] --strict`).
+Static checks catch: `script.config` vs `config.js` collision, missing `manifest.actions`
+scripts, forbidden Rhino ES6 syntax (`=>`, `async`/`await`, template literals, `?.`, `??`,
+spread, `.flat()`, numeric separators, named regex groups, lookbehind, `java.*` interop),
+legacy `Http.*` warnings, `isPrivate` storage hygiene, and `extension-api.md`/`templates/` drift.
+
 ## Phase 1 — run the batch
 
 ```text

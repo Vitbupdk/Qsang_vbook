@@ -4,6 +4,8 @@
 // (normalizeUrl dau tien, genres tro ve script danh sach book.js).
 // Tat ca SELECTOR_ doi theo giao dien site that.
 //
+// Anh bia bi chan Referer: them referrerpolicy: "no-referrer" hoac #referrerpolicy=no-referrer.
+// Anh bia bi ma hoa/xao byte: dung coverScriptUrl(url, "cover.js") tu file decrypt-helpers.js.
 // Load: build se copy config.js, config-helpers.js, fetch-helpers.js vao src/.
 // Tuong thich Rhino ES6: chi dung var/function, noi chuoi bang +.
 load('config.js');

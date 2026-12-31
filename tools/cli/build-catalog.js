@@ -216,7 +216,7 @@ function describeDiff(current, generated) {
   });
   if ((current.metadata && current.metadata.author) !== REGISTRY_AUTHOR) {
     lines.push('  - metadata.author hiện tại là ' + JSON.stringify(current.metadata && current.metadata.author) +
-      ', đúng ra phải là "Qsang"');
+      ', đúng ra phải là ' + JSON.stringify(REGISTRY_AUTHOR));
   }
   if ((current.metadata && current.metadata.description) !== generated.metadata.description) {
     lines.push("  - metadata.description hiện tại khác với mô tả sẽ sinh ra.");

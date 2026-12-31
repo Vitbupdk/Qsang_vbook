@@ -6,7 +6,10 @@
 // - Khong tach duoc thi tra type "auto" de app tu sniff stream; chi doi
 //   sang "webview" neu "auto" cung khong phat duoc.
 // Neu site co binh luan danmaku cho tap nay, them truong danmaku vao
-// doi tuong Response.success: [{ data: url, type: "bilibili", label: "Bilibili" }].
+// doi tuong Response.success: [{ data: url, type: "bilibili", label: "Bilibili" }],
+// hoac danmaku cat doan ({index}/{start}/{end}) bang file video-media-helpers.js:
+// buildSegmentedDanmaku(urlTemplate, 360, { type: "bilibili-proto", label: "Live" }).
+// Neu stream bao ve ClearKey DRM, them drm: buildClearKeyDrm(keys).
 //
 // Load: build se copy config.js vao src/ (chi can BASE_URL).
 // Tuong thich Rhino ES6: chi dung var/function, noi chuoi bang +.

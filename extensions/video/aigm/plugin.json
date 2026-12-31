@@ -13,7 +13,7 @@
   "metadata": {
     "name": "Gimy 愛劇迷",
     "author": "MuseAi",
-    "version": 2,
+    "version": 3,
     "source": "https://gimyai.tw",
     "regexp": "https?://(www\\.)?(gimyai\\.tw|aigm\\.tv)/(detail/\\d+\\.html|play/[A-Za-z0-9_-]+.*|index\\.php/vod/player/.*)",
     "description": "Gimy 愛劇迷 (gimyai.tw, mirror chính thức thay aigm.tv bị chặn Cloudflare 403) — Xem phim bộ, hoạt hình, show giải trí, phim ngắn và AI漫劇 tiếng Trung phồn thể. Lưu ý: tìm kiếm theo từ khóa vẫn có Cloudflare challenge ở một số IP; duyệt tab/thể loại & xem phát HLS native hoạt động bình thường.",

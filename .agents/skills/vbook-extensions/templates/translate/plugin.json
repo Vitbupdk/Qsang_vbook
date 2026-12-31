@@ -1,1 +1,23 @@
-{"config":{"max_length":5000,"max_line":50,"support_auto_detect":true},"metadata":{"author":"Qsang","description":"Engine dich — mau khoi tao tu templates/translate cua Qsang_vbook.","language":"javascript","locale":"global","name":"Ten Engine Dich","regexp":"","source":"https://engine.com","type":"translate","version":1,"encrypt":false},"script":{"language":"language.js","translate":"translate.js"}}
+{
+  "config": {
+    "max_length": 5000,
+    "max_line": 50,
+    "support_auto_detect": true
+  },
+  "metadata": {
+    "author": "MuseAi",
+    "description": "Engine dich — mau khoi tao tu templates/translate cua Qsang_vbook.",
+    "language": "javascript",
+    "locale": "global",
+    "name": "Ten Engine Dich",
+    "regexp": "",
+    "source": "https://engine.com",
+    "type": "translate",
+    "version": 1,
+    "encrypt": false
+  },
+  "script": {
+    "language": "language.js",
+    "translate": "translate.js"
+  }
+}

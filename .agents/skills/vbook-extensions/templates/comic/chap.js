@@ -3,6 +3,8 @@
 // page.js (neu khai bao) chi phan trang MUC LUC, khong phan trang anh.
 // SELECTOR_PAGE_IMAGES: doi thanh selector anh trang truyen that cua site.
 //
+// Anh CDN chan Referer: them #referrerpolicy=no-referrer hoac object { link, referrerpolicy }.
+// Anh/trang bi ma hoa (XOR/AES-CBC/AES-GCM): dung helper trong file decrypt-helpers.js.
 // Load: build se copy config.js, config-helpers.js, fetch-helpers.js vao src/.
 // Tuong thich Rhino ES6: chi dung var/function, noi chuoi bang +.
 load('config.js');

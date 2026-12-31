@@ -1,1 +1,41 @@
-{"config":{"DOMAIN":{"default":"https://example.com","mode":"select","title":"Domain","values":["https://example.com","https://mirror1.example.com"]},"MIRRORS":{"default":"https://mirror1.example.com","format":"text","mode":"input","title":"Mirror du phong (cach nhau bang dau phay, theo thu tu uu tien)"}},"metadata":{"author":"Qsang","description":"Extension truyen tranh — mau khoi tao tu templates/comic cua Qsang_vbook.","language":"javascript","locale":"vi_VN","name":"Ten Site","regexp":"example\\.com/truyen-tranh/[^/]+/?$","source":"https://example.com","type":"comic","version":1,"encrypt":false},"script":{"chap":"chap.js","detail":"detail.js","genre":"genre.js","home":"home.js","page":"page.js","search":"search.js","toc":"toc.js","explore":"explore.js"}}
+{
+  "config": {
+    "DOMAIN": {
+      "default": "https://example.com",
+      "mode": "select",
+      "title": "Domain",
+      "values": [
+        "https://example.com",
+        "https://mirror1.example.com"
+      ]
+    },
+    "MIRRORS": {
+      "default": "https://mirror1.example.com",
+      "format": "text",
+      "mode": "input",
+      "title": "Mirror du phong (cach nhau bang dau phay, theo thu tu uu tien)"
+    }
+  },
+  "metadata": {
+    "author": "MuseAi",
+    "description": "Extension truyen tranh — mau khoi tao tu templates/comic cua Qsang_vbook.",
+    "language": "javascript",
+    "locale": "vi_VN",
+    "name": "Ten Site",
+    "regexp": "example\\.com/truyen-tranh/[^/]+/?$",
+    "source": "https://example.com",
+    "type": "comic",
+    "version": 1,
+    "encrypt": false
+  },
+  "script": {
+    "chap": "chap.js",
+    "detail": "detail.js",
+    "genre": "genre.js",
+    "home": "home.js",
+    "page": "page.js",
+    "search": "search.js",
+    "toc": "toc.js",
+    "explore": "explore.js"
+  }
+}

@@ -1,1 +1,37 @@
-{"config":{"DOMAIN":{"default":"https://example.com","mode":"select","title":"Domain","values":["https://example.com"]},"MIRRORS":{"default":"","format":"text","mode":"input","title":"Mirror dự phòng (cách nhau bằng dấu phẩy, theo thứ tự ưu tiên)"}},"metadata":{"author":"MuseAi","description":"Mo ta extension news (doc tin, cham bai mo thang reader).","encrypt":false,"language":"javascript","locale":"vi_VN","name":"Site Name","nsfw":false,"regexp":"^https://example\\.com/[^/]+\\.html$","source":"https://example.com","type":"news","version":1},"script":{"article":"article.js","genre":"genre.js","home":"home.js","search":"search.js"}}
+{
+  "config": {
+    "DOMAIN": {
+      "default": "https://example.com",
+      "mode": "select",
+      "title": "Domain",
+      "values": [
+        "https://example.com"
+      ]
+    },
+    "MIRRORS": {
+      "default": "",
+      "format": "text",
+      "mode": "input",
+      "title": "Mirror dự phòng (cách nhau bằng dấu phẩy, theo thứ tự ưu tiên)"
+    }
+  },
+  "metadata": {
+    "author": "MuseAi",
+    "description": "Mo ta extension news (doc tin, cham bai mo thang reader).",
+    "encrypt": false,
+    "language": "javascript",
+    "locale": "vi_VN",
+    "name": "Site Name",
+    "nsfw": false,
+    "regexp": "^https://example\\.com/[^/]+\\.html$",
+    "source": "https://example.com",
+    "type": "news",
+    "version": 1
+  },
+  "script": {
+    "article": "article.js",
+    "genre": "genre.js",
+    "home": "home.js",
+    "search": "search.js"
+  }
+}
