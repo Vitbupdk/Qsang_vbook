@@ -1,0 +1,12 @@
+{
+  "cases": [
+    {
+      "script": "voice.js",
+      "input": "",
+      "expect": {
+        "minItems": 1
+      }
+    }
+  ],
+  "note": "Smoke fixture for Tiktok TTS"
+}

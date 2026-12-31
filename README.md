@@ -4,7 +4,7 @@ Tuyển tập extension cho app vBook: đọc truyện chữ (Việt + Trung), t
 xem video, nghe audio, dịch và TTS — viết theo một khung sườn thống nhất, có
 kiểm tra tự động, mỗi nguồn đều có fixture kiểm thử.
 
-Hiện có **173 nguồn** trong catalog. Chỉ đọc nội dung miễn phí: chương khóa hoặc
+Hiện có **176 nguồn** trong catalog. Chỉ đọc nội dung miễn phí: chương khóa hoặc
 VIP hiện thông báo rõ ràng, không mở khóa, không vượt paywall.
 
 ## Cài đặt
@@ -95,7 +95,7 @@ Chi tiết: `AGENTS.md` mục 8.
 
 ## Catalog
 
-Catalog đầy đủ sinh tự động trong [`plugin.json`](plugin.json) — hiện có **173 nguồn** trên đủ 10 nhóm thể loại (`novel`: 84, `chinese_novel`: 48, `video`: 20, `audio`: 6, `forum`: 4, `news`: 4, `comic`: 3, `translate`: 2, `tts`: 1, `ai`: 1). Trạng thái sống/chết từng nguồn xem `STATUS.md` (CI cập nhật hàng ngày).
+Catalog đầy đủ sinh tự động trong [`plugin.json`](plugin.json) — hiện có **176 nguồn** trên đủ 10 nhóm thể loại (`novel`: 84, `chinese_novel`: 48, `video`: 20, `audio`: 6, `forum`: 4, `news`: 4, `tts`: 4, `comic`: 3, `translate`: 2, `ai`: 1). Trạng thái sống/chết từng nguồn xem `STATUS.md` (CI cập nhật hàng ngày).
 
 Nhóm mới bổ sung trên nhánh `feat/api-sync-zero-key` (bộ khởi đầu không cần API key):
 

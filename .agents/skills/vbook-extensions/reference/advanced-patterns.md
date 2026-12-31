@@ -42,3 +42,25 @@ Battle-tested patterns distilled for Rhino ES5 compatibility (`var`/`function` o
   - Reference: `extensions/novel/zhihutonghop/src/sources.js`, `home.js`, `chap.js`.
 - **CSS `::before` pseudo-element deobfuscation:** When a site hides text inside `.class::before { content: "..." }`, fetch linked stylesheets, build a `pseudoMap`, and inline matched `<span class="..."></span>` nodes in `chap.js`.
   - Reference: `extensions/novel/zhihutonghop/src/chap.js` (`chapterMonkeyD`).
+
+## 6. Comic Image Unscrambling (`Graphics2D`)
+
+- When a comic host slices/shuffles page strips, pass the slice coordinates alongside the image URL (e.g. `"<imageUrl> <json-coords>"`) and route through an `image.js` script.
+- In `image.js`, fetch `response.base64()`, call `Graphics.createImage(b64)` + `Graphics.createCanvas(w, h)`, reassemble strips with the 9-argument `canvas.drawImage(img, sx, sy, sw, sh, dx, dy, dw, dh)`, and return `canvas.capture()`.
+  - Reference: `extensions/comic/cuutruyen/src/image.js`.
+
+## 7. WebView-Injected Modern JS Client (`BigInt` / `async` / `WebCrypto`)
+
+- Rhino ES5 cannot parse `BigInt`, `async`/`await`, or browser `WebCrypto` / `WebSocket` APIs. When an upstream protocol requires them (e.g. `X25519` or `Noise_XX_25519_AESGCM_SHA256`), pack the browser-side client as an array of ES5 strings joined with `"\n"` and inject it into a hidden `Engine.newBrowser()` page so it reuses the page's authenticated cookies.
+  - Reference: `Darkrai9x/vbook-extensions/muse-ai` (`client.js`).
+
+## 8. Memory-Backed AI Translators (`localDatabase` + `localBook` + `reportApiKey`)
+
+- Expose a dynamic `action.js` menu so users can run a book analyzer on the active book via `localBook.getInfo()` / `getTableOfContent()` / `getChapterContent(pos)`, store extracted character/glossary memory in `localDatabase` scoped by `(bookId, table)`, and inject that memory into translation prompts.
+- Report per-key health (`"ok"`, `"quota"`, `"invalid"`) via `localConfig.reportApiKey(key, status, message)` so vBook automatically rotates user key groups.
+  - Reference: `Darkrai9x/vbook-extensions/gemini-translate` (`action.js`, `analyze-memory.js`, `prompts.js`).
+
+## 9. Sandboxed JS Evaluation (`Script.execute` Instead of `eval`)
+
+- Never use `eval(...)`. When a site serves chapter text as a JS snippet assigning a variable (e.g. `var cctxt = "...";`), execute it safely through the engine sandbox: `Script.execute(code + "\nfunction getTxt() { return cctxt; }", "getTxt", "")`.
+  - Reference: `Darkrai9x/vbook-extensions/dizishu` (`chap.js`).

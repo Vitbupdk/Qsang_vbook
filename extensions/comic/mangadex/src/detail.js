@@ -1,61 +1,47 @@
-// detail.js — thong tin chi tiet mot truyen MangaDex qua API JSON.
-// URL vao: https://mangadex.org/title/<uuid> (link tu search/explore).
-// API: GET /manga/<id>?includes[]=cover_art&includes[]=author&includes[]=artist
-// Tuong thich Rhino ES6: chi dung var/function, noi chuoi bang +.
-load('config.js');
-load('config-helpers.js');
-load('fetch-helpers.js');
-load('rate-limit.js');
+load("config.js");
 
 function execute(url) {
     url = normalizeUrl(url);
-    var id = mdxIdFromUrl(url, "title");
-    if (!id) return Response.error("Không đọc được mã truyện từ URL: " + url);
+    let m = /title\/([a-f0-9\-]+)/.exec(url);
+    if (!m) return Response.error("Không tìm thấy id truyện");
+    let bookId = m[1];
 
-    var data = mdxGet("/manga/" + id + "?includes[]=cover_art&includes[]=author&includes[]=artist");
-    if (!data || !data.data) return Response.error("Không tải được thông tin truyện từ MangaDex: " + url);
+    let response = apiGet(API_URL + "/manga/" + bookId + "?includes[]=artist&includes[]=author&includes[]=cover_art");
+    if (!response.ok) return Response.error("HTTP " + response.status);
+    let data = response.json();
+    let attributes = data.data.attributes;
+    let rels = data.data.relationships || [];
 
-    var manga = data.data;
-    var attrs = manga.attributes || {};
-    var rels = manga.relationships || [];
-
-    // The loai/chu de/dinh dang -> chip genres, bam vao mo danh sach loc
-    // theo tag do (search.js nhan input la duong dan API).
-    var genres = [];
-    var tags = attrs.tags || [];
-    for (var i = 0; i < tags.length; i++) {
-        var tagName = "";
-        try {
-            var names = tags[i].attributes.name || {};
-            tagName = names.vi || names.en || "";
-        } catch (e) {
-            tagName = "";
+    let cover = "";
+    let author = "";
+    for (let i = 0; i < rels.length; i++) {
+        if (rels[i].type === "cover_art" && rels[i].attributes && !cover) {
+            cover = UPLOADS_URL + "/covers/" + bookId + "/" + rels[i].attributes.fileName + ".512.jpg";
         }
-        if (!tagName || !tags[i].id) continue;
+        if (rels[i].type === "author" && rels[i].attributes && !author) {
+            author = rels[i].attributes.name;
+        }
+    }
+
+    let genres = [];
+    let tags = attributes.tags || [];
+    for (let i = 0; i < tags.length; i++) {
         genres.push({
-            title: tagName,
-            input: "/manga?includedTags[]=" + tags[i].id + "&availableTranslatedLanguage[]=vi&hasAvailableChapters=true&contentRating[]=safe&contentRating[]=suggestive&order[followedCount]=desc",
-            script: "search.js"
+            title: getDisplayLanguageData(tags[i].attributes.name),
+            input: tags[i].id,
+            script: "gen.js"
         });
     }
 
-    var statusText = mdxStatusText(attrs.status);
-    var detailLines = [];
-    if (statusText) detailLines.push("Trạng thái: " + statusText);
-    if (attrs.year) detailLines.push("Năm: " + attrs.year);
-    if (attrs.contentRating) detailLines.push("Mức nội dung: " + attrs.contentRating);
-    if (attrs.originalLanguage) detailLines.push("Ngôn ngữ gốc: " + attrs.originalLanguage);
-
     return Response.success({
-        name: mdxTitle(attrs),
-        author: mdxAuthors(rels),
-        cover: mdxCover(manga.id, rels, "512"),
-        description: mdxDescription(attrs),
-        detail: detailLines.join("\n"),
-        url: BASE_URL + "/title/" + manga.id,
+        name: getDisplayLanguageData(attributes.title),
+        cover: cover,
+        author: author,
+        description: getDisplayLanguageData(attributes.description),
         type: "comic",
         format: "comic",
-        ongoing: attrs.status === "ongoing",
-        genres: genres
+        genres: genres,
+        ongoing: attributes.status === "ongoing",
+        nsfw: attributes.contentRating !== "safe"
     });
 }

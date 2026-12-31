@@ -1,0 +1,9 @@
+{
+  "cases": [
+    {
+      "name": "Trang chủ",
+      "url": "https://ai.zalo.cloud/docs/api/getting-started",
+      "pattern": "zalo"
+    }
+  ]
+}

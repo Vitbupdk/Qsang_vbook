@@ -621,24 +621,23 @@
       "name": "Cứu Truyện",
       "author": "MuseAi",
       "path": "https://raw.githubusercontent.com/Vitbupdk/Qsang_vbook/main/extensions/comic/cuutruyen/plugin.zip",
-      "version": 1,
+      "version": 5,
       "source": "https://cuutruyen.net",
       "icon": "https://raw.githubusercontent.com/Vitbupdk/Qsang_vbook/main/extensions/comic/cuutruyen/icon.png",
-      "description": "Cứu Truyện (cuutruyen.net) — đọc truyện tranh: mới cập nhật, nổi bật, thể loại, tìm kiếm. Ảnh chương giải mã DRM của site (xem image_decode.js). Thể loại 18+ (nsfw/khỏa thân/bạo lực/ecchi) đã ẩn khỏi danh sách thể loại. Port từ Cứu Truyện v5 của Darkrai9x (ref: Darkrai9x).",
+      "description": "Đọc truyện trên trang Cứu Truyện (Port từ Darkrai9x/vbook-extensions)",
       "type": "comic",
-      "locale": "vi_VN",
-      "nsfw": true
+      "locale": "global"
     },
     {
       "name": "MangaDex",
       "author": "MuseAi",
       "path": "https://raw.githubusercontent.com/Vitbupdk/Qsang_vbook/main/extensions/comic/mangadex/plugin.zip",
-      "version": 1,
+      "version": 3,
       "source": "https://mangadex.org",
       "icon": "https://raw.githubusercontent.com/Vitbupdk/Qsang_vbook/main/extensions/comic/mangadex/icon.png",
-      "description": "MangaDex (mangadex.org) — truyện tranh manga/manhwa/manhua bản dịch fan (scanlation), đọc qua API JSON công khai api.mangadex.org. Ưu tiên bản dịch tiếng Việt, dự phòng tiếng Anh khi truyện chưa có bản Việt. Chương trỏ ra ngoài (externalUrl, vd MangaPlus) được bỏ qua vì không đọc trực tiếp được trong app.",
+      "description": "Đọc truyện tranh trên MangaDex (đa ngôn ngữ) (Port từ Darkrai9x/vbook-extensions)",
       "type": "comic",
-      "locale": "vi_VN"
+      "locale": "global"
     },
     {
       "name": "NiACG",
@@ -1703,6 +1702,39 @@
       "source": "https://www.bing.com/translator",
       "icon": "https://raw.githubusercontent.com/Vitbupdk/Qsang_vbook/main/extensions/tts/bing_tts/icon.png",
       "description": "Nghe truyện bằng giọng đọc Microsoft Bing Translator Neural (không cần API key, hỗ trợ tiếng Việt HoaiMy/NamMinh và 100+ ngôn ngữ, tối đa 200 ký tự/lượt). Ref: Darkrai9x/vbook-extensions (bing-tts v3).",
+      "type": "tts",
+      "locale": "global"
+    },
+    {
+      "name": "Google TTS",
+      "author": "MuseAi",
+      "path": "https://raw.githubusercontent.com/Vitbupdk/Qsang_vbook/main/extensions/tts/google_tts/plugin.zip",
+      "version": 3,
+      "source": "https://translate.google.com",
+      "icon": "https://raw.githubusercontent.com/Vitbupdk/Qsang_vbook/main/extensions/tts/google_tts/icon.png",
+      "description": "Nghe truyện bằng Google TTS (Port từ Darkrai9x/vbook-extensions)",
+      "type": "tts",
+      "locale": "global"
+    },
+    {
+      "name": "Tiktok TTS",
+      "author": "MuseAi",
+      "path": "https://raw.githubusercontent.com/Vitbupdk/Qsang_vbook/main/extensions/tts/tiktok_tts/plugin.zip",
+      "version": 1,
+      "source": "https://www.tiktok.com",
+      "icon": "https://raw.githubusercontent.com/Vitbupdk/Qsang_vbook/main/extensions/tts/tiktok_tts/icon.png",
+      "description": "Nghe truyện bằng Tiktok TTS (Port từ Darkrai9x/vbook-extensions)",
+      "type": "tts",
+      "locale": "global"
+    },
+    {
+      "name": "Zalo AI TTS",
+      "author": "MuseAi",
+      "path": "https://raw.githubusercontent.com/Vitbupdk/Qsang_vbook/main/extensions/tts/zalo_tts/plugin.zip",
+      "version": 1,
+      "source": "https://ai.zalo.cloud/docs/api/getting-started",
+      "icon": "https://raw.githubusercontent.com/Vitbupdk/Qsang_vbook/main/extensions/tts/zalo_tts/icon.png",
+      "description": "Nghe truyện bằng Zalo AI TTS (Port từ Darkrai9x/vbook-extensions)",
       "type": "tts",
       "locale": "global"
     },

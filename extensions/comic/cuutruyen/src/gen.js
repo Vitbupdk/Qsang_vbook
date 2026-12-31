@@ -1,13 +1,35 @@
-// gen.js — Cứu Truyện: danh sách truyện theo tab trang chủ / thể loại.
-// Input là URL API (đầy đủ hoặc đường dẫn bắt đầu bằng "/").
 load('config.js');
-load('rate-limit.js');
-
 function execute(url, page) {
-    var target = String(url || "");
-    if (target.indexOf("http") !== 0) {
-        if (target.charAt(0) !== "/") target = "/" + target;
-        target = BASE_URL + target;
+
+    if (!page) page = '1';
+    let response = fetch(url, {
+        method: "GET",
+        queries: {
+            page: page,
+            per_page: 24
+        }
+    });
+
+    if (response.ok) {
+        let json = response.json();
+
+        let metadata = json._metadata;
+        var next = '';
+        if (metadata.current_page < metadata.total_pages) {
+            next = metadata.current_page + 1;
+        }
+        let novels = [];
+        json.data.forEach(function (item) {
+            novels.push({
+                name: item.name,
+                link: BASE_URL + "/mangas/" + item.id,
+                cover: item.cover_url,
+                description: "C. " + item.newest_chapter_number
+            })
+        });
+
+        return Response.success(novels, next);
     }
-    return parseMangaList(target, page);
+
+    return null;
 }
