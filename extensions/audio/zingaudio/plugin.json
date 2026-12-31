@@ -1,0 +1,40 @@
+{
+  "config": {
+    "DOMAIN": {
+      "default": "https://zingaudio.org",
+      "mode": "select",
+      "title": "Domain",
+      "values": [
+        "https://zingaudio.org"
+      ]
+    },
+    "MIRRORS": {
+      "default": "",
+      "format": "text",
+      "mode": "input",
+      "title": "Mirror du phong (cach nhau bang dau phay, theo thu tu uu tien)"
+    }
+  },
+  "metadata": {
+    "author": "MuseAi",
+    "description": "Nghe truyện audio tiếng Việt miễn phí từ Zing Audio (zingaudio.org). Tập VIP hiển thị khóa rõ ràng, không vượt paywall. Viết mới theo chuẩn Qsang MIT (tham khảo endpoint công khai cộng đồng vBook).",
+    "encrypt": false,
+    "language": "javascript",
+    "locale": "vi_VN",
+    "name": "Zing Audio",
+    "regexp": "https?://(?:www\\.)?zingaudio\\.org/(?!tac-gia/|page/)[^/?#]+\\.html(?:[?#].*)?$",
+    "source": "https://zingaudio.org",
+    "type": "audio",
+    "version": 1
+  },
+  "script": {
+    "chap": "chap.js",
+    "detail": "detail.js",
+    "explore": "explore.js",
+    "genre": "genre.js",
+    "home": "home.js",
+    "search": "search.js",
+    "toc": "toc.js",
+    "track": "track.js"
+  }
+}

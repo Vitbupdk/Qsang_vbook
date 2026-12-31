@@ -1,0 +1,24 @@
+{
+  "metadata": {
+    "name": "Bing TTS",
+    "author": "MuseAi",
+    "version": 1,
+    "source": "https://www.bing.com/translator",
+    "description": "Nghe truyện bằng giọng đọc Microsoft Bing Translator Neural (không cần API key, hỗ trợ tiếng Việt HoaiMy/NamMinh và 100+ ngôn ngữ, tối đa 200 ký tự/lượt). Ref: Darkrai9x/vbook-extensions (bing-tts v3).",
+    "locale": "global",
+    "regexp": "",
+    "type": "tts",
+    "nsfw": false,
+    "encrypt": false
+  },
+  "script": {
+    "voice": "voice.js",
+    "tts": "tts.js"
+  },
+  "config": {
+    "preload_size": 3,
+    "max_length": 200,
+    "required_api_key": false,
+    "support_url": ""
+  }
+}

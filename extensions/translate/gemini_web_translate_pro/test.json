@@ -1,0 +1,33 @@
+{
+  "cases": [
+    {
+      "script": "language.js",
+      "input": "",
+      "expect": {
+        "contains": ["zh", "vi"]
+      }
+    },
+    {
+      "script": "style.js",
+      "input": "",
+      "expect": {
+        "contains": ["default", "high"]
+      }
+    },
+    {
+      "script": "config.js",
+      "input": "",
+      "expect": {
+        "contains": ["translate_toc", "strict_no_chinese"]
+      }
+    },
+    {
+      "script": "translate.js",
+      "input": "",
+      "expect": {
+        "contains": [""]
+      }
+    }
+  ],
+  "note": "Offline-safe fixture cho Gemini Web Translate Pro. Dịch chương thật cần đăng nhập https://gemini.google.com trong trình duyệt vBook."
+}

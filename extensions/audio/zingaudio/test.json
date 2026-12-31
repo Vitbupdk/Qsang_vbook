@@ -1,0 +1,37 @@
+{
+  "cases": [
+    {
+      "script": "home.js",
+      "input": "",
+      "expect": {
+        "contains": ["Mới cập nhật", "Truyện Full"],
+        "minItems": 4
+      }
+    },
+    {
+      "script": "explore.js",
+      "input": "",
+      "expect": {
+        "contains": ["latest", "full"],
+        "minItems": 2
+      }
+    },
+    {
+      "script": "genre.js",
+      "input": "",
+      "expect": {
+        "contains": ["Tiên Hiệp", "Huyền Huyễn"],
+        "minItems": 6
+      }
+    },
+    {
+      "script": "chap.js",
+      "input": "https://zingaudio.org/sample-story.html#part=1",
+      "expect": {
+        "contains": ["Mặc định"],
+        "minItems": 1
+      }
+    }
+  ],
+  "note": "Golden fixture offline cho Zing Audio (clean-room MIT). Test search/detail/toc/track live can chay tren thiet bi that qua VBOOK_SERVER (site co Cloudflare voi curl tran)."
+}

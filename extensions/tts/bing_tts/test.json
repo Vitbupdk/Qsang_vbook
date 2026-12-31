@@ -1,0 +1,20 @@
+{
+  "cases": [
+    {
+      "script": "voice.js",
+      "input": "",
+      "expect": {
+        "contains": ["vi-VN-HoaiMyNeural", "vi-VN-NamMinhNeural"],
+        "minItems": 100
+      }
+    },
+    {
+      "script": "tts.js",
+      "input": "Xin chào",
+      "expect": {
+        "minItems": 1
+      }
+    }
+  ],
+  "note": "Golden fixture cho Bing TTS (không cần API key). voice.js chạy offline; tts.js cần kiểm chứng âm thanh MP3 base64 trên máy thật qua VBOOK_SERVER."
+}

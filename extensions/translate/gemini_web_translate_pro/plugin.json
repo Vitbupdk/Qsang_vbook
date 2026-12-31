@@ -1,0 +1,25 @@
+{
+  "metadata": {
+    "name": "Gemini Web Translate Pro",
+    "author": "MuseAi",
+    "version": 1,
+    "source": "https://gemini.google.com",
+    "description": "Dịch truyện Trung–Việt trực tiếp bằng tài khoản Gemini Web (không cần API key): cài đặt động theo nhóm, chỉ gọi Gemini cho nội dung chương, quản lý phiên truyện, chống sót chữ Hán, tách mảnh dự phòng. Ref: skyness0208/vbook-extensions (gemini-web-translate-pro v42).",
+    "type": "translate",
+    "encrypt": false,
+    "locale": "vi_VN"
+  },
+  "script": {
+    "config": "config.js",
+    "language": "language.js",
+    "model": "model.js",
+    "style": "style.js",
+    "translate": "translate.js"
+  },
+  "config": {
+    "support_auto_detect": true,
+    "max_length": 20000,
+    "max_line": 5000,
+    "support_url": "https://gemini.google.com"
+  }
+}

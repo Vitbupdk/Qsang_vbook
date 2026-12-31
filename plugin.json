@@ -5,6 +5,28 @@
   },
   "data": [
     {
+      "name": "Gemini Web AI",
+      "author": "MuseAi",
+      "path": "https://raw.githubusercontent.com/Vitbupdk/Qsang_vbook/main/extensions/ai/gemini_web_ai/plugin.zip",
+      "version": 1,
+      "source": "https://gemini.google.com",
+      "icon": "https://raw.githubusercontent.com/Vitbupdk/Qsang_vbook/main/extensions/ai/gemini_web_ai/icon.png",
+      "description": "Trợ lý AI dùng tài khoản Gemini Web (không cần API key). Chạy 100% trong Cuộc trò chuyện tạm thời, tự quét model (hỗ trợ Helium/Neon/Carbon) và hỗ trợ công cụ đọc truyện của vBook. Đăng nhập gemini.google.com trong trình duyệt vBook trước khi dùng. Ref: skyness0208/vbook-extensions (gemini-web-ai v3).",
+      "type": "ai",
+      "locale": "global"
+    },
+    {
+      "name": "Zing Audio",
+      "author": "MuseAi",
+      "path": "https://raw.githubusercontent.com/Vitbupdk/Qsang_vbook/main/extensions/audio/zingaudio/plugin.zip",
+      "version": 1,
+      "source": "https://zingaudio.org",
+      "icon": "https://raw.githubusercontent.com/Vitbupdk/Qsang_vbook/main/extensions/audio/zingaudio/icon.png",
+      "description": "Nghe truyện audio tiếng Việt miễn phí từ Zing Audio (zingaudio.org). Tập VIP hiển thị khóa rõ ràng, không vượt paywall. Viết mới theo chuẩn Qsang MIT (tham khảo endpoint công khai cộng đồng vBook).",
+      "type": "audio",
+      "locale": "vi_VN"
+    },
+    {
       "name": "17k",
       "author": "MuseAi",
       "path": "https://raw.githubusercontent.com/Vitbupdk/Qsang_vbook/main/extensions/chinese_novel/17k/plugin.zip",
@@ -1456,6 +1478,17 @@
       "locale": "zh_CN"
     },
     {
+      "name": "Gemini Web Translate Pro",
+      "author": "MuseAi",
+      "path": "https://raw.githubusercontent.com/Vitbupdk/Qsang_vbook/main/extensions/translate/gemini_web_translate_pro/plugin.zip",
+      "version": 1,
+      "source": "https://gemini.google.com",
+      "icon": "https://raw.githubusercontent.com/Vitbupdk/Qsang_vbook/main/extensions/translate/gemini_web_translate_pro/icon.png",
+      "description": "Dịch truyện Trung–Việt trực tiếp bằng tài khoản Gemini Web (không cần API key): cài đặt động theo nhóm, chỉ gọi Gemini cho nội dung chương, quản lý phiên truyện, chống sót chữ Hán, tách mảnh dự phòng. Ref: skyness0208/vbook-extensions (gemini-web-translate-pro v42).",
+      "type": "translate",
+      "locale": "vi_VN"
+    },
+    {
       "name": "Local Bridge Translate",
       "author": "MuseAi",
       "path": "https://raw.githubusercontent.com/Vitbupdk/Qsang_vbook/main/extensions/translate/local_bridge/plugin.zip",
@@ -1465,6 +1498,17 @@
       "description": "Dịch truyện qua Local HTTP Bridge (dual-bridge failover, Smart Router Lite→Flash/Pro, từ điển Hán-Việt cục bộ, hồ sơ truyện & rolling glossary, auto-prefetch chương sau, cache SQLite). Bridge server đi kèm tại tools/vbook-local-bridge/.",
       "type": "translate",
       "locale": "vi_VN"
+    },
+    {
+      "name": "Bing TTS",
+      "author": "MuseAi",
+      "path": "https://raw.githubusercontent.com/Vitbupdk/Qsang_vbook/main/extensions/tts/bing_tts/plugin.zip",
+      "version": 1,
+      "source": "https://www.bing.com/translator",
+      "icon": "https://raw.githubusercontent.com/Vitbupdk/Qsang_vbook/main/extensions/tts/bing_tts/icon.png",
+      "description": "Nghe truyện bằng giọng đọc Microsoft Bing Translator Neural (không cần API key, hỗ trợ tiếng Việt HoaiMy/NamMinh và 100+ ngôn ngữ, tối đa 200 ký tự/lượt). Ref: Darkrai9x/vbook-extensions (bing-tts v3).",
+      "type": "tts",
+      "locale": "global"
     },
     {
       "name": "2048 AI",

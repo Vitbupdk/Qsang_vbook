@@ -1,0 +1,9 @@
+{
+  "cases": [
+    {
+      "name": "Bing Translator",
+      "url": "https://www.bing.com/translator",
+      "pattern": "params_AbusePreventionHelper|translator"
+    }
+  ]
+}

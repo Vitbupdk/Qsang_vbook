@@ -1,0 +1,19 @@
+{
+  "cases": [
+    {
+      "script": "config.js",
+      "input": "",
+      "expect": {
+        "contains": ["model", "think_level", "enable_tools"]
+      }
+    },
+    {
+      "script": "chat_stream.js",
+      "input": "invalid-json",
+      "expect": {
+        "contains": ["error"]
+      }
+    }
+  ],
+  "note": "Offline-safe fixture cho Gemini Web AI. Chat trực tiếp cần đăng nhập https://gemini.google.com trong trình duyệt vBook."
+}
