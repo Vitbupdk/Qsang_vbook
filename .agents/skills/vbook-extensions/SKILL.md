@@ -31,6 +31,9 @@ and the choice would change behavior, ask.
 - For type-specific fields/chains, read [Type contracts](reference/type-contracts.md).
 - Before any test/build/install, read [CLI](reference/cli.md).
 - When judging script output, use [Verify checklist](reference/verify-checklist.md).
+- For OOM guards, Range backoff, fMP4/`sidx` remux, QR `chip` login, multi-provider
+  danmaku, cursor guards, or multi-site aggregators, read
+  [Advanced patterns](reference/advanced-patterns.md).
 - For a non-UTF-8 charset (GBK/Big5) or font-encrypted chapter text, read
   [Handle difficult sites](#handle-difficult-sites) below before choosing a
   decoding strategy.
