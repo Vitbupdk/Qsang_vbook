@@ -1974,7 +1974,7 @@
       "name": "Tu Tiên Hội",
       "author": "MuseAi",
       "path": "https://raw.githubusercontent.com/Vitbupdk/Qsang_vbook/main/extensions/video/tutienhoi/plugin.zip",
-      "version": 1,
+      "version": 2,
       "source": "https://tutienhoi.com",
       "icon": "https://raw.githubusercontent.com/Vitbupdk/Qsang_vbook/main/extensions/video/tutienhoi/icon.png",
       "description": "Xem phim Tu Tiên AI, Tiên Hiệp, Huyền Huyễn thuyết minh & Vietsub miễn phí từ Tu Tiên Hội (tutienhoi.com). Phát HLS native kèm phụ đề SRT Việt/Trung.",
