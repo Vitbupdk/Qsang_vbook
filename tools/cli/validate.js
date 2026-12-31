@@ -263,6 +263,22 @@ function findLoads(srcDir) {
   return loaded;
 }
 
+// Tìm mọi sub-script được tham chiếu từ script action (vd. script: "action_health.js").
+function findActionScripts(srcDir, scriptMap) {
+  const referenced = new Set();
+  if (!scriptMap || typeof scriptMap.action !== "string" || !scriptMap.action) return referenced;
+  const actionPath = path.join(srcDir, path.basename(scriptMap.action));
+  if (!fs.existsSync(actionPath)) return referenced;
+  const text = fs.readFileSync(actionPath, "utf8");
+  const stripped = text.replace(/\/\/.*$/gm, "").replace(/\/\*[\s\S]*?\*\//g, "");
+  const re = /(?:^|[^a-zA-Z0-9_$])(?:"script"|'script'|script)\s*:\s*(['"])([^'"]+\.js)\1/g;
+  let m;
+  while ((m = re.exec(stripped)) !== null) {
+    referenced.add(path.basename(m[2]));
+  }
+  return referenced;
+}
+
 // ---- Đọc file .zip bằng Node stdlib (fs + zlib, không cần dependency) ----
 // Trả về { ok, entries, buf } — entries là mảng
 // { name, method, compSize, size, localOff }.
@@ -651,12 +667,14 @@ function main() {
 
     // (e) file .js mồ côi trong src/.
     const loaded = findLoads(srcDir);
+    const actionScripts = findActionScripts(srcDir, scriptMap);
     fs.readdirSync(srcDir).forEach(function (f) {
       if (!f.endsWith(".js")) return;
       if (declared.has(f)) return;
       if (HELPER_NAMES.indexOf(f) !== -1) return;
       if (libNames.has(f)) return;
       if (loaded.has(f)) return;
+      if (actionScripts.has(f)) return;
       err(label + " file mồ côi trong src/: \"" + f + "\" không có trong script map, " +
         "không phải helper (config.js/helper.js/file trong lib/) và không được load() " +
         "từ script nào — xóa file hoặc khai báo vào script map.");

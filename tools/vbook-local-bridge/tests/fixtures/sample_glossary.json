@@ -1,0 +1,10 @@
+[
+  { "src": "韩立", "dst": "Hàn Lập", "kind": "person", "note": "nam chính, khiêm tốn" },
+  { "src": "张铁", "dst": "Trương Thiết", "kind": "person", "note": "bạn đồng hành" },
+  { "src": "七玄门", "dst": "Thất Huyền Môn", "kind": "org", "note": "" },
+  { "src": "听涛阁", "dst": "Thính Đào Các", "kind": "place", "note": "" },
+  { "src": "炼气期", "dst": "Luyện Khí kỳ", "kind": "realm", "note": "" },
+  { "src": "筑基期", "dst": "Trúc Cơ kỳ", "kind": "realm", "note": "" },
+  { "src": "掌天瓶", "dst": "Chưởng Thiên Bình", "kind": "item", "note": "bảo vật bí mật" },
+  { "src": "青袍长老", "dst": "trưởng lão áo xanh", "kind": "person", "note": "" }
+]

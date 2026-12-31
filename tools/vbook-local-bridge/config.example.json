@@ -1,0 +1,135 @@
+{
+  "server": {
+    "host": "127.0.0.1",
+    "port": 18765,
+    "auth_token": "",
+    "require_auth_for_health": false,
+    "max_request_bytes": 1048576,
+    "request_deadline_sec": 150
+  },
+  "storage": {
+    "db_path": "data/bridge.db",
+    "max_cache_entries": 5000
+  },
+  "translation": {
+    "default_profile": "gemini-fast",
+    "profiler_profile": "antigravity-pro",
+    "rolling_glossary_profile": "antigravity-flash",
+    "default_style": "huyen-huyen",
+    "prompt_version": "v1",
+    "max_chunk_weight": 7500,
+    "max_toc_lines_per_chunk": 80,
+    "max_toc_chars_per_chunk": 4000,
+    "max_glossary_terms": 100,
+    "repair_remaining_han": true,
+    "local_hanviet_max_span": 4,
+    "llm_repair_min_han_chars": 4,
+    "smart_escalate_han_threshold": 12,
+    "max_retries": 2,
+    "parallel_chunks": 1
+  },
+  "backends": {
+    "gemini": {
+      "enabled": true,
+      "api_keys": [],
+      "api_keys_env": "GEMINI_API_KEYS",
+      "base_url": "https://generativelanguage.googleapis.com/v1beta",
+      "timeout_sec": 60,
+      "temperature": 0.25,
+      "max_output_tokens": 16384,
+      "disable_safety_filters": true,
+      "thinking_budget": null,
+      "key_cooldown_sec": 60
+    },
+    "openai_compat": {
+      "enabled": false,
+      "base_url": "https://api.deepseek.com/v1",
+      "api_key": "",
+      "api_key_env": "OPENAI_API_KEY",
+      "timeout_sec": 75,
+      "temperature": 0.3,
+      "max_tokens": 8192
+    },
+    "antigravity": {
+      "enabled": false,
+      "ls_address_env": "ANTIGRAVITY_LS_ADDRESS",
+      "csrf_token_env": "ANTIGRAVITY_CSRF_TOKEN",
+      "env_file": "data/antigravity_env.json",
+      "brain_dir": "/data/user/0/com.agy/files/.gemini/antigravity-app/brain",
+      "poll_interval_sec": 0.8,
+      "timeout_sec": 120,
+      "cleanup_mode": "delete"
+    },
+    "mock": {
+      "enabled": true
+    }
+  },
+  "profiles": [
+    {
+      "id": "auto",
+      "name": "Tự động (Mặc định Bridge)",
+      "description": "Dùng default_profile cấu hình trong config.json",
+      "backend": "$default",
+      "model": ""
+    },
+    {
+      "id": "antigravity-smart",
+      "name": "Antigravity Thông Minh (Lite → Flash/Pro)",
+      "description": "Mặc định Flash Lite siêu nhanh, tự nâng cấp Flash/Pro khi gặp thơ, cổ văn hoặc lỗi",
+      "backend": "smart",
+      "model": "smart-v1",
+      "fast_profile": "antigravity-lite",
+      "escalate_profile": "antigravity-flash",
+      "high_profile": "antigravity-pro"
+    },
+    {
+      "id": "antigravity-lite",
+      "name": "Antigravity Siêu Nhanh (Flash Lite)",
+      "description": "Tốc độ nhanh nhất cho đọc truyện liên tục qua Antigravity",
+      "backend": "antigravity",
+      "model": "flash_lite"
+    },
+    {
+      "id": "gemini-fast",
+      "name": "Gemini Nhanh",
+      "description": "Nhanh, ổn định cho đọc truyện liên tục",
+      "backend": "gemini",
+      "model": "gemini-2.5-flash"
+    },
+    {
+      "id": "gemini-quality",
+      "name": "Gemini Chất Lượng Cao",
+      "description": "Văn phong mượt hơn cho truyện khó",
+      "backend": "gemini",
+      "model": "gemini-2.5-pro"
+    },
+    {
+      "id": "openai-default",
+      "name": "OpenAI-Compatible (DeepSeek / Local)",
+      "description": "Endpoint /chat/completions cấu hình trên Bridge",
+      "backend": "openai_compat",
+      "model": "deepseek-chat"
+    },
+    {
+      "id": "antigravity-flash",
+      "name": "Antigravity Bridge (Flash)",
+      "description": "Dịch qua Antigravity ConversationService cục bộ",
+      "backend": "antigravity",
+      "model": "flash"
+    },
+    {
+      "id": "antigravity-pro",
+      "name": "Antigravity Bridge (Pro)",
+      "description": "Dịch chất lượng cao qua Antigravity ConversationService",
+      "backend": "antigravity",
+      "model": "pro"
+    },
+    {
+      "id": "mock",
+      "name": "Mock Offline",
+      "description": "Backend giả lập kiểm thử không tốn quota",
+      "backend": "mock",
+      "model": "mock-v1"
+    }
+  ]
+}

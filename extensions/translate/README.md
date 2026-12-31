@@ -1,6 +1,7 @@
 # translate — Dịch truyện
 
-**Chưa có extension nào.**
+Hiện có:
+- `local_bridge/` — **Local Bridge Translate** (v4): dịch truyện qua Local HTTP Bridge (dual-bridge failover, Smart Router Lite→Flash/Pro, từ điển Hán-Việt cục bộ, hồ sơ truyện & rolling glossary, cache SQLite). Companion server Python đi kèm tại `tools/vbook-local-bridge/`.
 
 Thư mục này chứa các nguồn dịch truyện (vd. dịch truyện Trung sang tiếng Việt).
 
