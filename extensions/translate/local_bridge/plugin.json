@@ -1,0 +1,27 @@
+{
+  "metadata": {
+    "name": "Local Bridge Translate",
+    "author": "MuseAi",
+    "version": 4,
+    "source": "https://github.com/Vitbupdk/Qsang_vbook",
+    "description": "Dịch truyện qua Local HTTP Bridge (dual-bridge failover, Smart Router Lite→Flash/Pro, từ điển Hán-Việt cục bộ, hồ sơ truyện & rolling glossary, cache SQLite). Bridge server đi kèm tại tools/vbook-local-bridge/.",
+    "locale": "vi_VN",
+    "regexp": "",
+    "type": "translate",
+    "nsfw": false,
+    "encrypt": false
+  },
+  "script": {
+    "config": "config.js",
+    "action": "action.js",
+    "language": "language.js",
+    "model": "model.js",
+    "style": "style.js",
+    "translate": "translate.js"
+  },
+  "config": {
+    "support_auto_detect": true,
+    "max_line": 1000,
+    "max_length": 40000
+  }
+}
