@@ -1375,7 +1375,7 @@
       "name": "Truyện Zhihu Tổng Hợp",
       "author": "MuseAi",
       "path": "https://raw.githubusercontent.com/Vitbupdk/Qsang_vbook/main/extensions/novel/zhihutonghop/plugin.zip",
-      "version": 12,
+      "version": 13,
       "source": "https://www.truyendexuat.com",
       "icon": "https://raw.githubusercontent.com/Vitbupdk/Qsang_vbook/main/extensions/novel/zhihutonghop/icon.png",
       "description": "Tổng hợp nguồn truyện Zhihu. (Port từ duongden/vbook - Đường đen)",

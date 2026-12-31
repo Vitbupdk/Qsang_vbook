@@ -92,7 +92,12 @@ Order:
    `browserCaptureVariable`, and `localStorage.setItem(k, v, true)` (`isPrivate`) for
    internal state/tokens/cooldowns. Dynamic secondary scripts referenced via
    `script: "browse.js"` or `#script=qr_cover.js` are valid alongside `script` map.
-   Never write `load(...)` inside comments.
+   For paginated cursor APIs (`lofter`/`weibo`), guard against infinite loops when
+   `next === String(prevCursor)` and serialize complex state (`{ roots, offset, next }`)
+   as the `page` token. For multi-site aggregators (`zhihutonghop`), route via a
+   declarative `sources.js` table + `config.SOURCE`. For CSS `::before { content: "..." }`
+   obfuscation in chapters, fetch linked stylesheets and inline matched `<span class="...">`
+   text. Never write `load(...)` inside comments.
 
 For each script:
 

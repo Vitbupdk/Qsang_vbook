@@ -2,7 +2,7 @@
   "metadata": {
     "name": "Truyện Zhihu Tổng Hợp",
     "author": "MuseAi",
-    "version": 12,
+    "version": 13,
     "source": "https://www.truyendexuat.com",
     "regexp": "^https?:\\/\\/(?:www\\.)?(?:hoamattroi\\.site|nguyetmongthu\\.com|toctruyen\\.net|yeutruyen\\.me|nguyetlau\\.top|bachngoclau\\.com|comong\\.(?:site|info)|daotruyen\\.me|doctruyenchill\\.(?:net|com)|laophatgia2?\\.fit|metruyen\\.fit|metruyenhd\\.net|monkeydd\\.com|mottruyen\\.top|nangtho\\.site|ocuadua\\.com|saytruyen\\.vn|yeungontinh\\.site|tiemchungot\\.(?:com|net)|ranhladoc\\.com|tieuhoadan\\.com|truyendexuat\\.com|truyentv\\.site|vanmonglau\\.com|vivutruyen\\.net)\\/.*$",
     "description": "Tổng hợp nguồn truyện Zhihu. (Port từ duongden/vbook - Đường đen)",

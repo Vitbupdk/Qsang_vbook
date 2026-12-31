@@ -57,8 +57,8 @@ function chapterMonkeyD(doc, url) {
         if (href.indexOf("//") === 0) href = "https:" + href;
         if (href.indexOf("http") !== 0) href = "https://www.monkeydd.com" + (href.charAt(0) === "/" ? href : "/" + href);
         try {
-            var response = Http.get(href);
-            if (response && response.string) cssText += response.string() + "\n";
+            var response = fetch(href);
+            if (response && response.ok) cssText += response.text() + "\n";
         } catch (error) {}
     });
     var pseudoMap = {};

@@ -40,8 +40,9 @@ function enrichComongCovers(data, page) {
 
 function collectComongCoverApi(covers) {
     try {
-        var response = Http.get("https://comong.info/wp-json/wp/v2/posts?per_page=100&_embed=wp:featuredmedia");
-        var items = JSON.parse(response.string());
+        var response = fetch("https://comong.info/wp-json/wp/v2/posts?per_page=100&_embed=wp:featuredmedia");
+        if (!response || !response.ok) return;
+        var items = response.json();
         for (var i = 0; i < items.length; i++) {
             var media = items[i]._embedded && items[i]._embedded["wp:featuredmedia"];
             if (media && media.length && media[0].source_url) covers[sourceSlug(items[i].link)] = media[0].source_url;
