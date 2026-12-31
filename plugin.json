@@ -63,7 +63,7 @@
       "name": "Zing Audio",
       "author": "MuseAi",
       "path": "https://raw.githubusercontent.com/Vitbupdk/Qsang_vbook/main/extensions/audio/zingaudio/plugin.zip",
-      "version": 1,
+      "version": 2,
       "source": "https://zingaudio.org",
       "icon": "https://raw.githubusercontent.com/Vitbupdk/Qsang_vbook/main/extensions/audio/zingaudio/icon.png",
       "description": "Nghe truyện audio tiếng Việt miễn phí từ Zing Audio (zingaudio.org). Tập VIP hiển thị khóa rõ ràng, không vượt paywall. Viết mới theo chuẩn Qsang MIT (tham khảo endpoint công khai cộng đồng vBook).",

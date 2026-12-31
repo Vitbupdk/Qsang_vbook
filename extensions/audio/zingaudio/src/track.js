@@ -2,8 +2,20 @@
 // Ton trong VIP/paywall: neu tap bi khoa thi bao ro thong bao tieng Viet.
 load("config.js");
 load("rate-limit.js");
+load("video-media-helpers.js");
 
 function execute(data) {
+    try {
+        return _resolveTrack(data);
+    } catch (e) {
+        if (isOutOfMemoryError(e)) {
+            return Response.error("VBook thiếu bộ nhớ. Hãy đóng trình phát và mở lại tập này.");
+        }
+        return Response.error(String(e && e.message ? e.message : e));
+    }
+}
+
+function _resolveTrack(data) {
     var raw = String(data || "").replace(/^\s+|\s+$/g, "");
     if (!raw) return Response.error("Thiếu dữ liệu track audio.");
 

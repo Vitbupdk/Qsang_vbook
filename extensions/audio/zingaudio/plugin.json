@@ -25,7 +25,7 @@
     "regexp": "https?://(?:www\\.)?zingaudio\\.org/(?!tac-gia/|page/)[^/?#]+\\.html(?:[?#].*)?$",
     "source": "https://zingaudio.org",
     "type": "audio",
-    "version": 1
+    "version": 2
   },
   "script": {
     "chap": "chap.js",

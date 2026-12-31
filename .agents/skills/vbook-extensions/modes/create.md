@@ -83,11 +83,16 @@ Order:
    `ai`: `chatStream.js` (add `"image_input": true` when images are supported; emit
    reasoning via `ai.emitStatus(JSON.stringify({ type: "reasoning", text }))`; never
    re-call tools returning `error: "denied"` or `"disabled"`).
-9. Shared helpers: use `file video-media-helpers.js` for ClearKey DRM (`buildClearKeyDrm`)
-   and segmented danmaku (`buildSegmentedDanmaku` with `{index}`/`{start}`/`{end}`),
+9. Shared helpers: use `file video-media-helpers.js` for ClearKey DRM (`buildClearKeyDrm`),
+   segmented danmaku (`buildSegmentedDanmaku` with `{index}`/`{start}`/`{end}`), multi-source
+   danmaku (`buildMultiProviderDanmaku`), progressive Range backoff (`fetchRangeWithBackoff`
+   with `If-Range`/`ETag`), MP4/DASH box parsing (`parseMp4Boxes`, `parseMp4Sidx`), and
+   `isOutOfMemoryError` guards in `track.js` (never retry CDNs on Java heap OOM). Use
    `file decrypt-helpers.js` for XOR/AES-CBC/AES-GCM/PUA font decoding/`#script=cover.js`/
    `browserCaptureVariable`, and `localStorage.setItem(k, v, true)` (`isPrivate`) for
-   internal state/tokens/cooldowns. Never write `load(...)` inside comments.
+   internal state/tokens/cooldowns. Dynamic secondary scripts referenced via
+   `script: "browse.js"` or `#script=qr_cover.js` are valid alongside `script` map.
+   Never write `load(...)` inside comments.
 
 For each script:
 
