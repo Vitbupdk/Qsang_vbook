@@ -74,3 +74,32 @@ Battle-tested patterns distilled for Rhino ES5 compatibility (`var`/`function` o
 
 - For proxy- or gateway-backed extensions, isolate header signing, endpoint fallback, and timeout handling in a dedicated `transport.js` helper, and pair it with static diagnostic actions (`check_status.js`, `clear_cache.js`) plus a separate `settings.js` so users can inspect proxy health and reset cache without editing `config.js`.
   - Reference: `kychitoge_vbook-ext/extensions/novel/sangtacviet-proxy`.
+
+## 12. Sitemap-Based Search & Lazy Per-Story Cache
+
+- When a site exposes no search endpoint (or blocks search), fetch and cache `sitemap.xml` in `cacheStorage`, filter story slugs locally by query, slice one page (`SEARCH_PAGE_SIZE = 12`), and lazily fetch + cache per-slug metadata (`title`, `cover`) only for visible results.
+  - Reference: `ustaezav_vbook-ext/truyenc` (`config.js`, `search.js`).
+
+## 13. Deterministic Band-Permutation Comic Unscramble (`Graphics2D`)
+
+- For comic hosts that shuffle horizontal image bands using a deterministic key (rather than returning per-page JSON coordinates), compute `{ bands, height, perm }` from the key + image height, reassemble with `Graphics.createCanvas` + `drawImage(img, 0, i * h, w, h, 0, perm[i] * h, w, h)`, and wrap in `try/catch` falling back to the original image.
+  - Reference: `ustaezav_vbook-ext/damconuong` (`image.js`).
+
+## 14. XOR-Head Cover Unscrambling (`#script=cover.js` + Magic Check)
+
+- When a CDN XORs the first `N` bytes (e.g. `100`) of cover images with a fixed key, append `#script=cover.js` via `coverScriptUrl(...)`, check base64 image magic bytes (`isImageBase64`: JPEG/PNG/WebP/GIF), pass plain images through untouched, and unscramble XOR'd covers in-place via `unscrambleXorHeadBase64(b64, key, 100)` (returning bare base64, no `Response`, no `data:` prefix).
+  - Reference: `lib/decrypt-helpers.js`, `ustaezav_vbook-ext/2048ai` (`cover.js`).
+
+## 15. WebView `localStorage` → JWT Bearer Bridge & Negative Caching
+
+- `fetch()` automatically replays cookies, **not** SPA `localStorage` JWT tokens. To authorize `/api/v1` calls for logged-in users:
+  1. Launch `Engine.newBrowser()` with `browser.block([".*\\.(png|jpe?g|gif|webp|svg|woff2?)(\\?.*)?$"])`.
+  2. Run `browser.callJs(...)` to read `localStorage.getItem('access_token')` (or `auth-storage` JSON) and push it to native via `_callNativeFunction(JSON.stringify(['putVariable', key, String(token)]))`, then read via `browser.getVariable(key)` (or use `browserCaptureVariable` in `lib/decrypt-helpers.js`).
+  3. Check JWT expiry with `readJwtExpMs(token)` and record a 60-second negative cache (`no_token_at`) so guest users opening locked chapters do not trigger repeated WebView launches.
+  - Reference: `lib/decrypt-helpers.js`, `ustaezav_vbook-ext/alicesw` (`config.js`).
+
+## 16. Zero-Dependency `inflate` (Raw DEFLATE) & Invisible-Char Stripping
+
+- When legacy chapters return `base64(zlib(deflate(html)))`, use a compact pure-ES5 canonical Huffman raw-DEFLATE inflater (~240 lines) instead of bundling full `pako`.
+- Strip anti-scrape zero-width & directional Unicode markers (`[\u200B-\u200F\u202A-\u202E\u2060-\u2064\uFEFF]+`) with `stripInvisibleChars(html)` from `lib/decrypt-helpers.js`.
+  - Reference: `lib/decrypt-helpers.js`, `ustaezav_vbook-ext/alicesw` (`inflate.js`, `chap.js`).
