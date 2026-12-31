@@ -81,3 +81,13 @@ Rules:
 - Files referenced dynamically from detail fields (`similar.js`, `comments.js`) need not be declared in `plugin.json.script`.
 - Static/dynamic actions run only after the user presses Start. Log with `Log.log`/`console.log`; return a final `Response`. Book actions use `localBook` (no positional book argument).
 - Strip template teaching comments before build/install; keep only comments explaining non-obvious source behavior.
+
+## Verified `core.js` runtime quirks (vBook 1.4.5 QuickJS)
+
+- **`_HtmlElements.first()` / `.last()` always wrap:** Even when `size() === 0`, `.first()` returns a wrapper object (truthy). Always check `.size() > 0` or `!els.isEmpty()` before reading `.first()`.
+- **`localConfig.getItem(key, defaultValue)`:** Defaults declared in `config.js` are **not** persisted automatically; pass the 2nd `defaultValue` argument so unset keys do not return `null`. Use `localConfig.reportApiKey(key, "ok" | "quota" | "invalid", msg)` for key-group health reporting.
+- **`Browser.callJs` vs `Browser.getVariable`:** `Engine.newBrowser()` initializes with `UserAgent.system()`. `browser.callJs(script, timeout)` returns a parsed `Html` DOM element, not a raw string — use `browser.getVariable(name)` to read JS strings/JSON values. `browser.waitUrl(urls, timeout)` accepts either a string or an array of patterns.
+- **`HttpResponse.readLine()` (SSE streaming):** Returns the next line string, `null` at EOF, or throws `Error` if the connection drops mid-stream (`"!"` prefix from native bridge).
+- **Synchronous `WebSocket(url, headers)`:** `ws.connect()` is blocking (throws on error); poll frames via `ws.receive()` / `ws.message()` (`{ type, data }`), send via `ws.send(strOrBuf)`, check `ws.readyState` (`0..3`).
+- **`Graphics` (comic tile unscrambling):** `Graphics.createCanvas(w, h)` + `createImage(base64)` + `drawImage` (supports 3, 5, 6, or 9 arguments) + `capture()` returning base64.
+- **Per-book storage & dictionary APIs:** `localDatabase` (`list`, `search`, `get`, `count`, `upsert`, `upsertAll`, `delete`, `clear`) partitions data by `(bookId, table)`; `localBook` exposes `getInfo()`, `getTableOfContent()`, `getChapterContent(pos)`, and dictionary read/write (`getNames`/`addName`, `getQtNames`/`addQtName`, `getQtVietPhrases`/`addQtVietPhrase`).
