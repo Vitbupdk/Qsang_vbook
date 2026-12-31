@@ -1,39 +1,97 @@
 {
-  "config": {
-    "DOMAIN": {
-      "default": "https://www.jjwxc.net",
-      "mode": "select",
-      "title": "Domain",
-      "values": [
-        "https://www.jjwxc.net"
-      ]
-    },
-    "MIRRORS": {
-      "default": "",
-      "format": "text",
-      "mode": "input",
-      "title": "Mirror dự phòng (cách nhau bằng dấu phẩy, theo thứ tự ưu tiên)"
-    }
-  },
   "metadata": {
+    "name": "Jjwxc-repo duongden💰✅",
     "author": "MuseAi",
-    "description": "晋江文学城 (Tấn Giang) — jjwxc.net: truyện chữ tiếng Trung mã hoá GBK. Đọc chương MIỄN PHÍ đầy đủ không cần đăng nhập; chương VIP được đánh dấu [VIP] + khoá trong mục lục và báo lỗi rõ khi mở, KHÔNG bypass VIP/đăng nhập/mua chương (sách mẫu 砸锅卖铁去上学: 338 chương, 15 miễn phí + 323 VIP). Mục lục đầy đủ trên trang truyện, tìm kiếm qua WebView (form GBK), danh sách theo cập nhật/miễn phí/hoàn kết/điểm + thể loại 言情/纯爱/百合/无CP/多元. Không có ảnh bìa trên trang truyện nên cover để trống.",
-    "encrypt": false,
-    "language": "javascript",
-    "locale": "zh_CN",
-    "name": "晋江文学城",
-    "regexp": "^https?://www\\.jjwxc\\.net/onebook\\.php\\?novelid=\\d+.*$",
+    "version": 82,
     "source": "https://www.jjwxc.net",
+    "regexp": "(?:https?://)?(?:(?:(?:www|my|m)\\.)?jjwxc\\.net/(?:onebook\\.php\\?[^\\s]*novelid=\\d+[^\\s]*|book2/\\d+[^\\s]*)|(?:app-cdn\\.jjwxc\\.net|android\\.jjwxc\\.com)/androidapi/novelbasicinfo\\?[^\\s]*novelId=\\d+[^\\s]*)",
+    "description": "Đọc truyện Tấn Giang. Dùng tốt với bản vBook mới. (Port từ duongden/vbook - Đường đen)",
+    "locale": "zh_CN",
+    "language": "javascript",
     "type": "chinese_novel",
-    "version": 2
+    "encrypt": false
   },
   "script": {
-    "chap": "chap.js",
-    "detail": "detail.js",
-    "gen": "gen.js",
-    "genre": "genre.js",
     "home": "home.js",
+    "detail": "detail.js",
+    "toc": "toc.js",
+    "genre": "genre.js",
     "search": "search.js",
-    "toc": "toc.js"
+    "filter": "filter.js",
+    "chap": "chap.js",
+    "config": "settings.js"
+  },
+  "config": {
+    "JJWXC_TOKEN": {
+      "title": "Token Tấn Giang",
+      "subtitle": "Để trống nếu đăng nhập bằng QR. Token nhập tay luôn được ưu tiên.",
+      "mode": "input",
+      "format": "text",
+      "default": ""
+    },
+    "CONFIG_COMMENTS": {
+      "title": "Hiển thị bình luận",
+      "subtitle": "Áp dụng tại trang chi tiết và từng đoạn trong chương. Phản hồi hiển thị theo dữ liệu nguồn trả về; tải lại chương sau khi đổi.",
+      "mode": "select",
+      "format": "single",
+      "values": [
+        "Tắt bình luận",
+        "Tối đa 20 phản hồi mỗi bình luận",
+        "Tất cả phản hồi"
+      ],
+      "default": "Tối đa 20 phản hồi mỗi bình luận"
+    },
+    "SHELF_ORDER": {
+      "title": "Sắp xếp kệ yêu thích",
+      "mode": "select",
+      "values": [
+        "Mặc định",
+        "Mới cập nhật",
+        "Mới thêm vào kệ",
+        "Lượt yêu thích",
+        "Số chữ"
+      ],
+      "default": "Mặc định"
+    },
+    "FAVORITE_AUTHORS": {
+      "title": "Tác giả yêu thích",
+      "subtitle": "Mỗi dòng chỉ cần ID tác giả, ví dụ 680395. Tự lấy tên để tạo tab Trang chủ. Có thể dùng Tên::ID để tự đặt tên tab.",
+      "mode": "list",
+      "default": "[]"
+    },
+    "NEW_BOOK_DAY": {
+      "title": "Ngày xem bảng truyện mới (YYYY-MM-DD; để trống = hôm nay)",
+      "mode": "input",
+      "default": ""
+    },
+    "SHOW_EXTRA_INFO": {
+      "title": "Thông tin bổ sung và thông báo nghỉ cập nhật",
+      "mode": "toggle",
+      "default": "true"
+    },
+    "SHOW_AUTHOR_NOTE": {
+      "title": "Hiện lời tác giả",
+      "mode": "toggle",
+      "default": "true"
+    },
+    "SHOW_CHAPTER_INTRO": {
+      "title": "Hiện tóm tắt đầu chương",
+      "mode": "toggle",
+      "default": "true"
+    },
+    "CHAPTER_NUMBERING": {
+      "title": "Tên chương trong mục lục",
+      "mode": "select",
+      "values": [
+        "Giữ số thứ tự",
+        "Chỉ tên chương"
+      ],
+      "default": "Giữ số thứ tự"
+    },
+    "SHOW_TOC_INTRO": {
+      "title": "Hiện mô tả chương trong mục lục",
+      "mode": "toggle",
+      "default": "false"
+    }
   }
 }

@@ -1,0 +1,32 @@
+{
+  "metadata": {
+    "name": "Kugou Music",
+    "author": "MuseAi",
+    "version": 3,
+    "source": "https://songsearch.kugou.com",
+    "regexp": "^https?://(?:songsearch\\.kugou\\.com/kg\\?hash=[a-zA-Z0-9]+(?:&.*)?|www\\.kugou\\.com/yy/special/single/\\d+\\.html(?:\\?.*)?)$",
+    "description": "Nghe nhạc Kugou Music (Port từ duongden/vbook - Đường đen)",
+    "locale": "zh_CN",
+    "type": "audio",
+    "language": "javascript",
+    "encrypt": false,
+    "nsfw": false
+  },
+  "script": {
+    "home": "home.js",
+    "genre": "genre.js",
+    "search": "search.js",
+    "detail": "detail.js",
+    "toc": "toc.js",
+    "chap": "chap.js",
+    "track": "track.js"
+  },
+  "config": {
+    "DOMAIN": {
+      "title": "Địa chỉ nguồn",
+      "default": "https://songsearch.kugou.com",
+      "mode": "input",
+      "format": "text"
+    }
+  }
+}

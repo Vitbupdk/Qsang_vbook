@@ -1,0 +1,85 @@
+{
+  "metadata": {
+    "name": "Trạm B",
+    "author": "MuseAi",
+    "version": 30,
+    "source": "https://www.bilibili.com",
+    "regexp": "^(?:https?://)?(?:(?:www\\.)?bilibili\\.com/(?:bangumi/play/(?:ss|ep)[0-9]+|video/BV[0-9A-Za-z]{10})|(?:space|live)\\.bilibili\\.com/[1-9]\\d*)/?(?:[?#]\\S*)?$",
+    "description": "Bili Trung. Cần cookie để sử dụng. Quyền xem phụ thuộc quyền truy cập của tài khoản người dùng (VIP hoặc nội dung đã mua) và giới hạn khu vực của Bilibili. (Port từ duongden/vbook - Đường đen)",
+    "locale": "zh_CN",
+    "type": "video",
+    "nsfw": false,
+    "encrypt": false,
+    "language": "javascript"
+  },
+  "script": {
+    "home": "home.js",
+    "genre": "genre.js",
+    "search": "search.js",
+    "filter": "filter.js",
+    "detail": "detail.js",
+    "toc": "toc.js",
+    "chap": "chap.js",
+    "track": "track.js"
+  },
+  "config": {
+    "BILI_COOKIE": {
+      "title": "Cookie Bilibili (bắt buộc)",
+      "subtitle": "Nhập cookie đăng nhập có SESSDATA trước khi xem. Dạng SESSDATA=...; bili_jct=...; ... (không phải JSON). Chỉ gửi tới API Bilibili.",
+      "default": "",
+      "mode": "input",
+      "format": "text"
+    },
+    "DOMAIN": {
+      "title": "Domain Bilibili",
+      "default": "https://www.bilibili.com",
+      "values": [
+        "https://www.bilibili.com",
+        "https://bilibili.com"
+      ],
+      "mode": "select",
+      "format": "single"
+    },
+    "BILI_QUALITY": {
+      "title": "Chất lượng video DASH",
+      "subtitle": "Tự động chọn mức cao nhất của nguồn. Nếu mức bạn chọn không có, dùng mức thấp hơn gần nhất. MP4 tương thích vẫn là 360p.",
+      "default": "Tự động",
+      "values": [
+        "Tự động",
+        "4K",
+        "1080p60",
+        "1080p+",
+        "1080p",
+        "720p",
+        "480p",
+        "360p"
+      ],
+      "mode": "select",
+      "format": "single"
+    },
+    "SUBTITLE_DEFAULT": {
+      "title": "Phụ đề mặc định",
+      "subtitle": "QT VietPhrase tạo phụ đề tiếng Việt từ phụ đề tiếng Trung của tập, nếu có.",
+      "default": "Gốc",
+      "values": [
+        "Gốc",
+        "Dịch Việt · QT VietPhrase"
+      ],
+      "mode": "select",
+      "format": "single"
+    },
+    "DANMAKU_DEFAULT": {
+      "title": "Danmaku mặc định",
+      "subtitle": "Livestream có tin gần đây bằng tiếng gốc và tiếng Việt. Chọn Gốc để ưu tiên bản gốc kèm QT VietPhrase trên máy. Google/Bing dịch qua mạng khi được chọn. Video đã đăng dịch tối đa 20 bình luận.",
+      "default": "Gốc",
+      "values": [
+        "Gốc",
+        "Dịch Việt · QT VietPhrase",
+        "Dịch Việt · Google",
+        "Dịch Việt · Bing"
+      ],
+      "mode": "select",
+      "format": "single"
+    }
+  }
+}

@@ -1,1 +1,95 @@
-{"cases": [{"expect": {"contains": ["错婚四十年，重生换嫁冷面军少被宠上天", "商十一"], "minItems": 1}, "input": "https://www.qimao.com/shuku/10090611/", "script": "detail.js"}, {"expect": {"contains": ["七零美人要离婚，冷面军少他急了", "钱小二"], "minItems": 1}, "input": "https://www.qimao.com/shuku/2055374/", "script": "detail.js"}, {"expect": {"contains": ["第1章 为了小慧的名声，我愿意负责", "第2章 江家同意换亲"], "minItems": 50}, "input": "https://www.qimao.com/shuku/10090611/", "script": "toc.js"}, {"expect": {"contains": ["第1章 穿书了～", "第2章 收拾偏心婆婆"], "minItems": 50}, "input": "https://www.qimao.com/shuku/2055374/", "script": "toc.js"}, {"expect": {"contains": ["赵秘书身后跟着两个人", "你们就能一直陪着孙子了"], "minItems": 1}, "input": "https://www.qimao.com/shuku/10090611-48385031/", "script": "chap.js"}, {"expect": {"contains": ["错婚四十年"], "minItems": 1}, "input": "错婚四十年", "script": "search.js"}, {"expect": {"contains": ["全部 · 连载中", "玄幻仙侠", "男 · 历史", "女 · 现代言情 · 年代重生"], "minItems": 100}, "input": "", "script": "genre.js"}, {"expect": {"contains": ["连载更新", "男生热销榜", "男频人气"], "minItems": 10}, "input": "", "script": "home.js"}, {"expect": {"contains": ["连载中", "万字"], "minItems": 10}, "input": "/shuku/a-a-a-a-a-a-0-update_time-1/", "script": "book.js"}, {"expect": {"contains": ["万字"], "minItems": 5}, "input": "/paihang/boy/hot/date/", "script": "book.js"}], "note": "Golden fixture cho 七猫免费小说 (qimao.com, khao sat 2026-11-09, API-first). Truyen mau 1: 错婚四十年，重生换嫁冷面军少被宠上天 (id 10090611, tac gia 商十一, 510 chuong; chuong 492 id 48385031, 2450 chu, cap nhat 2026-09-24). Truyen mau 2: 七零美人要离婚，冷面军少他急了 (id 2055374, tac gia 钱小二, 475 chuong, da完结; chuong 1 第1章 穿书了～). search/detail/toc dung API app co ky MD5 (api-bc.wtzw.com / api-ks.wtzw.com) — da kiem chung live tu VM + may that. book.js lay danh sach tu __NUXT__ state (HTML tho gan nhu khong co link that). chap.js v2: noi dung chuong lay tu API /api/v1/chapter/content (api-ks, param chapterId camelCase) roi giai ma AES-128-CBC key 242ccb8230d709e1 — DA kiem chung that 2026-11-09 (ch.492 giai ra 2.552 chu, khop file ZIP toan bo sach; ch.1 khop); chapterData tren trang web CHI LA BAN XEM TRUOC DES-ECB ~100 chu (xem qimao-des.js), lam du phong. www.qimao.com chan IP datacenter (VM curl empty reply) va gioi han toc do ca IP dien thoai (HTTP 405 sau ~10 request nhanh, bat dau 2026-11-09 toi, het 405 luc ~23:46) — API host khong bi chan. Chuong khoa: loi nhac tai App / mo会员 tren moi trang chuong la loi nhac chung — chi bao loi khoa khi khong co/du noi dung. v4 (2026-11-10): genre.js mo rong thanh 127 muc (5 bo loc Muse + cay 122 the loai tu ban Antigravity, da kiem chung mau tren may that: gen.js AG input 1-1-278 tra 15 sach dung the loai; book.js Muse cung URL tra 15/15 bia that); home.js them 3 tab 男频人气/女频人气/最新入库 tu ban AG."}
+{
+  "cases": [
+    {
+      "expect": {
+        "contains": [
+          "错婚四十年，重生换嫁冷面军少被宠上天",
+          "商十一"
+        ],
+        "minItems": 1
+      },
+      "input": "https://www.qimao.com/shuku/10090611/",
+      "script": "detail.js"
+    },
+    {
+      "expect": {
+        "contains": [
+          "七零美人要离婚，冷面军少他急了",
+          "钱小二"
+        ],
+        "minItems": 1
+      },
+      "input": "https://www.qimao.com/shuku/2055374/",
+      "script": "detail.js"
+    },
+    {
+      "expect": {
+        "contains": [
+          "第1章 为了小慧的名声，我愿意负责",
+          "第2章 江家同意换亲"
+        ],
+        "minItems": 50
+      },
+      "input": "https://www.qimao.com/shuku/10090611/",
+      "script": "toc.js"
+    },
+    {
+      "expect": {
+        "contains": [
+          "第1章 穿书了～",
+          "第2章 收拾偏心婆婆"
+        ],
+        "minItems": 50
+      },
+      "input": "https://www.qimao.com/shuku/2055374/",
+      "script": "toc.js"
+    },
+    {
+      "expect": {
+        "contains": [
+          "赵秘书身后跟着两个人",
+          "你们就能一直陪着孙子了"
+        ],
+        "minItems": 1
+      },
+      "input": "https://www.qimao.com/shuku/10090611-48385031/",
+      "script": "chap.js"
+    },
+    {
+      "expect": {
+        "contains": [
+          "错婚四十年"
+        ],
+        "minItems": 1
+      },
+      "input": "错婚四十年",
+      "script": "search.js"
+    },
+    {
+      "expect": {
+        "contains": [
+          "全部 · 连载中",
+          "玄幻仙侠",
+          "男 · 历史",
+          "女 · 现代言情 · 年代重生"
+        ],
+        "minItems": 100
+      },
+      "input": "",
+      "script": "genre.js"
+    },
+    {
+      "expect": {
+        "contains": [
+          "连载更新",
+          "男生热销榜",
+          "男频人气"
+        ],
+        "minItems": 10
+      },
+      "input": "",
+      "script": "home.js"
+    }
+  ],
+  "note": "Golden fixture cho 七猫免费小说 (qimao.com, khao sat 2026-11-09, API-first). Truyen mau 1: 错婚四十年，重生换嫁冷面军少被宠上天 (id 10090611, tac gia 商十一, 510 chuong; chuong 492 id 48385031, 2450 chu, cap nhat 2026-09-24). Truyen mau 2: 七零美人要离婚，冷面军少他急了 (id 2055374, tac gia 钱小二, 475 chuong, da完结; chuong 1 第1章 穿书了～). search/detail/toc dung API app co ky MD5 (api-bc.wtzw.com / api-ks.wtzw.com) — da kiem chung live tu VM + may that. book.js lay danh sach tu __NUXT__ state (HTML tho gan nhu khong co link that). chap.js v2: noi dung chuong lay tu API /api/v1/chapter/content (api-ks, param chapterId camelCase) roi giai ma AES-128-CBC key 242ccb8230d709e1 — DA kiem chung that 2026-11-09 (ch.492 giai ra 2.552 chu, khop file ZIP toan bo sach; ch.1 khop); chapterData tren trang web CHI LA BAN XEM TRUOC DES-ECB ~100 chu (xem qimao-des.js), lam du phong. www.qimao.com chan IP datacenter (VM curl empty reply) va gioi han toc do ca IP dien thoai (HTTP 405 sau ~10 request nhanh, bat dau 2026-11-09 toi, het 405 luc ~23:46) — API host khong bi chan. Chuong khoa: loi nhac tai App / mo会员 tren moi trang chuong la loi nhac chung — chi bao loi khoa khi khong co/du noi dung. v4 (2026-11-10): genre.js mo rong thanh 127 muc (5 bo loc Muse + cay 122 the loai tu ban Antigravity, da kiem chung mau tren may that: gen.js AG input 1-1-278 tra 15 sach dung the loai; book.js Muse cung URL tra 15/15 bia that); home.js them 3 tab 男频人气/女频人气/最新入库 tu ban AG."
+}

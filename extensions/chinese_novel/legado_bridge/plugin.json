@@ -1,0 +1,36 @@
+{
+  "metadata": {
+    "name": "Legado Bridge",
+    "author": "MuseAi",
+    "version": 20,
+    "source": "https://legado-bridge.invalid",
+    "regexp": "https://legado-bridge\\.invalid/book/[0-9a-f]{64}/?",
+    "description": "Duyệt, đọc truyện chữ và manga, xem phim, nghe audio qua dịch vụ web LAN của Legado-R, không cần thêm vào Tủ sách Legado. (Port từ duongden/vbook - Đường đen)",
+    "locale": "zh_CN",
+    "language": "javascript",
+    "type": "chinese_novel",
+    "encrypt": false
+  },
+  "script": {
+    "explore": "sources.js",
+    "search": "search.js",
+    "filter": "filter.js",
+    "detail": "detail.js",
+    "toc": "toc.js",
+    "chap": "chap.js",
+    "track": "track.js"
+  },
+  "config": {
+    "LEGADO_HOST": {
+      "title": "Địa chỉ dịch vụ web Legado",
+      "mode": "input",
+      "default": "http://127.0.0.1:1122"
+    },
+    "LEGADO_TRANSLATE": {
+      "title": "Dùng bản dịch của Legado",
+      "subtitle": "Áp dụng thiết lập dịch hiện có trong Legado-R.",
+      "mode": "toggle",
+      "default": "false"
+    }
+  }
+}

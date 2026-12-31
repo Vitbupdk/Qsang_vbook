@@ -1,128 +1,211 @@
-// chap.js — Noi dung 1 chuong (execute(url) -> html, tieu de chuong).
-//
-// Trang chuong onebook.php?novelid=<id>&chapterid=<n> (kiem chung
-// live 2026-11-19 tu VM + probe dien thoai cua muse-main, task 094):
-// - Chuong mien phi: noi dung trong div.noveltext (HTML tinh, khong
-//   can JS). Tieu de chuong o h2 dang "第 N 章" (CO khoang trang;
-//   dang "第N章" khong khoang trang chi o chan trang — cat theo
-//   dang co khoang trang truoc). Noi dung khong co the p: text tho
-//   tach bang br, thut dau dong bang &nbsp;.
-// - Rac UI phai cat: dau noveltext co [添加书签] / [推荐给朋友] /
-//   [投诉] / danh sach khieu nai / 文章收藏...; cuoi co 插入书签 /
-//   作者有话说 / 显示所有文的作话 / 请稍候... Ghi chu tac gia nam
-//   trong script#note_str o ngoai noveltext (bo script la het).
-// - Chuong VIP: site chuyen sang trang dang nhap my.jjwxc.net
-//   (title chua "登入", khong co div.noveltext) — bao loi ro rang,
-//   TUYET DOI khong bypass VIP/dang nhap/mua chuong.
-// - doc.title() khong co tren runtime dien thoai (probe 19/11 gap
-//   TypeError) nen lay title bang the title qua select.
-//
-// Tai len: file config.js, file config-helpers.js, file
-// fetch-helpers.js, file rate-limit.js, file safe-first.js, file
-// gbk.js, file cleanHtml.js, file helper.js.
-// Tuong thich Rhino ES6: chi dung var/function, noi chuoi bang +.
+load("auth.js");
+load('crypto.js');
+load('decode.js');
 load('config.js');
-load('config-helpers.js');
-load('fetch-helpers.js');
-load('rate-limit.js');
-load('safe-first.js');
-load('gbk.js');
-load('cleanHtml.js');
-load('helper.js');
-
-// Dong rac UI trong div.noveltext (dau + cuoi chuong).
-// Trang gop nhieu muc UI tren CUNG 1 dong (vd "[添加书签] [推荐给朋友]
-// [投诉]", "作者有话说 显示所有文的作话") nen khong the so khop
-// chinh xac ca dong: dong rac neu chua bat ky cum UI dac trung nao,
-// hoac khop chinh xac 1 token ngan, hoac la dong dieu huong chan
-// trang dang "第1章 第 1 章".
-var JUNK_SUBSTRINGS = [
-    "[添加书签]", "[推荐给朋友]", "[投诉]", "作者有话说",
-    "显示所有文的作话", "插入书签", "为收藏文章分类",
-    "新增收藏类别", "查看收藏列表", "定制收藏类别"
-];
-var JUNK_LINES = [
-    "投诉色情有害", "投诉涉未成年有害",
-    "投诉数据造假", "投诉伪更", "其他", "文章收藏",
-    "请稍候", "推荐给朋友", "添加书签", "投诉", "新增", "取消"
-];
-
-function isJunkLine(t) {
-    var i = 0;
-    for (i = 0; i < JUNK_LINES.length; i++) {
-        if (t === JUNK_LINES[i]) return true;
-    }
-    for (i = 0; i < JUNK_SUBSTRINGS.length; i++) {
-        if (t.indexOf(JUNK_SUBSTRINGS[i]) !== -1) return true;
-    }
-    // Dong dieu huong chan trang: "第1章 第 1 章" (tieu de don
-    // da bi loai o tren bang t === title).
-    if (/^第\s*\d+\s*章(\s+第\s*\d+\s*章)?$/.test(t)) return true;
-    return false;
-}
+load('chapter_title.js');
 
 function execute(url) {
-    var chapUrl = String(url || "");
-    if (chapUrl.charAt(0) === "/") chapUrl = siteOrigin() + chapUrl;
-    chapUrl = normalizeUrl(chapUrl);
-    var r = fetchJjDoc(chapUrl);
-    if (r.error) return Response.error(r.error);
-    var doc = r.doc;
-
-    // Chuong VIP bi chuyen sang trang dang nhap: title chua "登入".
-    var pageTitle = "";
-    var titleEl = safeFirst(doc.select("title"));
-    if (titleEl !== null) pageTitle = String(titleEl.text() || "");
-    if (pageTitle.indexOf("登入") !== -1 || pageTitle.indexOf("登录") !== -1) {
-        return Response.error("Chương VIP trên jjwxc.net (cần đăng nhập/mua chương) — extension chỉ đọc chương miễn phí, không bypass VIP.");
+    var identity = getChapterIdentity(url);
+    if (!identity.novelId || !identity.chapterId) {
+        return Response.error("Thiếu novelId hoặc chapterId của chương.");
     }
 
-    var contentEl = safeFirst(doc.select("div.noveltext"));
-    if (contentEl === null) {
-        return Response.error("Không đọc được nội dung chương (có thể là chương VIP hoặc site đã đổi giao diện): " + chapUrl);
-    }
-    contentEl.select("script, style").remove();
-
-    // Tieu de chuong: h2 "第 N 章"; fallback <title> "...^第N章^...".
-    var title = "";
-    var h2 = safeFirst(doc.select("h2"));
-    if (h2 !== null) title = cleanText(h2.text());
-    if (!title && pageTitle) {
-        var tm = /(第\s*\d+\s*章)/.exec(pageTitle);
-        if (tm) title = cleanText(tm[1]);
-    }
-    if (!title) title = "Chương";
-
-    // Tach noi dung theo br thanh tung dong text.
-    var rawHtml = String(contentEl.html() || "");
-    rawHtml = rawHtml.replace(/<br\s*\/?>/gi, "\n");
-    var rawText = stripTags(rawHtml);
-    rawText = rawText.replace(/&nbsp;/gi, " ").replace(/&#160;/g, " ");
-    var lines = rawText.split("\n");
-
-    // Cat rac dau trang: bo moi dong truoc dong tieu de "第 N 章"
-    // (dang co khoang trang) neu tim thay trong 30 dong dau.
-    var start = 0;
-    var i = 0;
-    var scan = Math.min(30, lines.length);
-    for (i = 0; i < scan; i++) {
-        if (/^第\s+\d+\s+章/.test(cleanText(lines[i]))) {
-            start = i + 1;
-            break;
+    var tokenValue = jjToken();
+    var api = "https://app.jjwxc.org/androidapi/chapterContent?versionCode=381" +
+        "&novelId=" + encodeURIComponent(identity.novelId) +
+        "&chapterId=" + encodeURIComponent(identity.chapterId);
+    if (tokenValue) api += "&token=" + encodeURIComponent(tokenValue);
+    var response = fetch(api, {
+        headers: {
+            "User-Agent": "Mozilla/5.0 JINJIANG-Android",
+            "versiontype": "reading"
         }
-    }
+    });
+    if (!response || !response.ok) return Response.error("Không thể tải chương JJWXC.");
 
-    var parts = [];
-    for (i = start; i < lines.length; i++) {
-        var t = cleanText(lines[i]);
-        if (!t || isJunkLine(t)) continue;
-        if (t === title) continue;
-        parts.push("<p>" + t + "</p>");
+    try {
+        var raw = String(response.text() || "");
+        var accesskey = response.header("accesskey");
+        var keyString = response.header("keystring");
+        if (!/"content"/.test(raw) && accesskey && keyString) {
+            raw = decode(String(accesskey), String(keyString), raw);
+        }
+        var json = JSON.parse(raw);
+        if (String(json.code) === "1004") return jjLoginError(!!tokenValue);
+        if (json.code && String(json.code) !== "0" && String(json.code) !== "200") {
+            return Response.error(String(json.message || "Không có quyền đọc chương này."));
+        }
+        if (json.data && typeof json.data.content === "string") {
+            var nested = json.data;
+            nested.encryptField = nested.encryptField || json.encryptField;
+            json = nested;
+        }
+        var content = String(json.content || "");
+        var sayField = json.sayBodyV2 ? "sayBodyV2" : "sayBody";
+        var sayBody = String(json[sayField] || "");
+        var fields = json.encryptField || [];
+        if (fields.indexOf("content") !== -1 || String(json.isvip || "0") === "1") {
+            content = decryptContent(content);
+        }
+        if (sayBody && fields.indexOf(sayField) !== -1) sayBody = decryptContent(sayBody);
+        content = content.replace(/^\ufeff/, "").replace(/^\u0000+/, "");
+        if (!content.trim()) return Response.error(String(json.message || "Thiếu dữ liệu chương."));
+        var title = normalizeChapterTitle(json.chapterName || json.chaptername);
+        content = addParagraphComments(content, identity, tokenValue);
+        content = removeOpeningChapterTitle(content, title);
+        return Response.success(cleanContent(content, json.chapterIntro || "", sayBody), title);
+    } catch (e) {
+        return Response.error("Không giải mã được dữ liệu chương JJWXC.");
     }
-    var html = parts.join("");
-    if (!html || cleanText(stripTags(html)).length < 20) {
-        return Response.error("Chương này chưa có nội dung (có thể là chương VIP bị khoá hoặc trống): " + chapUrl);
-    }
+}
 
-    return Response.success(html, title);
+function removeOpeningChapterTitle(content, title) {
+    if (!title) return content;
+    var opening = content.replace(/^(?:\s|<br\s*\/?>)*/i, "");
+    var block = /^<(p|h[1-6])\b[^>]*>([\s\S]*?)<\/\1>/i.exec(opening);
+    var first = block ? block[2] : opening.split(/<br\s*\/?>|\r\n?|\n/i, 1)[0];
+    if (/<(?:img|picture|svg|audio|video|p|h[1-6]|br)\b/i.test(first)) return content;
+    var line = normalizeChapterTitle(String(Html.parse(first).text())).replace(/\s+/g, " ").toLowerCase();
+    var expected = title.replace(/\s+/g, " ").toLowerCase();
+    var linePrefix = chapterTitlePrefix(line);
+    var expectedPrefix = chapterTitlePrefix(expected);
+    var name = expectedPrefix ? expected.slice(expectedPrefix[0].length) : expected;
+    // Compare the name alone when at least one side has no chapter number.
+    if (line !== expected &&
+        (!name || (linePrefix && expectedPrefix) ||
+            (linePrefix ? line.slice(linePrefix[0].length) : line) !== name)) return content;
+    var rest = opening.slice(block ? block[0].length : first.length)
+        .replace(/^(?:\s|<comment\b[^>]*><\/comment>|<br\s*\/?>)*/i, "");
+    return rest ? rest : content;
+}
+
+function getQueryParam(url, name) {
+    var match = new RegExp("[?&]" + name + "=([^&]+)").exec(String(url || ""));
+    return match ? decodeURIComponent(match[1]) : "";
+}
+
+function getChapterIdentity(url) {
+    return {
+        novelId: getQueryParam(url, "novelId"),
+        chapterId: getQueryParam(url, "chapterId")
+    };
+}
+
+// ================= CLEAN CONTENT =================
+function cleanContent(content, intro, sayBody) {
+
+    content = content.trim();
+
+if (intro && intro.trim() && (typeof SHOW_CHAPTER_INTRO === "undefined" || String(SHOW_CHAPTER_INTRO) !== "false")) {
+
+    intro = String(intro)
+        .replace(/^\ufeff/, "")
+        .replace(/^\u0000+/, "")
+        .trim();
+
+    content =
+        "内容提要：\n\n" +
+        intro +
+        "\n\n••••••••••\n\n" +
+        content;
+}
+
+ if (sayBody !== undefined && sayBody !== null && (typeof SHOW_AUTHOR_NOTE === "undefined" || String(SHOW_AUTHOR_NOTE) !== "false")) {
+
+    sayBody = cleanAuthorThanks(sayBody);
+
+    if (sayBody) {
+
+        content +=
+            "\n\n\n—— 作者有话说 ——\n\n" +
+            sayBody;
+    }
+}
+
+    content = content.replace(
+        /##为营造更好的评论环境[\s\S]+|获取正文失败[\s\S]+|◎\s+?◎|◎undefined◎/g,
+        ""
+    );
+
+    return content
+        .replace(/\r\n/g,"\n")
+        .replace(/\n{3,}/g,"\n\n")
+        .replace(/\n/g,"<br>")
+        .replace(/【/g,"[")
+        .replace(/】/g,"]");
+}
+
+function readCounts(response) {
+    if (!response || !response.ok) return null;
+    try {
+        var json = response.json();
+        return String(json.code) === "200" && json.data ? json : null;
+    } catch (e) { return null; }
+}
+
+function addParagraphComments(content, identity, tokenValue) {
+    if (getCommentsMode() === "off") return content;
+    try {
+        var json = readCounts(fetch("https://android.jjwxc.com/app.jjwxc/android/reading/comment/getNovelParagraphCommentNum", {
+            queries: { versionCode: "526", novelid: identity.novelId, chapterid: identity.chapterId },
+            headers: jjSignedHeaders({ versionCode: "526", source: "android", versiontype: "reading" }, tokenValue),
+            timeout: 8000
+        }));
+        if (!json) return content;
+        var counts = {};
+        var rows = json.data;
+        var key;
+        if (Array.isArray(rows)) {
+            for (var i = 0; i < rows.length; i++) {
+                counts[String(rows[i].paragraph_id)] = parseInt(rows[i].comment_total, 10) || 0;
+            }
+        } else {
+            for (key in rows) {
+                if (Object.prototype.hasOwnProperty.call(rows, key)) {
+                    counts[key] = parseInt(rows[key] && typeof rows[key] === "object" ? rows[key].comment_total : rows[key], 10) || 0;
+                }
+            }
+        }
+        // JJWXC's onebook.paragraph.comment.js numbers nonblank, BR-separated
+        // body paragraphs from 1. Intro and author notes are not body paragraphs.
+        var parts = content.split(/(<br\s*\/?>|\r\n|\r|\n)/i);
+        var paragraphId = 0;
+        for (var j = 0; j < parts.length; j += 2) {
+            if (!String(Html.parse(parts[j]).text()).replace(/\s/g, "")) continue;
+            paragraphId++;
+            var count = counts[String(paragraphId)] || 0;
+            if (count <= 0) continue;
+            parts[j] += '<comment count="' + count + '" input="?novelId=' +
+                encodeURIComponent(identity.novelId) + '&amp;chapterId=' +
+                encodeURIComponent(identity.chapterId) + '&amp;paragraph_id=' +
+                paragraphId + '" script="comment.js"></comment>';
+        }
+        return parts.join("");
+    } catch (e) {
+        // Optional comment metadata must not prevent reading the chapter.
+        return content;
+    }
+}
+
+function cleanAuthorThanks(sayBody) {
+    var lines = String(sayBody).replace(/<br\s*\/?>/gi, "\n").replace(/\r\n?/g, "\n").split("\n");
+    var kept = [];
+    var inThanks = false;
+    var gift = /地雷|手榴弹|火箭炮|深水鱼雷|浅水炸弹|月票|霸王票|营养液|月石/;
+    for (var i = 0; i < lines.length; i++) {
+        var text = String(Html.parse(lines[i]).text()).replace(/^[\s\ufeff]+|\s+$/g, "");
+        if (/^(?:非常)?(?:感谢|谢谢|蟹蟹|投出|投喂|灌溉|读者|地雷感谢)/.test(text) && gift.test(text)) {
+            inThanks = true;
+            continue;
+        }
+        if (inThanks && /^(?:非常)?感谢大家对我的支持[，,！!。\s]*我会继续努力的[！!。~～\s]*$/.test(text)) {
+            inThanks = false;
+            continue;
+        }
+        // Gift lists can continue on separate lines without repeating their heading.
+        if (inThanks && (!text || /\d+\s*(?:个|枚|颗|瓶)[;；，,。~～\s]*$/.test(text))) continue;
+        if (text) inThanks = false;
+        kept.push(lines[i]);
+    }
+    return kept.join("\n").trim();
 }

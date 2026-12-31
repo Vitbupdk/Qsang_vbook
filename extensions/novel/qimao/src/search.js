@@ -1,89 +1,81 @@
-// search.js — tim kiem theo tu khoa cua 七猫免费小说 (qimao.com).
-// API chinh thuc cua app (khao sat 2026-11-09, da kiem chung live tu VM
-// + tren may that — xem qimao-api.js):
-//   GET https://api-bc.wtzw.com/search/v1/words
-//   params ky: {extend:"", tab:"0", gender:"0", refresh_state:"8",
-//   page:"<N>", wd:"<tu khoa>", is_short_story_user:"0"}
-//   data.books[]: {id, original_title/title (co the lan tag <font> highlight
-//   — strip truoc khi hien), original_author/author, intro, image_link,
-//   words_num, score, latest_chapter_title, latest_chapter_id}
-//   data.meta.next_page: "2"... (het thi rong) — token trang ke.
-// Tim kiem cua API la FUZZY (tim "错婚四十年" ra 11 ket qua, truyen dung
-// dung thu 3) — extension tra dung thu tu API tra ve, khong tu loc,
-// giong ixdzs8.
-// Trang tim kiem web /search/index/?keyword= render bang JS nen KHONG
-// dung lam nguon chinh (chi la du phong trong ghi chu).
-//
-// Load: build se copy crypto.js (built-in), config.js, config-helpers.js,
-// fetch-helpers.js, qimao-api.js, helper.js vao src/.
-// Tuong thich Rhino ES6: chi dung var/function, noi chuoi bang +.
-load('crypto.js');
 load('config.js');
-load('config-helpers.js');
-load('fetch-helpers.js');
-load('cleanHtml.js');
-load('qimao-api.js');
-load('helper.js');
+load('crypto.js');
+load('source_list.js');
 
-function execute(query, page) {
-    query = query || "";
-    if (!query) return Response.error("Chưa nhập từ khóa tìm kiếm");
-
-    var n = parseInt(page, 10);
-    if (isNaN(n) || n < 1) n = 1;
-
-    var json = qimaoApiGet(QIMAO_API_BC, "/search/v1/words", {
-        extend: "",
-        tab: "0",
-        gender: "0",
-        refresh_state: "8",
-        page: String(n),
-        wd: query,
-        is_short_story_user: "0"
-    }, "00000000");
-    if (!json) return Response.error("Không tải được kết quả tìm kiếm (lỗi mạng hoặc API 七猫 không trả về)");
-
-    var data = json.data || {};
-    var books = data.books || data.book_list || data.ret_data || [];
-    if (!books || books.length === 0) {
-        return Response.error("Không tìm thấy truyện '" + query + "'");
+function execute(key, page, filters) {
+    page = page || '1';
+    var selected;
+    try { selected = JSON.parse(filters || '{}') || {}; }
+    catch (error) { return Response.error('Bộ lọc tìm kiếm không hợp lệ.'); }
+    if (selected.mode === 'browse') return browseFromFilters(selected, page);
+    if (['50_100', '100_300'].indexOf(selected.words) >= 0 || selected.sort === 'capnhat') {
+        return Response.error('Chọn chế độ Duyệt theo điều kiện để dùng mức số chữ hoặc sắp xếp này.');
     }
-
-    var items = [];
-    var seen = {};
-    var i = 0;
-    for (i = 0; i < books.length; i++) {
-        var b = books[i];
-        var id = b.id || b.book_id || "";
-        if (!id) continue;
-        var link = BASE_URL + "/shuku/" + id + "/";
-        if (seen[link]) continue;
-        seen[link] = true;
-        var name = stripTags(b.original_title || b.title || b.book_name || "");
-        if (!name) continue;
-        var author = b.original_author || b.author_name || b.author || "";
-        var intro = b.intro || b.abstract || "";
-        var latest = b.latest_chapter_title || "";
-        var desc = cleanText(htmlDecode(intro));
-        if (author) desc = author + (desc ? " — " + desc : "");
-        if (latest) desc = desc ? desc + " | 最新: " + latest : "最新: " + latest;
-        var tag = "";
-        if (b.score) tag = String(b.score) + "分";
-        if (b.words_num) tag = tag ? tag + " · " + b.words_num : String(b.words_num);
-        var cover = b.image_link || b.thumb_url || b.cover || "";
-        if (cover) cover = absUrl(cover);
-        items.push({
-            name: htmlDecode(name),
-            cover: cover,
-            link: link,
-            description: desc,
-            tag: tag,
-            host: siteOrigin()
+    var params = {
+        gender: '3',
+        imei_ip: '2937357107',
+        page: page,
+        wd: key
+    };
+    var wordsMap = { duoi50: '3', tren300: '8' };
+    var statusMap = { dangra: '3', hoanthanh: '1' };
+    var sortMap = { diem: '2', truyenmoi: '1' };
+    if (['duoi50', 'tren300'].indexOf(selected.words) >= 0) params.words = wordsMap[selected.words];
+    if (['dangra', 'hoanthanh'].indexOf(selected.status) >= 0) params.update_status = statusMap[selected.status];
+    if (['diem', 'truyenmoi'].indexOf(selected.sort) >= 0) params.collation_rule = sortMap[selected.sort];
+    signParams(params);
+    var response = fetch(API_BC_HOST + '/search/v1/words?' + queryString(params), {
+        method: 'GET',
+        headers: getApiHeaders('qm-xiaomi_If')
+    });
+    if (!response || !response.ok) return Response.error('Không thể tìm kiếm truyện.');
+    var payload;
+    try { payload = readApiData(response); }
+    catch (error) { return Response.error(String(error)); }
+    var books = payload.books;
+    if (!Array.isArray(books)) return Response.error('Danh sách tìm kiếm Qimao không hợp lệ.');
+    var data = [];
+    books.forEach(function(book) {
+        if (book.show_type == 4 || book.show_type == 2) return;
+        var description = [book.original_author || book.author || '', book.characters || '', book.original_alias_title || ''];
+        description = description.filter(function(value) { return !!value; }).map(function(value) {
+            return Html.parse(String(value)).text() + '';
+        }).join(' · ');
+        data.push({
+            name: book.original_title || book.title || '',
+            link: BASE_URL + '/shuku/' + book.id + '/',
+            cover: book.image_link || '',
+            description: description,
+            host: BASE_URL
         });
-    }
-    if (items.length === 0) return Response.error("Không tìm thấy truyện '" + query + "'");
+    });
+    return Response.success(data, data.length ? String(parseInt(page, 10) + 1) : "");
+}
 
-    var meta = data.meta || {};
-    var next = meta.next_page ? String(meta.next_page) : "";
-    return Response.success(items, next);
+function browseFromFilters(selected, page) {
+    var channel = String(selected.channel || '1');
+    if (['1', '2', '3', '4'].indexOf(channel) < 0) return Response.error('Kênh duyệt không hợp lệ.');
+    var ids = [];
+    Object.keys(selected).forEach(function(key) {
+        if (key.indexOf('genre_') !== 0 || !Array.isArray(selected[key])) return;
+        if ((channel === '4') !== (key === 'genre_short')) return;
+        selected[key].forEach(function(id) {
+            id = String(id);
+            if (/^[1-9]\d*$/.test(id) && ids.indexOf(id) < 0) ids.push(id);
+        });
+    });
+    if (!ids.length) return Response.error('Chọn ít nhất một thể loại/nhãn trong bộ lọc để duyệt truyện.');
+    var words = { full: '-99', duoi50: '1', '50_100': '2', '100_300': '3', tren300: '4' };
+    var status = { tatca: '-99', dangra: '0', hoanthanh: '1' };
+    var sort = { macdinh: '1', diem: '2', capnhat: '3', truyenmoi: '4' };
+    if (channel === '4' && ((selected.words && selected.words !== 'full') ||
+        (selected.status && selected.status !== 'tatca') || (selected.sort && selected.sort !== 'macdinh'))) {
+        return Response.error('Truyện ngắn hỗ trợ chọn nhiều thể loại; để số chữ, trạng thái và sắp xếp ở mặc định.');
+    }
+    var inputs = ids.map(function(id) {
+        if (channel === '4') return 'story|story_rec_list|' + id + '|2';
+        return ['catalog', channel, id, '2', words[selected.words] || '-99',
+            sort[selected.sort] || '1', status[selected.status] || '-99'].join('|');
+    });
+    return qimaoList(inputs.length === 1 ? inputs[0] : 'multi|' + JSON.stringify(inputs), page);
 }

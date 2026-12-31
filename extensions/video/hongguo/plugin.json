@@ -1,0 +1,61 @@
+{
+  "metadata": {
+    "name": "Hồng quả",
+    "author": "MuseAi",
+    "version": 81,
+    "source": "https://hongguoduanju.com",
+    "regexp": "https?://(?:www\\.)?hongguoduanju\\.com/(?:player/\\d+(?:/(?:\\d+|v1_[A-Za-z0-9_-]{8,128}))?/?(?:[?#].*)?|detail\\?(?:[^#&]+&)*series_id=\\d+(?:&[^#]*)?(?:#.*)?)",
+    "description": "Phim ngắn và hoạt hình Hongguo. ByteVC2 yêu cầu vBook bản mới có hỗ trợ codec này. (Port từ duongden/vbook - Đường đen)",
+    "locale": "zh_CN",
+    "language": "javascript",
+    "type": "video",
+    "encrypt": false
+  },
+  "script": {
+    "home": "home.js",
+    "genre": "genre.js",
+    "search": "search.js",
+    "filter": "filter.js",
+    "detail": "detail.js",
+    "toc": "toc.js",
+    "track": "track.js",
+    "chap": "chap.js"
+  },
+  "config": {
+    "DANMAKU_DEFAULT": {
+      "title": "Danmaku / bình luận tập",
+      "mode": "select",
+      "default": "Dịch Việt · QT VietPhrase",
+      "values": [
+        "Dịch Việt · QT VietPhrase",
+        "Gốc",
+        "Tắt",
+        "Dịch Việt · Google",
+        "Dịch Việt · Bing"
+      ]
+    },
+    "DANMAKU_LOAD": {
+      "title": "Tải nguồn danmaku",
+      "mode": "select",
+      "default": "Theo lựa chọn",
+      "values": [
+        "Theo lựa chọn",
+        "Tất cả nguồn"
+      ]
+    },
+    "VIDEO_QUALITY": {
+      "title": "Chất lượng ưu tiên",
+      "mode": "select",
+      "default": "Cao nhất",
+      "values": [
+        "Cao nhất",
+        "1080p",
+        "720p",
+        "540p",
+        "480p",
+        "360p",
+        "Tiết kiệm"
+      ]
+    }
+  }
+}

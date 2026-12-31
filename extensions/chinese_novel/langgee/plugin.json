@@ -1,0 +1,106 @@
+{
+  "metadata": {
+    "name": "Langgee",
+    "author": "MuseAi",
+    "version": 7,
+    "source": "https://v5.langge.uk",
+    "regexp": "https?://(?:v\\d+\\.langge\\.uk|219\\.154\\.201\\.122:5006)/.*",
+    "description": "Sói xám Langee. Cần có tài khoản Sói xám; nhập token để đọc nội dung theo quyền tài khoản. (Port từ duongden/vbook - Đường đen)",
+    "locale": "zh_CN",
+    "language": "javascript",
+    "type": "chinese_novel",
+    "encrypt": false
+  },
+  "script": {
+    "home": "home.js",
+    "genre": "genre.js",
+    "search": "search.js",
+    "detail": "detail.js",
+    "toc": "toc.js",
+    "chap": "chap.js"
+  },
+  "config": {
+    "config_url": {
+      "title": "Máy chủ",
+      "mode": "select",
+      "format": "single",
+      "values": [
+        "https://v5.langge.uk",
+        "http://219.154.201.122:5006",
+        "https://v4.langge.uk",
+        "https://v2.langge.uk",
+        "https://v7.langge.uk",
+        "https://v8.langge.uk",
+        "https://v9.langge.uk",
+        "https://v10.langge.uk"
+      ],
+      "default": "https://v5.langge.uk"
+    },
+    "source_filter": {
+      "title": "Nguồn truyện",
+      "mode": "select",
+      "format": "single",
+      "values": [
+        "all",
+        "svip",
+        "365xiaoshuo",
+        "qqyuedu",
+        "sanba",
+        "shuqi",
+        "tingxiaoshuo",
+        "datang",
+        "tianyue",
+        "xiaoshuokuangren",
+        "xingkong",
+        "fengdu",
+        "yueyouapp",
+        "yueyou",
+        "lulu",
+        "qq",
+        "wei69",
+        "tadu",
+        "xiaomi",
+        "soushu",
+        "jianghu",
+        "taoxiaoshuo",
+        "xiongmao",
+        "aixia",
+        "maoyan",
+        "fanqie",
+        "qimao",
+        "baidu",
+        "zhihu",
+        "midu",
+        "dingdian"
+      ],
+      "default": "fanqie"
+    },
+    "source_type": {
+      "title": "Kênh",
+      "mode": "select",
+      "format": "single",
+      "values": [
+        "Nam",
+        "Nữ"
+      ],
+      "default": "Nam"
+    },
+    "qttoken": {
+      "title": "Langgee qttoken (VIP/SVIP/hội viên)",
+      "mode": "input",
+      "format": "text",
+      "default": ""
+    },
+    "comments": {
+      "title": "Bình luận truyện và đoạn văn",
+      "mode": "select",
+      "format": "single",
+      "values": [
+        "Bật",
+        "Tắt"
+      ],
+      "default": "Bật",
+      "subtitle": "Bình luận truyện: Fanqie và Qimao. Bình luận đoạn: Fanqie, Qimao, Shuqi, Tadu, QQRead (kể cả nguồn VIP/SVIP tương ứng); không hỗ trợ viết bình luận."
+    }
+  }
+}

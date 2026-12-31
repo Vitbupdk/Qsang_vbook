@@ -1,1 +1,56 @@
-{"config": {"DOMAIN": {"default": "https://www.qimao.com", "mode": "select", "title": "Domain", "values": ["https://www.qimao.com"]}, "MIRRORS": {"default": "", "format": "text", "mode": "input", "title": "Mirror dự phòng (cách nhau bằng dấu phẩy, theo thứ tự ưu tiên)"}}, "metadata": {"author": "MuseAi", "description": "七猫免费小说 (qimao.com) — truyện chữ tiếng Trung giản thể miễn phí chính thống: ngôn tình, huyền huyễn, đô thị, lịch sử, khoa huyễn... Đọc nguyên văn tiếng Trung, không dịch máy. Tìm kiếm / chi tiết / mục lục lấy từ API chính thức của app 七猫 (có ký MD5); danh sách lấy từ __NUXT__ state (trang lọc) hoặc DOM gộp anchor trùng link (bảng xếp hạng); trang kiểm tra chống bot (Aliyun WAF) được thử lại qua trình duyệt trong app; nội dung chương lấy từ API chapter/content rồi giải mã AES-128-CBC (chapterData trên trang web chỉ là bản xem trước DES-ECB ~100 chữ). Chương khóa (cần App hoặc会员) được báo rõ thay vì trả nội dung rỗng. v4 (2026-11-10): thêm cây 122 thể loại (Nam/Nữ/Xuất bản) và 3 tab 男频人气/女频人气/最新入库 từ bản Antigravity (đã kiểm chứng mẫu trên máy thật; parser danh sách vẫn dùng __NUXT__ của bản Muse — bìa 15/15 thật, hơn regex của AG 6/15). v6 (2026-11-11): nối rate-limit helper (pacedFetch + cooldown) vào chap.js/book.js cho www.qimao.com, chống chặn 405.", "encrypt": false, "language": "javascript", "locale": "zh_CN", "name": "七猫免费小说", "regexp": "^https://www\\.qimao\\.com/shuku/\\d+(-\\d+)?/?$", "source": "https://www.qimao.com", "type": "novel", "version": 6}, "script": {"book": "book.js", "chap": "chap.js", "detail": "detail.js", "genre": "genre.js", "home": "home.js", "search": "search.js", "toc": "toc.js"}}
+{
+  "metadata": {
+    "name": "Qimao (七猫文化)",
+    "author": "MuseAi",
+    "version": 46,
+    "source": "https://www.qimao.com",
+    "regexp": "(https?://)?((www\\.|m\\.)?qimao\\.com/shuku/\\d+.*|api-bc\\.wtzw\\.com/.*)",
+    "description": "Qimao-Đường đen\nBộ lọc native ngay trong tìm kiếm: Tìm kiếm từ khóa hoặc Duyệt theo điều kiện. Thể loại/nhãn chọn nhiều; các điều kiện khác chọn một. Chọn xong bấm Áp dụng.",
+    "locale": "zh_CN",
+    "language": "javascript",
+    "type": "novel",
+    "encrypt": false
+  },
+  "script": {
+    "home": "home.js",
+    "detail": "detail.js",
+    "search": "search.js",
+    "filter": "filter.js",
+    "toc": "toc.js",
+    "chap": "chap.js",
+    "genre": "genre.js"
+  },
+  "config": {
+    "DOMAIN": {
+      "title": "Địa chỉ nguồn",
+      "mode": "input",
+      "default": "https://www.qimao.com"
+    },
+    "CONFIG_COMMENTS": {
+      "title": "Hiển thị bình luận",
+      "subtitle": "Áp dụng cho bình luận tổng truyện, đoạn và cuối chương. Tải tất cả phản hồi có thể chậm hơn; tải lại chương/trang chi tiết sau khi đổi.",
+      "mode": "select",
+      "format": "single",
+      "values": [
+        "Tắt bình luận",
+        "Tối đa 20 phản hồi mỗi bình luận",
+        "Tất cả phản hồi"
+      ],
+      "default": "Tối đa 20 phản hồi mỗi bình luận"
+    },
+    "CONFIG_GENRE": {
+      "title": "Nhóm nội dung",
+      "mode": "select",
+      "format": "single",
+      "values": [
+        "Tất cả",
+        "Truyện nam",
+        "Truyện nữ",
+        "Sách xuất bản",
+        "Truyện ngắn"
+      ],
+      "default": "Tất cả",
+      "subtitle": "Chọn nhóm nội dung hiển thị trong trang chủ và danh mục."
+    }
+  }
+}

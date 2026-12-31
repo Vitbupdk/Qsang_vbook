@@ -1,29 +1,41 @@
-// home.js — Tab tinh tren trang chu (execute() -> tabs).
-//
-// 4 tab tinh (kiem chung live 2026-11-19): 最新更新
-// (bookbase_slave.php?orderstr=1, theo thoi gian cap nhat), 免费文库
-// (booktype=free, thu vien mien phi), 完结作品 (endstr=2&orderstr=1,
-// truyen da xong), 作品积分榜 (orderstr=2, theo diem tac pham).
-// Tat ca deu la trang danh sach bang tr, gen.js xu ly.
-//
-// Tai len: file config.js, file config-helpers.js, file
-// fetch-helpers.js, file rate-limit.js, file safe-first.js, file
-// gbk.js, file cleanHtml.js, file helper.js.
-// Tuong thich Rhino ES6: chi dung var/function, noi chuoi bang +.
-load('config.js');
-load('config-helpers.js');
-load('fetch-helpers.js');
-load('rate-limit.js');
-load('safe-first.js');
-load('gbk.js');
-load('cleanHtml.js');
-load('helper.js');
-
 function execute() {
-    return Response.success([
-        { title: "最新更新", input: "/bookbase_slave.php?orderstr=1", script: "gen.js" },
-        { title: "免费文库", input: "/bookbase_slave.php?booktype=free", script: "gen.js" },
-        { title: "完结作品", input: "/bookbase_slave.php?endstr=2&orderstr=1", script: "gen.js" },
-        { title: "作品积分榜", input: "/bookbase_slave.php?orderstr=2", script: "gen.js" }
-    ]);
+    var tabs = [
+        {title: "Hướng dẫn", input: "jjwxc_note", script: "gen.js"},
+        {title: "Đăng nhập QR", type: "explore", input: "account", script: "qr.js"},
+        {title: "❤️ 我的收藏", input: "favorites", script: "shelf.js"},
+        {title: "💰 已购作品", input: "purchased", script: "purchased.js"},
+        {title: "新书榜单", input: "https://app.jjwxc.org/androidapi/newDayList", script: "gen2.js"},
+        {title: "VIP今日限免", input: "https://app.jjwxc.org/bookstore/getFullPage?channel=novelfree", script: "gen4.js"},
+        {title: "完结高分", input: "https://www.jjwxc.net/topten.php?orderstr=20", script: "gen.js"},
+        {title: "出版最新", input: "https://www.jjwxc.net/copyright.php?publisherid=2", script: "gen.js"}
+
+    ];
+    var ranks = [["yq", "言情"], ["dm", "纯爱"], ["tr", "衍生"], ["nocp_plus", "无CP"], ["bh", "百合"]];
+    ranks.forEach(function (rank) { tabs.push({title: "百强榜·" + rank[1], input: rank[0], script: "rank.js"}); });
+    tabs.push({title: "每日新文", input: "daily", script: "rank.js"});
+    var authors = [];
+    try { authors = JSON.parse(typeof FAVORITE_AUTHORS !== "undefined" ? String(FAVORITE_AUTHORS) : "[]"); } catch (e) {}
+    var seen = {};
+    if (Array.isArray(authors)) authors.forEach(function (value) {
+        var match = /^(?:(.+?)::)?(\d+)$/.exec(String(value).trim());
+        if (match && !seen[match[2]]) {
+            seen[match[2]] = true;
+            tabs.push({title: match[1] ? match[1].trim() : getAuthorName(match[2]), input: match[2], script: "author.js"});
+        }
+    });
+    return Response.success(tabs);
+}
+
+function getAuthorName(id) {
+    try {
+        var response = fetch("https://app.jjwxc.org/androidapi/authorColumn?authorid=" + id, {
+            headers: {"User-Agent": "okhttp/3.12.1", "versionCode": "486", "source": "android"},
+            timeout: 5000
+        });
+        if (response.ok) {
+            var json = response.json();
+            if (String(json.authorId) === id && json.authorName) return String(json.authorName);
+        }
+    } catch (e) {}
+    return "作者 " + id;
 }

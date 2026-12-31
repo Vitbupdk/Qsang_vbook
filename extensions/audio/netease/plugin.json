@@ -1,0 +1,32 @@
+{
+  "metadata": {
+    "name": "NetEase Music",
+    "author": "MuseAi",
+    "version": 2,
+    "source": "https://music.163.com",
+    "regexp": "^https?://music\\.163\\.com/(?:m/song|playlist)\\?id=\\d+(?:&.*)?$",
+    "description": "Nghe nhạc NetEase (Port từ duongden/vbook - Đường đen)",
+    "locale": "zh_CN",
+    "type": "audio",
+    "language": "javascript",
+    "encrypt": false,
+    "nsfw": false
+  },
+  "script": {
+    "home": "home.js",
+    "genre": "genre.js",
+    "search": "search.js",
+    "detail": "detail.js",
+    "toc": "toc.js",
+    "chap": "chap.js",
+    "track": "track.js"
+  },
+  "config": {
+    "DOMAIN": {
+      "title": "Địa chỉ nguồn",
+      "default": "https://music.163.com",
+      "mode": "input",
+      "format": "text"
+    }
+  }
+}

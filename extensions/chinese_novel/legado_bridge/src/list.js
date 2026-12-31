@@ -1,0 +1,2 @@
+load('bridge.js');
+function execute(_0x27573a,_0x379178){return bridgeRun(function(){var _0x49b720=String(_0x27573a||'')['split']('/');if(_0x49b720['length']!==0x2||!BRIDGE_SOURCE['test'](_0x49b720[0x0])||!BRIDGE_KEY['test'](_0x49b720[0x1]))throw new Error('Danh\x20mục\x20Legado\x20không\x20hợp\x20lệ.');var _0x32c642=bridgePage(_0x379178);return bridgeList(bridgeGet('Books',{'sourceId':_0x49b720[0x0],'categoryId':_0x49b720[0x1],'page':_0x32c642}),_0x32c642);});}

@@ -811,6 +811,17 @@ function main() {
 
     // (e) file .js mồ côi trong src/.
     const loaded = findLoads(srcDir);
+    const referencedScripts = new Set();
+    fs.readdirSync(srcDir).forEach(function (sf) {
+      if (!sf.endsWith(".js")) return;
+      const sc = fs.readFileSync(path.join(srcDir, sf), "utf8");
+      const rxRef = /[="'/]([A-Za-z0-9_.-]+\.js)["']/g;
+      let rm;
+      while ((rm = rxRef.exec(sc)) !== null) {
+        const refName = path.basename(rm[1]);
+        if (refName !== sf) referencedScripts.add(refName);
+      }
+    });
     const manifestActions = (manifest && manifest.actions) || {};
     const actionScripts = findActionScripts(srcDir, scriptMap, manifestActions);
     // Kiểm tra mọi script khai báo trong manifest.actions tĩnh đều tồn tại trong src/.
@@ -836,6 +847,7 @@ function main() {
       if (libNames.has(f)) return;
       if (loaded.has(f)) return;
       if (actionScripts.has(f)) return;
+      if (referencedScripts.has(f)) return;
       err(label + " file mồ côi trong src/: \"" + f + "\" không có trong script map, " +
         "không phải helper (config.js/helper.js/file trong lib/) và không được load() " +
         "từ script nào — xóa file hoặc khai báo vào script map.");

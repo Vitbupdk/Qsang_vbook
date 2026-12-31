@@ -1,0 +1,2 @@
+load('bridge.js');
+function execute(_0x1dbabb){return bridgeRun(function(){var _0x35e446=JSON['parse'](String(_0x1dbabb)),_0x1044a4={'type':'native','data':bridgeMedia(_0x35e446['id'],![])};if(_0x35e446['hls']===!![])_0x1044a4['mimeType']='application/x-mpegURL';return Response['success'](_0x1044a4);});}

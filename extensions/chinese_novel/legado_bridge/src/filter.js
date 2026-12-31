@@ -1,0 +1,2 @@
+load('bridge.js');
+function execute(){return bridgeRun(function(){var _0x45506b=[{'title':'Tìm\x20nhanh\x20(tối\x20đa\x208\x20nguồn)','value':'all'}];return bridgeGet('Sources',{})['forEach'](function(_0x5b0793){if(_0x5b0793['canSearch'])_0x45506b['push']({'title':bridgeSourceLabel(_0x5b0793['name']),'value':_0x5b0793['id']});}),Response['success']([{'key':'source','title':'Nguồn\x20Legado','mode':'single','default':'all','options':_0x45506b}]);});}

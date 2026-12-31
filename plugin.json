@@ -16,6 +16,50 @@
       "locale": "global"
     },
     {
+      "name": "5sing Kugou",
+      "author": "MuseAi",
+      "path": "https://raw.githubusercontent.com/Vitbupdk/Qsang_vbook/main/extensions/audio/5singkugou/plugin.zip",
+      "version": 2,
+      "source": "https://5sing.kugou.com",
+      "icon": "https://raw.githubusercontent.com/Vitbupdk/Qsang_vbook/main/extensions/audio/5singkugou/icon.png",
+      "description": "Nghe nhạc từ 5sing (Port từ duongden/vbook - Đường đen)",
+      "type": "audio",
+      "locale": "zh_CN"
+    },
+    {
+      "name": "Kugou Music",
+      "author": "MuseAi",
+      "path": "https://raw.githubusercontent.com/Vitbupdk/Qsang_vbook/main/extensions/audio/kugou/plugin.zip",
+      "version": 3,
+      "source": "https://songsearch.kugou.com",
+      "icon": "https://raw.githubusercontent.com/Vitbupdk/Qsang_vbook/main/extensions/audio/kugou/icon.png",
+      "description": "Nghe nhạc Kugou Music (Port từ duongden/vbook - Đường đen)",
+      "type": "audio",
+      "locale": "zh_CN"
+    },
+    {
+      "name": "NetEase Music",
+      "author": "MuseAi",
+      "path": "https://raw.githubusercontent.com/Vitbupdk/Qsang_vbook/main/extensions/audio/netease/plugin.zip",
+      "version": 2,
+      "source": "https://music.163.com",
+      "icon": "https://raw.githubusercontent.com/Vitbupdk/Qsang_vbook/main/extensions/audio/netease/icon.png",
+      "description": "Nghe nhạc NetEase (Port từ duongden/vbook - Đường đen)",
+      "type": "audio",
+      "locale": "zh_CN"
+    },
+    {
+      "name": "QQ Music",
+      "author": "MuseAi",
+      "path": "https://raw.githubusercontent.com/Vitbupdk/Qsang_vbook/main/extensions/audio/qqmusic/plugin.zip",
+      "version": 3,
+      "source": "https://y.qq.com",
+      "icon": "https://raw.githubusercontent.com/Vitbupdk/Qsang_vbook/main/extensions/audio/qqmusic/icon.png",
+      "description": "Nghe nhạc QQ (Port từ duongden/vbook - Đường đen)",
+      "type": "audio",
+      "locale": "zh_CN"
+    },
+    {
       "name": "Zing Audio",
       "author": "MuseAi",
       "path": "https://raw.githubusercontent.com/Vitbupdk/Qsang_vbook/main/extensions/audio/zingaudio/plugin.zip",
@@ -114,6 +158,39 @@
       "source": "https://www.ihuaben.com",
       "icon": "https://raw.githubusercontent.com/Vitbupdk/Qsang_vbook/main/extensions/chinese_novel/ihuaben/icon.png",
       "description": "话本小说 — 同人文、原创小说免费在线阅读 (ref: mizhm ihuaben v4). Chương đọc đầy đủ, không cần đăng nhập.",
+      "type": "chinese_novel",
+      "locale": "zh_CN"
+    },
+    {
+      "name": "Jjwxc-repo duongden💰✅",
+      "author": "MuseAi",
+      "path": "https://raw.githubusercontent.com/Vitbupdk/Qsang_vbook/main/extensions/chinese_novel/jjwxc/plugin.zip",
+      "version": 82,
+      "source": "https://www.jjwxc.net",
+      "icon": "https://raw.githubusercontent.com/Vitbupdk/Qsang_vbook/main/extensions/chinese_novel/jjwxc/icon.png",
+      "description": "Đọc truyện Tấn Giang. Dùng tốt với bản vBook mới. (Port từ duongden/vbook - Đường đen)",
+      "type": "chinese_novel",
+      "locale": "zh_CN"
+    },
+    {
+      "name": "Langgee",
+      "author": "MuseAi",
+      "path": "https://raw.githubusercontent.com/Vitbupdk/Qsang_vbook/main/extensions/chinese_novel/langgee/plugin.zip",
+      "version": 7,
+      "source": "https://v5.langge.uk",
+      "icon": "https://raw.githubusercontent.com/Vitbupdk/Qsang_vbook/main/extensions/chinese_novel/langgee/icon.png",
+      "description": "Sói xám Langee. Cần có tài khoản Sói xám; nhập token để đọc nội dung theo quyền tài khoản. (Port từ duongden/vbook - Đường đen)",
+      "type": "chinese_novel",
+      "locale": "zh_CN"
+    },
+    {
+      "name": "Legado Bridge",
+      "author": "MuseAi",
+      "path": "https://raw.githubusercontent.com/Vitbupdk/Qsang_vbook/main/extensions/chinese_novel/legado_bridge/plugin.zip",
+      "version": 20,
+      "source": "https://legado-bridge.invalid",
+      "icon": "https://raw.githubusercontent.com/Vitbupdk/Qsang_vbook/main/extensions/chinese_novel/legado_bridge/icon.png",
+      "description": "Duyệt, đọc truyện chữ và manga, xem phim, nghe audio qua dịch vụ web LAN của Legado-R, không cần thêm vào Tủ sách Legado. (Port từ duongden/vbook - Đường đen)",
       "type": "chinese_novel",
       "locale": "zh_CN"
     },
@@ -368,17 +445,6 @@
       "source": "https://m.douyinxs.com",
       "icon": "https://raw.githubusercontent.com/Vitbupdk/Qsang_vbook/main/extensions/chinese_novel/douyinxs/icon.png",
       "description": "抖音小说 — douyinxs.com: truyện chữ tiếng Trung, đọc miễn phí, không cần đăng nhập: 11 thể loại, tìm kiếm, mục lục phân trang, chương đọc đủ (nối trang _2.html). Port từ douyinxs v1 của SoulGod (ref: SoulGod).",
-      "type": "chinese_novel",
-      "locale": "zh_CN"
-    },
-    {
-      "name": "晋江文学城",
-      "author": "MuseAi",
-      "path": "https://raw.githubusercontent.com/Vitbupdk/Qsang_vbook/main/extensions/chinese_novel/jjwxc/plugin.zip",
-      "version": 2,
-      "source": "https://www.jjwxc.net",
-      "icon": "https://raw.githubusercontent.com/Vitbupdk/Qsang_vbook/main/extensions/chinese_novel/jjwxc/icon.png",
-      "description": "晋江文学城 (Tấn Giang) — jjwxc.net: truyện chữ tiếng Trung mã hoá GBK. Đọc chương MIỄN PHÍ đầy đủ không cần đăng nhập; chương VIP được đánh dấu [VIP] + khoá trong mục lục và báo lỗi rõ khi mở, KHÔNG bypass VIP/đăng nhập/mua chương (sách mẫu 砸锅卖铁去上学: 338 chương, 15 miễn phí + 323 VIP). Mục lục đầy đủ trên trang truyện, tìm kiếm qua WebView (form GBK), danh sách theo cập nhật/miễn phí/hoàn kết/điểm + thể loại 言情/纯爱/百合/无CP/多元. Không có ảnh bìa trên trang truyện nên cover để trống.",
       "type": "chinese_novel",
       "locale": "zh_CN"
     },
@@ -889,6 +955,17 @@
       "locale": "en_US"
     },
     {
+      "name": "Qimao (七猫文化)",
+      "author": "MuseAi",
+      "path": "https://raw.githubusercontent.com/Vitbupdk/Qsang_vbook/main/extensions/novel/qimao/plugin.zip",
+      "version": 46,
+      "source": "https://www.qimao.com",
+      "icon": "https://raw.githubusercontent.com/Vitbupdk/Qsang_vbook/main/extensions/novel/qimao/icon.png",
+      "description": "Qimao-Đường đen\nBộ lọc native ngay trong tìm kiếm: Tìm kiếm từ khóa hoặc Duyệt theo điều kiện. Thể loại/nhãn chọn nhiều; các điều kiện khác chọn một. Chọn xong bấm Áp dụng.",
+      "type": "novel",
+      "locale": "zh_CN"
+    },
+    {
       "name": "QuyKhu",
       "author": "MuseAi",
       "path": "https://raw.githubusercontent.com/Vitbupdk/Qsang_vbook/main/extensions/novel/quykhu/plugin.zip",
@@ -1356,17 +1433,6 @@
       "nsfw": true
     },
     {
-      "name": "七猫免费小说",
-      "author": "MuseAi",
-      "path": "https://raw.githubusercontent.com/Vitbupdk/Qsang_vbook/main/extensions/novel/qimao/plugin.zip",
-      "version": 6,
-      "source": "https://www.qimao.com",
-      "icon": "https://raw.githubusercontent.com/Vitbupdk/Qsang_vbook/main/extensions/novel/qimao/icon.png",
-      "description": "七猫免费小说 (qimao.com) — truyện chữ tiếng Trung giản thể miễn phí chính thống: ngôn tình, huyền huyễn, đô thị, lịch sử, khoa huyễn... Đọc nguyên văn tiếng Trung, không dịch máy. Tìm kiếm / chi tiết / mục lục lấy từ API chính thức của app 七猫 (có ký MD5); danh sách lấy từ __NUXT__ state (trang lọc) hoặc DOM gộp anchor trùng link (bảng xếp hạng); trang kiểm tra chống bot (Aliyun WAF) được thử lại qua trình duyệt trong app; nội dung chương lấy từ API chapter/content rồi giải mã AES-128-CBC (chapterData trên trang web chỉ là bản xem trước DES-ECB ~100 chữ). Chương khóa (cần App hoặc会员) được báo rõ thay vì trả nội dung rỗng. v4 (2026-11-10): thêm cây 122 thể loại (Nam/Nữ/Xuất bản) và 3 tab 男频人气/女频人气/最新入库 từ bản Antigravity (đã kiểm chứng mẫu trên máy thật; parser danh sách vẫn dùng __NUXT__ của bản Muse — bìa 15/15 thật, hơn regex của AG 6/15). v6 (2026-11-11): nối rate-limit helper (pacedFetch + cooldown) vào chap.js/book.js cho www.qimao.com, chống chặn 405.",
-      "type": "novel",
-      "locale": "zh_CN"
-    },
-    {
       "name": "书海阁",
       "author": "MuseAi",
       "path": "https://raw.githubusercontent.com/Vitbupdk/Qsang_vbook/main/extensions/novel/shuhaige/plugin.zip",
@@ -1523,6 +1589,17 @@
       "nsfw": true
     },
     {
+      "name": "Douyin",
+      "author": "MuseAi",
+      "path": "https://raw.githubusercontent.com/Vitbupdk/Qsang_vbook/main/extensions/video/douyin/plugin.zip",
+      "version": 15,
+      "source": "https://www.douyin.com",
+      "icon": "https://raw.githubusercontent.com/Vitbupdk/Qsang_vbook/main/extensions/video/douyin/icon.png",
+      "description": "Xem douyin. Đăng nhập trang nguồn trong trình duyệt vBook để dùng phiên Douyin. (Port từ duongden/vbook - Đường đen)",
+      "type": "video",
+      "locale": "zh_CN"
+    },
+    {
       "name": "FQ Video",
       "author": "MuseAi",
       "path": "https://raw.githubusercontent.com/Vitbupdk/Qsang_vbook/main/extensions/video/fqvideo/plugin.zip",
@@ -1655,6 +1732,17 @@
       "locale": "vi_VN"
     },
     {
+      "name": "Hồng quả",
+      "author": "MuseAi",
+      "path": "https://raw.githubusercontent.com/Vitbupdk/Qsang_vbook/main/extensions/video/hongguo/plugin.zip",
+      "version": 81,
+      "source": "https://hongguoduanju.com",
+      "icon": "https://raw.githubusercontent.com/Vitbupdk/Qsang_vbook/main/extensions/video/hongguo/icon.png",
+      "description": "Phim ngắn và hoạt hình Hongguo. ByteVC2 yêu cầu vBook bản mới có hỗ trợ codec này. (Port từ duongden/vbook - Đường đen)",
+      "type": "video",
+      "locale": "zh_CN"
+    },
+    {
       "name": "KKPhim",
       "author": "MuseAi",
       "path": "https://raw.githubusercontent.com/Vitbupdk/Qsang_vbook/main/extensions/video/kkphim/plugin.zip",
@@ -1664,6 +1752,17 @@
       "description": "Kho phim tổng hợp KKPhim (kkphim.com) qua API công khai phimapi.com: hoạt hình, phim bộ, phim lẻ Vietsub & Thuyết minh, link m3u8 trực tiếp phát mượt trên ExoPlayer. Không cần đăng nhập.",
       "type": "video",
       "locale": "vi_VN"
+    },
+    {
+      "name": "Trạm B",
+      "author": "MuseAi",
+      "path": "https://raw.githubusercontent.com/Vitbupdk/Qsang_vbook/main/extensions/video/tramb/plugin.zip",
+      "version": 30,
+      "source": "https://www.bilibili.com",
+      "icon": "https://raw.githubusercontent.com/Vitbupdk/Qsang_vbook/main/extensions/video/tramb/icon.png",
+      "description": "Bili Trung. Cần cookie để sử dụng. Quyền xem phụ thuộc quyền truy cập của tài khoản người dùng (VIP hoặc nội dung đã mua) và giới hạn khu vực của Bilibili. (Port từ duongden/vbook - Đường đen)",
+      "type": "video",
+      "locale": "zh_CN"
     },
     {
       "name": "WWZY (天涯影视)",

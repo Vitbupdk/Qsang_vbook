@@ -1,0 +1,2 @@
+load('bridge.js');
+function execute(_0x134a5f){return bridgeRun(function(){var _0x40952e=bridgeBook(_0x134a5f,![])[0x1],_0x3ac949=bridgeGet('Toc',{'id':_0x40952e});return Response['success'](_0x3ac949['map'](function(_0x1176aa){return{'name':String(_0x1176aa['title']),'url':bridgeBookUrl(_0x40952e)+'/chapter/'+_0x1176aa['id'],'type':_0x1176aa['volume']?'section':'chapter','lock':Boolean(_0x1176aa['locked'])};}));});}

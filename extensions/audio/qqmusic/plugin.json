@@ -1,0 +1,32 @@
+{
+  "metadata": {
+    "name": "QQ Music",
+    "author": "MuseAi",
+    "version": 3,
+    "source": "https://y.qq.com",
+    "regexp": "^https?://y\\.qq\\.com/n/ryqq/(?:songDetail/[a-zA-Z0-9]+|playlist/\\d+)(?:\\?.*)?$",
+    "description": "Nghe nhạc QQ (Port từ duongden/vbook - Đường đen)",
+    "locale": "zh_CN",
+    "type": "audio",
+    "language": "javascript",
+    "encrypt": false,
+    "nsfw": false
+  },
+  "script": {
+    "home": "home.js",
+    "genre": "genre.js",
+    "search": "search.js",
+    "detail": "detail.js",
+    "toc": "toc.js",
+    "chap": "chap.js",
+    "track": "track.js"
+  },
+  "config": {
+    "DOMAIN": {
+      "title": "Địa chỉ nguồn",
+      "default": "https://y.qq.com",
+      "mode": "input",
+      "format": "text"
+    }
+  }
+}

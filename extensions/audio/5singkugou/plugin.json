@@ -1,0 +1,32 @@
+{
+  "metadata": {
+    "name": "5sing Kugou",
+    "author": "MuseAi",
+    "version": 2,
+    "source": "https://5sing.kugou.com",
+    "description": "Nghe nhạc từ 5sing (Port từ duongden/vbook - Đường đen)",
+    "locale": "zh_CN",
+    "regexp": "https?://5sing\\.kugou\\.com/(?:yc|fc|bz)/[0-9]+\\.html(?:[?#].*)?$",
+    "type": "audio",
+    "nsfw": false,
+    "encrypt": false,
+    "language": "javascript"
+  },
+  "script": {
+    "home": "home.js",
+    "genre": "genre.js",
+    "search": "search.js",
+    "detail": "detail.js",
+    "toc": "toc.js",
+    "chap": "chap.js",
+    "track": "track.js"
+  },
+  "config": {
+    "DOMAIN": {
+      "title": "Domain",
+      "default": "https://5sing.kugou.com",
+      "mode": "input",
+      "format": "text"
+    }
+  }
+}
