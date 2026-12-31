@@ -6,9 +6,12 @@ Extensions are JavaScript files that tell vBook how to fetch content from websit
 
 1. [Response format](#response-format)
 2. [Extension package](#extension-package) — structure, `plugin.json`, `metadata`, `script`, required scripts
+   · [Extension repository](#extension-repository) — the repository file, its `name` / `description`
 3. [Settings](#settings) — static config, dynamic `config.js`, connection limits, actions
-4. [Script templates](#script-templates) — `home`, `explore`, `genre`, list scripts, `detail`, `page`, `toc`, `chap`, `track`
+4. [Script templates](#script-templates) — `home`, `explore`, `genre`, list scripts, `filter`, `detail`, `page`, `toc`, `chap`, `track`
+   (news / forum: `article`, `posts` — see [News & forum extensions](#news--forum-extensions))
 5. [Video & audio playback](#video--audio-playback) — pipeline, `chap` track list, resolvers (`native` / `auto` / `webview`)
+   · [News & forum extensions](#news--forum-extensions) — `article`, `posts`, list item fields, section types
 6. [Available JS APIs](#available-js-apis) — fetch, HTML, storage, database, book, browser, graphics, WebSocket, QT, crypto, `load`
 7. [Complete examples](#complete-example-novel-extension) — novel, comic, video (+ short feed), TTS, translate, AI
 8. [Developer server](#developer-server) — `/extension/docs`, `/extension/test`, `/extension/build`, `/extension/install`
@@ -132,13 +135,14 @@ produce encrypted scripts. A script that fails to decrypt is used as plain text.
 | `comic` | Image-based comics (manga, manhwa, manhua) |
 | `video` | Video content (series, anime, short dramas). Playable formats: `series`, `stream`, `short` |
 | `audio` | Audio content (music, audiobook, podcast). Playable formats: `audio` (single track), `album` (playlist) |
+| `news` | News site reader: a list of articles, each opening straight in the reader (no detail page). See [News & forum extensions](#news--forum-extensions) |
+| `forum` | Forum reader: a list of threads, each opening straight in the reader as paginated posts (no detail page) |
 | `tts` | Text-to-speech engine |
 | `translate` | Translation engine |
 | `ai` | AI assistant provider (see [AI Assistant Engine](#complete-example-ai-assistant-engine)) |
-| `forum` | Read-only forum (thread list → reader, no detail page; see [`posts.js`](#postsjs)) |
 
-`ebook` and `news` are not extension types — they are values of `detail`'s
-[`type`](#detailjs) field.
+`ebook` is not an extension type — it is a value of `detail`'s [`type`](#detailjs)
+field. (`news` is both: an extension type, and the legacy value a detail can still return.)
 
 ### script
 
@@ -153,12 +157,14 @@ positionally:
 | `home` | Home page tabs | `execute()` |
 | `explore` | Explore page sections | `execute()` |
 | `genre` | Genre/tag list | `execute()` |
-| `search` | Search items | `execute(query, page)` |
+| `search` | Search items | `execute(query, page, filters)` |
+| `filter` | Optional search filter groups (see [filter.js](#filterjs-optional)) | `execute()` |
 | `detail` | Item detail page | `execute(url)` |
 | `toc` | Chapter list (of one TOC page) | `execute(url)` |
 | `chap` | Chapter content | `execute(url)` |
 | `track` | Video / audio track | `execute(data)` |
-| `posts` | Forum thread posts (one page) | `execute(url, page)` |
+| `article` | News article (`news` type) | `execute(url)` |
+| `posts` | One page of a forum thread's posts (`forum` type) | `execute(url, page)` |
 | `page` | Optional TOC pagination: list of TOC page URLs | `execute(url)` |
 | `voice` | TTS voice + language list | `execute()` |
 | `tts` | TTS synthesis | `execute(text, voiceId)` |
@@ -182,25 +188,27 @@ passed unchanged.
 `plugin.json` must exist in `src/`; scripts the app never calls for a type can be
 omitted from both.
 
-| Script | `novel` | `comic` | `audio` | `video` | `tts` | `translate` | `ai` | `forum` |
-|--------|:------:|:------:|:------:|:------:|:----:|:----------:|:--:|:-----:|
-| `search` (+ the scripts it references) | ✓ | ✓ | ✓ | ✓ | — | — | — | ✓ |
-| `detail` | ✓ | ✓ | ✓ | ✓ | — | — | — | — |
-| `toc` | ✓ | ✓ | ✓ | ✓ | — | — | — | — |
-| `chap` | ✓ | ✓ | ✓² | ✓² | — | — | — | — |
-| `posts` | — | — | — | — | — | — | — | ✓ |
-| `page` | ○¹ | ○¹ | ○¹ | ○¹ | — | — | — | — |
-| `track` | — | — | ✓ | ✓ | — | — | — | — |
-| `home` | ○ | ○ | ○ | ○ | — | — | — | ○ |
-| `explore` | ○ | ○ | ○ | ○ | — | — | — | ○ |
-| `genre` | ○ | ○ | ○ | ○ | — | — | — | ○ |
-| `voice` | — | — | — | — | ✓ | — | — | — |
-| `tts` | — | — | — | — | ✓ | — | — | — |
-| `language` | — | — | — | — | — | ✓ | — | — |
-| `model` | — | — | — | — | — | ○ | — | — |
-| `style` | — | — | — | — | — | ○ | — | — |
-| `translate` | — | — | — | — | — | ✓ | — | — |
-| `chatStream` | — | — | — | — | — | — | ✓ | — |
+| Script | `novel` | `comic` | `audio` | `video` | `news` | `forum` | `tts` | `translate` | `ai` |
+| -------- | :------: | :------: | :------: | :------: | :----: | :----: | :----: | :----------: | :--: |
+| `search` (+ the scripts it references) | ✓ | ✓ | ✓ | ✓ | ○ | ○ | — | — | — |
+| `detail` | ✓ | ✓ | ✓ | ✓ | — | — | — | — | — |
+| `toc` | ✓ | ✓ | ✓ | ✓ | — | — | — | — | — |
+| `chap` | ✓ | ✓ | ✓² | ✓² | — | — | — | — | — |
+| `page` | ○¹ | ○¹ | ○¹ | ○¹ | — | — | — | — | — |
+| `track` | — | — | ✓ | ✓ | — | — | — | — | — |
+| `home` | ○ | ○ | ○ | ○ | ○ | ○ | — | — | — |
+| `explore` | ○ | ○ | ○ | ○ | ○ | ○ | — | — | — |
+| `genre` | ○ | ○ | ○ | ○ | ○ | ○ | — | — | — |
+| `filter` | ○ | ○ | ○ | ○ | ○ | ○ | — | — | — |
+| `voice` | — | — | — | — | — | — | ✓ | — | — |
+| `tts` | — | — | — | — | — | — | ✓ | — | — |
+| `language` | — | — | — | — | — | — | — | ✓ | — |
+| `model` | — | — | — | — | — | — | — | ○ | — |
+| `style` | — | — | — | — | — | — | — | ○ | — |
+| `translate` | — | — | — | — | — | — | — | ✓ | — |
+| `chatStream` | — | — | — | — | — | — | — | — | ✓ |
+| `article` | — | — | — | — | ✓ | — | — | — | — |
+| `posts` | — | — | — | — | — | ✓ | — | — | — |
 
 ¹ `page` paginates the table of contents, for sites that split the chapter list over
 several pages. It receives the book URL and returns the TOC page URLs; `toc` is then
@@ -218,6 +226,11 @@ playable tracks, then `track` to resolve the chosen one (see
   those sections. If both `explore` and `home` are declared, `explore` wins and
   `home` is ignored. `search` powers search only (search screen, migration, the short
   feed); list screens run the `script` named by `home` / `genre` / `explore` entries.
+- **`news`** (articles): `article` plus at least one list source (`home`, `explore`, `genre` or
+  `search`). No `detail` / `toc` / `chap`: a tap on a list item runs `article`. See
+  [News & forum extensions](#news--forum-extensions).
+- **`forum`** (threads): `posts` plus at least one list source. No `detail` / `toc` / `chap`: a tap
+  on a thread runs `posts`, page by page.
 - **`tts`** (engine, not a content source): required `voice` (voice + language
   list) and `tts` (synthesize a sentence → base64 audio in `data`). It does **not**
   use the fetch scripts (`search`/`detail`/`toc`/…).
@@ -226,17 +239,6 @@ playable tracks, then `track` to resolve the chosen one (see
   `style` scripts expose selectors whose chosen IDs are passed to `translate`.
   Also skips the fetch scripts.
 - **`ai`** (engine): only `chatStream`.
-- **`forum`** (read-only forum, no detail page): required `posts` (one page of
-  thread posts) + at least one list source (`home` / `genre` / `search` —
-  `search.js` doubles as the list script for `home` / `genre` tabs, the same
-  way it does for novels). No `detail` / `toc` / `chap`: tapping a thread in
-  a list opens the reader directly with `posts.js` (the app saves the item
-  to history first, taking `name` / `cover` from the list item, so `posts.js`
-  only needs to return the posts). Call order: `home` / `genre` / `search` →
-  `posts`. Optional discovery `home`, `explore`, `genre` — omit them and the
-  app just hides those sections. TTS reads a thread page by page, one post at
-  a time as "author: content", stopping at the end of the page, so `content`
-  must be real paragraph text, not loose HTML fragments.
 
 The per-chapter content script by type:
 
@@ -248,7 +250,6 @@ The per-chapter content script by type:
 | `audio` | `toc` | `chap` → track list, then `track` → playback object | Each TOC entry is one track of the playlist; plays `audios[0].data` when present, else `data`. Formats: `audio`, `album` |
 | `tts` | `voice` → voices/languages | `tts` → base64 audio | Engine, not a content source |
 | `translate` | `language` → from/to list; optional `model` / `style` selectors | `translate` → text/segments | Engine, not a content source |
-| `forum` | `home` / `genre` / `search` → thread list | `posts` → post list (reader opens directly, no detail) | Read-only; no posting, liking, or replying |
 
 What `chap` must return depends on the book's type (from `detail`'s `type`/`format`,
 else the extension `type`):
@@ -258,6 +259,43 @@ else the extension `type`):
 - **audio / video** → the episode's track list (see [chap.js for audio / video](#chapjs-for-audio--video))
 
 ---
+
+## Extension repository
+
+A repository is a JSON file at a public URL that lists extensions. Users add its URL in
+**Extensions → Repository**, or through a `vbookapp://install-source` link.
+
+```json
+{
+  "metadata": {
+    "name": "My Repository",
+    "author": "Author Name",
+    "description": "Novel and comic sources, updated weekly"
+  },
+  "data": [
+    {
+      "name": "Example Source",
+      "author": "Author Name",
+      "path": "https://example.com/example/plugin.zip",
+      "version": 1,
+      "source": "https://example.com",
+      "icon": "https://example.com/example/icon.png",
+      "description": "Extension description",
+      "type": "novel",
+      "locale": "vi_VN"
+    }
+  ]
+}
+```
+
+| `metadata` field | Type | Description |
+|-------|------|-------------|
+| `name` | string | Name shown in the repository list. Missing: `author` is shown, then the URL's host |
+| `author` | string | Who maintains the repository |
+| `description` | string | Short description, shown under the name (two lines at most) |
+
+`metadata` must be there; every field in it is optional. The app reads the file again when the
+repository list opens, so a changed name or description reaches users who already added it.
 
 ## Settings
 
@@ -284,6 +322,8 @@ User-configurable settings declared in the `config` block of `plugin.json`.
 | `list` | User adds/removes free-text rows; value is a JSON array **string** `"[\"a\",\"b\"]"`. A `default` written as a real JSON array shows empty |
 | `database` | Declares a `localDatabase` table named after the key (see [Local database](#local-database)). Not injected as a constant; the settings UI shows the title + row count and opens a list screen with add/edit/delete |
 
+A key named `api_key` can also be linked to one of the user's API key groups — see [API keys](#api-keys-api_key).
+
 **Injection.** Every static key except `mode: "database"` entries is injected into
 each script as a string constant before it runs:
 
@@ -301,6 +341,71 @@ const DOMAIN = "https://mirror.example.com";
 
 A config entry must be an object (or a bare value for the connection keys below); a
 JSON array as an entry breaks the whole extension.
+
+### API keys (`api_key`)
+
+A config entry named **`api_key`** can be linked by the user to one or more of their API
+key groups (Settings → API keys). Nothing links on its own: the user ticks the groups in the
+extension's settings. Unlinked, the entry works like any other (`input` for one typed key,
+`list` for several).
+
+| Field | Type | Description |
+|-------|------|-------------|
+| `provider` | string or array | Optional. Only groups of these services are offered (`gemini`, `openai`, `anthropic`, `deepseek`, `openrouter`, or your own id, e.g. `groq` — the user can make a group for any id). One id, or an array for an extension that talks to several; none = any group |
+
+```json
+"config": {
+  "api_key": { "title": "API key", "mode": "list", "default": "[]", "provider": ["openai", "openrouter", "groq"] }
+}
+```
+
+Linked, `api_key` (the injected constant, and `localConfig.getItem("api_key")`) holds the
+**usable** keys of every linked group — group after group in the order the user linked them,
+each group's in the order it hands them out — in the shape the entry has unlinked, so the same
+parser covers both:
+
+| Entry `mode` | Linked value |
+|---|---|
+| `list` (or a `config.js` entry, not declared statically) | every usable key, as a JSON array string |
+| anything else (`input`) | the first usable key alone — an extension reading one plain key works linked as is |
+
+Beside it, **`api_key_groups`** holds the same keys by group, with each group's service, so an
+extension that talks to several knows which key goes where (an OpenAI key won't open Gemini):
+
+```js
+// [{ "provider": "openai", "name": "Work", "keys": ["sk-…", "sk-…"] }, { "provider": "gemini", … }]
+const groups = JSON.parse(typeof api_key_groups !== "undefined" ? api_key_groups : "[]");
+const gemini = groups.filter(g => g.provider === "gemini").flatMap(g => g.keys);
+```
+
+It is defined only while `api_key` is linked — read it as `typeof api_key_groups !== "undefined"`
+or with `localConfig.getItem("api_key_groups")` (null when unlinked).
+
+Declare `api_key` in the static `config` of `plugin.json` to get the constants; a `config.js`
+entry is read with `localConfig.getItem` only.
+
+Tell the app how a key went with `localConfig.reportApiKey(key, status, message?)`:
+`"quota"` rests the key for a while (left out of the next runs), `"invalid"` turns it off
+until the user turns it on again, `"ok"` clears an earlier error. It returns `false` when
+`api_key` isn't linked or the key isn't in any linked group (typed keys), so calling it always
+is fine.
+
+```js
+const keys = JSON.parse(api_key || "[]");   // mode "list"
+for (const key of keys) {
+    const res = fetch(url, { headers: { "Authorization": "Bearer " + key } });
+    if (res.status === 429) { localConfig.reportApiKey(key, "quota", res.text()); continue; }
+    if (res.status === 401) { localConfig.reportApiKey(key, "invalid", res.text()); continue; }
+    localConfig.reportApiKey(key, "ok");
+    return Response.success(res.json());
+}
+return Response.error("No API key worked");
+```
+
+A round-robin group starts each run on its next key. Keys are stored on the device only
+(not synced, not in the app's backups, and the link itself isn't synced either); an extension
+sees only the groups the user linked to it — but it can read every key in them, so link only
+extensions you trust.
 
 ### Dynamic config script
 
@@ -330,12 +435,49 @@ function execute() {
 ```
 
 Dynamic values are stored in a separate extension-setting table and are **not**
-injected as constants — read them with `localConfig.getItem(key)` (`null` when the
-user never set one; the `default` is not returned). The script owns the key
+injected as constants — read them with `localConfig.getItem(key, defaultValue?)`:
+it returns `defaultValue` when the user never set one, else `null` (the schema's
+`default` is not stored, so pass it here). Older app versions ignore the second
+argument and return `null`; keep a `|| fallback` if the extension must run on them.
+The script owns the key
 namespace, so it can distinguish global, source, or other scopes without a native
 `bookId` field. `config.js` runs when the extension detail screen opens and again
 after a **dynamic** value changes (debounced 300 ms) so dependent fields can change;
 changing a static value does not re-run it.
+
+Scripts of a `translate` extension (including actions) can also read what the user
+picked for that extension through reserved keys:
+
+| Key | Value |
+|-----|-------|
+| `translate_model` | Selected model `id` |
+| `translate_style` | Selected style `id` |
+| `translate_from_language` | Source language `id` |
+| `translate_to_language` | Target language `id` |
+
+The value follows the same order as a translation: the book's setting, then its
+source's, then the global one; a book or source set to another engine is skipped.
+Nothing selected returns `defaultValue` (or `null`), so always keep a fallback, which
+also covers older app versions. A setting of your own under one of these keys wins.
+
+```js
+let model = localConfig.getItem("translate_model") || DEFAULT_MODEL;
+```
+
+Scripts of a `tts` extension get the same for the reader's TTS settings of that
+extension. Dub and audio export jobs pick their own voice, passed to `tts.js` as
+`voiceId`, so keep using that parameter for synthesis.
+
+| Key | Value |
+|-----|-------|
+| `tts_voice` | Selected voice `id` |
+| `tts_language` | Selected language tag |
+| `tts_speed` | Speech rate, e.g. `"1.0"` |
+| `tts_pitch` | Pitch, e.g. `"1.0"` |
+| `tts_volume` | Volume, e.g. `"1.0"` |
+
+`tts_speed`, `tts_pitch` and `tts_volume` are never empty: the app's default `"1.0"` is
+returned until the user changes them.
 
 If a dynamic item uses the same key as a static one, the settings UI shows the
 dynamic item and saves into the dynamic table; the injected constant keeps the static
@@ -460,6 +602,31 @@ The policy can also go straight into the URL — handy for a plain string, e.g. 
 image: `"https://cdn.example.com/1.jpg#referrerpolicy=no-referrer"`. The part after `#`
 is never sent to the server; where both are given, the attribute wins.
 
+**Covers the server only serves scrambled or encrypted.** Put a `script` in the same `#`
+fragment and the app loads the cover through that script instead of requesting it:
+`"https://cdn.example.com/1.jpg#script=cover.js"`. `cover.js` (a file in `src/`) is called as
+`execute(url)` with the URL without the fragment, and returns the image bytes as a **bare
+base64 string** (not `Response`, no `data:` prefix), like the `script` of a comic image. It
+runs once per cover: the result is kept in the image cache, and, for a book in the library,
+as the book's cover. `referrerpolicy` and `script` can be combined with `&`
+(`#referrerpolicy=no-referrer&script=cover.js`). It applies to a `cover` and to the other
+image fields the app draws as covers (e.g. an avatar), not to chapter images, which have
+their own `script` field.
+
+```javascript
+// cover.js — fetch the bytes, undo what the site did to them, return them as base64
+function execute(url) {
+    let response = fetch(url);
+    if (!response.ok) return null;          // null / empty = the cover fails to load
+    let base64 = response.base64();
+    // ... decode `base64`, decrypt / unscramble the bytes, encode them back to base64 ...
+    return base64;
+}
+```
+
+An encrypted image can be decrypted with `CryptoJS.AES.decrypt(...).toString(CryptoJS.enc.Base64)`
+(see [Crypto](#crypto) for the app version it needs).
+
 ### home.js
 
 Returns a list of tabs. Each tab has a title and a list script (ignored when
@@ -468,12 +635,18 @@ Returns a list of tabs. Each tab has a title and a list script (ignored when
 ```js
 function execute() {
     return Response.success([
+        { title: "For you", input: "", script: "foryou.js", type: "explore" },
         { title: "Latest", input: "", script: "latest.js" },
         { title: "Popular", input: "", script: "popular.js" },
         { title: "Completed", input: "", script: "completed.js" },
     ]);
 }
 ```
+
+A tab with `type: "explore"` is an explore page rather than a list: its `script` is called
+as `execute(input)` and returns sections in the [explore.js](#explorejs) format (layouts,
+`more`, sections that load on their own — all of it). Without `type` the tab is a list, as
+before. The browser's developer web page leaves explore tabs out.
 
 ### explore.js
 
@@ -566,8 +739,8 @@ function execute() {
 The section's script is called like the first page of a list script —
 `execute(query, page)` with `query` = the section's `input` and `page` = `""` — and returns
 its items as `data`, in the explore item format below (`action`, `type` and the rest
-apply). `data2` is ignored. So the list script behind a section's "see more" can serve its
-items as well, with no extra file:
+apply). `data2` is ignored — except on the last section, see below. So the list script
+behind a section's "see more" can serve its items as well, with no extra file:
 
 ```js
 // hot.js
@@ -583,6 +756,24 @@ function execute(query, page) {
 }
 ```
 
+**The last section scrolls on.** When the page's **last** section loads on its own, is laid
+out top to bottom (`grid`, `list`, `news_hero`, `news_list`, `thread_list`, `board_list`) and
+its script returns a non-empty `data2`, the page keeps going: scrolled to the end, the app
+calls the script again as `execute(input, data2)` and adds the items to that section, until
+`data2` comes back empty (or repeats the token it was given, or the page adds nothing new).
+Items whose `link` is already in the section are dropped. Other sections — and the last one
+when it is a row, banner, chips… — show their first page only. A short feed opened from that
+section goes on through the same pages.
+
+```js
+// explore.js — rows on top, an endless "Latest" grid at the bottom
+return Response.success([
+    { id: "hot", type: "horizontal_list", title: "Hot", script: "hot.js" },
+    { id: "latest", type: "grid", title: "Latest Updates", script: "latest.js", input: "" },
+]);
+// latest.js returns Response.success(items, nextPage) as any list script
+```
+
 - A section whose script returns no items is hidden; one that fails shows a retry.
 - Sections with `items` and sections with a `script` mix freely: put what the first
   request already has straight in `items`.
@@ -590,18 +781,6 @@ function execute(query, page) {
 - The web reader loads these sections server-side and gets the page whole.
 - App versions before this show such a section empty — require a recent app if a page
   depends on it.
-
-**Endless last section:** the last section of a page loads on its own and keeps
-going: when its script returns a non-empty `data2`, the app calls
-`execute(input, data2)` again when the user scrolls to the end, until `data2`
-comes back empty, repeats, or adds no new item. Only the last section behaves
-this way, and only with a vertical layout (`grid`, `list`, `news_hero`,
-`news_list`, `board_list`, `thread_list`). Items with a duplicate `link` are
-dropped. Other sections show only their first page.
-
-**Explore tab:** a `home` tab or a `genre` entry with `type: "explore"` opens an
-explore page instead of a list — the named script is called as `execute(input)`
-and returns sections in the explore format above.
 
 **Section `type` values:**
 
@@ -613,23 +792,26 @@ and returns sections in the explore format above.
 | `list` | Vertical list layout |
 | `ranking` | Numbered ranking list |
 | `chip` | Tag/chip buttons row |
-| `board_list` | Forum board list (vertical) |
-| `thread_list` | Forum thread list (vertical) |
+| `news_hero` | News: the first item as a wide picture card, the rest as article rows |
+| `news_list` | News: article rows (picture on the right; text only without one) |
+| `board_list` | Forum: board (category) rows |
+| `thread_list` | Forum: thread rows |
 
 **Action fields** (used in both section `more` and item `action`):
 
 | Field | Type | Description |
 |-------|------|-------------|
 | `type` | string | Action type (see below). Without it the action is dropped — an item then falls back to `link` → detail |
-| `name` | string | Title of the list screen opened by a `list` action |
-| `script` | string | JS filename to execute (e.g. `latest.js`) — `list` only |
-| `input` | string | `list`: passed as `query` (`args[0]`) to the script, which is paged like `search.js`. `detail`: the item URL |
+| `name` | string | Title of the screen opened by a `list` / `explore` action |
+| `script` | string | JS filename to execute (e.g. `latest.js`) — `list` / `explore` only |
+| `input` | string | `list`: passed as `query` (`args[0]`) to the script, which is paged like `search.js`. `explore`: passed as `execute(input)`. `detail`: the item URL |
 
 **Action `type` values:**
 
 | Value | Description |
 |-------|-------------|
 | `list` | Open a paginated item list (script is called to fetch items). Used for "See all" |
+| `explore` | Open a screen showing an explore page: `script` is called as `execute(input)` and returns sections, as `explore.js` |
 | `detail` | Open book/item detail page. `input` is the item URL |
 
 Unknown action types are ignored (the tap does nothing).
@@ -668,6 +850,9 @@ function execute() {
 }
 ```
 
+Add `type: "explore"` to a genre whose `script` returns explore sections (called as
+`execute(input)`, same format as `explore.js`): it opens as an explore page instead of a list.
+
 ### search.js / latest.js / popular.js / genre_items.js
 
 Returns a paginated list of items.
@@ -678,6 +863,7 @@ Returns a paginated list of items.
 |-------|-------------|
 | `query` | The search text, or a filter/category input (e.g. a genre URL passed as `input` from `genre`/`home`). Empty string when the user just browses a tab |
 | `page` | Next-page token — whatever the previous call returned as `data2`. Empty on the first page. Opaque: use a page number, cursor, or full URL as you like |
+| `filters` | `search.js` only, with a [filter.js](#filterjs-optional): the filter the user applied, as a JSON string — see there. Not passed (undefined) without one |
 
 Return the items as `data` and the **next** page token as `data2` (empty string
 when there are no more pages).
@@ -718,22 +904,50 @@ function execute(query, page) {
 | `tag` | string | no | Tag text (e.g. "Completed", "Hot") |
 | `host` | string | no | Base URL for a relative `link` / `cover` (default: extension `source`) |
 | `type` | string | no | Content type of the item, see below |
-| `author` | string | no | Forum thread author (also `board` items: —) |
-| `time` | string | no | Forum thread time (display text, or epoch seconds/ms) |
-| `avatar` | string | no | Forum thread author avatar URL |
-| `replies` | string | no | Forum thread reply count, as display text (e.g. `"1.2K"`) |
-| `views` | string | no | Forum thread view count, as display text |
-| `board` | string | no | Forum thread board name |
-| `last_post` | object | no | Forum thread last post: `{ user, time }` |
-| `pinned` | boolean | no | Forum thread is pinned (shown first) |
-| `locked` | boolean | no | Forum thread is locked |
-| `hot` | boolean | no | Forum thread is hot (reply count shown in red) |
-| `threads` | string | no | Forum board thread count, as display text |
-| `posts` | string | no | Forum board post count, as display text |
 
-`description` on a forum thread is the post lead; on a board it is the board
-description. A board is a list item whose `link` / `action` usually opens a
-thread list (`{ type: "list", ... }`).
+### filter.js (optional)
+
+Declare `"filter": "filter.js"` in `script` to give the source's search a filter: a button on the
+search screen opens a sheet of the groups it returns. The user picks — one option in a `single`
+group, any number in a `multi` one — and the search runs again on Apply, with what was picked
+passed to `search.js` as its third argument.
+
+```js
+function execute() {
+    return Response.success([
+        { key: "channel", title: "Channel", mode: "single", default: "male",
+          options: [{ title: "Male", value: "male" }, { title: "Female", value: "female" }] },
+        { key: "genre", title: "Genre", mode: "multi",
+          options: [{ title: "Xianxia", value: "xianxia" }, { title: "Urban", value: "urban" }] },
+        { key: "sort", title: "Sort", mode: "single", default: "new",
+          options: [{ title: "Latest", value: "new" }, { title: "Most read", value: "view" }] },
+    ]);
+}
+```
+
+| Field | Type | Description |
+|-------|------|-------------|
+| `key` | string | The group's key in `filters`. A group without one is dropped |
+| `title` | string | Group heading (translated with the list when the source is) |
+| `mode` | string | `single` (one option, the default) or `multi` (any number) |
+| `default` | string / array | Picked when the search opens and after Reset: a value, or for `multi` an array of them. Values not among `options` are ignored |
+| `options` | array | `{ title, value }`; `title` defaults to `value`. A group without options is dropped |
+
+`search.js` then gets `filters` as JSON: a `single` group's value as a string, a `multi` group's
+values as an array; a group with nothing picked is left out. The defaults go with the first search.
+
+```js
+function execute(query, page, filters) {
+    let f = JSON.parse(filters || "{}");
+    // f = { channel: "male", genre: ["xianxia", "urban"], sort: "new" }
+    let url = "https://example.com/search?q=" + query + "&page=" + (page || "1")
+        + "&channel=" + (f.channel || "") + "&genre=" + (f.genre || []).join(",") + "&sort=" + (f.sort || "");
+    // …
+}
+```
+
+The filter is only on the source's own search screen: searching every source at once, and
+migration, call `search.js` without it.
 
 #### Item `type`
 
@@ -744,14 +958,11 @@ Applies to list/search items and explore items alike (case-insensitive).
 | *(empty or any other value)* | The detail page (`link` → `detail.js`) |
 | `stream` | The video player directly, skipping detail. The book is saved to history first |
 | `short` | The vertical **short-video feed** (TikTok style), starting at the tapped item. See [Short video feed](#short-video-feed) |
+| `news` / `forum` | The reader directly (no detail page). Items of a `news` / `forum` extension always get this, whatever `type` the script declares. See [News & forum extensions](#news--forum-extensions) |
 
 In explore, `stream` / `short` only take effect through a `detail` action — the
 default one created from `link`, or an explicit `{ type: "detail" }`. Any other
 action type overrides them.
-
-Items of a `forum` extension always open the reader directly, whatever `type`
-the script declares (the same rule the API table states for forum items):
-there is no detail page for a forum thread.
 
 ### detail.js
 
@@ -824,7 +1035,7 @@ function execute(url) {
 | `nsfw` | boolean | Adult content flag. Default `false` |
 | `locale` | string | ISO language code |
 | `tags` | array | List of `{ title, input, script }`. Translated but **not displayed** on the detail screen — put the links users should see in `genres` |
-| `genres` | array | List of `{ title, input, script }`, shown as genre/tag chips on the detail screen; tapping one opens its list |
+| `genres` | array | List of `{ title, input, script }`, shown as genre/tag chips on the detail screen; tapping one opens its list. Add `type: "explore"` when `script` returns explore sections (opens as an explore page) |
 | `suggests` | array | Similar items `{ title, input, script }` |
 | `reviews` | array | Review items `{ title, input, script }` |
 | `comment` | object | A single comment source `{ title, input, script }` (shown before `comments`) |
@@ -853,6 +1064,8 @@ function execute(url) {
 | comic | `comic` | Web comic (image list per chapter) |
 | comic | `cbz` | CBZ archive |
 | comic | `pdf` | PDF file |
+| comic | `pptx` | PPT/PPTX presentation |
+| comic | `xlsx` | XLS/XLSX workbook, or a CSV/TSV table (aliases `xls`, `csv`, `tsv`) |
 | audio | `audio` | Single track (music, one-file audiobook) |
 | audio | `album` | Playlist — each TOC entry is a track |
 | video | `series` | TV series (episodes as chapters) |
@@ -968,6 +1181,52 @@ function execute(url) {
 }
 ```
 
+#### Paragraph comments (novel)
+
+To show a comment count after a paragraph (tap opens its comments, with translation,
+paging and replies), put a `<comment>` tag at the end of that paragraph in the chapter HTML:
+
+```html
+<p>平江城。<comment count="757" input="pid=123" script="para_comment.js"></comment></p>
+```
+
+| Attribute | Description |
+|-----------|-------------|
+| `script` | Script file (in `src/`) that loads the comments. Required — a tag without it is ignored |
+| `input` | Passed to `script` as the first argument |
+| `count` | Number drawn in the bubble (`1.2k` from 1000). Required: missing or `0` means no comments, no bubble |
+
+- A tag right after an image (`<img …><comment …></comment>`) is the image's: an "N comments"
+  pill is drawn on its bottom right corner.
+- A tag between paragraphs belongs to the paragraph (or image) above it. One bubble per paragraph.
+- The tag is only read by the reader: TTS, search, word count, export and batch translate
+  see the text without it. Users can hide the bubbles in the reader settings.
+- The chapter is cached with its HTML, so counts are as fresh as the cached chapter.
+
+`script` works like a detail `comments` source: `execute(input, next)` returns a page of
+comments, and a non-empty `data2` is the `next` token of the following page.
+
+```js
+function execute(input, next) {
+    let json = fetch("https://site/comments?" + input + "&page=" + (next || 1)).json();
+    let comments = json.items.map(function(c) {
+        return {
+            name: c.user,
+            avatar: c.avatar,
+            content: c.text,                      // HTML is flattened to plain text
+            description: c.time,                  // small line under the comment
+            replies: [],                          // replies given in full (or a preview)
+            reply: { input: c.id, script: "para_reply.js" }, // optional: replies page by page
+            reply_count: c.replyCount,            // optional: shown before they are loaded
+        };
+    });
+    return Response.success(comments, json.hasNext ? String((next || 1) + 1) : "");
+}
+```
+
+`reply` loads a comment's replies with the same format and paging, from the first page;
+once loaded they take the place of `replies`.
+
 ```js
 // Comic (return array of image URLs)
 function execute(url) {
@@ -978,76 +1237,6 @@ function execute(url) {
     return Response.success(images);
 }
 ```
-
-### posts.js
-
-Returns one page of posts of a forum thread (`forum` type only). `url` is the
-thread's `link`; `page` is the token the previous call returned as `data2`
-(empty on the first call). Return one page of posts as `data` and the next
-token as `data2` (empty at the end). To show page numbers and let users jump
-to a page, return `data` as an object `{ posts, page, total_pages }` and keep
-the token a page number (`"1"`, `"2"`, …; an empty `page` on the first call
-means 1). Without `total_pages` the app only loads pages one after another.
-
-**Parameters:**
-
-| Param | Description |
-|-------|-------------|
-| `url` | The thread URL — the `link` a list item pointed to |
-| `page` | Next-page token — whatever the previous call returned as `data2`. Empty on the first page |
-
-```js
-function execute(url, page) {
-    page = page || "1";
-
-    let pageUrl = url + (url.indexOf("?") === -1 ? "?" : "&") + "page=" + page;
-    let doc = fetch(pageUrl).html();
-
-    let posts = doc.select(".post").map(function(el) {
-        return {
-            id: el.attr("data-id"),
-            floor: el.select(".floor").text(),
-            url: el.select(".permalink").attr("href"),
-            is_op: el.hasClass("op"),
-            time: el.select(".post-time").text(),
-            user: {
-                name: el.select(".username").text(),
-                avatar: el.select(".avatar img").attr("src"),
-                link: el.select(".username").attr("href")
-            },
-            content: el.select(".post-content").html(),
-            content_format: "html"
-        };
-    });
-
-    let hasNext = doc.select(".pagination .next").size() > 0;
-    return Response.success(posts, hasNext ? String(parseInt(page) + 1) : "");
-}
-```
-
-**Post fields:**
-
-| Field | Type | Required | Description |
-|-------|------|----------|-------------|
-| `id` | string | no | Post id (or `floor`) — used to de-duplicate across pages |
-| `floor` | string | no | Floor number as display text (e.g. `"#1"`) |
-| `url` | string | no | Post permalink |
-| `is_op` | boolean | no | True when the post is by the thread starter |
-| `time` | string | no | Post time (display text, or epoch seconds/ms) |
-| `user` | object | yes | Author: `name` (required); optional `id`, `avatar`, `link`, `title`, `role`, `badges[]`, `joined`, `posts_count` (number), `reputation`, `online` |
-| `content` | string | yes | Post body. Write it as real paragraph text, not loose HTML fragments — TTS reads one post at a time as "author: content" |
-| `content_format` | string | no | `"html"` (default) or `"markdown"` |
-| `signature` | string | no | Author signature (+ `signature_format`, same values as `content_format`) |
-| `edited` | object | no | `{ time, by, reason }` |
-| `likes` | number | no | Like count |
-| `dislikes` | number | no | Dislike count |
-| `reactions` | array | no | `[{ type, count }]` — `type` is display text (e.g. an emoji) |
-| `reply_to` | object | no | `{ floor, user }` of the post this replies to |
-| `attachments` | array | no | `[{ type, link, name, size }]` — tapping one opens the link |
-
-Pagination follows the site, not a fixed rule: some sites use `?page=N`,
-others (e.g. XenForo) put the page in the path (`/page-N`). Verify against a
-multi-page thread — a thread with a single post cannot prove pagination works.
 
 ### track.js (Video & Audio)
 
@@ -1099,6 +1288,12 @@ function execute(data) {
                 data: "https://comment.bilibili.com/123456.xml", // URL, data: URI or raw content (required)
                 type: "bilibili",                                // format, see below; "" = auto-detect
                 label: "Bilibili",                               // display name
+            },
+            {                                // or a segment at a time, as the video plays
+                data: "https://api.bilibili.com/x/v2/dm/web/seg.so?type=1&oid=123456&segment_index={index}",
+                type: "bilibili-proto",
+                label: "Bilibili (live)",
+                segment: 360,                // seconds of video per file
             }
         ],
     });
@@ -1120,9 +1315,9 @@ video player (the audio player shows a generic failure).
 | `timeSkip` | array | Skip ranges `{ fromTime, toTime }` in **integer** ms (intro/outro). Non-integer values drop the entry |
 | `subtitles` | array | Array of objects `{ data, type, label, language }` — `data` required. `data` may be a URL, a `data:` URI or inline subtitle text; only VTT and SRT are parsed; `type` is informational |
 | `audios` | array | Alternate audio tracks `{ data, type, label, language, headers }` — `data` required |
-| `danmaku` | array | Danmaku (bullet comment) sources `{ data, type, label }` — `data` required. A single object, a bare string or an array of strings is also accepted; `danmakuType` (top level) gives the format of bare strings |
+| `danmaku` | array | Danmaku (bullet comment) sources `{ data, type, label, segment }` — `data` required; `segment` (seconds) makes `data` a per-segment template, see below. A single object, a bare string or an array of strings is also accepted; `danmakuType` (top level) gives the format of bare strings |
 | `lyrics` | array | **Audio.** Lyric sources `{ data, type, label, language }` or bare strings (as array elements only). For a single string use `lyric` (+ `lyricType`). The format is detected from content |
-| `drm` | object | ClearKey protection `{ scheme: "clearkey", keys }`; `keys` is EME JWK JSON or `kid:key` hex pairs (a string). Shorthand: `clearKey` / `clearkey: "<keys>"`. Only `clearkey` / `clear-key` is supported — any other scheme is ignored and the stream plays unprotected |
+| `drm` | object | ClearKey protection `{ scheme: "clearkey", keys }`; `keys` is a string: `kid:key` hex pairs (commas or new lines between pairs; the kid may have its UUID dashes) or EME JWK JSON. Shorthand: `clearKey` / `clearkey: "<keys>"`. Give every key the stream uses (picture and sound often have one each). Plays on every platform, whatever its `pssh`: a single MP4 file (fragmented or not), HLS with fragmented MP4 segments and DASH, under `cenc` (AES-CTR) or `cbcs` (AES-CBC); `audios` use the same keys. Not: `.ts` segments under `SAMPLE-AES`, live DASH on iOS / desktop. Only `clearkey` / `clear-key` is supported — any other scheme is ignored and the stream plays unprotected |
 
 `kind` is computed by the resolver; a `kind` returned by the script is ignored.
 
@@ -1133,7 +1328,25 @@ Legacy single-value fields are still accepted: `audio` (string), `subtitle` +
 the track's `headers`), a `data:…;base64,…` URI, or the comment file's content itself.
 Gzip / zlib / raw-deflate payloads are decompressed automatically (Bilibili serves
 deflated XML). Danmaku loads after playback starts, so a large file never delays the
-video. Supported `type` values — leave it empty (or unknown) to auto-detect:
+video, and only the source picked in the player is fetched — another one when the user
+switches to it.
+
+A source whose service serves comments in time slices (Bilibili's `seg.so`, 6 minutes
+each) can say so with `segment`: the seconds of video one file covers. `data` is then a
+template, and the player fetches the segment being watched and the next one as the video
+plays — and the one a seek lands in — instead of the whole episode before the first
+comment shows. Placeholders, all integers:
+
+| Placeholder | Value |
+|-------------|-------|
+| `{index}` | The segment's number, from **1** (Bilibili's `segment_index`) |
+| `{start}` | First second of video it covers (`(index - 1) × segment`) |
+| `{end}` | Second it ends at (`index × segment`) |
+
+A segment that loads empty or fails is asked for again the next time the video gets
+there. In the short-video feed only the first segment is fetched.
+
+Supported `type` values — leave it empty (or unknown) to auto-detect:
 
 | `type` (aliases) | Format |
 |--------|--------|
@@ -1148,7 +1361,7 @@ video. Supported `type` values — leave it empty (or unknown) to auto-detect:
 
 Comments are normalised to scrolling / top / bottom lines; scripted effects (Bilibili
 mode 7+, Niconico commands beyond position and colour) are skipped. At most 20,000
-comments per source are kept, thinned evenly across the episode.
+comments per file (per segment for a segmented source) are kept, thinned evenly across it.
 
 ---
 
@@ -1230,10 +1443,12 @@ track's if non-empty) and `lyrics`.
 
 #### `native`
 
-`data` is already playable: an absolute `http(s)` media URL (`.m3u8`, `.mp4`, `.mkv`,
-`.webm`, …), a `data:` URI of an HLS playlist (`mpegurl` in its header), or raw
-`#EXTM3U` playlist text. Anything else (relative URL, DASH/MP4 `data:` URI) is an
-error. Pass Referer/cookies in `headers`.
+`data` is already playable: an absolute `http(s)` media URL (`.m3u8`, `.mpd`, `.mp4`,
+`.mkv`, `.webm`, …), a `data:` URI of an HLS playlist (`mpegurl` in its header) or a
+DASH manifest (`dash+xml`), or their raw text (`#EXTM3U…`, `<MPD…`; relative URLs in
+it resolve on `host`). Anything else (relative URL, MP4 `data:` URI) is an error. Pass
+Referer/cookies in `headers`. DASH on iOS / desktop: finished videos in fragmented MP4
+only, not live or WebM.
 
 ```js
 function execute(data) {
@@ -1272,6 +1487,11 @@ fails it embeds the page — the absolute iframe `src` when there is one, else t
 HTML. The JSON `host` is only the base URL for HTML without an absolute iframe; the
 embedded page uses the top-level `host` as its base.
 
+Give the JSON an `embed` page URL when the page only plays inside its own player, for
+example when the media URLs carry session tokens. The app then embeds that page at once
+with the episode URL as `Referer`, skipping the headless attempt. Apps before this ignore
+`embed` and use `data`, so keep `data` playable there.
+
 ```js
 function execute(data) {
     let payload = JSON.parse(data);   // encoded by chap.js
@@ -1291,6 +1511,183 @@ must be rendered (custom HTML, injected iframe, or `auto` can't find the media) 
 `webview`.
 
 ---
+
+## News & Forum Extensions
+
+`"type": "news"` and `"type": "forum"` are read-only sources with **no detail page**: a list item opens
+the reader at once. The app saves the item to history first (its `name` and `cover` come from the list
+item), so the reader's script only has to return the rest.
+
+```
+home / explore / genre / search  ──►  list of items  ──tap──►  article.js  (news)
+                                                       └─tap──►  posts.js, page by page  (forum)
+```
+
+Both types use the same list scripts as every other type (`home`, `explore`, `genre`, `search`, list
+scripts: [search.js](#searchjs--latestjs--popularjs--genre_itemsjs) for the contract, `data2` = next page
+token). The reader's text settings (font, size, spacing, theme, margins) apply to the reading screens, and
+the reader's translation works on them like on a novel.
+
+### List item fields
+
+The usual `name`, `cover`, `link`, `description`, `tag`, plus these (all optional, all strings unless noted):
+
+| Field | `news` | `forum` (thread) | `forum` (board) | Description |
+|-------|:--:|:--:|:--:|-------------|
+| `author` | ✓ | ✓ | | Author name |
+| `time` | ✓ | ✓ | | Display text (`"2 hours ago"`, `"12/03/2025 10:30"`) or an epoch in seconds / milliseconds (formatted in the device locale) |
+| `avatar` | | ✓ | | Author avatar URL |
+| `replies`, `views` | | ✓ | | Counts, as text you want shown (`"1.2K"`) |
+| `board` | | ✓ | | Board name |
+| `last_post` | | ✓ | | `{ user, time }` of the latest post |
+| `pinned`, `locked`, `hot` | | ✓ | | Booleans (`true` shows a pin / lock mark, or the reply count in red) |
+| `threads`, `posts` | | | ✓ | Counts of a board, as text |
+
+`description` is the lead of an article or the description of a board. Put pinned threads first yourself.
+A board item's `link` / `action` normally opens a thread list (`{ type: "list", ... }`).
+
+A thread `name` may be html with labels, for a prefix such as "review" or "discussion", anywhere in the title:
+`<tag bg="#ffcc00" color="#000000">review</tag> Title`, `Title <tag>solved</tag>`. `bg` is the label's fill and
+`color` its text (`#RRGGBB` or `#AARRGGBB`, both optional: the app's accent when missing). The thread list draws each
+label as a chip inline with the title; elsewhere the name is shown as given, so use this only when the labels are
+worth that. Escape `&`, `<` and `>` in the title text.
+
+Explore sections of these types use the section types `news_hero`, `news_list` (articles) and `board_list`,
+`thread_list` (forum); `chip` and the others work as usual.
+
+### article.js (news)
+
+`execute(url)` — `url` is the item's `link`. Return the article and where its comments are:
+
+```js
+function execute(url) {
+    let doc = fetch(url).html();
+    return Response.success({
+        name: doc.select("h1").text(),
+        author: doc.select(".author").text(),
+        cover: doc.select("meta[property='og:image']").attr("content"),
+        time: doc.select("time").attr("datetime"),         // display text or epoch
+        edited_time: "",
+        source_name: "Example News",
+        tags: doc.select(".tags a").map(function(a) { return a.text(); }),
+        content: doc.select("article").html(),             // HTML, or Markdown (see content_format)
+        content_format: "html",                            // "html" (default) | "markdown"
+        headers: { "Referer": url },                       // optional; for the images, videos and audio in content
+        comments: [                                        // optional; like detail's `comments`
+            { title: "Comments", input: "id=" + url, script: "comments.js" }
+        ]
+    });
+}
+```
+
+| Field | Description |
+|-------|-------------|
+| `name`, `author`, `cover`, `time`, `edited_time`, `source_name` | Header of the article. `name` / `cover` default to the list item's |
+| `tags` | Array of strings |
+| `content` | The article body (HTML or Markdown). Images, tables, lists, quotes, code and embeds are drawn by the app |
+| `content_format` | `html` (default) or `markdown` |
+| `headers` | Request headers (`Referer`, `Cookie`, `User-Agent`…) for every image, `<video>` and `<audio>` in `content`, and for `cover`; also used when an image is opened in the viewer. Embeds (YouTube…) are not affected |
+| `comments` | Array of `{ title, input, script }`; each is a comment source, exactly like [`comments` in detail.js](#detailjs): `script` is called as `execute(input, next)`, a non-empty `data2` is the next page's token |
+
+### posts.js (forum)
+
+`execute(url, page)` — `url` is the thread's `link`, `page` the token the previous call returned as
+`data2` (empty on the first call). Return **one page of posts** as `data`, and the next page token as
+`data2` (empty at the end, or when the token would be the one you were given).
+
+To show page numbers and let the user jump to a page, return `data` as an object instead of the bare array,
+and make `page` a **page number** (`"1"`, `"2"`…; the first call's empty `page` means 1): the app then calls
+`posts(url, "7")` to jump to page 7.
+
+```js
+return Response.success({ posts: posts, page: 3, total_pages: 12 }, hasNext ? "4" : "");
+```
+
+Without `total_pages` the app only loads page after page (no page number, no jump).
+
+Images, `<video>` and `<audio>` in the posts are fetched with request headers when you give them: `headers` on
+the object form (`{ posts, page, total_pages, headers }`) for the whole page, and/or `headers` on a post for its
+own (merged over the page's). Embeds (YouTube…) are not affected.
+
+```js
+return Response.success({ posts: posts, page: 3, total_pages: 12, headers: { "Referer": url } }, hasNext ? "4" : "");
+```
+
+```js
+function execute(url, page) {
+    page = page || "1";
+    let doc = fetch(url + "?page=" + page).html();
+    let posts = doc.select(".post").map(function(el) {
+        return {
+            id: el.attr("data-id"),
+            floor: el.select(".floor").text(),
+            url: el.select(".permalink").attr("href"),
+            is_op: el.hasClass("op"),
+            time: el.select("time").attr("datetime"),
+            user: {
+                id: el.attr("data-user"),
+                name: el.select(".user-name").text(),
+                avatar: el.select(".avatar img").attr("src"),
+                link: el.select(".user-name a").attr("href"),
+                title: el.select(".user-title").text(),
+                role: el.select(".user-role").text(),
+                badges: el.select(".badge").map(function(b) { return b.text(); }),
+                joined: el.select(".joined").text(),
+                posts_count: parseInt(el.select(".post-count").text()) || 0,
+                reputation: el.select(".reputation").text(),
+                online: el.select(".online").size() > 0
+            },
+            content: el.select(".message").html(),
+            content_format: "html",
+            signature: el.select(".signature").html(),
+            edited: { time: el.select(".edited time").attr("datetime"), by: el.select(".edited .by").text(), reason: "" },
+            likes: parseInt(el.select(".likes").text()) || 0,
+            reactions: [{ type: "👍", count: 3 }],
+            reply_to: { floor: el.select(".quote").attr("data-floor"), user: el.select(".quote cite").text() },
+            attachments: [{ type: "image", link: el.select(".attach a").attr("href"), name: "photo.jpg", size: "120 KB" }]
+        };
+    });
+    let hasNext = doc.select(".pagination .next").size() > 0;
+    return Response.success(posts, hasNext ? String(parseInt(page) + 1) : "");
+}
+```
+
+| Field | Description |
+|-------|-------------|
+| `id`, `floor`, `url`, `is_op` | Identity of the post (`id`, else `floor`, tells posts apart across pages: a post seen twice is shown once), its number (`#12`), its link, whether it is the thread starter's |
+| `time` | Display text or epoch |
+| `user` | `id`, `name`, `avatar`, `link`, `title`, `role`, `badges` (array of strings), `joined`, `posts_count` (number), `reputation`, `online` (boolean). All optional except `name` |
+| `content`, `content_format` | The post body, HTML or Markdown |
+| `signature`, `signature_format` | Optional signature, same formats |
+| `edited` | `{ time, by, reason }`, omitted when the post was not edited |
+| `likes`, `dislikes`, `reactions` | Counts; `reactions` is `[{ type, count, icon, users }]`, one entry per kind of reaction. `type` is text (an emoji or the reaction's name), `icon` an optional image url for forums that draw their own (shown instead of `type`), `count` may be `0` when the forum doesn't say, `users` an optional list of who reacted (the first three are shown) |
+| `reply_to` | `{ floor, user }`: the post this one answers |
+| `attachments` | `[{ type, link, name, size }]`; tapping opens the link |
+
+The app does not post, like or reply: these sources are read-only.
+
+### Embeds
+
+Leave embeds in `content` (article or post) as the site has them; the app shows a preview and plays the
+site's own player in place when tapped. Read from:
+
+- `<iframe>` of a known site — `src`, or a lazy `data-src` / `data-s9e-mediaembed-src` (s9e MediaSites, voz),
+  also s9e's `s9e.github.io/iframe/2/<site>.min.html#<id>` frames
+- the sites' blockquotes: `blockquote.twitter-tweet`, `.instagram-media`, `.tiktok-embed`,
+  `.reddit-embed-bq`, `.text-post-media` (Threads); Facebook's `div.fb-post` / `div.fb-video` (`data-href`)
+
+Sites: YouTube (also Shorts, `start` / `t`), Vimeo, Dailymotion, Streamable, TikTok, X / Twitter, Instagram,
+Facebook, Reddit, Threads, Spotify, SoundCloud. Other iframes are dropped — turn them into a link.
+
+### Reading aloud
+
+Both types can be read by the app's text-to-speech (the headphones button), with the reader's voice and
+translation settings. A news article is read as one chapter. A forum thread is read **one page at a time**:
+the posts of the page on screen, each as "author: post", and it stops at the end of the page. The sentence
+being spoken is highlighted in the reader (when the text read is the text shown: a translation made by the
+reader's own paragraph translation can differ from the one the voice reads, and then nothing is highlighted),
+and a forum thread scrolls to the post being read. Write `content` as real paragraphs: that is what the
+voice reads.
 
 ## Available JS APIs
 
@@ -1326,7 +1723,7 @@ response.html();             // body parsed as HtmlElement
 response.html("gbk");        // parsed with charset
 response.base64();           // body as base64 string
 response.blob();             // body as Blob { size, type, base64() }
-response.readLine();         // next body line (streaming, e.g. SSE); null at end of stream
+response.readLine();         // next body line (streaming, e.g. SSE); null at end of stream, throws if the connection breaks
 
 // Original request info:
 response.request.url;
@@ -1433,7 +1830,8 @@ let nested = elements.select(".sub-item");
 ```js
 // Persistent per-extension storage
 localStorage.setItem("key", "value");
-let val = localStorage.getItem("key");
+localStorage.setItem("token", "value", true);   // private: not listed on the extension screen
+let val = localStorage.getItem("key");          // reads both kinds
 localStorage.removeItem("key");
 localStorage.clear();
 
@@ -1443,13 +1841,18 @@ let cached = cacheStorage.getItem("key");
 cacheStorage.removeItem("key");
 cacheStorage.clear();
 
-// Dynamic (config.js) setting values; null when unset. Static values are constants.
-let setting = localConfig.getItem("settingKey");
+// Dynamic (config.js) setting values; defaultValue (or null) when unset. Static values are constants.
+let setting = localConfig.getItem("settingKey", "fallback");
 
 // Cookies for the extension's source domain
 localCookie.setCookie("name=value; path=/");
 let cookie = localCookie.getCookie();
 ```
+
+`localStorage.setItem(key, value, isPrivate)`: `isPrivate` (default `false`) keeps the item off the
+extension screen, for ids, tokens and other state the user has no use for. Each `setItem` decides
+anew, so pass it on every write of that key. Private items are still in backups, and unprotected:
+it only hides them. App versions without it ignore the argument and list the item.
 
 ### Local database
 
@@ -1618,7 +2021,7 @@ let resultBase64 = canvas.capture();                     // PNG, base64
 ```js
 let ws = WebSocket("wss://example.com/ws", { "Origin": "https://example.com" });
 ws.connect();              // blocks until the handshake completes; throws if it fails
-ws.send("hello");          // string -> text frame, otherwise binary
+ws.send("hello");          // string -> text frame, otherwise binary; false if the socket is closed
 ws.sendText("hello");
 ws.sendBuffer([1, 2, 255]); // array of byte values
 let frame = ws.message();  // next frame, blocking (alias: ws.receive())
@@ -1633,8 +2036,7 @@ ws.close();
 - Once the socket is closed (by either side), `message()` returns a frame with
   `type: "close"` instead of blocking, and `readyState` reads `CLOSED`.
 - `frame.data` is a byte array (signed values on Android/desktop); binary frames are
-  not usable on iOS. On iOS a failed `connect()` does not throw — check
-  `ws.readyState === ws.OPEN`.
+  not usable on iOS.
 
 ### Translation (Quick Translator)
 
@@ -1737,22 +2139,21 @@ load('crypto.js');
 let hash = CryptoJS.MD5("text").toString();
 ```
 
-The `CryptoJS` shim provides:
+`CryptoJS` is [crypto-js](https://github.com/brix/crypto-js) 4.2.0 itself — every algorithm,
+encoder, mode, padding, format and KDF, with the same API and the same results (`.toString()` of
+a WordArray is hex, as in crypto-js: use `.toString(CryptoJS.enc.Utf8)` for text). The heavy
+parts run in the app instead of JS, on the whole data at once:
 
-- Hashes `MD5`, `SHA1`, `SHA256`, `SHA512`; `HmacMD5`, `HmacSHA1`, `HmacSHA256`,
-  `HmacSHA512`.
-- Ciphers `AES`, `DES`, `TripleDES`, `RC4` (`RC4Drop`); modes `CBC`, `ECB`, `CFB`,
-  `OFB`, `CTR`; paddings `Pkcs7`, `NoPadding`, `ZeroPadding`. A string key is treated
-  as an OpenSSL passphrase (`Salted__`), a WordArray key as raw bytes.
-- KDFs `PBKDF2` (defaults: hasher SHA256, 250000 iterations, keySize 4) and `EvpKDF`
-  (MD5, 1 iteration, keySize 4). Pass the hasher as `CryptoJS.algo.SHA1` etc.
-- Encoders `enc.Hex`, `enc.Base64`, `enc.Utf8`, `enc.Latin1`, `enc.Utf16`,
-  `enc.Utf16LE`.
-- `Rabbit` throws "not supported".
+- hashes `MD5`, `SHA1`, `SHA256`, `SHA512` (and the HMACs over them);
+- `AES`, `DES`, `TripleDES` in `CBC`, `ECB`, `CFB`, `OFB`, `CTR` (other modes such as
+  `CTRGladman` run in JS); `RC4` / `RC4Drop`;
+- `PBKDF2` / `EvpKDF` over those four hashes (PBKDF2 defaults: SHA256, 250000 iterations), `enc.Base64`,
+  `WordArray.random` (secure random bytes).
 
-WordArray keys, IVs and data are passed to the native side as text, so they only
-round-trip correctly when every byte is < 0x80. For binary keys/IVs prefer hex
-strings where the API accepts them.
+An encryptor / decryptor from `CryptoJS.algo.AES.createEncryptor(...)` returns its output from
+`finalize()` (its `process()` calls return empty WordArrays): the concatenation is the same.
+Up to 1.2.9 the app shipped a partial shim instead: WordArray keys, IVs and data with bytes
+above 0x7F came out wrong there, and `decrypt(...).toString()` gave the text.
 
 **AES-GCM** (authenticated encryption — beyond the stock CryptoJS API):
 
@@ -1776,7 +2177,8 @@ const plain = CryptoJS.AES.decryptGcm(
 - Key: a 32/48/64-char hex string (AES-128/192/256) or a passphrase, zero-padded or
   truncated to 16/24/32 bytes.
 - IV: an even-length hex string is decoded as hex, anything else is used as text
-  (UTF-8); a WordArray IV works only if all bytes are < 0x80. Empty = 12 zero bytes.
+  (UTF-8); a WordArray key / IV is used as its bytes. Empty = 12 zero bytes.
+- `decryptGcm` returns a WordArray.
 - The tag is 128-bit. On iOS a failed tag check returns an empty string instead of
   throwing.
 
@@ -2091,6 +2493,12 @@ function execute() {
 }
 ```
 
+A book whose language is the target language is shown untranslated — unless the
+source language chosen for it is a *variant* of the target with its own id, e.g.
+`{ id: "vi-convert", name: "Việt Convert", type: "from" }` for a Vietnamese convert
+the engine rewrites into fluent Vietnamese. `translate.js` then receives that id as
+`from`.
+
 **model.js** (optional) — return the backends/models that the user can choose:
 
 ```js
@@ -2244,7 +2652,8 @@ the pick as that setting's value; without `values` the picker is hidden.
 
 `execute(messagesJson, selectedModel)`:
 
-- `messagesJson` — JSON array `[{ role: "system" | "user" | "assistant", content: "..." }]`.
+- `messagesJson` — JSON array `[{ role: "system" | "user" | "assistant", content: "...", images? }]`.
+  `images` is only there on a user message with pictures, see [Image input](#image-input).
 - `selectedModel` — model picked in the chat UI; empty = use the extension's default.
 
 Read the SSE response line-by-line with `response.readLine()` (returns `null` at end
@@ -2291,6 +2700,27 @@ function execute(messagesJson, selectedModel) {
 }
 ```
 
+### Image input
+
+An extension whose models read pictures declares it with a plain flag in `config`:
+
+```json
+"config": { "image_input": true }
+```
+
+The chat then lets the user attach images, and a user message that has some carries them:
+
+```json
+{ "role": "user", "content": "What book is this?", "images": [{ "mime_type": "image/jpeg", "data": "<base64>" }] }
+```
+
+- Always JPEG, at most 1568 px on the long side; `data` is plain base64, without a `data:` prefix.
+- At most 5 images per request, the newest of the conversation: earlier messages keep theirs while
+  they fit. `content` is never empty and says when some images were left out.
+- Convert them to the provider's own format (`image_url`, `inlineData`, …); a provider that keeps
+  the conversation itself only needs those of the last message.
+- Without the flag, `images` is never sent and the chat doesn't offer to attach any.
+
 ### Tool functions (agent)
 
 An AI extension can build its own tool/agent loop: send the provider the tool
@@ -2306,6 +2736,10 @@ ai.executeTool(name, args);    // runs a tool, returns its JSON result (object)
 
 - In plan mode, write tools are omitted; a write tool called without approval returns
   `{ "error": "plan_mode", ... }` — describe the change instead of retrying.
+- A write tool waits for the user to allow it. Refused, it returns `{ "error": "denied", ... }`: pass it
+  on to the model, don't call the tool again.
+- A tool the user turned off returns `{ "error": "disabled", ... }`, whoever calls it.
+- Text after a `tool_call` status starts a new paragraph: the app adds the blank line.
 
 **Streaming status** (shown in the chat UI, never appended to the answer):
 
@@ -2314,6 +2748,7 @@ ai.emitToken("partial answer text");
 ai.emitStatus(JSON.stringify({ type: "thinking" }));
 ai.emitStatus(JSON.stringify({ type: "tool_call", tool: "get_chapter_content", position: "42" }));
 ai.emitStatus(JSON.stringify({ type: "generating" }));
+ai.emitStatus(JSON.stringify({ type: "reasoning", text: "partial reasoning" })); // thinking models
 ai.emitStatus(JSON.stringify({ type: "error", code: "quota", message: "..." }));
 ```
 
@@ -2322,9 +2757,15 @@ ai.emitStatus(JSON.stringify({ type: "error", code: "quota", message: "..." }));
 | `thinking` | — | Model is thinking |
 | `tool_call` | `tool` + tool args | A tool is running; the app builds a localized label |
 | `generating` | — | Final answer generation started |
+| `reasoning` | `text` | A piece of the model's reasoning (models that think); appended and shown folded above the answer, never part of it |
 | `error` | `code`, `message?` | Shown only if no answer text arrived. A known `code` (`quota`, `key`, `no_key`, `bad_request`, `model_not_found`, `server`, `blocked`, `empty`) shows its localized label, `message` as the detail; any other code shows the generic label |
 
 The app localizes labels by `type`; send structured data, not translated text.
+
+The app adds to the system prompt a request for a short trailer after the answer
+(`<title>…</title>` on the first turn, `<followups>` one question per line `</followups>`).
+Stream the model's text through as is: the app strips the trailer before showing or saving
+the answer, and turns it into the conversation title and suggested follow-up questions.
 
 Plus every standard API (`fetch`, `cacheStorage`, `localStorage`, `localDatabase`, `localBook`, …).
 The tool loop runs entirely inside the extension — the app does not orchestrate it.
@@ -2333,10 +2774,31 @@ The tool loop runs entirely inside the extension — the app does not orchestrat
 
 ## Developer Server
 
-The app's developer server (started from the app; it shows its `http://<ip>:<port>`
-address) lets tools test, package and install an extension without building a ZIP by
+The app's developer server (started from the app or a [terminal](#starting-it-from-a-terminal-desktop);
+it shows its `http://<ip>:<port>` address) lets tools test, package and install an extension without building a ZIP by
 hand. Every routed request answers HTTP 200 with a JSON body; the real result is the
 body's `code` (`200` = ok, `403` = failure). Unknown routes answer HTTP 404.
+
+### Starting it from a terminal (desktop)
+
+An AI agent or script can start the server itself instead of asking for the switch in
+the app. Call the app's executable: `/Applications/vBook.app/Contents/MacOS/vBook` on
+macOS, `vBook.exe` in the install folder on Windows.
+
+```bash
+vBook dev start [--port 8080]   # prints http://<ip>:<port>, exit code 0
+vBook dev status                # prints the address, exit code 1 when off or app closed
+vBook dev stop
+```
+
+- `start` opens the app with its window if it isn't running (up to a minute), turns
+  developer mode on, and does nothing if the server already runs on that port. Without
+  `--port` it uses the saved port; a port that worked is saved.
+- Use the printed address as the base URL. It fails with exit code 1 and a message on
+  stderr when the port is taken.
+- On Windows `vBook.exe` is a GUI program: run it through `start /wait` so the terminal
+  waits for it.
+- The server has no token and listens on the whole local network: `stop` it when done.
 
 ### Payload
 
