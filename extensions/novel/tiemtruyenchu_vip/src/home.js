@@ -10,7 +10,6 @@ function execute() {
         { title: "BXH Lượt xem", input: "ranking?by=views", script: "gen.js" },
         { title: "BXH Đề cử", input: "ranking?by=nominations", script: "gen.js" },
         { title: "BXH Theo dõi", input: "ranking?by=follows", script: "gen.js" },
-        { title: "BXH Quà tặng", input: "ranking?by=gift", script: "gen.js" },
-        { title: "BXH Bình luận", input: "ranking?by=comments", script: "gen.js" }
+        { title: "BXH Quà tặng", input: "ranking?by=gifts", script: "gen.js" }
     ]);
 }
