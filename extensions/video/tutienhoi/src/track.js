@@ -6,38 +6,22 @@ function execute(data) {
         var raw = String(data || "").trim();
         if (!raw) return Response.error("Thiếu dữ liệu nguồn phát.");
 
-        var playHeaders = {
-            "User-Agent": "Mozilla/5.0 (Linux; Android 14; Mobile) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0.0.0 Mobile Safari/537.36",
-            "Origin": BASE_URL,
-            "Referer": BASE_URL + "/"
-        };
-
-        if (raw.charAt(0) === "{") {
-            var info = JSON.parse(raw);
-            if (info && info.url) {
-                playHeaders.Referer = info.referer || (BASE_URL + "/");
-                var track = buildNativeVideoTrack(info.url, {
-                    host: BASE_URL,
-                    mimeType: info.mimeType || "",
-                    headers: playHeaders,
-                    subtitles: Array.isArray(info.subtitles) ? info.subtitles : []
-                });
-                if (track) return Response.success(track);
-            }
-        }
-
-        if (raw.indexOf(".m3u8") !== -1 || raw.indexOf(".mp4") !== -1) {
-            return Response.success(buildNativeVideoTrack(raw, {
-                host: BASE_URL,
-                headers: playHeaders
-            }));
-        }
-
+        var watchUrl = normalizeUrl(raw).replace("/chi-tiet-phim/", "/xem-phim/");
+        // tutienhoi.com hides HLS segments inside JPEG/PNG files decoded by a custom
+        // hls.js pLoader/fLoader + Web Worker. Passing JSON with `embed` tells vBook
+        // to skip headless media sniffing and embed the page's own player directly.
         return Response.success({
-            type: "auto",
-            data: raw,
+            type: "webview",
+            data: JSON.stringify({
+                data: watchUrl,
+                embed: watchUrl,
+                host: BASE_URL
+            }),
             host: BASE_URL,
-            headers: playHeaders,
+            headers: {
+                "User-Agent": "Mozilla/5.0 (Linux; Android 14; Mobile) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0.0.0 Mobile Safari/537.36",
+                "Referer": BASE_URL + "/"
+            },
             timeSkip: []
         });
     } catch (e) {
