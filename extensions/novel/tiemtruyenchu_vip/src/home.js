@@ -1,6 +1,7 @@
 // home.js — Cac tab tinh trang chu Tiem Truyen Chu (khong fetch mang)
 function execute() {
     return Response.success([
+        { title: "Nổi bật", input: "home-banner", script: "gen.js" },
         { title: "Mới cập nhật", input: "stories?sort=updated", script: "gen.js" },
         { title: "Truyện mới", input: "stories?sort=new", script: "gen.js" },
         { title: "Truyện Full", input: "stories?status=full", script: "gen.js" },
