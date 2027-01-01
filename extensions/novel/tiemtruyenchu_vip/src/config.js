@@ -32,29 +32,27 @@ try {
 } catch (e) {
 }
 
-// Bang map ten the loai hien thi -> slug API (theo dung 19 the loai cua genre.js).
-// API /api/v1/stories chi nhan slug (cat=huyen-huyen); gui ten hien thi
-// lowercase (cat=huyen huyễn) tra ve total 0 (da kiem chung bang curl).
+// Bang map ten the loai hien thi -> slug API (17 the loai live xac minh 2027-01-02:
+// 29.988 / 30.012 truyen). API /api/v1/stories chi nhan slug (cat=huyen-huyen);
+// gui ten hien thi lowercase tra ve total 0.
 var CATEGORY_SLUGS = {
     "huyền huyễn": "huyen-huyen",
-    "tiên hiệp": "tien-hiep",
-    "đô thị": "do-thi",
-    "khoa huyễn": "khoa-huyen",
-    "kiếm hiệp": "kiem-hiep",
-    "dị năng": "di-nang",
-    "quân sự": "quan-su",
-    "lịch sử": "lich-su",
-    "võng du": "vong-du",
-    "đồng nhân": "dong-nhan",
-    "linh dị": "linh-di",
-    "điền văn": "dien-van",
     "hiện đại": "hien-dai",
+    "đô thị": "do-thi",
     "cổ đại": "co-dai",
-    "ngôn tình": "ngon-tinh",
-    "trọng sinh": "trong-sinh",
-    "xuyên không": "xuyen-khong",
+    "đồng nhân": "dong-nhan",
+    "tiên hiệp": "tien-hiep",
+    "khoa huyễn": "khoa-huyen",
+    "võng du": "vong-du",
+    "huyền nghi": "huyen-nghi",
+    "tây huyễn": "tay-huyen",
+    "dã sử": "da-su",
+    "linh dị": "linh-di",
+    "light novel": "light-novel",
+    "võ hiệp": "vo-hiep",
+    "tận thế": "tan-the",
     "cạnh kỹ": "canh-ky",
-    "khác": "khac"
+    "kiếm hiệp": "kiem-hiep"
 };
 
 function isArray(v) {

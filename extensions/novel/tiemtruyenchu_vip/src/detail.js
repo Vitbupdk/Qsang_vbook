@@ -125,6 +125,19 @@ function execute(url) {
                 }
             } catch (eC) {}
 
+            var suggests = [];
+            if (json && isArray(json.recommendStories)) {
+                for (var si = 0; si < json.recommendStories.length && suggests.length < 10; si++) {
+                    var rec = json.recommendStories[si];
+                    if (!rec || !rec.id) continue;
+                    suggests.push({
+                        title: rec.title || ("Truyện #" + rec.id),
+                        input: BASE_URL + "/truyen/" + rec.id,
+                        script: "detail.js"
+                    });
+                }
+            }
+
             return Response.success({
                 name: name,
                 url: BASE_URL + "/truyen/" + storyId,
@@ -136,6 +149,7 @@ function execute(url) {
                 type: "novel",
                 format: "novel",
                 genres: genres,
+                suggests: suggests,
                 host: BASE_URL,
                 comment: commentConfig,
                 comments: comments
