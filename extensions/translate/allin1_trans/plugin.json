@@ -2,7 +2,7 @@
   "metadata": {
     "name": "Allin1_Trans",
     "author": "MuseAi",
-    "version": 3,
+    "version": 4,
     "source": "https://github.com/Vitbupdk/Qsang_vbook",
     "description": "Bộ dịch hợp nhất 4 engine (Local Bridge, Đậu Offline ONNX, Muse, Meta AI) với Unified Knowledge Bus liên thông T0-T5, Đậu co-processor 0 đồng (vá Hán theo ngữ cảnh, metadata, refusal rescue), tự ẩn/hiện cài đặt theo model đang chọn.",
     "locale": "vi_VN",

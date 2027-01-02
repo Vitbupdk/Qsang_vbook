@@ -1687,7 +1687,7 @@
       "name": "Allin1_Trans",
       "author": "MuseAi",
       "path": "https://raw.githubusercontent.com/Vitbupdk/Qsang_vbook/main/extensions/translate/allin1_trans/plugin.zip",
-      "version": 3,
+      "version": 4,
       "source": "https://github.com/Vitbupdk/Qsang_vbook",
       "icon": "https://raw.githubusercontent.com/Vitbupdk/Qsang_vbook/main/extensions/translate/allin1_trans/icon.png",
       "description": "Bộ dịch hợp nhất 4 engine (Local Bridge, Đậu Offline ONNX, Muse, Meta AI) với Unified Knowledge Bus liên thông T0-T5, Đậu co-processor 0 đồng (vá Hán theo ngữ cảnh, metadata, refusal rescue), tự ẩn/hiện cài đặt theo model đang chọn.",

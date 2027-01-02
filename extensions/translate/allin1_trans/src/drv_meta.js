@@ -1,4 +1,4 @@
-// Allin1_Trans: Meta AI dual-transport driver (GraphQL fetch stream + WebView fallback).
+// Allin1_Trans: Meta AI Next.js Ecto + Kadabra DGW WebView driver (with legacy fetch fallback).
 // Single global symbol: DrvMeta. Strict ES5.
 var DrvMeta = (function () {
     var ORIGIN = "https://www.meta.ai";
@@ -6,75 +6,151 @@ var DrvMeta = (function () {
     var DEFAULT_DOC_ID = "7783822248314888";
     var SESSION_KEY = "a1_meta_session_v1";
     var SESSION_TTL = 30 * 60 * 1000;
-    var POLL_MS = 250;
+    var POLL_MS = 300;
     var TIMEOUT = 180000;
     var CHAT_PREFIX = "a1_chat_meta_";
 
+    // Injected into https://www.meta.ai/ (Next.js Ecto + WASM DGW SPA).
+    // Uses Meta's live React Fiber composer callbacks + Relay Store AssistantMessage records.
     var META_WEB_CLIENT = [
         "(function(){",
-        "  if (window.__metaAi) return;",
-        "  var st = { done: false, error: '', text: '', convId: '' };",
-        "  function findTokens() {",
-        "    var lsd = '', dtsg = '', rev = '1015000000';",
-        "    try { if (typeof require === 'function') { var L = require('LSD'); if (L && L.token) lsd = L.token; } } catch (e) {}",
-        "    try { if (typeof require === 'function') { var D = require('DTSGInitialData'); if (D && D.token) dtsg = D.token; } } catch (e) {}",
-        "    var html = document.documentElement ? document.documentElement.innerHTML : '';",
-        "    if (!lsd) { var m1 = /\"LSD\"\\s*,\\s*\\[\\]\\s*,\\s*\\{\\s*\"token\"\\s*:\\s*\"([^\"]+)\"/.exec(html); if (m1) lsd = m1[1]; }",
-        "    if (!dtsg) { var m2 = /\"DTSGInitialData\"\\s*,\\s*\\[\\]\\s*,\\s*\\{\\s*\"token\"\\s*:\\s*\"([^\"]+)\"/.exec(html); if (m2) dtsg = m2[1]; }",
-        "    var m3 = /\"client_revision\"\\s*:\\s*(\\d+)/.exec(html); if (m3) rev = m3[1];",
-        "    return { lsd: lsd, fb_dtsg: dtsg, rev: rev };",
+        "  if (window.__metaEcto) return;",
+        "  var st = null;",
+        "  function findCtx() {",
+        "    var ta = document.querySelector('textarea');",
+        "    if (!ta) return null;",
+        "    var ks = Object.keys(ta);",
+        "    var fkey = '';",
+        "    for (var i = 0; i < ks.length; i++) { if (ks[i].indexOf('__reactFiber') === 0) { fkey = ks[i]; break; } }",
+        "    if (!fkey) return null;",
+        "    var cur = ta[fkey], props = null, relayEnv = null, auth = null, d = 0;",
+        "    while (cur && d < 280) {",
+        "      var p = cur.memoizedProps;",
+        "      if (p) {",
+        "        if (!props && (typeof p.onCreateConversation === 'function' || typeof p.onSendMessage === 'function')) props = p;",
+        "        if (!relayEnv && p.value && p.value.environment && typeof p.value.environment.getStore === 'function') relayEnv = p.value.environment;",
+        "        if (!relayEnv && p.environment && typeof p.environment.getStore === 'function') relayEnv = p.environment;",
+        "        if (!auth && p.value && typeof p.value === 'object' && typeof p.value.isAuthenticated === 'boolean') auth = p.value;",
+        "      }",
+        "      cur = cur.return; d++;",
+        "    }",
+        "    return { props: props, relayEnv: relayEnv, auth: auth };",
         "  }",
-        "  window.__metaAi = {",
-        "    send: function(prompt, convId, docId) {",
-        "      st = { done: false, error: '', text: '', convId: convId || '' };",
-        "      var tk = findTokens();",
-        "      if (!tk.lsd) { st.error = 'meta_no_lsd'; st.done = true; return; }",
-        "      var vars = {",
-        "        message: { sensitive_string_value: String(prompt || '') },",
-        "        externalConversationId: st.convId,",
-        "        offlineThreadingId: String(Date.now()) + String(Math.floor(Math.random() * 100000)),",
-        "        suggestedPromptIndex: null, flashVideoRecapInput: { images: [] },",
-        "        flashPreviewInput: null, promptPrefix: null,",
-        "        entrypoint: 'ABRA__CHAT__TEXT', icebreaker_type: 'TEXT'",
-        "      };",
-        "      var body = 'lsd=' + encodeURIComponent(tk.lsd) + '&__rev=' + encodeURIComponent(tk.rev) +",
-        "        '&fb_api_caller_class=RelayModern&fb_api_req_friendly_name=useAbraSendMessageMutation' +",
-        "        '&doc_id=' + encodeURIComponent(docId) + '&variables=' + encodeURIComponent(JSON.stringify(vars));",
-        "      if (tk.fb_dtsg) body += '&fb_dtsg=' + encodeURIComponent(tk.fb_dtsg);",
-        "      fetch('/api/graphql/', {",
-        "        method: 'POST', credentials: 'include',",
-        "        headers: { 'Content-Type': 'application/x-www-form-urlencoded', 'x-fb-lsd': tk.lsd, 'x-asbd-id': '129477', 'x-fb-friendly-name': 'useAbraSendMessageMutation' },",
-        "        body: body",
-        "      }).then(function(r) {",
-        "        if (!r.ok) throw new Error('meta_http_' + r.status);",
-        "        return r.text();",
-        "      }).then(function(txt) {",
-        "        var lines = String(txt || '').split(/\\r?\\n/);",
-        "        for (var i = 0; i < lines.length; i++) {",
-        "          var l = lines[i].trim();",
-        "          if (l.indexOf('for (;;);') === 0) l = l.substring(9).trim();",
-        "          if (!l || l.charAt(0) !== '{') continue;",
-        "          try {",
-        "            var o = JSON.parse(l);",
-        "            var n = o.data && (o.data.node || o.data.xfb_abra_send_message);",
-        "            if (n && n.external_conversation_id) st.convId = String(n.external_conversation_id);",
-        "            if (n && n.bot_response_message && n.bot_response_message.snippet) st.text = n.bot_response_message.snippet;",
-        "            if (o.errors && o.errors.length && !st.text) st.error = String(o.errors[0].message || 'meta_graphql_error');",
-        "          } catch (e2) {}",
-        "        }",
-        "        st.done = true;",
-        "      }).catch(function(err) {",
-        "        st.error = String(err && err.message ? err.message : err);",
-        "        st.done = true;",
-        "      });",
+        "  function snapshotSeen(relayEnv) {",
+        "    var seen = {};",
+        "    try {",
+        "      var src = relayEnv.getStore().getSource();",
+        "      var ids = src.getRecordIDs ? src.getRecordIDs() : [];",
+        "      for (var i = 0; i < ids.length; i++) {",
+        "        var r = src.get(ids[i]);",
+        "        if (r && r.__typename === 'AssistantMessage') seen[ids[i]] = 1;",
+        "      }",
+        "    } catch (e) {}",
+        "    return seen;",
+        "  }",
+        "  function findNewAssistant(relayEnv, seen, cid) {",
+        "    var best = null;",
+        "    try {",
+        "      var src = relayEnv.getStore().getSource();",
+        "      var ids = src.getRecordIDs ? src.getRecordIDs() : [];",
+        "      for (var i = 0; i < ids.length; i++) {",
+        "        var id = ids[i];",
+        "        if (seen[id]) continue;",
+        "        var r = src.get(id);",
+        "        if (!r || r.__typename !== 'AssistantMessage') continue;",
+        "        if (cid && r.conversationId && r.conversationId !== cid) continue;",
+        "        best = r;",
+        "      }",
+        "    } catch (e) {}",
+        "    return best;",
+        "  }",
+        "  window.__metaEcto = {",
+        "    ready: function() {",
+        "      var c = findCtx();",
+        "      if (!c || !c.props || !c.relayEnv) return '0';",
+        "      if (c.auth && c.auth.isAuthenticated === false) return 'noauth';",
+        "      return '1';",
         "    },",
-        "    poll: function() { return encodeURIComponent(JSON.stringify(st)); }",
+        "    send: function(prompt, mode, existingCid) {",
+        "      var c = findCtx();",
+        "      st = { done: false, error: '', text: '', cid: existingCid || '', viaExisting: false, cbDone: false, cbErr: false, seen: {}, relayEnv: c ? c.relayEnv : null, startedAt: Date.now(), settledAt: 0 };",
+        "      if (!c || !c.props || !c.relayEnv) { st.error = 'meta_ecto_not_ready'; st.done = true; return; }",
+        "      if (c.auth && c.auth.isAuthenticated === false) { st.error = 'meta_not_logged_in'; st.done = true; return; }",
+        "      st.seen = snapshotSeen(c.relayEnv);",
+        "      var useMode = mode || c.props.mode || 'think_fast';",
+        "      var onExisting = !!(existingCid && location.pathname.indexOf('/prompt/' + existingCid) === 0 && typeof c.props.onSendMessage === 'function');",
+        "      var cb = function(isErr, detail) {",
+        "        st.cbDone = true;",
+        "        st.cbErr = (isErr === true);",
+        "        if (st.cbErr && detail) st.error = String(detail);",
+        "      };",
+        "      try {",
+        "        if (onExisting) {",
+        "          st.viaExisting = true;",
+        "          c.props.onSendMessage(String(prompt || ''), useMode, cb, undefined, null, null, null, null, Date.now(), undefined, null, 'KADABRA__CONVERSATION__INPUT_BAR', 'user_input');",
+        "        } else if (typeof c.props.onCreateConversation === 'function') {",
+        "          st.cid = '';",
+        "          c.props.onCreateConversation({",
+        "            prompt: String(prompt || ''),",
+        "            content: String(prompt || ''),",
+        "            mode: useMode,",
+        "            entryPoint: 'KADABRA__HOME__UNIFIED_INPUT_BAR',",
+        "            promptType: 'user_input',",
+        "            submitTimestamp: Date.now(),",
+        "            onStart: function(id) { if (id) st.cid = String(id); },",
+        "            onSendAccepted: function(id) { if (id && !st.cid) st.cid = String(id); },",
+        "            onStreamStart: function() {},",
+        "            onStreamComplete: function() { st.cbDone = true; },",
+        "            onStreamError: function(err) { st.error = String(err || 'meta_stream_error'); st.cbDone = true; st.cbErr = true; },",
+        "            callback: cb",
+        "          });",
+        "        } else {",
+        "          st.error = 'meta_ecto_no_handler'; st.done = true;",
+        "        }",
+        "      } catch (e) {",
+        "        st.error = 'meta_ecto_dispatch:' + String(e && e.message ? e.message : e);",
+        "        st.done = true;",
+        "      }",
+        "    },",
+        "    poll: function() {",
+        "      if (!st) return encodeURIComponent(JSON.stringify({ done: true, error: 'meta_no_state', text: '', cid: '' }));",
+        "      if (!st.done && st.relayEnv) {",
+        "        var am = findNewAssistant(st.relayEnv, st.seen, st.cid);",
+        "        if (am) {",
+        "          if (!st.cid && am.conversationId) st.cid = String(am.conversationId);",
+        "          if (typeof am.content === 'string' && am.content) st.text = am.content;",
+        "          var ss = String(am.streamingState || '');",
+        "          if (ss === 'ERROR' || ss === 'FAILED') {",
+        "            st.error = String(am.errorMessage || am.error || 'meta_stream_error');",
+        "            st.done = true;",
+        "          } else if ((ss === 'DONE' || am.latencyStreamComplete > 0) && st.text) {",
+        "            if (!st.settledAt) st.settledAt = Date.now();",
+        "            if (Date.now() - st.settledAt >= 250) st.done = true;",
+        "          }",
+        "        }",
+        "        if (!st.done && st.cbDone) {",
+        "          if (st.cbErr && !st.text) {",
+        "            st.error = st.error || (st.viaExisting ? 'meta_existing_conv_failed' : 'meta_dgw_send_failed');",
+        "            st.done = true;",
+        "          } else if (!st.cbErr && st.text) {",
+        "            if (!st.settledAt) st.settledAt = Date.now();",
+        "            if (Date.now() - st.settledAt >= 350) st.done = true;",
+        "          }",
+        "        }",
+        "      }",
+        "      return encodeURIComponent(JSON.stringify({ done: st.done, error: st.error, text: st.text, cid: st.cid, viaExisting: st.viaExisting }));",
+        "    }",
         "  };",
         "})();"
     ].join("\n");
 
     function isKeepChat() {
         return CoreCfg.cfgBool("meta_keep_chat", true);
+    }
+
+    function metaMode() {
+        var raw = CoreCfg.modeId(CoreCfg.cfg("meta_mode", "think_fast"), "think_fast");
+        return raw === "think_hard" ? "think_hard" : "think_fast";
     }
 
     function rndHex(len) {
@@ -161,7 +237,7 @@ var DrvMeta = (function () {
         if (bot.streaming_state === "OVER" || bot.streaming_state === "FINISHED") st.done = true;
     }
 
-    function sendFetch(promptText, convId, timeoutMs, docIdOverride, tickFn) {
+    function sendLegacyFetch(promptText, convId, timeoutMs, docIdOverride, tickFn) {
         for (var attempt = 0; attempt < 2; attempt++) {
             var s = loadSession(attempt > 0, docIdOverride);
             var cid = convId || uuid();
@@ -228,31 +304,64 @@ var DrvMeta = (function () {
         throw new Error("meta_empty_response");
     }
 
-    function sendWebView(promptText, convId, timeoutMs, docIdOverride, tickFn) {
+    function runEctoTurn(browser, url, promptText, mode, existingCid, limitMs, tickFn) {
+        browser.launch(url, 25000);
+        var waitStart = Date.now();
+        var readyState = "0";
+        while (Date.now() - waitStart < 12000) {
+            try { sleep(350); } catch (e0) {}
+            if (tickFn) tickFn();
+            try {
+                browser.callJs(META_WEB_CLIENT + "\n'ok'", 10000);
+                var r = browser.callJs("window.__metaEcto ? window.__metaEcto.ready() : '0'", 5000);
+                readyState = String(r ? r.text() : "").replace(/"/g, "").trim();
+                if (readyState === "1" || readyState === "noauth") break;
+            } catch (eW) {}
+        }
+        if (readyState === "noauth") throw new Error("meta_not_logged_in");
+        if (readyState !== "1") throw new Error("meta_ecto_not_ready");
+
+        browser.callJs(
+            "window.__metaEcto.send(" +
+            JSON.stringify(String(promptText || "")) + "," +
+            JSON.stringify(String(mode || "think_fast")) + "," +
+            JSON.stringify(String(existingCid || "")) + "); 'ok'",
+            10000
+        );
+
+        var started = Date.now();
+        var limit = Math.max(limitMs || 90000, 30000);
+        while (Date.now() - started < limit) {
+            try { sleep(POLL_MS); } catch (e1) {}
+            if (tickFn) tickFn();
+            var raw = browser.callJs("window.__metaEcto ? window.__metaEcto.poll() : ''", 10000);
+            raw = String(raw ? raw.text() : "").replace(/"/g, "").trim();
+            if (!raw) continue;
+            var st = CoreEnv.safeJsonParse(decodeURIComponent(raw));
+            if (!st) continue;
+            if (st.done) {
+                if (st.text) return { text: st.text, conversationId: st.cid || existingCid || "" };
+                throw new Error(st.error || "meta_empty_response");
+            }
+        }
+        throw new Error("timeout");
+    }
+
+    function sendEctoWebView(promptText, convId, timeoutMs, mode, tickFn) {
         var browser = Engine.newBrowser();
         try {
             try { browser.block([".*\\.(png|jpe?g|gif|webp|svg|woff2?|mp4)(\\?.*)?$"]); } catch (eB) {}
-            browser.launch(ORIGIN + "/", 25000);
-            browser.callJs(META_WEB_CLIENT + "\n'ok'", 15000);
-            var cid = convId || uuid();
-            var docId = docIdOverride || DEFAULT_DOC_ID;
-            browser.callJs("window.__metaAi.send(" + JSON.stringify(String(promptText || "")) + "," +
-                JSON.stringify(cid) + "," + JSON.stringify(docId) + "); 'ok'", 10000);
-            var started = Date.now();
-            var limit = Math.max(timeoutMs || 60000, 30000);
-            while (Date.now() - started < limit) {
-                try { sleep(POLL_MS); } catch (e) {}
-                if (tickFn) tickFn();
-                var raw = browser.callJs("window.__metaAi.poll()", 10000);
-                raw = String(raw ? raw.text() : "").replace(/"/g, "");
-                if (!raw) continue;
-                var st = JSON.parse(decodeURIComponent(raw));
-                if (st.done) {
-                    if (st.text) return { text: st.text, conversationId: st.convId || cid };
-                    throw new Error(st.error || "meta_empty_response");
+            if (convId) {
+                try {
+                    return runEctoTurn(browser, ORIGIN + "/prompt/" + encodeURIComponent(convId), promptText, mode, convId, timeoutMs, tickFn);
+                } catch (eExist) {
+                    var em = String(eExist && eExist.message ? eExist.message : eExist);
+                    if (em === "meta_not_logged_in" || em === "timeout") throw eExist;
+                    // Saved conversation expired/failed -> cleanly start a fresh conversation on home page
+                    return runEctoTurn(browser, ORIGIN + "/", promptText, mode, "", timeoutMs, tickFn);
                 }
             }
-            throw new Error("timeout");
+            return runEctoTurn(browser, ORIGIN + "/", promptText, mode, "", timeoutMs, tickFn);
         } finally {
             try { browser.close(); } catch (eC) {}
         }
@@ -260,13 +369,13 @@ var DrvMeta = (function () {
 
     function classify(err) {
         var msg = String(err && err.message ? err.message : err);
-        if (msg === "meta_no_lsd" || msg === "meta_http_401" || msg === "meta_http_403") {
-            return { kind: "auth", message: "Chưa có phiên Meta AI hợp lệ (" + msg + "). Đăng nhập https://www.meta.ai trong trình duyệt vBook (hoặc xóa ô meta_cookie cũ)." };
+        if (msg === "meta_not_logged_in" || msg === "meta_no_lsd" || msg === "meta_http_401" || msg === "meta_http_403") {
+            return { kind: "auth", message: "Chưa đăng nhập Meta AI (" + msg + "). Mở https://www.meta.ai trong trình duyệt vBook, đăng nhập rồi thử lại." };
         }
-        if (msg === "meta_http_429") {
-            return { kind: "quota", message: "Meta AI giới hạn lượt (429)." };
+        if (msg === "meta_http_429" || /quota|rate.?limit|upsell/i.test(msg)) {
+            return { kind: "quota", message: "Meta AI giới hạn lượt (" + msg + ")." };
         }
-        if (msg === "timeout" || msg === "meta_http_0" || msg === "meta_http_504") {
+        if (msg === "timeout" || msg === "meta_http_0" || msg === "meta_http_504" || msg === "meta_ecto_not_ready") {
             return { kind: "transport", message: "Meta AI lỗi kết nối/timeout: " + msg };
         }
         return { kind: "server", message: "Meta AI: " + msg };
@@ -281,25 +390,18 @@ var DrvMeta = (function () {
         var ck = String(CoreCfg.cfg("meta_cookie", "")).trim();
         if (ck) CoreEnv.injectCookieOnce("meta", ORIGIN + "/", ck);
 
-        var mode = String(CoreCfg.cfg("meta_transport", "auto") || "auto").toLowerCase();
+        var transport = String(CoreCfg.cfg("meta_transport", "ecto") || "ecto").toLowerCase();
         var docId = String(CoreCfg.cfg("meta_doc_id", "")).trim();
+        var mode = metaMode();
         var convId = kept ? CoreEnv.privGet(CHAT_PREFIX + chatKey) : "";
         var tickFn = lock ? function () { lock.renew(); } : null;
 
         try {
             var res = null;
-            if (mode === "webview") {
-                res = sendWebView(body, convId, timeout, docId, tickFn);
-            } else if (mode === "fetch") {
-                res = sendFetch(body, convId, timeout, docId, tickFn);
+            if (transport === "legacy_fetch" || transport === "fetch") {
+                res = sendLegacyFetch(body, convId, timeout, docId, tickFn);
             } else {
-                try {
-                    res = sendFetch(body, convId, timeout, docId, tickFn);
-                } catch (eF) {
-                    var cf = classify(eF);
-                    if (cf.kind === "auth" || cf.kind === "quota") throw eF;
-                    res = sendWebView(body, convId, timeout, docId, tickFn);
-                }
+                res = sendEctoWebView(body, convId, timeout, mode, tickFn);
             }
             if (kept && res && res.conversationId) CoreEnv.privSet(CHAT_PREFIX + chatKey, res.conversationId);
             var out = String((res && res.text) || "").trim().replace(/^<(input|result|output)>\s*|\s*<\/(input|result|output)>$/g, "");

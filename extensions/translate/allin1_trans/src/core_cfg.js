@@ -56,7 +56,8 @@ var CoreCfg = (function () {
         muse_session: "",
         // Meta AI
         meta_keep_chat: "true",
-        meta_transport: "auto",
+        meta_mode: "think_fast: Tức thì (Nhanh)",
+        meta_transport: "ecto",
         meta_doc_id: "",
         meta_cookie: ""
     };
@@ -657,14 +658,22 @@ var CoreCfg = (function () {
                 default: DEFAULTS.meta_keep_chat,
                 mode: "toggle"
             };
+            config[storageKey("meta_mode")] = {
+                title: "[Meta] Chế độ suy nghĩ (Ecto)",
+                subtitle: "think_fast: phản hồi tức thì; think_hard: suy nghĩ sâu (tự hạ về nhanh nếu hết lượt).",
+                default: DEFAULTS.meta_mode,
+                values: ["think_fast: Tức thì (Nhanh)", "think_hard: Suy nghĩ sâu (Chất lượng cao)"],
+                mode: "select"
+            };
             config[storageKey("meta_transport")] = {
                 title: "[Meta] Chế độ truyền tải",
+                subtitle: "ecto: giao thức Next.js Ecto + DGW WebView mới (khuyến nghị); legacy_fetch: GraphQL cũ.",
                 default: DEFAULTS.meta_transport,
-                values: ["auto", "fetch", "webview"],
+                values: ["ecto", "legacy_fetch"],
                 mode: "select"
             };
             config[storageKey("meta_doc_id")] = {
-                title: "[Meta] GraphQL doc_id (trống = mặc định)",
+                title: "[Meta] GraphQL doc_id (chỉ dùng cho legacy_fetch)",
                 default: "",
                 mode: "input",
                 format: "text"
