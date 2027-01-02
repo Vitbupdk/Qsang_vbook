@@ -1,0 +1,102 @@
+{
+  "config": {
+    "thread_num": 1,
+    "delay": 800,
+    "DOMAIN": {
+      "title": "Domain chính",
+      "default": "https://www.facebook.com",
+      "mode": "select",
+      "values": [
+        "https://www.facebook.com",
+        "https://web.facebook.com",
+        "https://m.facebook.com"
+      ]
+    },
+    "PREFERRED_QUALITY": {
+      "title": "Chất lượng ưu tiên",
+      "default": "hd",
+      "mode": "select",
+      "values": [
+        "hd",
+        "dash_best",
+        "sd"
+      ]
+    },
+    "WEBVIEW_FALLBACK": {
+      "title": "Bật WebView Engine dự phòng khi gặp loginwall",
+      "default": "true",
+      "mode": "select",
+      "values": [
+        "true",
+        "false"
+      ]
+    },
+    "AUTH_MODE": {
+      "title": "Chế độ phiên đăng nhập",
+      "default": "guest_first",
+      "mode": "select",
+      "values": [
+        "guest_first",
+        "webview_cookie",
+        "guest_only"
+      ]
+    },
+    "SAVED_PAGES": {
+      "title": "Danh sách Page / Playlist theo dõi (cách nhau dấu phẩy)",
+      "default": "",
+      "mode": "input",
+      "format": "text"
+    },
+    "BRIDGE_URL": {
+      "title": "Local yt-dlp Bridge URL (tùy chọn, bỏ trống để chạy thuần)",
+      "default": "",
+      "mode": "input",
+      "format": "text"
+    },
+    "BRIDGE_TOKEN": {
+      "title": "Bridge Token (nếu có)",
+      "default": "",
+      "mode": "input",
+      "format": "text"
+    },
+    "GRAPHQL_DOC_ID_VIDEO": {
+      "title": "Override GraphQL doc_id Video (để trống dùng mặc định)",
+      "default": "",
+      "mode": "input",
+      "format": "text"
+    },
+    "GRAPHQL_DOC_ID_SAVED": {
+      "title": "Override GraphQL doc_id Video đã lưu (để trống dùng mặc định)",
+      "default": "",
+      "mode": "input",
+      "format": "text"
+    },
+    "GRAPHQL_DOC_ID_WATCH": {
+      "title": "Override GraphQL doc_id Watch Feed (để trống dùng mặc định)",
+      "default": "",
+      "mode": "input",
+      "format": "text"
+    }
+  },
+  "metadata": {
+    "name": "Facebook Video",
+    "author": "Qsang",
+    "version": 3,
+    "source": "https://www.facebook.com",
+    "description": "Xem video Facebook (Watch, Video đã lưu, Bộ sưu tập, Livestream, Thể loại Phim/Nhạc/Khám phá/Kỳ thú, Reels, Page videos) trực tiếp trên vBook.",
+    "locale": "vi_VN",
+    "language": "javascript",
+    "type": "video",
+    "encrypt": false,
+    "regexp": "^(https?://)?(((www|m|mbasic|web|mobile|touch)\\.)?facebook\\.com/(watch/?(\\?.*|live/?.*|saved/?.*|[^\\s]+)?|saved/?(\\?.*)?|reels?/[^\\s]+|share/[vrp]/[^\\s]+|video\\.php\\?.*|permalink\\.php\\?.*|story\\.php\\?.*|groups/[^/]+/(posts|permalink)/[^\\s]+|[^/?#]+/(videos|posts|reels)(/[^\\s]*)?)|fb\\.watch/[^\\s]+)$"
+  },
+  "script": {
+    "home": "home.js",
+    "genre": "genre.js",
+    "search": "search.js",
+    "detail": "detail.js",
+    "toc": "toc.js",
+    "chap": "chap.js",
+    "track": "track.js"
+  }
+}

@@ -1,0 +1,44 @@
+{
+  "cases": [
+    {
+      "script": "home.js",
+      "input": "",
+      "expect": {
+        "contains": ["Watch / Đề xuất", "Video đã lưu", "Livestream", "Bảng tin Video", "Kênh / Page"],
+        "minItems": 6
+      }
+    },
+    {
+      "script": "genre.js",
+      "input": "",
+      "expect": {
+        "contains": ["Livestream", "Phim & Review Phim", "Âm Nhạc / Remix / Chill", "Khám Phá Thế Giới", "Chuyện Lạ & Kỳ Thú"],
+        "minItems": 12
+      }
+    },
+    {
+      "script": "search.js",
+      "input": "https://www.facebook.com/watch/?v=10153231379946729",
+      "expect": {
+        "contains": ["10153231379946729"],
+        "minItems": 1
+      }
+    },
+    {
+      "script": "detail.js",
+      "input": "https://www.facebook.com/facebook/videos",
+      "expect": {
+        "contains": ["Facebook"],
+        "minItems": 1
+      }
+    },
+    {
+      "script": "chap.js",
+      "input": "https://www.facebook.com/watch/?v=10153231379946729",
+      "expect": {
+        "contains": ["Tự động (HD ưu tiên)", "DASH Chất lượng cao (1080p+)"],
+        "minItems": 4
+      }
+    }
+  ]
+}

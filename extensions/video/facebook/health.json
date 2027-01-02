@@ -1,0 +1,12 @@
+{
+  "cases": [
+    {
+      "url": "https://www.facebook.com/watch/?v=10153231379946729",
+      "label": "Facebook public sample watch video"
+    },
+    {
+      "url": "https://www.facebook.com/facebook/videos",
+      "label": "Facebook official page videos"
+    }
+  ]
+}
