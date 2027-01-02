@@ -1,0 +1,28 @@
+{
+  "metadata": {
+    "name": "Muse Trans Pro",
+    "author": "MuseAi",
+    "version": 1,
+    "source": "https://muse.ai",
+    "description": "Extension dịch truyện chuyên biệt cho Muse Trans (muse.ai) kết hợp Đậu Offline ONNX co-processor 0đ: 19 thể loại đồng bộ với hệ thống cn-vi-novel-translator + writing-coach + craft-fiction trên VM Muse Trans, cơ chế Lai 2 pha (warm-up đọc skill 1 lần -> dịch nhanh 0-tool), tự xoay side chat sau 25 chương, xóa ngay side chat nhiễm độc khi bị từ chối và vá Hán sót tự động.",
+    "locale": "vi_VN",
+    "regexp": "",
+    "type": "translate",
+    "nsfw": false,
+    "encrypt": false
+  },
+  "script": {
+    "config": "config.js",
+    "action": "action.js",
+    "language": "language.js",
+    "model": "model.js",
+    "style": "style.js",
+    "translate": "translate.js"
+  },
+  "config": {
+    "support_auto_detect": true,
+    "max_line": 1000,
+    "max_length": 40000,
+    "support_url": "https://muse.ai"
+  }
+}

@@ -1,0 +1,40 @@
+{
+  "cases": [
+    {
+      "script": "language.js",
+      "input": "",
+      "expect": {
+        "minItems": 2
+      }
+    },
+    {
+      "script": "model.js",
+      "input": "",
+      "expect": {
+        "minItems": 2
+      }
+    },
+    {
+      "script": "style.js",
+      "input": "",
+      "expect": {
+        "minItems": 19
+      }
+    },
+    {
+      "script": "config.js",
+      "input": "",
+      "expect": {
+        "minItems": 1
+      }
+    },
+    {
+      "script": "action.js",
+      "input": "",
+      "expect": {
+        "minItems": 1
+      }
+    }
+  ],
+  "note": "Offline-safe metadata cases for Muse Trans Pro; live translation requires muse.ai login (or hatch_sess cookie) in vBook browser."
+}
