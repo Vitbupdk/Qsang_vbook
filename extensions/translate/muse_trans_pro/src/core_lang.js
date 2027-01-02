@@ -426,40 +426,55 @@ var CoreLang = (function () {
     }
 
     // Layer-2 JS post-filter: strips stray AI meta preambles, XML wrappers, code fences,
-    // and trailing disclaimers without altering valid story dialogue or line breaks.
+    // and trailing disclaimers without altering valid story dialogue, HTML, or story notes.
     function postCleanTranslation(text) {
         var s = String(text || "").replace(/\r\n/g, "\n").replace(/\r/g, "\n").trim();
         if (!s) return "";
-        // Strip outer markdown code fence
-        var fence = s.match(/^\x60{3}[^\n]*\n([\s\S]*?)\n\x60{3}$/);
-        if (fence) s = fence[1].trim();
-        // Strip XML wrapper tags if echoed
+        // 1. Strip outer markdown code fence ONLY when it wraps the entire output (no inner fence lines)
+        var fence = s.match(/^\x60{3}[a-zA-Z0-9_-]*[ \t]*\n([\s\S]*?)\n\x60{3}$/);
+        if (fence && fence[1].indexOf("\n\x60\x60\x60") === -1) {
+            s = fence[1].trim();
+        }
+        // 2. Strip echoed XML wrapper tags ONLY (preserves HTML tags like <p>, <br>, <div>)
         s = s.replace(/^<(?:input|output|result|translation)>\s*/i, "")
              .replace(/\s*<\/(?:input|output|result|translation)>$/i, "")
              .trim();
-        // Strip leading AI meta preamble line(s) (never strip dialogue starting with quotes or dashes)
-        var metaHeadRe = /^(?:dưới đây là|đây là|bản dịch|sau đây là|here is|below is|translation:|kết quả dịch|đã dịch xong|xong rồi|em đã đọc|tôi đã đọc|đã nạp|không tìm thấy file|file skill)[^\n]{0,160}(?::|\.|!)\s*$/i;
+        if (!s) return "";
+
         var lines = s.split("\n");
+        // 3. Strip leading AI meta preamble line(s) — MUST contain explicit translation/skill cue, NEVER dialogue
+        var metaHeadRe = /^(?:(?:dưới đây là|đây là|sau đây là)\s+(?:bản dịch|phần dịch|kết quả dịch|chương(?:\s+truyện)?\s+đã dịch)[^\n]{0,120}(?::|\.|!)?|bản dịch(?:\s+(?:hoàn chỉnh|đầy đủ|tiếng việt|sạch|chương[^\n]{0,40}))?\s*:|(?:here is|below is)\s+(?:the\s+)?(?:complete\s+|clean\s+|vietnamese\s+)?translation[^\n]{0,100}:?|translation\s*:|kết quả dịch\s*:|(?:không tìm thấy file(?:\s+skill)?|file skill)[^\n]{0,140}(?::|\.|!)?|(?:đã dịch xong|dịch xong rồi|em đã đọc|tôi đã đọc|mình đã đọc|đã nạp)[^\n]{0,120}(?:skill|quy tắc|hồ sơ|glossary|bản dịch|pha\s*1|ngay bên dưới)[^\n]{0,60}(?::|\.|!)?)\s*$/i;
         var cutHead = 0;
-        while (cutHead < lines.length && cutHead < 3) {
+        var strippedHead = 0;
+        while (cutHead < lines.length && cutHead < 8 && strippedHead < 3) {
             var ln = lines[cutHead].replace(/^\s+|\s+$/g, "");
             if (!ln) { cutHead++; continue; }
-            if (!/^[“"「『—\-]/.test(ln) && metaHeadRe.test(ln)) {
+            if (ln.length <= 180 && !/^[“"‘'「『—\-–\[]/.test(ln) && metaHeadRe.test(ln)) {
                 cutHead++;
+                strippedHead++;
                 continue;
             }
             break;
         }
-        if (cutHead > 0 && cutHead < lines.length) {
-            lines = lines.slice(cutHead);
+        if (strippedHead > 0 && cutHead < lines.length) {
+            var remainHead = lines.slice(cutHead).join("\n").trim();
+            if (remainHead) lines = lines.slice(cutHead);
         }
-        // Strip trailing AI meta note / disclaimer line(s)
-        var metaTailRe = /^(?:lưu ý|ghi chú|chú thích|note|disclaimer|nếu bạn muốn|nếu anh cần|hy vọng bản dịch|mình đã dịch|em đã dịch|tôi đã dịch|---+)[^\n]{0,180}$/i;
-        while (lines.length > 1) {
+
+        // 4. Strip trailing AI meta note / disclaimer — MUST contain AI/translator meta cue
+        var metaTailRe = /^(?:(?:lưu ý|ghi chú|chú thích|note|disclaimer)\s*[:：]?\s*[^\n]{0,180}(?:bản dịch|đã dịch|dịch giả|tôi đã|mình đã|em đã|nguyên tác|nguyên văn|văn phong|xưng hô|thuật ngữ|glossary|kiểm duyệt|giữ nguyên|chỉnh sửa|chuyển ngữ|hán việt|translation|translated|original|context)|nếu (?:bạn|anh|chị) (?:muốn|cần)[^\n]{0,140}(?:sửa|đổi|dịch|xưng hô|văn phong|tiếp|chương)|hy vọng bản dịch[^\n]{0,120}|(?:mình|em|tôi) đã (?:dịch|giữ nguyên|chuyển ngữ|cập nhật)[^\n]{0,140}(?:bản dịch|chương|nguyên tác|văn phong|xưng hô))[^\n]{0,80}$/i;
+        var dividerRe = /^(?:-{3,}|\*{3,}|_{3,})$/;
+        var strippedTail = 0;
+        while (lines.length > 1 && strippedTail < 4) {
             var last = lines[lines.length - 1].replace(/^\s+|\s+$/g, "");
             if (!last) { lines.pop(); continue; }
-            if (!/^[“"「『—\-]/.test(last) && metaTailRe.test(last)) {
+            if (strippedTail > 0 && dividerRe.test(last)) {
                 lines.pop();
+                continue;
+            }
+            if (last.length <= 220 && !/^[“"‘'「『—\-–\[]/.test(last) && metaTailRe.test(last)) {
+                lines.pop();
+                strippedTail++;
                 continue;
             }
             break;

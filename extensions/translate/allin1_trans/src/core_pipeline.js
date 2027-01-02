@@ -294,8 +294,16 @@ var CorePipeline = (function () {
             CoreCfg.cfgBool("fallback_on_refusal", true) && CoreEnv.may(ctx, "fallback_dau", 6000)) {
             var yard = DrvDau.translate(rawText, { bookId: bookId }, ctx);
             if (yard && yard.ok && finalText.length < yard.text.length * 0.35) {
-                if (llmDrv && activeKeepKey && llmDrv.purgePoisonedChat && CoreCfg.cfgBool("muse_delete_on_refusal", true)) {
-                    llmDrv.purgePoisonedChat(activeKeepKey);
+                if (llmDrv && activeKeepKey) {
+                    if (llmDrv.id === "muse") {
+                        if (CoreCfg.cfgBool("muse_delete_on_refusal", true) && CoreEnv.remainingMs(ctx) >= 10000) {
+                            DrvMuse.purgePoisonedChat(activeKeepKey, { lockWaitMs: 6000, timeoutMs: 10000 });
+                        } else {
+                            DrvMuse.clearLocalChat(activeKeepKey);
+                        }
+                    } else if (llmDrv.purgePoisonedChat) {
+                        llmDrv.purgePoisonedChat(activeKeepKey);
+                    }
                 }
                 CoreEnv.recordFallback(bookId, { engine: engineName, reason: "ngắn bất thường (cắt/chặn)", sample: rawText });
                 var mk = makeMarker("cắt/chặn", engineName);
@@ -313,7 +321,8 @@ var CorePipeline = (function () {
                 var tailRes = DrvLlm.translate(llmDrv, tailSrc, {
                     from: srcLang, to: dstLang, source: "chapterContent",
                     style: styleId, bookId: bookId, customInstruction: customInstr,
-                    useMemory: CoreCfg.cfgBool("llm_use_memory", true), busIdx: busIdx
+                    useMemory: CoreCfg.cfgBool("llm_use_memory", true), busIdx: busIdx,
+                    skipRotation: true, skipCountIncrement: true
                 }, ctx);
                 if (tailRes && tailRes.ok && tailRes.text && !CoreLang.isLlmRefusal(tailRes.text, tailSrc, dstLang)) {
                     finalText = finalText + "\n" + tailRes.text;
@@ -327,7 +336,8 @@ var CorePipeline = (function () {
                 from: srcLang, to: dstLang, source: sourceType || "chapterContent",
                 style: styleId, bookId: bookId,
                 customInstruction: (customInstr ? customInstr + "\n" : "") + "BẮT BUỘC dịch toàn bộ sang " + CoreLang.languageName(dstLang) + ", không chép lại nguyên văn.",
-                useMemory: false, busIdx: null
+                useMemory: false, busIdx: null,
+                ephemeral: true, skipRotation: true, skipCountIncrement: true
             }, ctx);
             if (retryRes && retryRes.ok && retryRes.text) {
                 finalText = retryRes.text;

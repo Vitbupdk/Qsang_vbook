@@ -124,6 +124,9 @@ var DrvBridge = (function () {
     }
 
     function cleanOutput(text) {
+        if (typeof CoreLang !== "undefined" && CoreLang && typeof CoreLang.postCleanTranslation === "function") {
+            return CoreLang.postCleanTranslation(text);
+        }
         var s = String(text || "").trim();
         s = s.replace(/^\x60{3}[a-zA-Z0-9_-]*\s*\r?\n?/, "").replace(/\r?\n?\x60{3}\s*$/, "");
         s = s.replace(/^<(input|result|output)>\s*/i, "").replace(/\s*<\/(input|result|output)>$/i, "");

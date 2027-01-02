@@ -13,7 +13,15 @@ function execute() {
             if (t) to = String(t);
         }
     } catch (e) {}
-    DrvMuse.resetChat(bId, to);
+    var museRes = DrvMuse.resetChat(bId, to);
     DrvMeta.resetChat(bId, to);
-    return Response.success("Đã đặt lại phiên chat riêng (Muse & Meta AI) cho truyện '" + ((book && book.title) || bId) + "'. Bộ nhớ dịch không bị xóa.");
+    var label = (book && book.title) || bId;
+    var museNote = museRes && museRes.serverDeleted
+        ? "đã xóa side chat Muse trên server"
+        : (museRes && museRes.reason === "no_session"
+            ? "Muse chưa có side chat lưu sẵn"
+            : (museRes && museRes.reason === "busy"
+                ? "Muse đang bận nên chỉ xóa bộ đếm cục bộ"
+                : "đã xóa cục bộ Muse (chưa xóa được trên server do chưa đăng nhập/mất mạng)"));
+    return Response.success("Đã đặt lại phiên chat & bộ đếm xoay vòng cho truyện '" + label + "' (" + museNote + "; đã đặt lại Meta AI). Bộ nhớ dịch không bị xóa.");
 }

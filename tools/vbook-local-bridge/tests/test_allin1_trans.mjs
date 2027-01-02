@@ -660,5 +660,113 @@ test("T-QA-FIXES: Vietnamese postClean fixes (anchored title, accented nói xong
     assert.equal(rt.run(`CoreLang.postCleanTranslation(${JSON.stringify(rawOut)})`), "Chương 5: Trở về\nHắn bước vào phòng.");
 });
 
+test("T-CONSOLIDATE-V6: postClean FP guard, multi-chunk +1 & rotate, busy-lock purge, Meta isolation, Bridge w/o CoreLang", () => {
+    const rt = createRuntime({
+        config: { muse_two_phase_warmup: "false", muse_rotate_chapters: "25", meta_rotate_chapters: "25" }
+    });
+    rt.loadEntry("translate.js");
+
+    // 1. postCleanTranslation false-positive guards + divider stripping + dual fence
+    const fp1 = "Đây là một thế giới lấy võ vi tôn.";
+    const fp2 = "Xong rồi! Hắn thở phào nhẹ nhõm.";
+    const fp3 = "Lưu ý: Không thể rời phó bản trong 24 giờ.";
+    const fp4 = "“Dưới đây là bản dịch:”\nHắn đọc dòng chữ trên bia đá.";
+    const fp5 = "<p>Giới thiệu truyện</p><br/><p>Hay lắm</p>";
+    const dualFence = "```\nkhối 1\n```\ngiữa\n```\nkhối 2\n```";
+    assert.equal(rt.run(`CoreLang.postCleanTranslation(${JSON.stringify(fp1)})`), fp1);
+    assert.equal(rt.run(`CoreLang.postCleanTranslation(${JSON.stringify(fp2)})`), fp2);
+    assert.equal(rt.run(`CoreLang.postCleanTranslation(${JSON.stringify(fp3)})`), fp3);
+    assert.equal(rt.run(`CoreLang.postCleanTranslation(${JSON.stringify(fp4)})`), fp4);
+    assert.equal(rt.run(`CoreLang.postCleanTranslation(${JSON.stringify(fp5)})`), fp5);
+    assert.equal(rt.run(`CoreLang.postCleanTranslation(${JSON.stringify(dualFence)})`), dualFence);
+    assert.equal(
+        rt.run(`CoreLang.postCleanTranslation("Dưới đây là bản dịch:\\nLâm Thanh bước tới.\\n---\\nLưu ý: Tôi đã dịch theo văn phong cổ phong.")`),
+        "Lâm Thanh bước tới."
+    );
+
+    // 2. Multi-chunk chapter increments a1_muse_cnt_ by +1 only and rotates at 25
+    const multiRes = rt.run(`(function () {
+        CoreEnv.privSet("a1_chat_muse_bk1_vi", "sid_old");
+        CoreEnv.privSet("a1_muse_cnt_bk1_vi", "24");
+        var calls = [];
+        DrvMuse.request = function (body, timeout, chatKey, isWhole, opts) {
+            calls.push({
+                forceFresh: !!(opts && opts.forceFresh),
+                warmup: !!(opts && opts.warmup),
+                hasPha1: body.indexOf("PHA 1") >= 0
+            });
+            if (chatKey) CoreEnv.privSet("a1_chat_muse_" + chatKey, (opts && opts.forceFresh) ? "sid_new" : "sid_old");
+            return { text: "Đoạn dịch sạch.", kind: "", error: "", session: (opts && opts.forceFresh) ? "sid_new" : "sid_old", reused: !(opts && opts.forceFresh) };
+        };
+        var longCh = ("林清踏过山门，剑光凛冽，寒风呼啸而过。\\n").repeat(260);
+        var r1 = DrvLlm.translate(DrvMuse, longCh, { from: "zh", to: "vi", source: "chapterContent", style: "huyen-huyen", bookId: "bk1" }, CoreEnv.newCtx());
+        var cntAfterMulti = CoreEnv.privGet("a1_muse_cnt_bk1_vi");
+        DrvLlm.translate(DrvMuse, "短章内容测试", { from: "zh", to: "vi", source: "chapterContent", style: "huyen-huyen", bookId: "bk1" }, CoreEnv.newCtx());
+        return { ok: r1.ok, calls: calls, cntAfterMulti: cntAfterMulti };
+    })()`);
+    assert.equal(multiRes.ok, true);
+    assert.equal(multiRes.calls.length, 3);
+    assert.equal(multiRes.calls[0].forceFresh, false);
+    assert.equal(multiRes.calls[1].forceFresh, false);
+    assert.equal(multiRes.calls[0].hasPha1, false);
+    assert.equal(multiRes.cntAfterMulti, "25");
+    assert.equal(multiRes.calls[2].forceFresh, true);
+
+    // 3. purgePoisonedChat when lock is busy must NOT open browser
+    let browserOpened = 0;
+    const rtBusy = createRuntime({
+        browserFn: () => { browserOpened++; throw new Error("Must not open browser"); }
+    });
+    rtBusy.loadEntry("translate.js");
+    const busyOut = rtBusy.run(`(function () {
+        CoreEnv.privSet("a1_chat_muse_bk_busy_vi", "sid_busy");
+        CoreEnv.lockAcquire = function () { return null; };
+        return DrvMuse.purgePoisonedChat("bk_busy_vi", { lockWaitMs: 500 });
+    })()`);
+    assert.equal(busyOut.reason, "busy");
+    assert.equal(busyOut.localCleared, true);
+    assert.equal(busyOut.serverDeleted, false);
+    assert.equal(browserOpened, 0);
+
+    // 4. Meta AI never runs 2-phase even when muse_two_phase_warmup=true; exhausted budget still clears a1_chat_meta_
+    const rtMeta = createRuntime({
+        config: { muse_two_phase_warmup: "true" }
+    });
+    rtMeta.loadEntry("translate.js");
+    const metaOut = rtMeta.run(`(function () {
+        var metaSawPha1 = false;
+        DrvMeta.request = function (body) {
+            if (body.indexOf("PHA 1") >= 0) metaSawPha1 = true;
+            return { text: "Meta dịch sạch.", kind: "", error: "", session: "m1", reused: true };
+        };
+        DrvLlm.translate(DrvMeta, "测试内容", { from: "zh", to: "vi", source: "chapterContent", style: "huyen-huyen", bookId: "bk2" }, CoreEnv.newCtx());
+        CoreEnv.privSet("a1_chat_meta_bk3_vi", "meta_poison");
+        var expiredCtx = CoreEnv.newCtx();
+        expiredCtx.t0 = Date.now() - 999999;
+        var rr = DrvLlm.rescueRefusal(DrvMeta, "内容", { from: "zh", to: "vi", style: "huyen-huyen", bookId: "bk3", keepKey: "bk3_vi" }, expiredCtx);
+        var needsWarmEmpty = false;
+        CoreEnv.privSet("a1_chat_muse_bk_w_vi", "sid_w");
+        CoreEnv.privSet("a1_muse_warm_bk_w_vi", JSON.stringify({ warmed: true, styleId: "", at: Date.now() }));
+        needsWarmEmpty = DrvMuse.needsWarmup("bk_w_vi", "huyen-huyen", false);
+        return { metaSawPha1: metaSawPha1, rrOk: rr.ok, metaAfter: CoreEnv.privGet("a1_chat_meta_bk3_vi"), needsWarmEmpty: needsWarmEmpty };
+    })()`);
+    assert.equal(metaOut.metaSawPha1, false);
+    assert.equal(metaOut.rrOk, false);
+    assert.equal(metaOut.metaAfter, "");
+    assert.equal(metaOut.needsWarmEmpty, true);
+
+    // 5. DrvBridge runs safely when CoreLang is NOT loaded (e.g. action scripts)
+    const rtBrOnly = createRuntime({
+        fetchFn: () => ({ ok: true, status: 200, text: () => JSON.stringify({ ok: true, text: "```\nOK_BRIDGE\n```" }) })
+    });
+    rtBrOnly.run(readSrc("core_cfg.js"));
+    rtBrOnly.run(readSrc("core_env.js"));
+    rtBrOnly.run(readSrc("core_memory.js"));
+    rtBrOnly.run(readSrc("drv_bridge.js"));
+    const brRes = rtBrOnly.run(`DrvBridge.translate("hello", { from: "en", to: "vi", source: "chapterContent", profile: "auto" }, CoreEnv.newCtx())`);
+    assert.equal(brRes.ok, true);
+    assert.equal(brRes.text, "OK_BRIDGE");
+});
+
 console.log(`\nSummary: ${passed} passed, ${failed} failed`);
 process.exit(failed > 0 ? 1 : 0);

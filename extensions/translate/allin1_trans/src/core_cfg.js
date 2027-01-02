@@ -55,12 +55,13 @@ var CoreCfg = (function () {
         llm_system_prompt: "",
         // Muse
         muse_keep_chat: "true",
-        muse_two_phase_warmup: "true",
+        muse_two_phase_warmup: "false",
         muse_rotate_chapters: "25",
         muse_delete_on_refusal: "true",
         muse_session: "",
         // Meta AI
         meta_keep_chat: "true",
+        meta_rotate_chapters: "25",
         meta_mode: "think_fast: Tức thì (Nhanh)",
         meta_transport: "ecto",
         meta_doc_id: "",
@@ -649,7 +650,7 @@ var CoreCfg = (function () {
             };
             config[storageKey("muse_two_phase_warmup")] = {
                 title: "[Muse] Lai 2 pha (Pha 1 nạp skill VM → Pha 2 nhanh 0-tool)",
-                subtitle: "Bật: đọc skill trên VM Muse 1 lần khi mở side chat mới (nếu không có file tự bỏ qua im lặng), các chương sau dịch nhanh 0-tool.",
+                subtitle: "Mặc định TẮT cho tài khoản Muse thường. Chỉ bật nếu VM Muse đã cài ~/workspace/custom-skills/cn-vi-novel-translator (nếu thiếu file tự bỏ qua im lặng).",
                 default: DEFAULTS.muse_two_phase_warmup,
                 mode: "toggle"
             };
@@ -681,6 +682,13 @@ var CoreCfg = (function () {
                 title: "[Meta] Giữ hội thoại theo truyện",
                 default: DEFAULTS.meta_keep_chat,
                 mode: "toggle"
+            };
+            config[storageKey("meta_rotate_chapters")] = {
+                title: "[Meta] Tự xoay vòng hội thoại sau N chương (0 = tắt)",
+                subtitle: "Mặc định 25 chương: tự mở hội thoại Meta AI mới để tránh loãng ngữ cảnh.",
+                default: DEFAULTS.meta_rotate_chapters,
+                mode: "input",
+                format: "number"
             };
             config[storageKey("meta_mode")] = {
                 title: "[Meta] Chế độ suy nghĩ (Ecto)",

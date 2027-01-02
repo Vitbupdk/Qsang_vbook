@@ -9,6 +9,7 @@ var DrvMeta = (function () {
     var POLL_MS = 300;
     var TIMEOUT = 180000;
     var CHAT_PREFIX = "a1_chat_meta_";
+    var CNT_PREFIX = "a1_meta_cnt_";
 
     // Injected into https://www.meta.ai/ (Next.js Ecto + WASM DGW SPA).
     // Uses Meta's live React Fiber composer callbacks + Relay Store AssistantMessage records.
@@ -146,6 +147,50 @@ var DrvMeta = (function () {
 
     function isKeepChat() {
         return CoreCfg.cfgBool("meta_keep_chat", true);
+    }
+
+    function isTwoPhaseEnabled() {
+        return false;
+    }
+
+    function getRotateLimit() {
+        return CoreCfg.cfgInt("meta_rotate_chapters", 25, 0, 200);
+    }
+
+    function getChatState(chatKey) {
+        if (!chatKey) {
+            return { session: "", count: 0, needsRotation: false };
+        }
+        var session = String(CoreEnv.privGet(CHAT_PREFIX + chatKey) || "").trim();
+        var count = parseInt(CoreEnv.privGet(CNT_PREFIX + chatKey) || "0", 10);
+        if (isNaN(count) || count < 0) count = 0;
+        var limit = getRotateLimit();
+        return {
+            session: session,
+            count: count,
+            needsRotation: !!session && limit > 0 && count >= limit
+        };
+    }
+
+    function incrementChapterCount(chatKey) {
+        if (!chatKey) return 0;
+        var count = parseInt(CoreEnv.privGet(CNT_PREFIX + chatKey) || "0", 10);
+        if (isNaN(count) || count < 0) count = 0;
+        count += 1;
+        CoreEnv.privSet(CNT_PREFIX + chatKey, String(count));
+        return count;
+    }
+
+    function clearLocalChat(chatKey) {
+        if (!chatKey) return;
+        CoreEnv.privRemove(CHAT_PREFIX + chatKey);
+        CoreEnv.privRemove(CNT_PREFIX + chatKey);
+    }
+
+    function purgePoisonedChat(chatKey) {
+        if (!chatKey) return { localCleared: false, serverDeleted: false, reason: "empty_key" };
+        clearLocalChat(chatKey);
+        return { localCleared: true, serverDeleted: false, reason: "local_only" };
     }
 
     function metaMode() {
@@ -381,11 +426,12 @@ var DrvMeta = (function () {
         return { kind: "server", message: "Meta AI: " + msg };
     }
 
-    function request(body, timeout, chatKey, isWhole) {
-        var kept = !!chatKey;
+    function request(body, timeout, chatKey, isWhole, opts) {
+        var o = opts || {};
+        var kept = !!chatKey && !o.ephemeral;
         var lock = kept ? CoreEnv.lockAcquire("meta", chatKey, Math.min(timeout || TIMEOUT, 180000)) : null;
         if (kept && !lock) {
-            return { text: "", kind: "busy", error: "Meta AI đang bận dịch phần khác của truyện, thử lại sau." };
+            return { text: "", kind: "busy", error: "Meta AI đang bận dịch phần khác của truyện, thử lại sau.", session: "", reused: false };
         }
         var ck = String(CoreCfg.cfg("meta_cookie", "")).trim();
         if (ck) CoreEnv.injectCookieOnce("meta", ORIGIN + "/", ck);
@@ -393,7 +439,11 @@ var DrvMeta = (function () {
         var transport = String(CoreCfg.cfg("meta_transport", "ecto") || "ecto").toLowerCase();
         var docId = String(CoreCfg.cfg("meta_doc_id", "")).trim();
         var mode = metaMode();
-        var convId = kept ? CoreEnv.privGet(CHAT_PREFIX + chatKey) : "";
+        var convId = kept ? String(CoreEnv.privGet(CHAT_PREFIX + chatKey) || "").trim() : "";
+        if (o.forceFresh && kept) {
+            clearLocalChat(chatKey);
+            convId = "";
+        }
         var tickFn = lock ? function () { lock.renew(); } : null;
 
         try {
@@ -403,19 +453,24 @@ var DrvMeta = (function () {
             } else {
                 res = sendEctoWebView(body, convId, timeout, mode, tickFn);
             }
-            if (kept && res && res.conversationId) CoreEnv.privSet(CHAT_PREFIX + chatKey, res.conversationId);
+            var newCid = String((res && res.conversationId) || "");
+            var reused = !!(convId && newCid && newCid === convId);
+            if (kept && newCid) {
+                if (convId && !reused) CoreEnv.privSet(CNT_PREFIX + chatKey, "0");
+                CoreEnv.privSet(CHAT_PREFIX + chatKey, newCid);
+            }
             var out = String((res && res.text) || "").trim().replace(/^<(input|result|output)>\s*|\s*<\/(input|result|output)>$/g, "");
-            return { text: out, kind: "", error: "" };
+            return { text: out, kind: "", error: "", session: newCid, reused: reused };
         } catch (e) {
             var c = classify(e);
-            return { text: "", kind: c.kind, error: c.message };
+            return { text: "", kind: c.kind, error: c.message, session: "", reused: false };
         } finally {
             if (lock) lock.release();
         }
     }
 
     function resetChat(bookId, to) {
-        CoreEnv.privRemove(CHAT_PREFIX + String(bookId || "global") + "_" + String(to || "vi"));
+        return purgePoisonedChat(String(bookId || "global") + "_" + String(to || "vi"));
     }
 
     return {
@@ -423,6 +478,12 @@ var DrvMeta = (function () {
         name: "Meta AI",
         timeout: TIMEOUT,
         isKeepChat: isKeepChat,
+        isTwoPhaseEnabled: isTwoPhaseEnabled,
+        getRotateLimit: getRotateLimit,
+        getChatState: getChatState,
+        incrementChapterCount: incrementChapterCount,
+        clearLocalChat: clearLocalChat,
+        purgePoisonedChat: purgePoisonedChat,
         request: request,
         resetChat: resetChat
     };

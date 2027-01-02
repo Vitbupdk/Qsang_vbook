@@ -12,6 +12,14 @@ function execute() {
             if (t) to = String(t);
         }
     } catch (e) {}
-    DrvMuse.resetChat(bId, to);
-    return Response.success("Đã xóa side chat cũ trên Muse và đặt lại bộ đếm Pha 1 cho truyện '" + ((book && book.title) || bId) + "'. Bộ nhớ dịch không bị xóa.");
+    var museRes = DrvMuse.resetChat(bId, to);
+    var label = (book && book.title) || bId;
+    var museNote = museRes && museRes.serverDeleted
+        ? "đã xóa side chat Muse trên server"
+        : (museRes && museRes.reason === "no_session"
+            ? "chưa có side chat lưu sẵn"
+            : (museRes && museRes.reason === "busy"
+                ? "Muse đang bận nên chỉ xóa bộ đếm cục bộ"
+                : "đã xóa cục bộ (chưa xóa được trên server do chưa đăng nhập/mất mạng)"));
+    return Response.success("Đã đặt lại side chat & bộ đếm Pha 1 cho truyện '" + label + "' (" + museNote + "). Bộ nhớ dịch không bị xóa.");
 }

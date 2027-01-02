@@ -211,12 +211,13 @@ var DrvMuse = (function () {
         "    }); return 'ok'; },",
         "    poll: function () {",
         "      var t = turn;",
+        "      if (!t) return encodeURIComponent(JSON.stringify({ events: [], done: true, error: 'no_turn' }));",
         "      if (t.lastAt && (t.readAt - t.lastAt > t.quiet || Date.now() - t.lastAt > t.quiet + 12000)) t.done = true;",
         "      return encodeURIComponent(JSON.stringify({ events: t.events.splice(0), done: t.done, error: t.error }));",
         "    },",
         "    remove: function () { run(async function (t) { await live(); await gw.call('POST', '/session/delete', { method: '/api/session/delete', session_id: sid }); t.done = true; }); return 'ok'; },",
-        "    removeById: function (targetSid) { run(async function (t) { await live(); await gw.call('POST', '/session/delete', { method: '/api/session/delete', session_id: targetSid }); t.done = true; }); return 'ok'; },",
-        "    stop: function () { if (turn) turn.stopped = true; if (gw && !gw.closed) { gw.call('POST', '/chat/cancel', { session_id: sid }).catch(function () {}); } return 'ok'; }",
+        "    removeById: function (targetSid) { run(async function (t) { if (!targetSid) { t.done = true; return; } var g = await live(); try { await g.call('POST', '/session/delete', { method: '/api/session/delete', session_id: targetSid }); } catch (e) { if (/^timeout /.test(String(e && e.message || e))) { g.closed = true; try { g.close(); } catch (_) {} } throw e; } t.done = true; }); return 'ok'; },",
+        "    stop: function () { if (turn) turn.stopped = true; if (gw && !gw.closed && sid) { gw.call('POST', '/chat/cancel', { session_id: sid }).catch(function () {}); } return 'ok'; }",
         "  };",
         "})();"
     ].join("\n");
@@ -233,7 +234,7 @@ var DrvMuse = (function () {
     }
 
     function isTwoPhaseEnabled() {
-        return CoreCfg.cfgBool("muse_two_phase_warmup", true);
+        return CoreCfg.cfgBool("muse_two_phase_warmup", false);
     }
 
     function getRotateLimit() {
@@ -258,20 +259,18 @@ var DrvMuse = (function () {
         };
     }
 
-    function needsWarmup(chatKey, styleId) {
+    function needsWarmup(chatKey, styleId, ignoreRotation) {
         if (!isTwoPhaseEnabled()) return false;
-        if (!chatKey) return true;
+        if (!chatKey) return false;
         var st = getChatState(chatKey);
-        if (!st.session || !st.warmed || st.needsRotation) return true;
-        if (styleId && st.styleId && st.styleId !== styleId) return true;
+        if (!st.session || !st.warmed) return true;
+        if (!ignoreRotation && st.needsRotation) return true;
+        if (styleId && st.styleId !== styleId) return true;
         return false;
     }
 
-    function markTurnSuccess(chatKey, styleId, didWarmup, reused) {
+    function markWarmupState(chatKey, styleId, didWarmup, reused) {
         if (!chatKey) return;
-        var count = parseInt(CoreEnv.privGet(CNT_PREFIX + chatKey) || "0", 10);
-        if (isNaN(count) || count < 0) count = 0;
-        CoreEnv.privSet(CNT_PREFIX + chatKey, String(count + 1));
         if (didWarmup) {
             CoreEnv.privSet(WARM_PREFIX + chatKey, JSON.stringify({
                 warmed: true,
@@ -280,8 +279,22 @@ var DrvMuse = (function () {
             }));
         } else if (reused === false) {
             CoreEnv.privRemove(WARM_PREFIX + chatKey);
-            CoreEnv.privSet(CNT_PREFIX + chatKey, "1");
+            CoreEnv.privSet(CNT_PREFIX + chatKey, "0");
         }
+    }
+
+    function incrementChapterCount(chatKey) {
+        if (!chatKey) return 0;
+        var count = parseInt(CoreEnv.privGet(CNT_PREFIX + chatKey) || "0", 10);
+        if (isNaN(count) || count < 0) count = 0;
+        count += 1;
+        CoreEnv.privSet(CNT_PREFIX + chatKey, String(count));
+        return count;
+    }
+
+    function markTurnSuccess(chatKey, styleId, didWarmup, reused) {
+        markWarmupState(chatKey, styleId, didWarmup, reused);
+        incrementChapterCount(chatKey);
     }
 
     function clearLocalChat(chatKey) {
@@ -348,24 +361,39 @@ var DrvMuse = (function () {
         return (info && info.title) ? info.title : "Allin1_Trans";
     }
 
-    function purgePoisonedChat(chatKey) {
-        if (!chatKey) return false;
+    // Lock-safe server-side deletion of a poisoned/expired/rotated Muse side chat.
+    // Short-circuits in 0ms when no session is stored; never spawns a second WebView if lock is busy.
+    function purgePoisonedChat(chatKey, opts) {
+        if (!chatKey) return { localCleared: false, serverDeleted: false, reason: "empty_key" };
         var session = String(CoreEnv.privGet(CHAT_PREFIX + chatKey) || "").trim();
-        clearLocalChat(chatKey);
-        if (!session) return true;
-        var lock = CoreEnv.lockAcquire("muse", chatKey, 30000);
+        if (!session) {
+            clearLocalChat(chatKey);
+            return { localCleared: true, serverDeleted: false, reason: "no_session" };
+        }
+        var o = opts || {};
+        var lockWait = o.lockWaitMs || 20000;
+        var delTimeout = o.timeoutMs || 15000;
+        var lock = CoreEnv.lockAcquire("muse", chatKey, lockWait);
+        if (!lock) {
+            clearLocalChat(chatKey);
+            CoreEnv.log("[Allin1_Trans] purgePoisonedChat: lock busy, cleared local only (" + chatKey + ")");
+            return { localCleared: true, serverDeleted: false, reason: "busy" };
+        }
         var browser = null;
         try {
+            session = String(CoreEnv.privGet(CHAT_PREFIX + chatKey) || "").trim() || session;
+            clearLocalChat(chatKey);
             browser = Engine.newBrowser();
             openPage(browser);
-            callPage(browser, "removeById(" + JSON.stringify(session) + ")", 20000, null, lock ? function () { lock.renew(); } : null);
-            return true;
+            callPage(browser, "removeById(" + JSON.stringify(session) + ")", delTimeout, null, function () { lock.renew(); });
+            return { localCleared: true, serverDeleted: true, reason: "deleted" };
         } catch (e) {
-            CoreEnv.log("[Allin1_Trans] purgePoisonedChat note: " + String(e && e.message ? e.message : e));
-            return false;
+            var errMsg = String(e && e.message ? e.message : e);
+            CoreEnv.log("[Allin1_Trans] purgePoisonedChat note: " + errMsg);
+            return { localCleared: true, serverDeleted: false, reason: "error", error: errMsg };
         } finally {
             if (browser) { try { browser.close(); } catch (e2) {} }
-            if (lock) lock.release();
+            lock.release();
         }
     }
 
@@ -386,9 +414,11 @@ var DrvMuse = (function () {
             openPage(browser);
             var session = kept ? String(CoreEnv.privGet(CHAT_PREFIX + chatKey) || "").trim() : "";
             if (o.forceFresh && session) {
-                try {
-                    callPage(browser, "removeById(" + JSON.stringify(session) + ")", 15000, null, tickFn);
-                } catch (eDel) {}
+                if (o.deleteOldOnServer !== false) {
+                    try {
+                        callPage(browser, "removeById(" + JSON.stringify(session) + ")", 15000, null, tickFn);
+                    } catch (eDel) {}
+                }
                 clearLocalChat(chatKey);
                 session = "";
             }
@@ -433,8 +463,8 @@ var DrvMuse = (function () {
         }
     }
 
-    function resetChat(bookId, to) {
-        return purgePoisonedChat(String(bookId || "global") + "_" + String(to || "vi"));
+    function resetChat(bookId, to, opts) {
+        return purgePoisonedChat(String(bookId || "global") + "_" + String(to || "vi"), opts || { lockWaitMs: 10000, timeoutMs: 15000 });
     }
 
     return {
@@ -446,6 +476,8 @@ var DrvMuse = (function () {
         getRotateLimit: getRotateLimit,
         getChatState: getChatState,
         needsWarmup: needsWarmup,
+        markWarmupState: markWarmupState,
+        incrementChapterCount: incrementChapterCount,
         markTurnSuccess: markTurnSuccess,
         clearLocalChat: clearLocalChat,
         purgePoisonedChat: purgePoisonedChat,

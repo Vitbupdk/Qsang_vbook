@@ -91,7 +91,7 @@ function execute() {
         };
         actions.llm_reset_chat = {
             name: "[LLM] Đặt lại phiên chat truyện này",
-            description: "Mở hội thoại mới ở chương kế tiếp mà không xóa bộ nhớ/cài đặt.",
+            description: "Xóa side chat cũ trên server Muse (nếu có), đặt lại bộ đếm xoay vòng/Pha 1 và mở phiên Meta AI mới (không xóa bộ nhớ).",
             script: "act_llm_reset_chat.js"
         };
     }
