@@ -175,7 +175,7 @@ var DrvMuse = (function () {
         "  }",
         "  window.__muse = {",
         "    open: function (session, title) { run(async function (t) {",
-        "      gw = await connect(); sid = session; maxSeq = 0;",
+        "      gw = await live(); sid = session; maxSeq = 0;",
         "      if (sid) try { maxSeq = lastSeq(await history(1)); }",
         "        catch (e) { if (!/gateway 404|not_found/.test(e.message)) throw e; sid = ''; }",
         "      var reused = !!sid, named = null;",
@@ -365,7 +365,7 @@ var DrvMuse = (function () {
         var kept = !!chatKey && !o.ephemeral;
         var lock = kept ? CoreEnv.lockAcquire("muse", chatKey, Math.min(timeout || TIMEOUT, 180000)) : null;
         if (kept && !lock) {
-            return { text: "", kind: "quota", error: "Muse đang bận dịch phần khác của truyện, thử lại sau.", session: "", reused: false };
+            return { text: "", kind: "busy", error: "Muse đang bận dịch phần khác của truyện, thử lại sau.", session: "", reused: false };
         }
         var sending = false;
         var opened = false;

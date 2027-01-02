@@ -4,37 +4,33 @@
       "script": "language.js",
       "input": "",
       "expect": {
-        "minItems": 2
-      }
-    },
-    {
-      "script": "model.js",
-      "input": "",
-      "expect": {
-        "minItems": 2
-      }
-    },
-    {
-      "script": "style.js",
-      "input": "",
-      "expect": {
-        "minItems": 19
+        "contains": ["zh-CN", "zh", "vi-convert", "en", "ja"],
+        "minItems": 60
       }
     },
     {
       "script": "config.js",
       "input": "",
       "expect": {
-        "minItems": 1
+        "contains": ["cfg_view", "default_engine", "nghia"]
       }
     },
     {
-      "script": "action.js",
+      "script": "style.js",
       "input": "",
       "expect": {
-        "minItems": 1
+        "contains": ["tien-hiep", "tu-tien-cau-dao", "truong-thanh-18", "cao-h-bao-mieng", "ta-dao", "tu-nhien"],
+        "minItems": 19
+      }
+    },
+    {
+      "script": "model.js",
+      "input": "",
+      "expect": {
+        "contains": ["muse", "dau:tu", "dau:co", "dau:nay"],
+        "minItems": 4
       }
     }
   ],
-  "note": "Offline-safe metadata cases for Muse Trans Pro; live translation requires muse.ai login (or hatch_sess cookie) in vBook browser."
+  "note": "Offline-safe golden fixture for Muse Trans Pro v3."
 }

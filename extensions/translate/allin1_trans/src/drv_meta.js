@@ -385,7 +385,7 @@ var DrvMeta = (function () {
         var kept = !!chatKey;
         var lock = kept ? CoreEnv.lockAcquire("meta", chatKey, Math.min(timeout || TIMEOUT, 180000)) : null;
         if (kept && !lock) {
-            return { text: "", kind: "quota", error: "Meta AI đang bận dịch phần khác của truyện, thử lại sau." };
+            return { text: "", kind: "busy", error: "Meta AI đang bận dịch phần khác của truyện, thử lại sau." };
         }
         var ck = String(CoreCfg.cfg("meta_cookie", "")).trim();
         if (ck) CoreEnv.injectCookieOnce("meta", ORIGIN + "/", ck);

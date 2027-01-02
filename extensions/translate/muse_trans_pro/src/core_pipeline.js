@@ -118,6 +118,9 @@ var CorePipeline = (function () {
                 first_capitalize: true
             });
             if (qt) return Response.success(qt);
+        } else if (typeof DrvBaidu !== "undefined" && DrvBaidu && typeof DrvBaidu.translate === "function") {
+            var bd = DrvBaidu.translate(rawText, from, to);
+            if (bd && bd.text) return Response.success(bd.text);
         }
         return null;
     }
@@ -302,18 +305,35 @@ var CorePipeline = (function () {
             }
         }
 
-        // 12. Layer-2 final polish
+        // 12. Layer-2 final polish + deterministic QA metrics
         finalText = CoreLang.postCleanTranslation(finalText);
+        var qa = CoreLang.qaMetrics(prepared, finalText);
+        if (CoreCfg.cfgBool("llm_qa_log", true)) {
+            CoreEnv.log("[Muse Trans Pro] QA han=" + qa.hanChars + " hanLines=" + qa.hanLines +
+                " lines=" + qa.draftLines + "/" + qa.sourceLines + " ratio=" + qa.lineRatio +
+                " convertHits=" + qa.convertHits);
+        }
+
+        // 12b. Strict Han gate: never silently deliver a chapter still containing Han.
+        if (isZhVi && !CoreLang.writesHan(dstLang) && qa.hanChars > 0 &&
+            CoreCfg.cfgBool("llm_strict_han", true)) {
+            var fbHan = runFallbackDau(rawText, bookId, engineName, "còn chữ Hán sau repair", ctx);
+            if (fbHan && !CoreLang.hasHan(fbHan.text)) {
+                return Response.success(fbHan.segments.length ? fbHan : fbHan.text);
+            }
+            return Response.error(engineName + " chưa vá sạch chữ Hán sau Đậu → Muse → QT (còn " +
+                qa.hanChars + " ký tự trên " + qa.hanLines + " dòng). Hãy tải lại chương hoặc tắt cổng QA nghiêm trong cài đặt.");
+        }
 
         // 13. Heuristic-gated auto-memory learning
-        if (sourceType === "chapterContent" && bookId && useMem &&
+        if (sourceType === "chapterContent" && bookId && useMem && !CoreLang.hasHan(finalText) &&
             CoreCfg.cfgBool("llm_auto_memory", false) &&
             CoreMemory.shouldLearnMemory(bookId, prepared, busIdx)) {
             DrvLlm.learnMemory(DrvMuse, bookId, prepared, finalText, srcLang, dstLang, mainRes.memoryPrompt || "", ctx);
         }
 
         // 14. Optional 1/10 shadow sampling to feed Dau /tra & /ten
-        if (sourceType === "chapterContent" && isZhVi) {
+        if (sourceType === "chapterContent" && isZhVi && !CoreLang.hasHan(finalText)) {
             maybeShadowSample(rawText, bookId, ctx);
         }
 

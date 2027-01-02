@@ -19,8 +19,8 @@
       "script": "style.js",
       "input": "",
       "expect": {
-        "contains": ["huyen-huyen", "tu-tien-cau-dao", "truong-thanh-18", "tu-nhien", "fantasy", "light-novel", "ta-dao", "mat-the", "dam-my", "dong-nhan", "cung-dau", "han-hunter"],
-        "minItems": 26
+        "contains": ["huyen-huyen", "tu-tien-cau-dao", "truong-thanh-18", "cao-h-bao-mieng", "tu-nhien", "fantasy", "light-novel", "ta-dao", "mat-the", "dam-my", "dong-nhan", "cung-dau", "han-hunter"],
+        "minItems": 27
       }
     },
     {

@@ -13,7 +13,7 @@ var CoreCfg = (function () {
         filter_web_junk: "true",
         dau_assist_repair: "true",
         fallback_on_refusal: "true",
-        fallback_on_quota: "true",
+        fallback_on_quota: "false",
         fallback_marker: "true",
         shadow_sampling: "false",
         time_budget_ms: "240000",
@@ -26,6 +26,8 @@ var CoreCfg = (function () {
         muse_session: "",
         // LLM shared
         llm_retry_chinese: "true",
+        llm_strict_han: "true",
+        llm_qa_log: "true",
         llm_use_memory: "true",
         llm_auto_memory: "false",
         llm_memory_every_n: "5",
@@ -70,6 +72,8 @@ var CoreCfg = (function () {
         "'trong lòng thầm nghĩ', 'hít sâu một ngụm khí lạnh', 'khóe miệng hơi nhếch', 'đối với X mà nói', 'chỉ thấy', 'bất quá', " +
         "'không chỉ... mà còn', 'như một...', bị động 'bị/được' thừa). Đảo ngữ tự nhiên theo cú pháp tiếng Việt; thoát ý thành ngữ.\n" +
         "TÁCH 3 TẦNG GIỌNG: (a) Lời kể mạch lạc, gọn nhịp; (b) Nội tâm đúng cá tính; (c) Lời thoại có khẩu khí, ngắt nghỉ tự nhiên, đổi sắc thái theo vai vế.\n" +
+        "CHUẨN TRÌNH BÀY & GLOSSARY: Tiêu đề dạng 'Chương N: Tên chương', bỏ tiền tố tên truyện; tên cảnh giới viết hoa, 'kỳ' viết thường. " +
+        "Phân biệt tên riêng với danh từ chung và xưng hô quan hệ: danh từ chung không gắn tên riêng, xưng hô quan hệ không đổi thành tên người; ưu tiên cụm Hán dài nhất. " +
         "TỐI ƯU NGHE TTS: Tách câu dài quá 40 chữ thành nhịp phẩy/chấm tự nhiên; chuẩn hóa ngoặc Trung sang dấu câu Việt sạch; " +
         "không chèn nguyên văn hay chú thích trong ngoặc; giữ nguyên số liệu, bảng chỉ số và cấu trúc xuống dòng.\n\n" +
         "{style_prompt}\n\n" +
@@ -428,6 +432,17 @@ var CoreCfg = (function () {
             config[storageKey("llm_retry_chinese")] = {
                 title: "[Muse] Tự sửa chữ Hán còn sót (Đậu → Muse → QT)",
                 default: DEFAULTS.llm_retry_chinese,
+                mode: "toggle"
+            };
+            config[storageKey("llm_strict_han")] = {
+                title: "[Muse] Cổng QA nghiêm: không giao chương còn chữ Hán",
+                subtitle: "Sau Đậu → Muse → QT vẫn còn Hán thì thử Đậu toàn chương, không được mới báo lỗi rõ ràng.",
+                default: DEFAULTS.llm_strict_han,
+                mode: "toggle"
+            };
+            config[storageKey("llm_qa_log")] = {
+                title: "[Muse] Ghi log QA chương (Hán sót/đoạn/cụm convert)",
+                default: DEFAULTS.llm_qa_log,
                 mode: "toggle"
             };
             config[storageKey("llm_use_memory")] = {

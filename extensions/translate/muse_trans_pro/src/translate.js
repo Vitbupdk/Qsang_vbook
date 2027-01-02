@@ -6,6 +6,7 @@ load('core_prompts.js');
 load('core_memory.js');
 load('drv_dau.js');
 load('drv_muse.js');
+load('drv_baidu.js');
 load('drv_llm.js');
 load('core_pipeline.js');
 

@@ -339,6 +339,86 @@ var CoreLang = (function () {
         return applyHanReplacements(text, rep);
     }
 
+    var GENERIC_HAN_TERMS = {
+        "商会": 1, "寺庙": 1, "宗门": 1, "长老": 1, "弟子": 1, "家族": 1,
+        "城池": 1, "客栈": 1, "酒楼": 1, "商铺": 1, "店铺": 1
+    };
+    var RELATIONAL_HAN_TITLES = {
+        "大师兄": 1, "二师兄": 1, "三师兄": 1, "师兄": 1, "师弟": 1,
+        "师姐": 1, "师妹": 1, "师父": 1, "师傅": 1, "前辈": 1, "晚辈": 1,
+        "道友": 1, "施主": 1, "少主": 1, "家主": 1, "宗主": 1
+    };
+
+    function isGenericHanTerm(term) {
+        return !!GENERIC_HAN_TERMS[String(term || "").trim()];
+    }
+
+    function isRelationalHanTitle(term) {
+        return !!RELATIONAL_HAN_TITLES[String(term || "").trim()];
+    }
+
+    function stripHanForPrompt(text) {
+        return String(text || "")
+            .replace(/(?:[\u3400-\u9fff\uf900-\ufaff]|[\ud840-\ud87f][\udc00-\udfff])+/g, " ")
+            .replace(/\(\s*\)|\[\s*\]/g, " ")
+            .replace(/\s+/g, " ")
+            .replace(/\s+([,.;:])/g, "$1")
+            .replace(/^\s*[,;:：\-]+|[,;:：\-]+\s*$/g, "")
+            .trim();
+    }
+
+    function normalizeChapterTitleLine(line) {
+        var s = String(line || "").replace(/\s+/g, " ").trim();
+        if (!s || s.length > 140) return s;
+        if (/^[“"‘'「『—\-]/.test(s)) return s;
+        var m = s.match(/^(?:[【\[]\s*[^】\]]{1,40}[】\]]\s*)?Chương\s*(\d+)\s*[:：.\-]?\s*(.*)$/i);
+        if (!m) return s;
+        var rest = String(m[2] || "").replace(/^[\s:：.\-]+|[\s:：.\-]+$/g, "");
+        return rest ? ("Chương " + m[1] + ": " + rest) : ("Chương " + m[1]);
+    }
+
+    function normalizeVietnameseStyle(text) {
+        var out = String(text || "");
+        var realms = ["Trúc Cơ", "Kim Đan", "Nguyên Anh", "Luyện Khí", "Hóa Thần"];
+        for (var i = 0; i < realms.length; i++) {
+            out = out.split(realms[i] + " Kỳ").join(realms[i] + " kỳ");
+        }
+        return out.replace(/(^|[\s,.;:!?“"‘'—\-])([^\s,.;:!?“"‘'—\-]{1,20}\s+nói xong)\s+liền(?=$|[\s,.;:!?])/gi, "$1$2,");
+    }
+
+    function qaMetrics(source, draft) {
+        var src = String(source || "");
+        var out = String(draft || "");
+        var lines = out.split("\n");
+        var hanLines = 0;
+        for (var i = 0; i < lines.length; i++) {
+            if (hasHan(lines[i])) hanLines++;
+        }
+        var convertPhrases = ["chỉ thấy", "không khỏi", "nói xong liền", "trong lòng thầm nghĩ",
+            "mặt đầy", "ánh mắt lóe", "vô cùng", "cực kỳ"];
+        var low = out.toLowerCase();
+        var convertHits = 0;
+        for (var j = 0; j < convertPhrases.length; j++) {
+            var pos = 0;
+            while (true) {
+                pos = low.indexOf(convertPhrases[j], pos);
+                if (pos < 0) break;
+                convertHits++;
+                pos += convertPhrases[j].length;
+            }
+        }
+        var sourceLines = nonEmptyLines(src);
+        var draftLines = nonEmptyLines(out);
+        return {
+            hanChars: countHan(out),
+            hanLines: hanLines,
+            sourceLines: sourceLines,
+            draftLines: draftLines,
+            lineRatio: sourceLines ? Math.round((draftLines / sourceLines) * 100) / 100 : 0,
+            convertHits: convertHits
+        };
+    }
+
     function resolveStyle(style, chineseSource) {
         var s = String(style || "").trim();
         if (s && s !== "natural" && s !== "auto") return s;
@@ -358,7 +438,7 @@ var CoreLang = (function () {
              .replace(/\s*<\/(?:input|output|result|translation)>$/i, "")
              .trim();
         // Strip leading AI meta preamble line(s) (never strip dialogue starting with quotes or dashes)
-        var metaHeadRe = /^(?:dưới đây là|đây là|bản dịch|sau đây là|here is|below is|translation:|kết quả dịch|đã dịch xong|xong rồi|em đã đọc|tôi đã đọc|đã nạp)[^\n]{0,140}(?::|\.|!)\s*$/i;
+        var metaHeadRe = /^(?:dưới đây là|đây là|bản dịch|sau đây là|here is|below is|translation:|kết quả dịch|đã dịch xong|xong rồi|em đã đọc|tôi đã đọc|đã nạp|không tìm thấy file|file skill)[^\n]{0,160}(?::|\.|!)\s*$/i;
         var lines = s.split("\n");
         var cutHead = 0;
         while (cutHead < lines.length && cutHead < 3) {
@@ -384,7 +464,13 @@ var CoreLang = (function () {
             }
             break;
         }
-        return lines.join("\n").replace(/\n{3,}/g, "\n\n").trim();
+        for (var n = 0; n < lines.length; n++) {
+            if (lines[n].trim()) {
+                lines[n] = normalizeChapterTitleLine(lines[n]);
+                break;
+            }
+        }
+        return normalizeVietnameseStyle(lines.join("\n").replace(/\n{3,}/g, "\n\n").trim());
     }
 
     function nonChineseNote(chineseSource) {
@@ -422,6 +508,12 @@ var CoreLang = (function () {
         replaceHanFragment: replaceHanFragment,
         applyHanReplacements: applyHanReplacements,
         surgicalQtRepair: surgicalQtRepair,
+        isGenericHanTerm: isGenericHanTerm,
+        isRelationalHanTitle: isRelationalHanTitle,
+        stripHanForPrompt: stripHanForPrompt,
+        normalizeChapterTitleLine: normalizeChapterTitleLine,
+        normalizeVietnameseStyle: normalizeVietnameseStyle,
+        qaMetrics: qaMetrics,
         postCleanTranslation: postCleanTranslation,
         resolveStyle: resolveStyle,
         nonChineseNote: nonChineseNote

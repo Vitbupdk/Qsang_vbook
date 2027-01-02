@@ -45,6 +45,8 @@ var CoreCfg = (function () {
         dau_chunk_timeout_ms: "20000",
         // LLM shared (Muse & Meta)
         llm_retry_chinese: "true",
+        llm_strict_han: "true",
+        llm_qa_log: "true",
         llm_use_memory: "true",
         llm_auto_memory: "false",
         llm_memory_every_n: "5",
@@ -53,6 +55,9 @@ var CoreCfg = (function () {
         llm_system_prompt: "",
         // Muse
         muse_keep_chat: "true",
+        muse_two_phase_warmup: "true",
+        muse_rotate_chapters: "25",
+        muse_delete_on_refusal: "true",
         muse_session: "",
         // Meta AI
         meta_keep_chat: "true",
@@ -642,6 +647,25 @@ var CoreCfg = (function () {
                 default: DEFAULTS.muse_keep_chat,
                 mode: "toggle"
             };
+            config[storageKey("muse_two_phase_warmup")] = {
+                title: "[Muse] Lai 2 pha (Pha 1 nạp skill VM → Pha 2 nhanh 0-tool)",
+                subtitle: "Bật: đọc skill trên VM Muse 1 lần khi mở side chat mới (nếu không có file tự bỏ qua im lặng), các chương sau dịch nhanh 0-tool.",
+                default: DEFAULTS.muse_two_phase_warmup,
+                mode: "toggle"
+            };
+            config[storageKey("muse_rotate_chapters")] = {
+                title: "[Muse] Tự xoay side chat sau N chương (0 = tắt)",
+                subtitle: "Mặc định 25 chương xóa side chat cũ trên server và mở phiên sạch tránh phình ngữ cảnh.",
+                default: DEFAULTS.muse_rotate_chapters,
+                mode: "input",
+                format: "number"
+            };
+            config[storageKey("muse_delete_on_refusal")] = {
+                title: "[Muse] Xóa side chat nhiễm độc khi bị từ chối",
+                subtitle: "Tự xóa phiên cũ trên Muse và mở phiên sạch cứu 1 lượt trước khi fallback Đậu.",
+                default: DEFAULTS.muse_delete_on_refusal,
+                mode: "toggle"
+            };
             config.muse_session = {
                 title: "[Muse] Cookie hatch_sess (tiêm 1 lần, khuyến nghị đăng nhập trong trình duyệt vBook)",
                 subtitle: "Lưu ý: hatch_sess thường là HttpOnly; nếu tiêm không ăn hãy mở https://muse.ai trong trình duyệt vBook.",
@@ -692,6 +716,17 @@ var CoreCfg = (function () {
             config[storageKey("llm_retry_chinese")] = {
                 title: "[LLM] Tự sửa chữ Hán còn sót (Đậu → LLM → QT)",
                 default: DEFAULTS.llm_retry_chinese,
+                mode: "toggle"
+            };
+            config[storageKey("llm_strict_han")] = {
+                title: "[LLM] Cổng QA nghiêm (không giao chương còn chữ Hán)",
+                subtitle: "Nếu sau Đậu → LLM → QT vẫn sót Hán: tự cứu qua Đậu hoặc báo lỗi để tải lại.",
+                default: DEFAULTS.llm_strict_han,
+                mode: "toggle"
+            };
+            config[storageKey("llm_qa_log")] = {
+                title: "[LLM] Ghi log chỉ số QA mỗi chương",
+                default: DEFAULTS.llm_qa_log,
                 mode: "toggle"
             };
             config[storageKey("llm_use_memory")] = {

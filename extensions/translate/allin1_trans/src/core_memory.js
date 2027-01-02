@@ -154,10 +154,21 @@ var CoreMemory = (function () {
         var v = String(k || "term").toLowerCase().trim();
         if (v === "character") return "person";
         if (v === "organization") return "sect";
-        if (v === "person" || v === "place" || v === "sect" || v === "title" || v === "item" || v === "address" || v === "term") {
+        if (v === "common_term" || v === "common") return "common";
+        if (v === "relational_title" || v === "relational") return "relational";
+        if (v === "person" || v === "place" || v === "sect" || v === "title" || v === "item" ||
+            v === "address" || v === "term" || v === "common" || v === "relational" ||
+            v === "realm" || v === "technique") {
             return v;
         }
         return "term";
+    }
+
+    function classifyKind(src, kind) {
+        var k = normalizeKind(kind);
+        if (CoreLang.isGenericHanTerm && CoreLang.isGenericHanTerm(src)) return "common";
+        if (CoreLang.isRelationalHanTitle && CoreLang.isRelationalHanTitle(src)) return "relational";
+        return k;
     }
 
     function isPersonOrPlace(kind) {
@@ -189,8 +200,9 @@ var CoreMemory = (function () {
         var k = String(src || "").trim();
         var d = String(entry.dst || "").trim();
         if (isPoisoned(k, d, allowHanDst)) return;
+        if (origin === "mem_alias" && CoreLang.isGenericHanTerm && (CoreLang.isGenericHanTerm(k) || CoreLang.isRelationalHanTitle(k))) return;
         var existing = map[k];
-        var kind = normalizeKind((!entry.explicitKind && tier === 2 && existing) ? existing.kind : entry.kind);
+        var kind = classifyKind(k, (!entry.explicitKind && tier === 2 && existing) ? existing.kind : entry.kind);
         var rank = effectiveRank(tier, kind);
         if (!existing) {
             map[k] = {
@@ -277,7 +289,9 @@ var CoreMemory = (function () {
                 if (Array.isArray(pm.aliases)) {
                     for (var ai = 0; ai < pm.aliases.length; ai++) {
                         var al = String(pm.aliases[ai] || "").trim();
-                        if (al && al !== memRows[m].key && !map[al]) {
+                        if (al && al !== memRows[m].key && !map[al] &&
+                            !(CoreLang.isGenericHanTerm && CoreLang.isGenericHanTerm(al)) &&
+                            !(CoreLang.isRelationalHanTitle && CoreLang.isRelationalHanTitle(al))) {
                             insertEntry(map, conflicts, al, { dst: pm.dst, kind: pm.kind, note: "alias của " + memRows[m].key }, tier, "mem_alias", allowHanDst);
                         }
                     }
@@ -442,8 +456,12 @@ var CoreMemory = (function () {
             present[e.src] = e.dst;
             var info = [];
             if (e.gender && e.gender !== "unknown") info.push(e.gender === "male" ? "nam" : (e.gender === "female" ? "nữ" : e.gender));
-            if (e.role) info.push(e.role.substring(0, 60));
-            if (e.note) info.push(e.note.substring(0, 80));
+            if (e.kind === "common") info.push("danh từ chung, không gắn tên riêng");
+            if (e.kind === "relational") info.push("xưng hô quan hệ, không đổi thành tên người");
+            var cleanRole = CoreLang.stripHanForPrompt ? CoreLang.stripHanForPrompt(e.role || "") : String(e.role || "");
+            var cleanNote = CoreLang.stripHanForPrompt ? CoreLang.stripHanForPrompt(e.note || "") : String(e.note || "");
+            if (cleanRole) info.push(cleanRole.substring(0, 60));
+            if (cleanNote) info.push(cleanNote.substring(0, 80));
             lines.push(e.src + "=" + e.dst + (info.length ? " (" + info.join(", ") + ")" : ""));
         }
         var relLines = [];
@@ -620,6 +638,7 @@ var CoreMemory = (function () {
         safeQtVp: safeQtVp,
         safeBookNames: safeBookNames,
         isPoisoned: isPoisoned,
-        normalizeKind: normalizeKind
+        normalizeKind: normalizeKind,
+        classifyKind: classifyKind
     };
 })();

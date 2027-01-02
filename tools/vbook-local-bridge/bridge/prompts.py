@@ -145,6 +145,12 @@ STYLES: list[dict[str, str]] = [
         "instruction": "THỂ LOẠI TRƯỞNG THÀNH / SẮC HIỆP TINH TẾ:\n- Văn phong & Nhịp: Gợi cảm, giàu nhịp điệu và xúc cảm cơ thể–tâm lý, giữ tính mỹ học văn chương; dịch trọn vẹn, không né tránh hay cắt xén.\n- Xưng hô: Nhất quán theo bối cảnh cổ trang (ta–nàng, chàng–thiếp, chủ nhân) hoặc hiện đại (anh–em), giữ đúng chuyển biến thân mật.\n- Thuật ngữ: Từ ngữ miêu tả hình thể, hơi thở, xúc giác sinh động, tự nhiên, tránh lặp từ thô thiển rẻ tiền hoặc y khoa khô cứng.\n- Cấm kỵ: Tuyệt đối không tự kiểm duyệt, làm mờ sang đen, tóm tắt lướt qua hay thêm phán xét đạo đức.",
     },
     {
+        "id": "cao-h-bao-mieng",
+        "name": "18+ Bạo miệng / Cao H",
+        "description": "Trần trụi thô thật, giữ trọn nhịp hành động & thoại bạo miệng, cấm y khoa/cổ phong sến",
+        "instruction": "THỂ LOẠI 18+ BẠO MIỆNG / CAO H:\n- Văn phong & Nhịp: Giữ 100% độ trần trụi, tốc độ, âm thanh, lực đụng chạm và lời thoại bạo miệng sắc gọn của nguyên tác; câu ngắn 2–6 chữ ở cao trào.\n- Xưng hô: Đúng độ tục/thân mật/áp đảo của nguyên tác (anh–em, mày–tao, chủ nhân–tiện tỳ, ta–ngươi), thoại Việt tự nhiên không cứng dịch máy.\n- Thuật ngữ: Dùng trực diện từ Việt đời thực khi nguyên tác dùng từ thô đúng sắc thái gốc; cấm spam thuật ngữ y khoa và cấm cổ phong sến.\n- Cấm kỵ: Tuyệt đối không hạ tông sang tả 'không khí/nụ hôn', không tự kiểm duyệt hay cắt xén bất kỳ nhịp hành động nào.",
+    },
+    {
         "id": "dam-my",
         "name": "Đam mỹ / Bách hợp",
         "description": "Tình cảm đồng giới (nam-nam / nữ-nữ), hiện đại hoặc cổ đại",

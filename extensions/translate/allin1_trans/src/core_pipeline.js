@@ -261,14 +261,31 @@ var CorePipeline = (function () {
 
         var finalText = mainRes.text;
         var isZhVi = CoreLang.isZhToVi(srcLang, dstLang);
+        var activeKeepKey = mainRes.keepKey || "";
 
         // 8. Refusal check BEFORE repair and BEFORE memory learning!
         if (isZhVi && CoreLang.isLlmRefusal(finalText, prepared, dstLang)) {
-            if (CoreCfg.cfgBool("fallback_on_refusal", true)) {
-                var fbR = runFallbackDau(rawText, bookId, engineName, "bị từ chối", ctx);
-                if (fbR) return Response.success(fbR.segments.length ? fbR : fbR.text);
+            var rescued = (llmDrv && typeof DrvLlm.rescueRefusal === "function")
+                ? DrvLlm.rescueRefusal(llmDrv, prepared, {
+                    from: srcLang,
+                    to: dstLang,
+                    style: styleId,
+                    bookId: bookId,
+                    customInstruction: customInstr,
+                    useMemory: CoreCfg.cfgBool("llm_use_memory", true),
+                    busIdx: busIdx,
+                    keepKey: activeKeepKey
+                }, ctx)
+                : null;
+            if (rescued && rescued.ok && rescued.text) {
+                finalText = rescued.text;
+            } else {
+                if (CoreCfg.cfgBool("fallback_on_refusal", true)) {
+                    var fbR = runFallbackDau(rawText, bookId, engineName, "bị từ chối", ctx);
+                    if (fbR) return Response.success(fbR.segments.length ? fbR : fbR.text);
+                }
+                return Response.error(engineName + " từ chối dịch chương này (kiểm duyệt). Bật app Đậu translate để tự cứu.");
             }
-            return Response.error(engineName + " từ chối dịch chương này (kiểm duyệt). Bật app Đậu translate để tự cứu.");
         }
 
         // 9. Gray-zone length yardstick via Dau (if suspiciously short)
@@ -277,6 +294,9 @@ var CorePipeline = (function () {
             CoreCfg.cfgBool("fallback_on_refusal", true) && CoreEnv.may(ctx, "fallback_dau", 6000)) {
             var yard = DrvDau.translate(rawText, { bookId: bookId }, ctx);
             if (yard && yard.ok && finalText.length < yard.text.length * 0.35) {
+                if (llmDrv && activeKeepKey && llmDrv.purgePoisonedChat && CoreCfg.cfgBool("muse_delete_on_refusal", true)) {
+                    llmDrv.purgePoisonedChat(activeKeepKey);
+                }
                 CoreEnv.recordFallback(bookId, { engine: engineName, reason: "ngắn bất thường (cắt/chặn)", sample: rawText });
                 var mk = makeMarker("cắt/chặn", engineName);
                 var yOut = yard.text + mk;
@@ -295,7 +315,7 @@ var CorePipeline = (function () {
                     style: styleId, bookId: bookId, customInstruction: customInstr,
                     useMemory: CoreCfg.cfgBool("llm_use_memory", true), busIdx: busIdx
                 }, ctx);
-                if (tailRes && tailRes.ok && tailRes.text) {
+                if (tailRes && tailRes.ok && tailRes.text && !CoreLang.isLlmRefusal(tailRes.text, tailSrc, dstLang)) {
                     finalText = finalText + "\n" + tailRes.text;
                 }
             }
@@ -328,15 +348,34 @@ var CorePipeline = (function () {
             }
         }
 
+        // 12b. Layer-2 polish + deterministic QA metrics + optional strict Han gate
+        if (llmDrv) {
+            finalText = CoreLang.postCleanTranslation(finalText);
+            var qa = CoreLang.qaMetrics(prepared, finalText);
+            if (CoreCfg.cfgBool("llm_qa_log", true)) {
+                CoreEnv.log("[Allin1_Trans] QA han=" + qa.hanChars + " hanLines=" + qa.hanLines +
+                    " lines=" + qa.draftLines + "/" + qa.sourceLines + " ratio=" + qa.lineRatio +
+                    " convertHits=" + qa.convertHits);
+            }
+            if (isZhVi && !CoreLang.writesHan(dstLang) && qa.hanChars > 0 && CoreCfg.cfgBool("llm_strict_han", true)) {
+                var fbHan = runFallbackDau(rawText, bookId, engineName, "còn chữ Hán sau repair", ctx);
+                if (fbHan && !CoreLang.hasHan(fbHan.text)) {
+                    return Response.success(fbHan.segments.length ? fbHan : fbHan.text);
+                }
+                return Response.error(engineName + " chưa vá sạch chữ Hán sau Đậu → LLM → QT (còn " +
+                    qa.hanChars + " ký tự trên " + qa.hanLines + " dòng). Tải lại chương hoặc tắt cổng QA nghiêm trong cài đặt.");
+            }
+        }
+
         // 13. Heuristic-gated auto-memory learning (Muse/Meta only)
-        if (llmDrv && sourceType === "chapterContent" && bookId &&
+        if (llmDrv && sourceType === "chapterContent" && bookId && !CoreLang.hasHan(finalText) &&
             CoreCfg.cfgBool("llm_use_memory", true) && CoreCfg.cfgBool("llm_auto_memory", false) &&
             CoreMemory.shouldLearnMemory(bookId, prepared, busIdx)) {
             DrvLlm.learnMemory(llmDrv, bookId, prepared, finalText, srcLang, dstLang, mainRes.memoryPrompt || "", ctx);
         }
 
         // 14. Optional 1/10 shadow sampling to feed Dau /tra & /ten
-        if (sourceType === "chapterContent" && isZhVi) {
+        if (sourceType === "chapterContent" && isZhVi && !CoreLang.hasHan(finalText)) {
             maybeShadowSample(rawText, bookId, ctx);
         }
 

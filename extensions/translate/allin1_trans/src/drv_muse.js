@@ -185,7 +185,7 @@ var DrvMuse = (function () {
         "  }",
         "  window.__muse = {",
         "    open: function (session, title) { run(async function (t) {",
-        "      gw = await connect(); sid = session; maxSeq = 0;",
+        "      gw = await live(); sid = session; maxSeq = 0;",
         "      if (sid) try { maxSeq = lastSeq(await history(1)); }",
         "        catch (e) { if (!/gateway 404|not_found/.test(e.message)) throw e; sid = ''; }",
         "      var reused = !!sid, named = null;",
@@ -215,6 +215,7 @@ var DrvMuse = (function () {
         "      return encodeURIComponent(JSON.stringify({ events: t.events.splice(0), done: t.done, error: t.error }));",
         "    },",
         "    remove: function () { run(async function (t) { await live(); await gw.call('POST', '/session/delete', { method: '/api/session/delete', session_id: sid }); t.done = true; }); return 'ok'; },",
+        "    removeById: function (targetSid) { run(async function (t) { await live(); await gw.call('POST', '/session/delete', { method: '/api/session/delete', session_id: targetSid }); t.done = true; }); return 'ok'; },",
         "    stop: function () { if (turn) turn.stopped = true; if (gw && !gw.closed) { gw.call('POST', '/chat/cancel', { session_id: sid }).catch(function () {}); } return 'ok'; }",
         "  };",
         "})();"
@@ -224,9 +225,70 @@ var DrvMuse = (function () {
     var OPEN_TIMEOUT = 120000;
     var TIMEOUT = 300000;
     var CHAT_PREFIX = "a1_chat_muse_";
+    var CNT_PREFIX = "a1_muse_cnt_";
+    var WARM_PREFIX = "a1_muse_warm_";
 
     function isKeepChat() {
         return CoreCfg.cfgBool("muse_keep_chat", true);
+    }
+
+    function isTwoPhaseEnabled() {
+        return CoreCfg.cfgBool("muse_two_phase_warmup", true);
+    }
+
+    function getRotateLimit() {
+        return CoreCfg.cfgInt("muse_rotate_chapters", 25, 0, 200);
+    }
+
+    function getChatState(chatKey) {
+        if (!chatKey) {
+            return { session: "", count: 0, styleId: "", warmed: false, needsRotation: false };
+        }
+        var session = String(CoreEnv.privGet(CHAT_PREFIX + chatKey) || "").trim();
+        var count = parseInt(CoreEnv.privGet(CNT_PREFIX + chatKey) || "0", 10);
+        if (isNaN(count) || count < 0) count = 0;
+        var warmObj = CoreEnv.safeJsonParse(CoreEnv.privGet(WARM_PREFIX + chatKey)) || {};
+        var limit = getRotateLimit();
+        return {
+            session: session,
+            count: count,
+            styleId: String(warmObj.styleId || ""),
+            warmed: !!warmObj.warmed && !!session,
+            needsRotation: !!session && limit > 0 && count >= limit
+        };
+    }
+
+    function needsWarmup(chatKey, styleId) {
+        if (!isTwoPhaseEnabled()) return false;
+        if (!chatKey) return true;
+        var st = getChatState(chatKey);
+        if (!st.session || !st.warmed || st.needsRotation) return true;
+        if (styleId && st.styleId && st.styleId !== styleId) return true;
+        return false;
+    }
+
+    function markTurnSuccess(chatKey, styleId, didWarmup, reused) {
+        if (!chatKey) return;
+        var count = parseInt(CoreEnv.privGet(CNT_PREFIX + chatKey) || "0", 10);
+        if (isNaN(count) || count < 0) count = 0;
+        CoreEnv.privSet(CNT_PREFIX + chatKey, String(count + 1));
+        if (didWarmup) {
+            CoreEnv.privSet(WARM_PREFIX + chatKey, JSON.stringify({
+                warmed: true,
+                styleId: String(styleId || ""),
+                at: Date.now()
+            }));
+        } else if (reused === false) {
+            CoreEnv.privRemove(WARM_PREFIX + chatKey);
+            CoreEnv.privSet(CNT_PREFIX + chatKey, "1");
+        }
+    }
+
+    function clearLocalChat(chatKey) {
+        if (!chatKey) return;
+        CoreEnv.privRemove(CHAT_PREFIX + chatKey);
+        CoreEnv.privRemove(CNT_PREFIX + chatKey);
+        CoreEnv.privRemove(WARM_PREFIX + chatKey);
     }
 
     function openPage(browser) {
@@ -286,27 +348,63 @@ var DrvMuse = (function () {
         return (info && info.title) ? info.title : "Allin1_Trans";
     }
 
-    function request(body, timeout, chatKey, isWhole) {
-        var kept = !!chatKey;
+    function purgePoisonedChat(chatKey) {
+        if (!chatKey) return false;
+        var session = String(CoreEnv.privGet(CHAT_PREFIX + chatKey) || "").trim();
+        clearLocalChat(chatKey);
+        if (!session) return true;
+        var lock = CoreEnv.lockAcquire("muse", chatKey, 30000);
+        var browser = null;
+        try {
+            browser = Engine.newBrowser();
+            openPage(browser);
+            callPage(browser, "removeById(" + JSON.stringify(session) + ")", 20000, null, lock ? function () { lock.renew(); } : null);
+            return true;
+        } catch (e) {
+            CoreEnv.log("[Allin1_Trans] purgePoisonedChat note: " + String(e && e.message ? e.message : e));
+            return false;
+        } finally {
+            if (browser) { try { browser.close(); } catch (e2) {} }
+            if (lock) lock.release();
+        }
+    }
+
+    function request(body, timeout, chatKey, isWhole, opts) {
+        var o = opts || {};
+        var kept = !!chatKey && !o.ephemeral;
         var lock = kept ? CoreEnv.lockAcquire("muse", chatKey, Math.min(timeout || TIMEOUT, 180000)) : null;
         if (kept && !lock) {
-            return { text: "", kind: "quota", error: "Muse đang bận dịch phần khác của truyện, thử lại sau." };
+            return { text: "", kind: "busy", error: "Muse đang bận dịch phần khác của truyện, thử lại sau.", session: "", reused: false };
         }
         var sending = false;
         var opened = false;
         var browser = Engine.newBrowser();
         var tickFn = lock ? function () { lock.renew(); } : null;
+        var activeSid = "";
+        var reused = false;
         try {
             openPage(browser);
-            var session = kept ? CoreEnv.privGet(CHAT_PREFIX + chatKey) : "";
+            var session = kept ? String(CoreEnv.privGet(CHAT_PREFIX + chatKey) || "").trim() : "";
+            if (o.forceFresh && session) {
+                try {
+                    callPage(browser, "removeById(" + JSON.stringify(session) + ")", 15000, null, tickFn);
+                } catch (eDel) {}
+                clearLocalChat(chatKey);
+                session = "";
+            }
             var ev = callPage(browser, "open(" + JSON.stringify(session) + "," + JSON.stringify(chatTitle()) + ")", OPEN_TIMEOUT, null, tickFn);
             opened = true;
-            if (kept && ev && ev[0] && ev[0].session) CoreEnv.privSet(CHAT_PREFIX + chatKey, ev[0].session);
+            if (ev && ev[0]) {
+                activeSid = String(ev[0].session || "");
+                reused = !!ev[0].reused;
+                if (kept && activeSid) CoreEnv.privSet(CHAT_PREFIX + chatKey, activeSid);
+            }
             var ids = [];
             var texts = {};
             var whole = false;
+            var quietArg = o.warmup ? ",18000" : (isWhole ? ",15000" : "");
             sending = true;
-            callPage(browser, "send(" + JSON.stringify(body) + (isWhole ? ",15000" : "") + ")", Math.max(timeout || 0, 60000), {
+            callPage(browser, "send(" + JSON.stringify(body) + quietArg + ")", Math.max(timeout || 0, 60000), {
                 take: function (e) {
                     if (e.end && isWhole && texts[e.id]) whole = isWhole(texts[e.id]);
                     if (!e.text) return;
@@ -319,10 +417,10 @@ var DrvMuse = (function () {
             var parts = [];
             for (var i = 0; i < ids.length; i++) parts.push(texts[ids[i]].trim());
             var out = parts.join("\n").replace(/^<(input|result|output)>\s*|\s*<\/(input|result|output)>$/g, "");
-            return { text: out, kind: "", error: "" };
+            return { text: out, kind: "", error: "", session: activeSid, reused: reused };
         } catch (e) {
             var c = classify(e);
-            return { text: "", kind: c.kind, error: c.message };
+            return { text: "", kind: c.kind, error: c.message, session: activeSid, reused: reused };
         } finally {
             if (sending) {
                 try { browser.callJs("window.__muse.stop()", 5000); sleep(1000); } catch (e1) {}
@@ -336,7 +434,7 @@ var DrvMuse = (function () {
     }
 
     function resetChat(bookId, to) {
-        CoreEnv.privRemove(CHAT_PREFIX + String(bookId || "global") + "_" + String(to || "vi"));
+        return purgePoisonedChat(String(bookId || "global") + "_" + String(to || "vi"));
     }
 
     return {
@@ -344,6 +442,13 @@ var DrvMuse = (function () {
         name: "Muse",
         timeout: TIMEOUT,
         isKeepChat: isKeepChat,
+        isTwoPhaseEnabled: isTwoPhaseEnabled,
+        getRotateLimit: getRotateLimit,
+        getChatState: getChatState,
+        needsWarmup: needsWarmup,
+        markTurnSuccess: markTurnSuccess,
+        clearLocalChat: clearLocalChat,
+        purgePoisonedChat: purgePoisonedChat,
         request: request,
         resetChat: resetChat
     };

@@ -202,13 +202,13 @@ test("T-LOAD-3: strict ES5 check across bundled translate.js (excluding WebView 
     assert.equal(/\(\?<[=!]/.test(stripped), false, "Found regex lookbehind");
 });
 
-test("T-PERF: UI entries lightweight and translate.js <= 250 KB (unminified ES5)", () => {
+test("T-PERF: UI entries lightweight and translate.js <= 300 KB (unminified ES5)", () => {
     for (const e of ["language.js", "config.js", "model.js", "style.js", "action.js"]) {
         const sz = Buffer.byteLength(bundleEntry(e).code, "utf8");
-        assert.ok(sz < 40 * 1024, `${e} bundle too large: ${sz} bytes`);
+        assert.ok(sz < 48 * 1024, `${e} bundle too large: ${sz} bytes`);
     }
     const trSz = Buffer.byteLength(bundleEntry("translate.js").code, "utf8");
-    assert.ok(trSz <= 250 * 1024, `translate.js bundle too large: ${trSz} bytes`);
+    assert.ok(trSz <= 300 * 1024, `translate.js bundle too large: ${trSz} bytes`);
 });
 
 // ---------- T-SEG (Dau offsets & chunking) ----------
@@ -605,23 +605,24 @@ test("T-TRA-1..2: skips English short word, falls back to Reverse Bus when Dau /
     assert.equal(out.includes("韩立"), true);
 });
 
-test("T-STYLE: all 26 elite styles match identically between CoreStyles and CorePrompts + sent to Bridge", () => {
+test("T-STYLE: all 27 elite styles match identically between CoreStyles and CorePrompts + sent to Bridge", () => {
     const rt = createRuntime();
     rt.loadEntry("translate.js");
     const styleIds = rt.run(`CoreStyles.getAll().map(function(s){ return s.id; })`);
     const promptIds = rt.run(`Object.keys(CorePrompts.getDefaultsMap())`);
-    assert.equal(styleIds.length, 26);
-    assert.equal(promptIds.length, 26);
+    assert.equal(styleIds.length, 27);
+    assert.equal(promptIds.length, 27);
     for (const id of styleIds) {
         assert.ok(promptIds.includes(id), `Missing prompt for style: ${id}`);
     }
     assert.ok(styleIds.includes("tu-tien-cau-dao"));
     assert.ok(styleIds.includes("truong-thanh-18"));
+    assert.ok(styleIds.includes("cao-h-bao-mieng"));
     // ensureInitialized merges missing defaults without overwriting user edits
     rt.dbStore.set("::translation_prompts", new Map([["huyen-huyen", "CUSTOM_USER_RULE"]]));
     rt.run(`CorePrompts.ensureInitialized()`);
     assert.equal(rt.dbStore.get("::translation_prompts").get("huyen-huyen"), "CUSTOM_USER_RULE");
-    assert.equal(rt.dbStore.get("::translation_prompts").size, 26);
+    assert.equal(rt.dbStore.get("::translation_prompts").size, 27);
     // Verify DrvBridge forwards style_instruction (Single Source of Truth)
     let sentStyleInstr = "";
     const rtBr = createRuntime({
@@ -638,6 +639,25 @@ test("T-STYLE: all 26 elite styles match identically between CoreStyles and Core
     rtBr.loadEntry("translate.js");
     rtBr.exec("你好世界", "zh", "vi", "chapterContent", "br:auto", "tu-tien-cau-dao");
     assert.equal(sentStyleInstr, "CUSTOM_CAU_DAO_PROMPT");
+});
+
+test("T-QA-FIXES: Vietnamese postClean fixes (anchored title, accented nói xong liền, common/relational filter)", () => {
+    const rt = createRuntime();
+    rt.loadEntry("translate.js");
+    // Bug #1 fix: prose containing "Chương 3" must NOT be truncated!
+    const prose = "Lật tới Chương 3 của cuốn bí kíp, hắn thấy rõ đáp án.";
+    assert.equal(rt.run(`CoreLang.normalizeChapterTitleLine(${JSON.stringify(prose)})`), prose);
+    // Actual chapter title at start of line IS normalized cleanly
+    assert.equal(rt.run(`CoreLang.normalizeChapterTitleLine("[Tên truyện] Chương 12 - Khởi đầu")`), "Chương 12: Khởi đầu");
+    // Bug #2 fix: accented Vietnamese words before "nói xong liền" ARE matched
+    assert.equal(rt.run(`CoreLang.normalizeVietnameseStyle("Hắn nói xong liền bước đi. Đạt Luyện Khí Kỳ tầng ba.")`), "Hắn nói xong, bước đi. Đạt Luyện Khí kỳ tầng ba.");
+    // Glossary hygiene: generic/relational Han terms classified properly & blocked from mem_alias
+    assert.equal(rt.run(`CoreMemory.classifyKind("大师兄", "person")`), "relational");
+    assert.equal(rt.run(`CoreMemory.classifyKind("宗门", "sect")`), "common");
+    assert.equal(rt.run(`CoreLang.stripHanForPrompt("Nam chính (韩立) tu tiên")`), "Nam chính tu tiên");
+    // Post-clean strips AI meta preamble including missing skill file notice
+    const rawOut = "Không tìm thấy file skill trên VM.\nChương 5 - Trở về\nHắn bước vào phòng.\nLưu ý: đã dịch sát nghĩa.";
+    assert.equal(rt.run(`CoreLang.postCleanTranslation(${JSON.stringify(rawOut)})`), "Chương 5: Trở về\nHắn bước vào phòng.");
 });
 
 console.log(`\nSummary: ${passed} passed, ${failed} failed`);

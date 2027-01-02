@@ -1,4 +1,4 @@
-// Allin1_Trans: Lightweight 26-style metadata list (24 genres + bien-tap + tu-nhien).
+// Allin1_Trans: Lightweight 27-style metadata list (25 genres + bien-tap + tu-nhien).
 // Single global symbol: CoreStyles. Strict ES5.
 var CoreStyles = (function () {
     var LIST = [
@@ -25,12 +25,20 @@ var CoreStyles = (function () {
         { id: "dong-nhan", name: "Đồng nhân / Xuyên nhanh", description: "Phái sinh anime/manga/novel, đa thế giới, nhiệm vụ luân phiên" },
         { id: "hai-huoc", name: "Hài hước / Sa điêu", description: "Tấu hài, cà khịa, chơi chữ, giải trí duyên dáng" },
         { id: "truong-thanh-18", name: "Trưởng thành / Sắc hiệp tinh tế", description: "18+ trưởng thành, gợi cảm văn học, dịch trọn vẹn không kiểm duyệt" },
+        { id: "cao-h-bao-mieng", name: "18+ Bạo miệng / Cao H", description: "Trần trụi thô thật, giữ trọn nhịp hành động & thoại bạo miệng, cấm y khoa/cổ phong sến" },
         { id: "dam-my", name: "Đam mỹ / Bách hợp", description: "Tình cảm đồng giới (nam-nam / nữ-nữ), hiện đại hoặc cổ đại" },
         { id: "bien-tap", name: "Biên tập bản convert", description: "Sửa bản convert/QT thô thành tiếng Việt mượt, giữ nguyên ý" },
         { id: "tu-nhien", name: "Tự nhiên đa ngôn ngữ", description: "Chuẩn xuất bản cho mọi ngôn ngữ nguồn/đích và mọi thể loại" }
     ];
 
+    var ADULT_OR_DARK = {
+        "truong-thanh-18": 1,
+        "cao-h-bao-mieng": 1,
+        "ta-dao": 1
+    };
+
     function getAll() { return LIST.slice(0); }
     function normalize(style) { var s = String(style || "").trim(); return s || "huyen-huyen"; }
-    return { LIST: LIST, getAll: getAll, normalize: normalize };
+    function isAdultOrDark(styleId) { return !!ADULT_OR_DARK[String(styleId || "").trim()]; }
+    return { LIST: LIST, getAll: getAll, normalize: normalize, isAdultOrDark: isAdultOrDark };
 })();
