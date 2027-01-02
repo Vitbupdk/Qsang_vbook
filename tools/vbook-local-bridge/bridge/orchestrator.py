@@ -66,6 +66,7 @@ def compute_cache_key(
     custom_instruction: str,
     glossary_hash: str,
     book_profile_prompt: str = "",
+    style_instruction: str = "",
 ) -> str:
     payload = [
         prompt_version,
@@ -80,6 +81,8 @@ def compute_cache_key(
         glossary_hash,
         book_profile_prompt,
     ]
+    if style_instruction:
+        payload.append(style_instruction)
     encoded = json.dumps(payload, ensure_ascii=False, separators=(",", ":")).encode("utf-8")
     return hashlib.sha256(encoded).hexdigest()
 
@@ -255,6 +258,7 @@ class TranslationOrchestrator:
         dst_lang: str,
         source_type: str,
         style_id: str,
+        style_instruction: str = "",
         glossary: list[dict[str, Any]],
         glossary_prompt: str,
         tail_context: str,
@@ -302,6 +306,7 @@ class TranslationOrchestrator:
                 dst_lang=dst_lang,
                 source_type=source_type,
                 style_id=style_id,
+                style_instruction=style_instruction,
                 book_profile_prompt=book_profile_prompt,
                 glossary_prompt=glossary_prompt,
                 tail_context=tail_context,
@@ -406,6 +411,7 @@ class TranslationOrchestrator:
         dst_lang: str,
         source_type: str,
         style_id: str,
+        style_instruction: str = "",
         glossary: list[dict[str, Any]],
         glossary_prompt: str,
         tail_context: str,
@@ -425,6 +431,7 @@ class TranslationOrchestrator:
             dst_lang=dst_lang,
             source_type=source_type,
             style_id=style_id,
+            style_instruction=style_instruction,
             book_profile_prompt=book_profile_prompt,
             glossary_prompt=glossary_prompt,
             tail_context=tail_context,
@@ -501,6 +508,7 @@ class TranslationOrchestrator:
         src_lang: str,
         dst_lang: str,
         style_id: str,
+        style_instruction: str = "",
         glossary: list[dict[str, Any]],
         glossary_prompt: str,
         book_profile_prompt: str,
@@ -518,6 +526,7 @@ class TranslationOrchestrator:
             dst_lang=dst_lang,
             source_type="tableOfContent",
             style_id=style_id,
+            style_instruction=style_instruction,
             book_profile_prompt=book_profile_prompt,
             glossary_prompt=glossary_prompt,
             custom_instruction=custom_instruction,
@@ -577,6 +586,7 @@ class TranslationOrchestrator:
         dst_lang: str,
         source_type: str,
         style_id: str,
+        style_instruction: str = "",
         book_id: str,
         book_title: str,
         book_author: str,
@@ -638,6 +648,7 @@ class TranslationOrchestrator:
                 src_lang=src_lang,
                 dst_lang=dst_lang,
                 style_id=style_id,
+                style_instruction=style_instruction,
                 glossary=matched_glossary,
                 glossary_prompt=glossary_prompt,
                 book_profile_prompt=book_profile_prompt,
@@ -665,6 +676,7 @@ class TranslationOrchestrator:
                             dst_lang=dst_lang,
                             source_type=source_type,
                             style_id=style_id,
+                            style_instruction=style_instruction,
                             glossary=matched_glossary,
                             glossary_prompt=glossary_prompt,
                             tail_context="",
@@ -683,6 +695,7 @@ class TranslationOrchestrator:
                         dst_lang=dst_lang,
                         source_type=source_type,
                         style_id=style_id,
+                        style_instruction=style_instruction,
                         glossary=matched_glossary,
                         glossary_prompt=glossary_prompt,
                         tail_context="",
@@ -719,6 +732,7 @@ class TranslationOrchestrator:
                             dst_lang=dst_lang,
                             source_type=source_type,
                             style_id=style_id,
+                            style_instruction=style_instruction,
                             glossary=matched_glossary,
                             glossary_prompt=glossary_prompt,
                             tail_context=tail_context if i > 0 else "",
@@ -742,6 +756,7 @@ class TranslationOrchestrator:
                             dst_lang=dst_lang,
                             source_type=source_type,
                             style_id=style_id,
+                            style_instruction=style_instruction,
                             glossary=matched_glossary,
                             glossary_prompt=glossary_prompt,
                             tail_context=tail_context if i > 0 else "",
@@ -825,6 +840,7 @@ class TranslationOrchestrator:
         style_id = str(
             payload.get("style") or self.config.translation.get("default_style") or "huyen-huyen"
         ).strip()
+        style_instruction = str(payload.get("style_instruction") or "").strip()
         custom_instruction = str(payload.get("custom_instruction") or "").strip()
         bypass_cache = bool(payload.get("bypass_cache", False))
 
@@ -872,6 +888,7 @@ class TranslationOrchestrator:
             custom_instruction=custom_instruction,
             glossary_hash=glossary_hash,
             book_profile_prompt=book_profile_prompt,
+            style_instruction=style_instruction,
         )
         return {
             "normalized_text": normalized_text,
@@ -879,6 +896,7 @@ class TranslationOrchestrator:
             "dst_lang": dst_lang,
             "source_type": source_type,
             "style_id": style_id,
+            "style_instruction": style_instruction,
             "custom_instruction": custom_instruction,
             "bypass_cache": bypass_cache,
             "book_id": book_id,
@@ -925,6 +943,7 @@ class TranslationOrchestrator:
         base_style = str(
             base_payload.get("style") or self.config.translation.get("default_style") or "huyen-huyen"
         ).strip()
+        base_style_instr = str(base_payload.get("style_instruction") or "").strip()
         base_use_profile = bool(base_payload.get("use_book_profile", True))
         base_custom = str(base_payload.get("custom_instruction") or "").strip()
         base_profile_prompt = str(base_payload.get("book_profile_prompt") or "").strip()
@@ -956,6 +975,8 @@ class TranslationOrchestrator:
                 "custom_instruction": base_custom,
                 "bypass_cache": False,
             }
+            if base_style_instr:
+                item_payload["style_instruction"] = base_style_instr
             if base_profile_prompt:
                 item_payload["book_profile_prompt"] = base_profile_prompt
 
@@ -1027,6 +1048,7 @@ class TranslationOrchestrator:
         dst_lang = ctx["dst_lang"]
         source_type = ctx["source_type"]
         style_id = ctx["style_id"]
+        style_instruction = ctx["style_instruction"]
         custom_instruction = ctx["custom_instruction"]
         bypass_cache = ctx["bypass_cache"]
         book_id = ctx["book_id"]
@@ -1091,6 +1113,7 @@ class TranslationOrchestrator:
                     dst_lang=dst_lang,
                     source_type=source_type,
                     style_id=style_id,
+                    style_instruction=style_instruction,
                     book_id=book_id,
                     book_title=book_title,
                     book_author=book_author,
@@ -1122,6 +1145,7 @@ class TranslationOrchestrator:
             dst_lang=dst_lang,
             source_type=source_type,
             style_id=style_id,
+            style_instruction=style_instruction,
             book_id=book_id,
             book_title=book_title,
             book_author=book_author,

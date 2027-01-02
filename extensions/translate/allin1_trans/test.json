@@ -1,0 +1,36 @@
+{
+  "cases": [
+    {
+      "script": "language.js",
+      "input": "",
+      "expect": {
+        "contains": ["zh-CN", "zh", "vi-convert", "en", "ja"],
+        "minItems": 60
+      }
+    },
+    {
+      "script": "config.js",
+      "input": "",
+      "expect": {
+        "contains": ["cfg_view", "default_engine", "nghia"]
+      }
+    },
+    {
+      "script": "style.js",
+      "input": "",
+      "expect": {
+        "contains": ["huyen-huyen", "tu-tien-cau-dao", "truong-thanh-18", "tu-nhien", "fantasy", "light-novel", "ta-dao", "mat-the", "dam-my", "dong-nhan", "cung-dau", "han-hunter"],
+        "minItems": 26
+      }
+    },
+    {
+      "script": "model.js",
+      "input": "",
+      "expect": {
+        "contains": ["br:auto", "dau:tu", "dau:co", "dau:nay", "muse", "meta"],
+        "minItems": 6
+      }
+    }
+  ],
+  "note": "Offline-safe golden fixture for Allin1_Trans v1."
+}
